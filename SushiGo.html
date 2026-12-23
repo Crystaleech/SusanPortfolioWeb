@@ -1,11 +1,12 @@
 <!DOCTYPE html>
-<html lang="en">
+<html data-edition="sushi" lang="en">
 <head>
     <meta charset="UTF-8">
+<style>@media(prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}</style>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Sushi Go Go Go | Celine</title>
     <meta name="author" content="Celine">
-    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Indie+Flower&display=swap" rel="stylesheet">
+    
     <style>
         :root {
             --salmon: #FF8BA7;
@@ -441,6 +442,15 @@
             .sushi-nav { padding: 0 20px; }
         }
     </style>
+    <link rel="stylesheet" href="atelier/edition.css?v=27">
+    <link rel="stylesheet" href="atelier/binding.css?v=34">
+    <link rel="preload" href="atelier/paint6/sushi-logo.svg" as="image">
+    <script defer src="atelier/planes/valley.js?v=27"></script>
+    <script defer src="atelier/planes/sushi.js?v=27"></script>
+    <script defer src="atelier/planes/print.js?v=27"></script>
+    <script defer src="atelier/planes/camera.js?v=27"></script>
+    <script defer src="atelier/sketches.js?v=27"></script>
+    <script defer src="atelier/edition.js?v=27"></script>
 </head>
 <body>
 
@@ -452,7 +462,7 @@
                 <a class="case-nav__link" href="#mission-brief"><span class="lang-en">Overview</span><span class="lang-zh">概览</span></a>
                 <a class="case-nav__link" href="#workflow"><span class="lang-en">Gameplay</span><span class="lang-zh">玩法</span></a>
                 <a class="case-nav__link" href="#notes"><span class="lang-en">Design</span><span class="lang-zh">设计</span></a>
-                <a class="case-nav__link" href="#log"><span class="lang-en">Contributions</span><span class="lang-zh">贡献</span></a>
+                <a class="case-nav__link" href="#log"><span class="lang-en">My Role</span><span class="lang-zh">我的分工</span></a>
             </div>
             <button class="case-nav__menu-button" type="button" data-menu-toggle aria-expanded="false"><span class="lang-en">Contents</span><span class="lang-zh">目录</span></button>
             <button onclick="toggleLang()" class="lang-switch" type="button"><span class="lang-en">中文</span><span class="lang-zh">EN</span></button>
@@ -463,31 +473,36 @@
                 <a href="#scoring"><span class="lang-en">Scoring</span><span class="lang-zh">计分</span></a>
                 <a href="#visuals"><span class="lang-en">Visuals</span><span class="lang-zh">视觉</span></a>
                 <a href="#notes"><span class="lang-en">Design</span><span class="lang-zh">设计</span></a>
-                <a href="#log"><span class="lang-en">Contributions</span><span class="lang-zh">贡献</span></a>
+                <a href="#log"><span class="lang-en">My Role</span><span class="lang-zh">我的分工</span></a>
             </div>
         </div>
     </nav>
 
     <div class="container">
-        <header>
-            <div class="badge-container">
-                <h1>Sushi Go Go Go</h1>
-                <div class="subtitle">Cooking Simulation Prototype</div>
-                <div class="shift-details">
-                    <span class="tag role">Unity Programmer & Gameplay Designer</span>
-                    <span class="tag">Team Size: 3</span>
-                    <span class="tag">~2 Weeks</span>
+        <div class="ed-book" data-print="sushi">
+    <div class="ed-front">
+        <div class="ed-paint" aria-hidden="true"><div class="ed-scene"></div><canvas></canvas></div>
+        <div class="ed-lettering">
+            <div class="ed-mark" aria-hidden="true"></div>
+            <h1>Sushi Go Go Go</h1>
+            <div class="ed-sub"><div class="subtitle">Cooking Simulation Prototype</div></div>
+        </div>
+    </div>
+    <div class="ed-lead ed-ribbon"><div class="shift-details">
+                    <span class="tag role">Unity Programmer &amp; Gameplay Designer</span>
+                    <span class="tag">Team of 3</span>
+                    <span class="tag">About 2 Weeks</span>
                     <span class="tag">Unity Engine</span>
-                </div>
-            </div>
-        </header>
+                </div></div>
+</div>
+
 
         <div class="notebook">
             <!-- Row 1: Mission Brief (Full Width) -->
             <div class="card card-full" id="mission-brief">
                 <div class="sticker sticker-1"></div>
-                <h2><span class="square-icon"></span> Mission Brief (Overview)</h2>
-                <p><span class="lang-en"><strong>Sushi Go Go Go</strong> is a fast-paced cooking simulation prototype where players prepare sushi under time pressure. You take the role of a new sushi apprentice on their first day of work.</span><span class="lang-zh"><strong>《寿司冲冲冲》</strong>是一款快节奏的烹饪模拟原型，玩家需要在时间压力下制作寿司。你将扮演一名刚入职第一天的寿司学徒。</span></p>
+                <h2><span class="square-icon"></span> Shift Briefing (Overview)</h2>
+                <p><span class="lang-en"><strong>Sushi Go Go Go</strong> is a fast-paced cooking simulation prototype. Players take on the role of a sushi apprentice working against the clock on their first day behind the counter.</span><span class="lang-zh"><strong>《寿司冲冲冲》</strong>是一款快节奏的烹饪模拟游戏原型。玩家扮演第一天上工的寿司学徒，要在有限的时间里赶制寿司。</span></p>
                 
                 <!-- Video Section -->
                 <div class="media-frame" style="max-width: 80%;">
@@ -496,139 +511,139 @@
                         <source src="Sushigogogo/SushiGoGoGo.mp4" type="video/mp4">
                         Your browser does not support the video tag.
                     </video>
-                    <div class="media-caption"><span class="lang-en">Team build. The stable mouse version is the one to judge. Leap Motion stays experimental.</span><span class="lang-zh">团队版本。应看鼠标稳定版。Leap Motion 仍是实验功能。</span></div>
+                    <div class="media-caption"><span class="lang-en">This is our team’s build. The stable mouse controls are the basis for evaluating the game. Leap Motion support is still experimental.</span><span class="lang-zh">这是团队共同完成的版本。评估游戏体验时，请以运行稳定的鼠标操作版为准。Leap Motion 手势操作仍处于实验阶段。</span></div>
                 </div>
 
                 <div class="highlight-box">
-                    <strong>Task:</strong> Cut fish, assemble sushi, and plate dishes as quickly and accurately as possible.<br>
-                    <strong>Focus:</strong> Precision-based cooking interactions, rewarding accurate cuts and efficient workflow.<br>
-                    <strong>Inspiration:</strong> Cooking Mama (exploring physical interaction systems).
+                    <strong>Task ·</strong> Slice the fish, lay each piece on rice and plate the sushi as quickly and accurately as possible.<br>
+                    <strong>Design focus ·</strong> The game rewards precise knife work and an efficient sequence of cooking actions.<br>
+                    <strong>Inspiration ·</strong> Cooking Mama inspired us to explore the physical side of cooking through the controls.
                 </div>
             </div>
 
             <!-- Row 2: Controls & Workflow (Split) -->
             <div class="card" id="manual">
-                <h2><span class="square-icon"></span> Manual (Controls)</h2>
-                <p>Primary Playable Version (Mouse-based):</p>
+                <h2><span class="square-icon"></span> Staff Handbook (Controls)</h2>
+                <p>Mouse controls in the main playable build</p>
                 <div class="controls-grid">
-                    <div class="control-item"><span class="key-icon">LMB</span> Slice Fish</div>
-                    <div class="control-item"><span class="key-icon">RMB</span> Grab/Place</div>
+                    <div class="control-item"><span class="key-icon">LMB</span> Slice fish</div>
+                    <div class="control-item"><span class="key-icon">RMB</span> Pick up or place</div>
                 </div>
                 
-                <p style="margin-top: 15px; font-size: 0.9em;"><strong>Interactable Items:</strong> Knife, Fish, Rice balls, Plates.</p>
+                <p style="margin-top: 15px; font-size: 0.9em;"><strong>Interactive objects ·</strong> Knife, fish, rice balls and plates.</p>
                 <hr style="border:0; border-top:1px dashed #ddd; margin: 15px 0;">
-                <p style="font-size: 0.85em; color: #666;"><em>Experimental Feature:</em> Leap Motion gesture support was prototyped (Finger slice, Pinch grab) but mouse remains the main stable input.</p>
+                <p style="font-size: 0.85em; color: #666;"><em>Experimental controls ·</em> We prototyped gesture controls with Leap Motion. Players could slice with a finger and pinch to pick things up. The mouse remains the primary input because it is more reliable.</p>
             </div>
 
             <div class="card" id="workflow">
-                <h2><span class="square-icon"></span> Workflow (Gameplay)</h2>
+                <h2><span class="square-icon"></span> Preparing Sushi (Gameplay Loop)</h2>
                 <div class="gameplay-loop">
                     <ul>
-                        <li><span class="square-icon" style="background-color: var(--wasabi);"></span> 1. Cut the fish</li>
-                        <li><span class="square-icon" style="background-color: var(--wasabi);"></span> 2. Combine fish with rice</li>
+                        <li><span class="square-icon" style="background-color: var(--wasabi);"></span> 1. Slice the fish</li>
+                        <li><span class="square-icon" style="background-color: var(--wasabi);"></span> 2. Lay the slice over a rice ball</li>
                         <li><span class="square-icon" style="background-color: var(--wasabi);"></span> 3. Plate the sushi</li>
                     </ul>
                 </div>
 
                 <p style="text-align: center; margin-top: 15px; display: flex; align-items: center; justify-content: center; gap: 8px;">
-                    <span class="square-icon" style="background-color: var(--nori);"></span> <strong>Repeat until shift ends</strong> <span class="square-icon" style="background-color: var(--nori);"></span>
+                    <span class="square-icon" style="background-color: var(--nori);"></span> <strong>Repeat until the shift ends</strong> <span class="square-icon" style="background-color: var(--nori);"></span>
                 </p>
-                <p style="text-align: center; font-size: 0.9em;"><span class="lang-en">Balance <strong>Speed</strong> vs <strong>Precision</strong></span><span class="lang-zh">在<strong>速度</strong>与<strong>精度</strong>之间取得平衡</span></p>
+                <p style="text-align: center; font-size: 0.9em;"><span class="lang-en">Balance <strong>speed</strong> with <strong>precision</strong></span><span class="lang-zh">在<strong>出餐速度</strong>与<strong>刀工精度</strong>之间取得平衡</span></p>
             </div>
 
             <!-- Row 3: Scoring & Visuals (Split) -->
             <div class="card" id="scoring">
                 <div class="sticker sticker-2"></div>
-                <h2><span class="square-icon"></span> Wage Calculation (Scoring)</h2>
-                <p>Points represent wages earned during the shift.</p>
+                <h2><span class="square-icon"></span> Shift Pay (Scoring)</h2>
+                <p>The points players earn during a shift are their wages.</p>
                 <table class="score-table">
-                    <tr><td>Perfect Cut</td><td class="score-points">+15</td></tr>
-                    <tr><td>Good Cut</td><td class="score-points">+10</td></tr>
-                    <tr><td>Acceptable Cut</td><td class="score-points">+5</td></tr>
-                    <tr><td>Incorrect Cut</td><td class="score-points">0</td></tr>
-                    <tr><td>Assembly/Plating</td><td class="score-points">+5 ea</td></tr>
+                    <tr><td>Perfect cut</td><td class="score-points">+15</td></tr>
+                    <tr><td>Good cut</td><td class="score-points">+10</td></tr>
+                    <tr><td>Acceptable cut</td><td class="score-points">+5</td></tr>
+                    <tr><td>Incorrect cut</td><td class="score-points">0</td></tr>
+                    <tr><td>Assembly and plating</td><td class="score-points">+5 each</td></tr>
                 </table>
                 <div style="text-align: center; margin-top: 10px; font-weight: bold; color: var(--salmon);">
-                    Example Perfect Sushi: 25 Points
+                    A perfect piece of sushi earns 25 points
                 </div>
             </div>
 
             <div class="card" id="visuals" style="display: flex; flex-direction: column; justify-content: space-between;">
-                <h2><span class="square-icon"></span> Visual Evolution</h2>
+                <h2><span class="square-icon"></span> Visual Development</h2>
                 <!-- Prototype (Top) -->
                 <div class="media-frame" style="margin: 5px auto; width: 90%;">
                     <div class="tape" style="top: -8px; left: 50%; transform: translateX(-50%) rotate(-2deg); width: 60px; height: 20px;"></div>
                     <img src="Sushigogogo/4fd0bc899f99b7c1506f6a732dea8d71.png" alt="Early Sketch">
-                    <div class="media-caption" style="font-size: 0.8rem; color: #888;">Early Prototype</div>
+                    <div class="media-caption" style="font-size: 0.8rem; color: #888;">Early prototype</div>
                 </div>
 
                 <!-- Final (Bottom) -->
                 <div class="media-frame" style="margin: 5px auto; width: 90%;">
                     <div class="tape" style="top: -6px; right: 20%; transform: rotate(5deg); width: 60px; height: 20px;"></div>
                     <img src="Sushigogogo/572c23bbb88f533ecd6f02d60f77f06f.png" alt="Final Gameplay">
-                    <div class="media-caption" style="font-size: 0.8rem;"><span class="lang-en">Later build. Playtest notes said knife placement was confusing; tutorials, cut sounds, and money/time UI were added after that.</span><span class="lang-zh">后期版本。试玩记录说刀的位置一开始让人困惑；之后加了教程、切割音效，以及金钱和时间界面。</span></div>
+                    <div class="media-caption" style="font-size: 0.8rem;"><span class="lang-en">Later build. Playtesters had trouble finding the knife. We then added a tutorial, a sound for each cut and an on-screen display of earnings and time remaining.</span><span class="lang-zh">后期版本。试玩时，玩家不容易找到刀。之后我们加入了新手引导和切鱼音效，还在界面上显示已赚的工钱和剩余时间。</span></div>
                 </div>
             </div>
 
             <!-- Row 4: Chef's Notes (Full Width) -->
             <div class="card card-full" id="notes">
-                <h2><span class="square-icon"></span> Chef's Notes (Design & Feedback)</h2>
+                <h2><span class="square-icon"></span> Chef’s Notes (Design and Feedback)</h2>
                 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px;">
                     <div>
-                        <h3 style="font-size: 1.1rem; color: var(--nori);">Design Philosophy</h3>
+                        <h3 style="font-size: 1.1rem; color: var(--nori);">Design Rationale</h3>
                         <ul class="checklist">
-                            <li><strong>Precision-Based:</strong> No auto-cooking. Rewards control.</li>
-                            <li><strong>Physical Interaction:</strong> Manual actions simulate the real station feel.</li>
+                            <li><strong>Precision ·</strong> Players perform each step themselves. With no automatic cooking, the score reflects their control of the knife.</li>
+                            <li><strong>Physical interaction ·</strong> Performing each action by hand recreates the feel of working at a sushi counter.</li>
                         </ul>
                     </div>
                     <div>
                         <h3 style="font-size: 1.1rem; color: var(--nori);">Playtest Feedback</h3>
-                        <p style="display: flex; align-items: center; margin-bottom: 5px;"><span class="square-icon" style="background-color: var(--wasabi);"></span> Easy to understand, good visuals.</p>
-                        <p style="display: flex; align-items: center;"><span class="square-icon" style="background-color: #F1C40F;"></span> Knife placement initially confusing (Improved in iterations).</p>
+                        <p style="display: flex; align-items: center; margin-bottom: 5px;"><span class="square-icon" style="background-color: var(--wasabi);"></span> Players found the game easy to pick up and liked the visuals.</p>
+                        <p style="display: flex; align-items: center;"><span class="square-icon" style="background-color: #F1C40F;"></span> Players initially found the placement of the knife confusing. We addressed this in later builds.</p>
                     </div>
                 </div>
                 <div class="highlight-box" style="background: #e8f5e9; border-color: var(--wasabi);">
-                    <strong>Iterations:</strong> Added tutorials, sound feedback for cutting, and UI for money/time to improve readability.
+                    <strong>Changes after playtesting ·</strong> We added a tutorial, audio feedback for each cut and a display of earnings and time remaining so players could follow their progress at a glance.
                 </div>
             </div>
 
             <!-- Row 5: Logs & Expansion (Split) -->
             <div class="card" id="log">
                 <h2><span class="square-icon"></span> My Shift Log (Contributions)</h2>
-                <p><span class="lang-en">The playable build is a three-person project made in about two weeks. The list below is what I implemented: cutting, assembly, plating, score, timer, and UI. It is not the whole team’s work.</span><span class="lang-zh">可玩版本是大约两周内由三人完成的项目。下面是我实现的部分：切鱼、组装、摆盘、计分、计时和界面。这不是整个团队的工作。</span></p>
+                <p><span class="lang-en">Our team of three built the playable prototype in about two weeks. I implemented slicing, assembly, plating, scoring, the timer and the interface. The list below covers my work within the team.</span><span class="lang-zh">我们三个人用了大约两周完成可玩原型。我负责实现切鱼、铺鱼片、摆盘、计分、计时和游戏界面。下方只列出我在团队中承担的工作。</span></p>
                 <ul class="checklist">
-                    <li>Unity gameplay programming</li>
+                    <li>Gameplay programming in Unity</li>
                     <li>Core sushi preparation mechanics</li>
-                    <li>Fish cutting & slicing system</li>
-                    <li>Sushi assembly & plating logic</li>
-                    <li>Score & wage system</li>
-                    <li>Game timer & UI feedback</li>
-                    <li>Workstation environment setup</li>
-                    <li>Gameplay tuning & testing</li>
+                    <li>Fish cutting and slicing system</li>
+                    <li>Sushi assembly and plating logic</li>
+                    <li>Scoring and wage calculation</li>
+                    <li>Game timer and UI feedback</li>
+                    <li>Sushi counter setup</li>
+                    <li>Gameplay tuning and testing</li>
                 </ul>
             </div>
 
             <div class="card" id="future">
-                <h2><span class="square-icon"></span> Future Menu (Expansion)</h2>
+                <h2><span class="square-icon"></span> Future Menu (Planned Additions)</h2>
                 <ul style="list-style: none; padding: 0;">
-                    <li style="margin-bottom: 8px; display: flex; align-items: center;"><span class="square-icon" style="background-color: var(--salmon);"></span> <strong>More Fish:</strong> Salmon, Tuna, Eel, Tamago.</li>
-                    <li style="margin-bottom: 8px; display: flex; align-items: center;"><span class="square-icon" style="background-color: var(--soy);"></span> <strong>Orders:</strong> Specific requests (e.g., "2 Salmon Nigiri").</li>
-                    <li style="margin-bottom: 8px; display: flex; align-items: center;"><span class="square-icon" style="background-color: #E74C3C;"></span> <strong>Torch Cooking:</strong> Aburi style (searing).</li>
-                    <li style="margin-bottom: 8px; display: flex; align-items: center;"><span class="square-icon" style="background-color: var(--wasabi);"></span> <strong>Co-op:</strong> Multiplayer kitchen roles (Cutter, Rice Maker, Plater).</li>
+                    <li style="margin-bottom: 8px; display: flex; align-items: center;"><span class="square-icon" style="background-color: var(--salmon);"></span> <strong>More fish and toppings ·</strong> Salmon, tuna, eel and tamago.</li>
+                    <li style="margin-bottom: 8px; display: flex; align-items: center;"><span class="square-icon" style="background-color: var(--soy);"></span> <strong>Customer orders ·</strong> Specific requests such as “2 pieces of salmon nigiri.”</li>
+                    <li style="margin-bottom: 8px; display: flex; align-items: center;"><span class="square-icon" style="background-color: #E74C3C;"></span> <strong>Torch searing ·</strong> Sear the topping to make aburi sushi.</li>
+                    <li style="margin-bottom: 8px; display: flex; align-items: center;"><span class="square-icon" style="background-color: var(--wasabi);"></span> <strong>Co-op play ·</strong> Players divide the kitchen work into slicing fish, shaping rice and plating sushi.</li>
                 </ul>
             </div>
 
             <!-- Row 6: End Report (Full Width) -->
             <div class="card card-full" id="reflection">
-                <h2><span class="square-icon"></span> End of Shift Report (Reflection)</h2>
-                <p><strong>Tutorials are key:</strong> Players must understand the task immediately.</p>
-                <p><strong>Scope Management:</strong> Starting simple allowed us to polish the core loop within 2 weeks.</p>
-                <p><strong>Tech Balance:</strong> Innovative inputs (Leap Motion) are exciting, but stable fallbacks (Mouse) are essential for reliability.</p>
+                <h2><span class="square-icon"></span> End of Shift (Project Reflection)</h2>
+                <p><strong>The importance of onboarding ·</strong> Players need to know what to do as soon as they start.</p>
+                <p><strong>Managing scope ·</strong> Keeping the initial scope small gave us time to refine the core gameplay loop in 2 weeks.</p>
+                <p><strong>Choosing input methods ·</strong> Leap Motion let us try an exciting new way to play. Keeping the mouse as a fallback ensured players always had a reliable way to control the game.</p>
             </div>
         </div>
 
         <footer>
-            <p>Signed, Apprentice Dev • Sushi Go Go Go Project Log</p>
+            <p>Signed, the Apprentice Developer • Sushi Go Go Go Project Log</p>
         </footer>
     </div>
 
@@ -639,85 +654,85 @@
         const zhMap = {
             "Work Log: Sushi Go Go Go": "工作日志：寿司冲冲冲",
             "Sushi Go Go Go": "寿司冲冲冲",
-            "Cooking Simulation Prototype": "烹饪模拟原型",
-            "Unity Programmer & Gameplay Designer": "Unity 程序与玩法设计",
-            "Team Size: 3": "团队规模：3 人",
-            "~2 Weeks": "约 2 周",
+            "Cooking Simulation Prototype": "烹饪模拟游戏原型",
+            "Unity Programmer & Gameplay Designer": "Unity 程序员兼玩法策划",
+            "Team of 3": "3 人团队",
+            "About 2 Weeks": "约 2 周",
             "Unity Engine": "Unity 引擎",
-            "Mission Brief (Overview)": "任务简报（概览）",
-            "Manual (Controls)": "员工手册（操作说明）",
-            "Workflow (Gameplay)": "工作流程（玩法）",
-            "Wage Calculation (Scoring)": "工资结算（计分）",
-            "Visual Evolution": "视觉演变",
-            "Chef's Notes (Design & Feedback)": "主厨笔记（设计与反馈）",
-            "My Shift Log (Contributions)": "我的轮班日志（贡献）",
-            "Future Menu (Expansion)": "未来菜单（扩展计划）",
-            "End of Shift Report (Reflection)": "下班报告（复盘）",
+            "Shift Briefing (Overview)": "上岗须知（游戏概述）",
+            "Staff Handbook (Controls)": "学徒手册（操作说明）",
+            "Preparing Sushi (Gameplay Loop)": "寿司制作流程（核心玩法循环）",
+            "Shift Pay (Scoring)": "工资结算（计分规则）",
+            "Visual Development": "画面迭代",
+            "Chef’s Notes (Design and Feedback)": "主厨笔记（设计与反馈）",
+            "My Shift Log (Contributions)": "当班日志（我的分工）",
+            "Future Menu (Planned Additions)": "新菜单（扩展计划）",
+            "End of Shift (Project Reflection)": "收工日志（项目复盘）",
             "Gameplay Demo: Lunch Rush!": "玩法演示：午餐高峰！",
-            "Early Prototype": "早期原型",
+            "Early prototype": "早期原型",
             "Final Version": "最终版本",
-            "Design Philosophy": "设计理念",
+            "Design Rationale": "设计思路",
             "Playtest Feedback": "试玩反馈",
 
             // Content Paragraphs
-            "Task:": "任务：",
-            "Cut fish, assemble sushi, and plate dishes as quickly and accurately as possible.": "尽可能又快又准地切鱼、组装寿司并摆盘。",
-            "Focus:": "重点：",
-            "Precision-based cooking interactions, rewarding accurate cuts and efficient workflow.": "以精准为核心的烹饪交互，奖励精准的刀工与高效的操作流程。",
-            "Inspiration:": "灵感：",
-            "Cooking Mama (exploring physical interaction systems).": "《料理妈妈》（Cooking Mama），借鉴其物理交互系统。",
-            "Primary Playable Version (Mouse-based):": "主要可玩版本（鼠标操作）：",
-            "LMB": "左键",
-            "Slice Fish": "切鱼",
-            "RMB": "右键",
-            "Grab/Place": "抓取 / 放置",
-            "Interactable Items:": "可交互物品：",
-            "Knife, Fish, Rice balls, Plates.": "刀、鱼、饭团、盘子。",
-            "Experimental Feature:": "实验性功能：",
-            "Leap Motion gesture support was prototyped (Finger slice, Pinch grab) but mouse remains the main stable input.": "曾为 Leap Motion 手势操作制作原型（手指切割、捏合抓取），但鼠标仍是主要且稳定的输入方式。",
-            "1. Cut the fish": "1. 切鱼",
-            "2. Combine fish with rice": "2. 将鱼片与米饭组合",
-            "3. Plate the sushi": "3. 寿司摆盘",
-            "Repeat until shift ends": "重复，直到轮班结束",
-            "Points represent wages earned during the shift.": "分数即本次轮班赚到的工资。",
-            "Perfect Cut": "完美切割",
-            "Good Cut": "良好切割",
-            "Acceptable Cut": "合格切割",
-            "Incorrect Cut": "错误切割",
-            "Assembly/Plating": "组装 / 摆盘",
-            "+5 ea": "每项 +5",
-            "Example Perfect Sushi: 25 Points": "示例：一份完美寿司 = 25 分",
-            "Precision-Based:": "精准至上：",
-            "No auto-cooking. Rewards control.": "没有自动烹饪，奖励精确的操控。",
-            "Physical Interaction:": "物理交互：",
-            "Manual actions simulate the real station feel.": "手动操作还原真实料理台的手感。",
-            "Easy to understand, good visuals.": "容易理解，画面效果好。",
-            "Knife placement initially confusing (Improved in iterations).": "刀具的摆放位置起初让人困惑（已在后续迭代中改进）。",
-            "Iterations:": "迭代：",
-            "Added tutorials, sound feedback for cutting, and UI for money/time to improve readability.": "加入了教程、切割音效反馈以及金钱 / 时间 UI，提升了信息的可读性。",
-            "Unity gameplay programming": "Unity 玩法编程",
-            "Core sushi preparation mechanics": "核心寿司制作机制",
-            "Fish cutting & slicing system": "切鱼与切片系统",
-            "Sushi assembly & plating logic": "寿司组装与摆盘逻辑",
-            "Score & wage system": "分数与工资系统",
-            "Game timer & UI feedback": "游戏计时器与 UI 反馈",
-            "Workstation environment setup": "料理台环境搭建",
-            "Gameplay tuning & testing": "玩法调优与测试",
-            "More Fish:": "更多鱼类：",
-            "Salmon, Tuna, Eel, Tamago.": "三文鱼、金枪鱼、鳗鱼、玉子烧。",
-            "Orders:": "订单：",
-            "Specific requests (e.g., \"2 Salmon Nigiri\").": "特定点单（如“2 份三文鱼握寿司”）。",
-            "Torch Cooking:": "喷枪炙烤：",
-            "Aburi style (searing).": "炙烤寿司（Aburi）风格。",
-            "Co-op:": "合作模式：",
-            "Multiplayer kitchen roles (Cutter, Rice Maker, Plater).": "多人厨房分工（切鱼、捏饭、摆盘）。",
-            "Tutorials are key:": "教程至关重要：",
-            "Players must understand the task immediately.": "玩家必须第一时间理解任务。",
-            "Scope Management:": "范围管理：",
-            "Starting simple allowed us to polish the core loop within 2 weeks.": "从简单做起，让我们得以在 2 周内打磨好核心循环。",
-            "Tech Balance:": "技术取舍：",
-            "Innovative inputs (Leap Motion) are exciting, but stable fallbacks (Mouse) are essential for reliability.": "创新的输入方式（Leap Motion）令人兴奋，但稳定的备用方案（鼠标）才是可靠性的保障。",
-            "Signed, Apprentice Dev • Sushi Go Go Go Project Log": "签名：学徒开发者 • 《寿司冲冲冲》项目日志"
+            "Task ·": "任务 ·",
+            "Slice the fish, lay each piece on rice and plate the sushi as quickly and accurately as possible.": "切鱼、把鱼片铺在饭团上，再装盘。每一步都要做得又快又准。",
+            "Design focus ·": "设计重点 ·",
+            "The game rewards precise knife work and an efficient sequence of cooking actions.": "我们把工钱和操作表现挂钩，鼓励玩家切准每一刀，也要让各道工序衔接顺畅。",
+            "Inspiration ·": "灵感来源 ·",
+            "Cooking Mama inspired us to explore the physical side of cooking through the controls.": "《料理妈妈》（Cooking Mama）启发我们去探索烹饪动作中的物理交互。",
+            "Mouse controls in the main playable build": "主要可玩版本采用鼠标操作",
+            "LMB": "鼠标左键",
+            "Slice fish": "切鱼",
+            "RMB": "鼠标右键",
+            "Pick up or place": "拿起或放下",
+            "Interactive objects ·": "可交互物件 ·",
+            "Knife, fish, rice balls and plates.": "厨刀、鱼、饭团和盘子。",
+            "Experimental controls ·": "实验性操作方式 ·",
+            "We prototyped gesture controls with Leap Motion. Players could slice with a finger and pinch to pick things up. The mouse remains the primary input because it is more reliable.": "我们用 Leap Motion 做了手势操作原型。玩家可以用手指划动切鱼，捏合手指拿起物品。目前仍以更稳定的鼠标操作为主。",
+            "1. Slice the fish": "1. 切下鱼片",
+            "2. Lay the slice over a rice ball": "2. 把鱼片铺在饭团上",
+            "3. Plate the sushi": "3. 将寿司装盘",
+            "Repeat until the shift ends": "重复以上步骤，直到下班",
+            "The points players earn during a shift are their wages.": "本班次的得分就是下班时能领到的工钱。",
+            "Perfect cut": "切片 · 完美",
+            "Good cut": "切片 · 良好",
+            "Acceptable cut": "切片 · 合格",
+            "Incorrect cut": "切片 · 失误",
+            "Assembly and plating": "铺鱼片与摆盘",
+            "+5 each": "每步 +5",
+            "A perfect piece of sushi earns 25 points": "按完美刀工计算，一份寿司共得 25 分",
+            "Precision ·": "操作精度 ·",
+            "Players perform each step themselves. With no automatic cooking, the score reflects their control of the knife.": "游戏不会自动完成烹饪步骤。每一刀都由玩家亲手操作，切得越准，得分越高。",
+            "Physical interaction ·": "物理交互 ·",
+            "Performing each action by hand recreates the feel of working at a sushi counter.": "我们让玩家亲手完成每个动作，还原在寿司台前操作的手感。",
+            "Players found the game easy to pick up and liked the visuals.": "玩家觉得游戏容易上手，也喜欢画面风格。",
+            "Players initially found the placement of the knife confusing. We addressed this in later builds.": "起初，玩家不太清楚刀放在哪儿。我们在后续版本中做了调整。",
+            "Changes after playtesting ·": "试玩后的调整 ·",
+            "We added a tutorial, audio feedback for each cut and a display of earnings and time remaining so players could follow their progress at a glance.": "我们加入了新手引导，用音效提示切鱼是否成功，并在界面上同时显示工钱和剩余时间，方便玩家随时掌握进度。",
+            "Gameplay programming in Unity": "使用 Unity 开发玩法功能",
+            "Core sushi preparation mechanics": "寿司制作的核心机制",
+            "Fish cutting and slicing system": "切鱼与切片系统",
+            "Sushi assembly and plating logic": "鱼片与饭团的组合及摆盘逻辑",
+            "Scoring and wage calculation": "计分与工资结算",
+            "Game timer and UI feedback": "游戏计时与界面反馈",
+            "Sushi counter setup": "寿司工作台场景搭建",
+            "Gameplay tuning and testing": "玩法调试与测试",
+            "More fish and toppings ·": "扩充鱼类与配料 ·",
+            "Salmon, tuna, eel and tamago.": "三文鱼、金枪鱼、鳗鱼和玉子烧。",
+            "Customer orders ·": "顾客点单 ·",
+            "Specific requests such as “2 pieces of salmon nigiri.”": "顾客可以指定品种和数量，如“2 份三文鱼握寿司”。",
+            "Torch searing ·": "喷枪炙烤 ·",
+            "Sear the topping to make aburi sushi.": "用喷枪炙烤食材表面，制作炙寿司（Aburi）。",
+            "Co-op play ·": "多人合作 ·",
+            "Players divide the kitchen work into slicing fish, shaping rice and plating sushi.": "玩家在厨房里分工合作，分别负责切鱼、捏饭团和摆盘。",
+            "The importance of onboarding ·": "新手引导的重要性 ·",
+            "Players need to know what to do as soon as they start.": "玩家一上手就得知道自己要做什么。",
+            "Managing scope ·": "控制开发规模 ·",
+            "Keeping the initial scope small gave us time to refine the core gameplay loop in 2 weeks.": "我们从最简单的玩法做起，才有时间在 2 周内把核心玩法循环打磨好。",
+            "Choosing input methods ·": "操作方式的取舍 ·",
+            "Leap Motion let us try an exciting new way to play. Keeping the mouse as a fallback ensured players always had a reliable way to control the game.": "用 Leap Motion 尝试新的操作方式很有吸引力。同时也得保留鼠标这样的备用方案，让玩家随时都有稳定可靠的操作方式。",
+            "Signed, the Apprentice Developer • Sushi Go Go Go Project Log": "学徒开发者署名 • 《寿司冲冲冲》项目日志"
         };
 
         const originalText = new WeakMap();

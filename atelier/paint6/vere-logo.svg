@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 411 142" shape-rendering="crispEdges">
+ <defs>
+  <linearGradient id="lcd" x2="0" y2="1"><stop stop-color="#fffef1"/><stop offset=".47" stop-color="#fff8f2"/><stop offset=".48" stop-color="#f9d5e3"/><stop offset=".86" stop-color="#ffdbff"/><stop offset="1" stop-color="#d6bdff"/></linearGradient>
+  <path id="row" fill-rule="evenodd" d="M10 17h36v12h-6v34h6v19h6v14h6V82h6V63h5V29h-6V17h36v12h-6v28h-6v20h-6v18h-6v12h-6v11H40v-11h-6V95h-6V77h-6V57h-6V29h-6Z
+    M107 17h76v28h-16V33h-30v26h20v-6h12v28h-12v-6h-20v27h30V90h16v28h-76v-12h6V29h-6Z
+    M195 17h60v6h12v8h6v30h-6v7h-12v8h6v11h6v12h6v7h6v12h-30v-11h-6V93h-6V82h-6V71h-6v35h6v12h-36v-12h6V29h-6Z M225 33v23h19V50h6V39h-6v-6Z
+    M289 17h76v28h-16V33h-30v26h20v-6h12v28h-12v-6h-20v27h30V90h16v28h-76v-12h6V29h-6Z"/>
+  <g id="spark" fill="#fff3e6"><path d="M-2 -10H2V-3H5V-2H10V2H5V3H2V10H-2V3H-5V2H-10V-2H-5V-3H-2Z"/></g>
+ </defs>
+ <use href="#row" x="3" y="10" stroke="#302c58" stroke-width="10" fill="#302c58"/>
+ <use href="#row" x="-3" y="4" stroke="#99e7ff" stroke-width="6" fill="#99e7ff"/>
+ <use href="#row" x="4" y="5" stroke="#f384ab" stroke-width="7" fill="#f384ab"/>
+ <use href="#row" fill="url(#lcd)" stroke="#3f365f" stroke-width="7" paint-order="stroke"/>
+ <path fill="#fff" d="M60 45H49V37H59ZM89 71h10v11H89ZM273 8h9v8h-9ZM370 53h10v9h-10Z"/>
+ <path fill="#f59ad2" d="M384 36h8v9h-8ZM260 19h9v9h-9ZM381 72h12v13h-12Z"/>
+ <use href="#spark" x="391" y="18"/><use href="#spark" x="190" y="124"/>
+ <path fill="#fff8df" stroke="#3a315b" stroke-width="4" d="M369 86h5v5h5v5h6v5h5v5h6v5h5v6h-13v5h5v9h-8v-5h-5v-9h-5v5h-6Z"/>
+</svg>

@@ -1,0 +1,222 @@
+/* From the steps of the throne to the velvet on the card table.
+   Keep the shared hand-lettered title, live painted planes and real menu. */
+html[data-edition=court] {
+  --sheet:#180f1c; --ink:#f8ead7; --faint:#c6b4a7; --accent:#f6be72;
+  --body:clamp(16px,1.18vw,19px); --leading:1.76;
+  --width:min(83vw,1260px); --gutter:calc((100vw - var(--width))/2);
+  --gap:clamp(52px,7.5vw,138px); --bar:clamp(58px,5vw,82px);
+  --em:min(23vw,36svh); --left:18.5%; --baseline:53%;
+  --focus-font:var(--song); --rule:#f8c38435;
+  scroll-behavior:smooth; scroll-padding-top:calc(var(--bar) + 16px);
+}
+html[data-edition=court]:lang(zh){--leading:1.96}
+html[data-edition=court] body {
+  background-image:linear-gradient(#180f1c6b,#180f1c6b),var(--paper-grain)!important;
+  background-blend-mode:normal,soft-light;
+}
+html[data-edition=court] body .case-nav.reading{
+  background:linear-gradient(#170d19fa 12%,#190e1be8 68%,#190e1bd6)!important;
+  backdrop-filter:blur(12px);
+}
+.case-nav button {cursor:pointer}
+.case-nav .case-nav__link[aria-current]{color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+.court-silk{position:fixed;inset:0;pointer-events:none;width:100%;height:100%;z-index:0}
+.page,footer{position:relative;z-index:1}
+/* The full-bleed ending can extend under the scrollbar. Clip the painting at
+   the page edge without creating a scroll container for the sticky cards. */
+html[data-edition=court] main.page{overflow-x:clip}
+html[data-edition=court] main.page :is(section,.ed-pair,.ed-lead,#snapshot) {
+  border:none;scroll-margin-top:0;background:transparent;
+}
+html[data-edition=court] main.page>:is(.section,.video-section,.ed-pair,#current){
+  margin:0 auto;width:var(--width);padding:calc(var(--gap) * .75) 0
+}
+html[data-edition=court] main.page :is(h2,.section-title){
+  color:#ffeabb;letter-spacing:.005em;
+  font:600 clamp(40px,4.25vw,82px)/1.14 var(--book); margin:0 0 .7em;
+}
+html[data-edition=court]:lang(zh) main.page :is(h2,.section-title){
+  font:600 clamp(30px,3.1vw,58px)/1.35 var(--song);letter-spacing:.1em
+}
+html[data-edition=court] main.page :is(h3,.label){
+  font:600 clamp(24px,2.2vw,42px)/1.18 var(--book);letter-spacing:.01em;
+  color:var(--accent);margin:0 0 .56em;
+}
+html[data-edition=court]:lang(zh) main.page :is(h3,.label){
+  font:600 clamp(21px,1.7vw,32px)/1.5 var(--song);letter-spacing:.06em
+}
+html[data-edition=court] main.page p {margin:.94em 0 0;max-width:none}
+html[data-edition=court] main.page h3+p{margin:0}
+html[data-edition=court] main.page .ed-front {
+  height:max(540px,100svh);
+  mask-image:linear-gradient(black 76%,transparent 100%);
+}
+html[data-edition=court] main.page .ed-front::after{content:none}
+.ed-front .ed-paint {transform-origin:69% 39%}
+@media(min-aspect-ratio:11/10) and (min-width:761px){
+  .ed-front .ed-lettering{width:35%}
+}
+.ed-front .ed-page-turn{bottom:9.5%}
+html[data-edition=court] main.page .ed-front .tagline {margin:0}
+html[data-edition=court] main.page .ed-lead {
+  --swatch:clamp(110px,14vw,220px);
+  letter-spacing:.012em; padding:calc(.75 * var(--gap)) 0 0;
+  font-size:clamp(25px,2.2vw,38px);line-height:1.45;
+}
+html[data-edition=court]:lang(zh) main.page .ed-lead{
+  line-height:1.85;font-size:clamp(21px,1.8vw,34px);
+}
+html[data-edition=court] main.page .ed-lead p.description{color:#ffdda5;margin:0}
+html[data-edition=court] main.page .ed-pair {grid-template-columns:42% 1fr;gap:7%;padding-top:var(--gap)}
+html[data-edition=court] main.page .hero-image{
+  position:relative;isolation:isolate;max-width:390px;width:73%;padding:0;
+  background:transparent;box-shadow:none;transform:rotate(-6deg)
+}
+.hero-image img {box-shadow:0 0 0 5px #422531,0 0 0 6px #e7aa63,5px 12px 32px #07020aab}
+.hero-image::before,.hero-image::after {
+  content:"";position:absolute;z-index:-1;inset:2% 13% -3%;transform:rotate(12deg);
+  background:url(court-scroll.svg) 0 50% /400% 100%;box-shadow:2px 8px 24px #06021185;
+}
+.hero-image::after{transform:rotate(24deg) translate(14%,1%)}
+.hero-image::before{transform:rotate(-11deg) translate(-16%,1%)}
+html[data-edition=court] #snapshot .info-panel {
+  gap:1.08em 2em;overflow:visible;
+}
+html[data-edition=court] #snapshot .info-panel span{font:500 .85em/1.5 var(--sans);opacity:1;letter-spacing:.05em;text-transform:none}
+html[data-edition=court] main.page :is(#snapshot>p,figcaption){font-size:.93em;color:var(--faint)}
+html[data-edition=court] #ai-use {padding:0;border:0}
+
+#current {display:grid;grid-template-columns:49% 1fr;gap:6%;align-items:start}
+#current ol {list-style:upper-roman;margin:1.3em 0 0;padding-left:2.1em}
+#current li {padding-left:.65em;margin:1.12em 0}
+#current li::marker{color:var(--accent);font:600 1.03em Roman,Georgia,serif}
+html[data-edition=court] main.page #current figure{
+  position:sticky;top:clamp(calc(var(--bar) + 18px),calc(50svh - 12vw),39svh);
+  margin:0;align-self:center
+}
+#current img,.video-media{
+  display:block;width:100%;height:auto;box-shadow:0 0 0 1px #fcd0886e,0 20px 42px #09020a5c;
+}
+#current figcaption {margin-top:1.1em;line-height:1.7}
+.video-grid,.status-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(26px,4vw,62px)}
+.video-media{aspect-ratio:16/9;object-fit:contain;background:#0d080d}
+html[data-edition=court] .video-card .video-info{padding:1.6em 0 0}
+html[data-edition=court] main.page :is(#gameplay,#iterations,#result)>h2{text-align:center;margin-bottom:1.18em}
+
+/* The hand stays on the table. Scroll position, including reverse scrolling,
+   controls which cards are turned and which ones are discarded. */
+.court-acts{width:var(--width);margin:0 auto;display:grid;grid-template-columns:40% 1fr;gap:7%;align-items:start}
+.court-deal{position:sticky;top:calc(50svh + var(--bar)/2 - var(--deal-height)/2);
+  --deal-height:min(35vw,56svh,560px);height:var(--deal-height);
+  perspective:1200px;perspective-origin:47% 51%;
+}
+.court-deal::before {
+  content:"";position:absolute;inset:-22% -12%;
+  background:radial-gradient(ellipse at 48% 47%,#e7572b42,#9709252a 44%,transparent 70%);
+}
+.court-card{
+  position:absolute;display:block;top:50%;left:50%;width:min(49%,26svh);
+  aspect-ratio:328 / 472;transform-style:preserve-3d;
+  transform:translate(-50%,-50%) translate(var(--x),var(--y)) rotate(var(--spin)) rotateY(var(--turn));
+}
+.court-card::before,.court-card::after {
+  content:"";position:absolute;inset:0;backface-visibility:hidden;
+  filter:brightness(var(--shine,1));
+  background:url(court-scroll.svg) var(--face) center/400% 100% no-repeat;
+  box-shadow:0 0 0 1px #9f6029,2px 4px 0 #6b3121,5px 10px 34px #08030ca6;
+}
+.court-card::after {transform:rotateY(180deg);background-position:0 50%}
+.weapon{--face:100%; --x:-58%;--y:11%;--spin:-23deg;--turn:180deg}
+.watch{--face:66.6667%;--x:53%;--y:4%;--spin:21deg;--turn:0deg}
+.letter{--face:33.3333%;--x:-19%;--y:0%;--spin:-10deg;--turn:0deg}
+.court-text{min-width:0}
+html[data-edition=court] main.page .court-text .section{padding:calc(var(--gap)*.7) 0;margin:0;width:100%}
+.court-text .card-grid{display:grid;gap:clamp(38px,4.25vw,82px)}
+html[data-edition=court] main .timeline-note{
+  margin-top:2em;padding:0;line-height:1.85;font-size:1em;letter-spacing:.035em
+}
+html[data-edition=court] main.page .step-card h3::before{
+  content:"";position:absolute;display:block;top:.52em;left:-1.05em;width:.38em;height:.38em;
+  background:#f6b05e;transform:rotate(45deg) scale(var(--gem,1));
+  box-shadow:0 0 .35em #d75720aa;
+}
+html[data-edition=court] main .step-card h3{position:relative}
+
+/* A single table of changes and a return to the empty throne. */
+.iter-table {width:100%;border-collapse:collapse;font-size:.95em;line-height:1.72;table-layout:fixed}
+.iter-table :is(th,td){padding:1.2em .85em;vertical-align:top;text-align:left;border-bottom:1px solid var(--rule)}
+.iter-table th{color:var(--accent);font-weight:600}
+.iter-table :is(td,th):first-child{width:12%;padding-left:0;color:#ffdb9a;font-weight:600}
+.iter-table :is(td,th):last-child{width:24%;padding-right:0}
+.iter-table th{border-color:#d1964d}
+#reflection{isolation:isolate}
+html[data-edition=court] main.page #reflection{
+  position:relative;width:var(--width);padding-block:calc(var(--gap)*1.25);min-height:92svh;
+}
+.court-end {
+  position:absolute;inset:0 calc(50% - 50vw);z-index:-1;overflow:hidden;
+  mask-image:linear-gradient(transparent,#000 19%,#000 76%,transparent);
+}
+.court-end::before{
+  content:"";position:absolute;inset:-9% -3%;
+  background:var(--scene) 57% center/cover no-repeat;
+  transform:translateY(var(--drift,0%));
+  mask-image:linear-gradient(90deg,transparent 26%,#0001 50%,#000b 67%,black 91%);
+}
+html[data-edition=court] main.page #reflection :is(p,.insight-block){max-width:54%;text-shadow:0 1px 5px #1c0d13}
+html[data-edition=court] main.page #reflection .insight-block p{max-width:100%}
+.insight-block {margin-top:2em}
+.insight-block .label svg{display:none}
+html[data-edition=court] footer.minimal-footer{margin:0;border:none;position:relative;background:transparent}
+.minimal-footer p{margin:0}
+.minimal-footer a{color:inherit;text-underline-offset:.28em}
+
+@media(max-aspect-ratio:11/10),(max-width:760px){
+  html[data-edition=court] main.page .ed-front{height:clamp(540px,93svh,1000px)}
+  html[data-edition=court] main.page .ed-front .ed-mark{width:min(48vw,27svh)}
+  html[data-edition=court] main.page .ed-front .ed-page-turn{bottom:6%}
+}
+@media(max-width:960px){
+  html[data-edition=court]{--width:86vw}
+  html[data-edition=court] main.page .ed-pair {grid-template-columns:35% 1fr;gap:6%}
+  .court-acts{grid-template-columns:34% 1fr;gap:7%}
+  .iter-table{min-width:840px}
+  .table-scroll{scrollbar-color:#b07347 transparent}
+  .court-end::before{background-position:60% center}
+}
+@media(max-width:760px){
+  html[data-edition=court]{--bar:56px;--width:84vw;--gap:56px}
+  html[data-edition=court] main.page .ed-lead{display:block;font-size:23px}
+  html[data-edition=court]:lang(zh) main.page .ed-lead{font-size:19px}
+  html[data-edition=court] main.page .ed-lead .ed-drawing{width:104px;margin:0 auto 1em;float:none}
+  html[data-edition=court] main.page .ed-pair,#current,.video-grid,.status-grid{grid-template-columns:100%;gap:36px}
+  html[data-edition=court] main.page .ed-pair .hero-image{width:min(51vw,228px);margin:1.2em 0 1.8em}
+  html[data-edition=court] main.page #current figure{position:static}
+  html[data-edition=court] main.page :is(#gameplay,#iterations,#result)>h2{text-align:left;margin-bottom:.72em}
+  .court-acts {display:block}
+  .court-deal{position:relative;top:0;height:clamp(200px,64vw,295px)}
+  .court-deal::before{inset-inline:-5%}
+  .court-card{width:min(36%,136px)}
+  html[data-edition=court] main.page .step-card h3::before{left:-.85em}
+  .has-labels.iter-table {min-width:0;display:block}
+  .iter-table.has-labels thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+  .has-labels.iter-table :is(tbody,tr,td,td:first-child,td:last-child){display:block;width:100%;padding:.48em 0;border:none}
+  .has-labels.iter-table td:not(:first-child)::before{content:attr(data-key);display:block;color:var(--accent);font-size:.88em}
+  .has-labels.iter-table td:first-child{font:600 1.48em/1.35 var(--book)}
+  .has-labels.iter-table tr+tr{margin-top:1em;border-top:1px solid var(--rule)}
+  html[data-edition=court] main.page #reflection :is(p,.insight-block){max-width:none}
+  .court-end{position:relative;width:100vw;aspect-ratio:16/9;margin:0 0 2rem calc(50% - 50vw);inset:auto}
+  .court-end::before{mask-image:none}
+  html[data-edition=court] main.page #reflection{padding-top:0}
+}
+@media(prefers-reduced-motion:reduce),print{
+  html[data-edition=court]{scroll-behavior:auto}
+  .court-silk{display:none}
+  html[data-edition=court] main.page #current figure{position:relative;top:0}
+}
+@media print{
+  .case-nav,.ed-page-turn,.court-deal,.court-end{display:none}
+  .court-acts{display:block}
+  html[data-edition=court] main.page #reflection :is(p,.insight-block){max-width:none}
+}

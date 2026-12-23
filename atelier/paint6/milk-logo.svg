@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 685 258" fill="none" stroke-linejoin="round" stroke-linecap="round" role="img" aria-label="Milk Man Crushing">
+  <defs>
+    <path id="m" d="M0 92V0H38L50 42 64 0H101V92H75L76 41 60 85H40L25 40 26 92Z"/>
+    <g id="milk">
+      <use href="#m"/>
+      <path d="M107 92V0H139V92ZM146 92V0H175L176 67H211L208 92ZM215 0H244V36L269 0H303L268 44 306 92H270L244 56V92H215Z"/>
+    </g>
+    <g id="man">
+      <use href="#m" x="325"/>
+      <path fill-rule="evenodd" d="M428 92L447 0H495L514 92H483L481 78H459L457 92ZM470 20C467 37 459 42 459 50C459 64 481 64 481 50C481 41 474 36 470 20Z"/>
+      <path d="M518 92V0H550L574 48 572 0H600V81L589 92H565L544 45 545 92Z"/>
+    </g>
+    <g id="crushing" transform="translate(0 102)">
+      <path d="M76 37H48V25Q48 22 45 22H32Q28 22 28 26V65Q28 69 32 69H44Q48 69 48 65V54H76V77L60 92H15L0 77V16L16 0H62L76 14Z"/>
+      <path fill-rule="evenodd" d="M81 92V0H144L158 14V48L144 60 163 92H131L116 63H109V92ZM109 22V43H127L131 39V26L127 22Z"/>
+      <path d="M164 0H192V65L196 69H206L210 65V0H237V76L221 92H179L164 77Z"/>
+      <path d="M312 30H287V25L284 21H271L268 24V30L272 33 304 41 315 52V78L300 92H254L241 79V62H269V67L272 71H285L289 68V61L284 58 253 51 242 40V14L257 0H300L312 13Z"/>
+      <path d="M320 92V0H348V33H368V0H396V92H368V56H348V92ZM402 92V0H430V92ZM436 92V0H466L490 47 488 0H515V92H485L461 46 463 92Z"/>
+      <path d="M601 31H573V25L569 21H553L549 25V67L553 71H571L575 67V58H560V40H601V77L585 92H535L521 78V16L537 0H588L601 14Z"/>
+    </g>
+    <g id="type">
+      <use href="#milk"/>
+      <use href="#man"/>
+      <use href="#crushing"/>
+    </g>
+  </defs>
+  <g transform="translate(72 36) rotate(-2.4) skewX(-13) scale(.985 .941)">
+    <path fill="#102862" d="M92 107H320L313 166H92ZM454 28H484V110H454Z"/>
+    <use href="#type" fill="#102862" stroke="#102862" stroke-width="17" transform="translate(0 4)"/>
+    <use href="#type" fill="#102862" stroke="#102862" stroke-width="15"/>
+    <use href="#type" fill="#3679d5" stroke="#102862" stroke-width="3" transform="translate(0 5)"/>
+    <use href="#milk" fill="#fffbdf"/>
+    <use href="#man" fill="#ff842c"/>
+    <use href="#crushing" fill="#fffbdf"/>
+    <path fill="#ffb04a" d="M326 1H362L368 18 327 13ZM388 1H425V25L381 20ZM448 1H494L499 33 477 30 470 16 467 29 443 26ZM518 1H549L569 41 518 35ZM573 1H599V45L574 42Z"/>
+    <path fill="#ffdd9f" d="M466 51L469 42Q468 47 468 51Q467 55 465 53Z"/>
+    <path fill="#ff8b30" d="M-53 5L7 2V11ZM-42 20L6 18V25ZM-24 36L6 34V39Z"/>
+    <path fill="#fffded" d="M-11 230C141 208 349 204 585 207L568 219C383 209 192 217 -11 230Z"/>
+    <path fill="#ff812b" d="M52 232C216 216 417 213 568 219L551 229C382 218 221 221 52 232Z"/>
+  </g>
+</svg>

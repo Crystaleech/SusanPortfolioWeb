@@ -1,0 +1,17 @@
+/* The last two cassettes share a film viewer. The title art stays in each palette. */
+.sticker .cart-name[data-latin=true]{font:700 10.1cqw/1 Caveat,cursive;letter-spacing:-.035em}
+.sticker .cart-name[data-wide=true]{font-size:8.35cqw}
+.catalog>[data-emblem=bitter]{--page:#411e2c}
+.catalog>[data-emblem=evacuation]{--page:#123332}
+@media(min-width:1100px) and (min-height:700px){
+  .directory .catalog{gap:1.5svh 1.4vw}
+  .directory .catalog>*{padding-block:1.35svh;min-height:15.65svh}
+  .directory .catalog .insignia{width:min(24%,12svh)}
+}
+[data-world=bitter]{--film:#ff886d;--mist:#502133;--night:#100d1c}
+[data-world=evacuation]{--film:#8ae6c5;--mist:#0d403d;--night:#051114}
+[data-world=bitter].title-open{--crop:56% 47%;--mobile:73%;--logo:min(32vw,55svh);--foil:#ffd4b6;--black:#09071b;--well:#0a071bee;--ceiling:#08051eaa}
+[data-world=evacuation].title-open{--crop:61% 44%;--mobile:74%;--logo:min(39vw,64svh);--foil:#acffdb;--black:#01151b;--well:#011215ee;--ceiling:#001813b0}
+[data-world=bitter] .title-lock h1{filter:drop-shadow(1px 2px 0 #23071c) drop-shadow(0 3px 12px #120b20)}
+[data-world=evacuation] .title-actions button:before{filter:none;transform:none;border:1px solid var(--foil);border-left:5px solid var(--foil)}
+[data-world=evacuation] .title-sub{font:500 clamp(15px,1.45vw,32px)/1.3 Inter,"Microsoft YaHei",sans-serif}

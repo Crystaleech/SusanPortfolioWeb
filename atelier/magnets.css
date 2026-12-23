@@ -1,0 +1,243 @@
+/* One Inch Away • playable vignette */
+.mg-world {
+  --mg-navy: #213e57;
+  --mg-cream: #fbf9ec;
+  --mg-button: #ffda7f;
+  --mg-mono: "Lucida Console", "Courier New", "Microsoft YaHei", monospace;
+  min-height: calc(100svh - var(--bar,76px));
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  overflow: hidden;
+  color: var(--mg-navy);
+  background: var(--mg-navy);
+  font: 400 16px/1.5 Inter, "Microsoft YaHei", sans-serif;
+  letter-spacing: normal;
+  text-transform: none;
+}
+.mg-world :where(h1,h2,p) {margin:0;padding:0}
+.mg-world :where(button,a) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .65em;
+  border: none;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+  touch-action: manipulation;
+  text-decoration: none;
+  border-radius: 0;
+}
+.mg-world :where(button,a):focus-visible {outline: 3px solid #ffa4b8;outline-offset: 6px}
+.mg-world svg {display:block; flex-shrink:0}
+.mg-world .mg-sky {
+  position: relative;
+  flex: 1 0 auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: end;
+  background: var(--mg-cream);
+}
+.mg-world .mg-intro {
+  flex: 1 0 auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  z-index: 1;
+  pointer-events: none;
+  text-align: center;
+  margin: 0 auto;
+  padding: clamp(19px, 3.5svh, 44px) 15px 0;
+  gap: clamp(7px, 1.4svh, 16px);
+}
+.mg-world .mg-kicker {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font: 700 clamp(11px, .92vw, 14px)/1.4 var(--mg-mono);
+  text-transform: uppercase;
+  letter-spacing: .12em;
+}
+.mg-world .mg-heart {
+  width: 18px;
+  transform:rotate(-8deg);
+  animation: mg-pulse 2.7s ease-in-out infinite;
+}
+.mg-world .mg-heart:last-child {animation-delay: 1.35s}
+.mg-world .mg-logo {
+  margin: 0; padding: 0;
+  width: min(82vw, 680px, 96svh);
+  text-align:center;
+  line-height: 1;
+  animation: mg-bounce .52s cubic-bezier(.15,.65,.49,1.21);
+}
+.mg-world .mg-logo svg {width:100%; transform:rotate(-1deg)}
+.mg-world .mg-logo span {
+  display:block;
+  font-family: "Ma Shan Zheng","STKaiti","KaiTi",sans-serif;
+  font-size: clamp(49px, min(7vw, 9svh), 84px);
+  line-height: 1.14;
+  letter-spacing: .12em;
+  font-weight: 400;
+  transform: rotate(-2deg);
+  color: #ffefb9;
+  -webkit-text-stroke: .05em var(--mg-navy);
+  paint-order: stroke fill;
+  text-shadow: 0 4px #fb8590, 0 6px var(--mg-navy);
+}
+.mg-world .mg-intro p {
+  font-weight: 600;
+  font-size: clamp(15px,1.18vw,19px);
+  max-width: 46em;
+  color: #375570;
+  text-wrap: balance;
+}
+.mg-world .mg-scene {
+  width: 100%;
+  height: clamp(244px, 41svh, 540px);
+  min-height: min(30vw,265px);
+  position: relative;
+  flex: 0 0 auto;
+}
+.mg-world .mg-scene canvas {
+  display:block;
+  width: 100%;
+  height: 100%;
+  touch-action: pan-y;
+  cursor: grab;
+  user-select: none;
+}
+.mg-world .mg-scene canvas:active {cursor:grabbing}
+.mg-world .mg-scene canvas:focus-visible {outline: 3px dashed #fff7c2;outline-offset: -5px}
+.mg-world .mg-bottom {
+  flex: 0 0 auto;
+  position: relative;
+  z-index: 2;
+  width: min(90%,1060px);
+  margin: 0 auto;
+  padding-top: 8px;
+  background: none;
+  color: var(--mg-cream);
+  padding-bottom: clamp(26px, 4.4svh, 56px);
+}
+.mg-world .mg-controls {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap: clamp(14px,1.6vw,24px);
+}
+.mg-world .mg-dpad {
+  display: flex;
+  gap: 10px;
+}
+.mg-world .mg-controls button, .mg-world .mg-links a {
+  --mg-surface: var(--mg-cream);
+  --mg-shadow: #112e48;
+  background: var(--mg-surface);
+  box-shadow: 0 4px 0 var(--mg-shadow);
+  border: 2px solid #112e48;
+  border-radius: 15px 13px 17px 13px / 14px 16px 13px 15px;
+  color: var(--mg-navy);
+  position:relative;
+  padding: 0;
+  height: 46px;
+  min-width: 46px;
+  font: 600 14px Inter,"Microsoft YaHei",sans-serif;
+  letter-spacing:.015em;
+  transition: transform .15s, filter .15s;
+  -webkit-tap-highlight-color: transparent;
+  user-select:none;
+}
+.mg-world .mg-controls button:hover,.mg-world .mg-links a:hover {transform: translateY(-3px);filter: brightness(1.06)}
+.mg-world .mg-controls button:active,.mg-world .mg-links a:active {transform: translateY(3px);filter:brightness(.95)}
+.mg-world .mg-controls svg {width: 20px}
+.mg-world .mg-dpad button:first-child {transform:rotate(-3deg)}
+.mg-world .mg-dpad button:last-child {transform:rotate(3deg);--mg-surface:#fb8590}
+.mg-world .mg-dpad button:hover {transform:translateY(-3px)}
+.mg-world .mg-dpad button:active {transform:translateY(3px)}
+.mg-world .mg-dpad button:first-child svg {transform: rotate(180deg)}
+.mg-world .mg-controls .mg-reset {
+  --mg-surface:#345973;
+  --mg-shadow:#112e48;
+  color:#fbf9ec;
+}
+.mg-world .mg-help {font-weight: 500;font-size: 15px;line-height:1.45;color:#fff}
+.mg-world .mg-help strong {
+  display: block;
+  color: var(--mg-button);
+  margin-bottom: 3px;
+  font: 700 12px/1.4 var(--mg-mono);
+  letter-spacing:.12em;
+  text-transform:uppercase;
+}
+.mg-world .mg-credits {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap:32px;
+  border-top: 1px solid #fbf9ec45;
+  margin-top: clamp(21px,3.7svh,42px);
+  padding-top: clamp(18px,3.2svh,34px);
+}
+.mg-world .mg-bio {max-width: 650px}
+.mg-world .mg-bio h2 {
+  margin:0 0 7px;
+  font: 700 clamp(17px,1.3vw,22px)/1.35 Inter, "Microsoft YaHei",sans-serif;
+  letter-spacing: -.02em;
+  color: #fbf9ec;
+  text-transform: none;
+}
+.mg-world .mg-bio p {font-size:clamp(14px,1vw,16px); color: #deeef3;line-height:1.58}
+.mg-world .mg-links {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-shrink:0;
+  gap: 16px;
+  padding-inline: 3px;
+}
+.mg-world .mg-links a {padding-inline: 16px;white-space:nowrap; --mg-surface:var(--mg-button);--mg-shadow:#112e48}
+.mg-world .mg-links a:last-child {--mg-surface:#345973;--mg-shadow:#112e48;color:#fbf9ec}
+.mg-world .mg-links svg {width: 14px}
+.mg-world .mg-links a:last-child svg {transform: rotate(-45deg)}
+@keyframes mg-pulse {0%,24%,45%,100% {transform:scale(1)} 12%,34% {transform:scale(1.12) translateY(-1px)}}
+@keyframes mg-bounce {from {opacity:0;transform: translateY(-16px) scale(.93)}to {opacity:1;transform:none}}
+@media(max-height:780px) and (min-width:901px) {
+  .mg-world .mg-scene {height: 39svh; min-height: 200px}
+  .mg-world .mg-intro {padding-top:19px;gap:7px}
+  .mg-world .mg-credits {margin-top:20px;padding-top:19px}
+  .mg-world .mg-bottom {padding-bottom:21px}
+  .mg-world .mg-logo {width: min(68vw, 82svh)}
+}
+@media(max-width:900px) {
+  .mg-world .mg-scene {height:clamp(187px,43vw,350px)}
+  .mg-world .mg-credits {gap:19px;flex-direction:column;align-items:center;text-align:center}
+  .mg-world .mg-bio p {text-wrap:balance}
+  .mg-world .mg-bottom {margin-top:0}
+  .mg-world .mg-intro {gap:13px}
+}
+@media(max-width:600px) {
+  .mg-world .mg-kicker {gap:9px;font-size:11px;letter-spacing:.035em}
+  .mg-world .mg-heart {width:14px}
+  .mg-world .mg-logo {width:91vw}
+  .mg-world .mg-intro {padding-top:28px;gap:17px;padding-bottom:10px}
+  .mg-world .mg-controls {display:grid;grid-template-columns:1fr 1fr;gap:14px;width:90%;margin:auto}
+  .mg-world .mg-dpad {justify-self:end;grid-column:1;}
+  .mg-world .mg-controls {grid-template-columns: auto auto;justify-content:center}
+  .mg-world .mg-help {grid-column:1 / -1;grid-row:1;text-align:center;font-size:14px;text-wrap:balance}
+  .mg-world .mg-reset {justify-self:start}
+  .mg-world .mg-bottom {margin-top:0}
+  .mg-world .mg-links {gap:13px;flex-wrap:wrap}
+  .mg-world .mg-links a {font-size:12px;padding-inline:10px}
+  .mg-world .mg-bio h2 {text-wrap:balance}
+  .mg-world .mg-bio p {font-size:14px}
+  .mg-world .mg-credits {gap:21px;margin-top:27px}
+}
+@media(prefers-reduced-motion:reduce) {
+  .mg-world *, .mg-world .mg-logo, .mg-world .mg-heart {animation:none!important;transition:none!important}
+}
+
+

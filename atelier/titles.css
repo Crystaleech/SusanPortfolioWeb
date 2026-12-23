@@ -1,0 +1,194 @@
+/* Full-screen cartridge title plates */
+.title-open{--foil:#ffd6ad;--flash:#e35137;--black:#071019;--ceiling:#09172f7d;--well:#07111fd1;--crop:64% 38%;--mobile:66%}
+.title-open #top{color:#fff7df;text-shadow:0 2px 4px #000c}
+.title-open #nav button,.title-open #back{font:400 clamp(15px,1.32vw,26px)/1.3 var(--inkhand);letter-spacing:.1em}
+.title-open:lang(en) #nav button,.title-open:lang(en) #back{font:700 clamp(18px,1.48vw,28px)/1.3 Caveat;letter-spacing:.03em}
+.title-open .gallery{background:var(--black);min-height:530px}
+.title-open .scenery{inset:0;overflow:hidden}
+.scenery .vista{position:absolute;inset:-3.3%;height:106.6%;width:106.6%;object-fit:cover;object-position:var(--crop);will-change:transform}
+.scenery .moving-ink{position:absolute;pointer-events:none;will-change:transform}
+.title-open .shade::before{content:"";position:absolute;inset:0;background:var(--grain);opacity:.7;mix-blend-mode:overlay}
+.title-open .shade{opacity:1;background:
+  radial-gradient(ellipse 56% 54% at 11% 94%,var(--well),transparent 96%),
+  radial-gradient(ellipse 39% 40% at 93% 103%,#030c21af,transparent),
+  var(--canopy,linear-gradient(to bottom,var(--ceiling),transparent max(95px,16%)))}
+.title-open .title-genre,.title-open .title-sub{text-shadow:0 1px 3px #0a101d,0 2px 9px #0a101d80}
+.title-open .title-nav{text-shadow:0 1px 5px #000}
+.title-open .title-nav button{filter:drop-shadow(0 1px 3px #000a)}
+.title-open #top{--sand:currentColor;height:clamp(60px,8.6svh,112px)}
+.title-open #top button:focus-visible{outline-color:currentColor}
+.title-open #top .tools button:focus-visible{outline-offset:0}
+@media(min-width:821px){
+  .title-open .title-nav button{width:40px;height:40px}
+  .title-open .title-nav{gap:12px}
+  .title-open #which{font-size:clamp(12px,1vw,16px)}
+}
+#title-stage{isolation:isolate;position:absolute;inset:0;display:flex;align-items:flex-end;justify-content:space-between;padding:10svh 6.8vw 11.8svh;gap:4vw}
+#title-card{flex:1;min-width:0}
+.title-caption{text-shadow:0 2px 6px #080818a8;color:#fff8df}
+.title-lock h1{margin:0;position:relative;display:block;width:var(--logo,35vw);max-width:100%;color:var(--flash);animation:emerge .82s .15s both;filter:drop-shadow(0 3px 5px #0d112354)}
+.title-lock h1 :is(img,svg){width:100%;display:block;pointer-events:none}
+.title-sub,.title-genre{display:flex;align-items:center;gap:.85em;color:var(--foil);width:fit-content}
+.title-genre{font:600 clamp(13px,1.05vw,18px)/1.4 var(--caps);letter-spacing:.21em;margin-bottom:1.7svh;animation:rise .6s .36s both}
+.title-genre:before{content:"";width:.6em;height:.6em;background:currentColor;transform:rotate(45deg)}
+.title-sub{font:600 clamp(18px,2.2vw,42px)/1.1 var(--serif);letter-spacing:.15em;margin-top:1.55svh;animation:rise .6s .54s both}
+.title-sub svg{height:.84em;width:auto;flex:none;overflow:visible}
+.title-caption p{margin:2.25svh 0 0;max-width:29em;text-wrap:balance;white-space:pre-line;font:500 clamp(15px,1.22vw,23px)/1.85 SimSun,'Songti SC',serif;letter-spacing:.045em;animation:rise .72s .66s both;text-shadow:0 2px 6px #000}
+:lang(en) .title-caption p{font:400 clamp(14px,1.1vw,19px)/1.65 Inter,sans-serif;letter-spacing:0;max-width:32em}
+.title-actions{display:grid;gap:1.6svh;min-width:clamp(196px,17vw,340px);margin-bottom:1.1svh;animation:rise .6s .68s both}
+.title-actions button{display:flex;justify-content:space-between;align-items:center;gap:.8em;position:relative;isolation:isolate;min-height:clamp(48px,7svh,86px);padding:.55em .95em;color:#fff8de;font:400 clamp(21px,1.9vw,38px)/1 var(--inkhand);letter-spacing:.09em;text-shadow:0 1px 7px #0007;transition:color .22s,transform .28s}
+.title-actions button:before{content:"";position:absolute;inset:0;z-index:-1;transform:skew(-2deg,.3deg);border:2px solid #f9f4e1dd;filter:url(#pencil);background:#09111b99;box-shadow:inset 0 0 7px #e2f8ff31,0 0 6px #fcfcfd35;transition:background .22s}
+.title-actions button:after{content:"";width:1.3em;aspect-ratio:1;position:absolute;left:-1.85em;background:var(--foil);clip-path:polygon(0 52%,35% 40%,49% 0,59% 38%,100% 51%,60% 60%,48% 100%,35% 60%);opacity:0}
+.title-actions button:hover:after,.title-actions button:focus-visible:after{opacity:1;animation:keytip 1.1s infinite ease-in-out alternate}
+@keyframes keytip{to{translate:.5em 0}}
+.title-actions button:hover,.title-actions button:focus-visible{transform:translateX(-6px);color:var(--black);text-shadow:none}
+.title-actions button:hover:before,.title-actions button:focus-visible:before{background:var(--foil);border-color:var(--foil)}
+.title-actions .ic{width:1.5em;height:.95em;stroke-width:1.8}
+:is(#eject,#notes-title){font-size:clamp(18px,1.48vw,28px);flex-direction:row-reverse;min-height:clamp(42px,6.2svh,72px)}
+:is(#eject,#notes-title):before{border-width:1px;opacity:.88}
+.title-open:lang(en) .title-actions button{letter-spacing:.015em;font-family:Caveat;font-weight:700}
+.title-nav{display:flex;align-items:center;position:absolute;right:7vw;bottom:2.45svh;color:var(--foil);gap:20px;animation:rise .55s .65s both}
+#which{font:500 12px Inter;letter-spacing:.19em}
+.title-nav button{height:36px;width:36px}
+.title-nav button:hover{color:#fff;transform:scale(1.25)}
+.title-nav #prev svg{rotate:180deg}
+.title-nav svg{width:16px;height:24px}
+/* Wonder Tales. A vertical talisman is hung in the blank field of the painting. */
+[data-world=wonder].title-open{--foil:#f1e6cc;--black:#181918;--canopy:radial-gradient(ellipse 76% 18% at 97% -3%,#0b2137d6 12%,transparent 91%);--well:#111416c7;--crop:43% 52%;--mobile:75%}
+[data-world=wonder].title-open #top{color:#201e1c;text-shadow:0 1px 3px #fff7e3}
+[data-world=wonder].title-open #top :is(#nav,.tools){color:#fff5de;text-shadow:0 1px 3px #181310}
+[data-world=wonder].title-open #back:hover{color:#8e271d}
+[data-world=wonder] .title-lock h1{position:absolute;top:8%;left:clamp(1vw,16.1vw - 15.4svh,14vw);width:30.6svh;max-width:31vw;filter:none}
+[data-world=wonder] .title-sub{font-family:var(--caps);font-size:min(2.16vw,4.2svh);letter-spacing:.12em}
+[data-world=wonder] .title-genre{color:#d3ded1;letter-spacing:.32em;margin-bottom:1.05svh}
+[data-world=wonder] .title-genre:before{background:#b63322;box-shadow:0 0 0 2px #371914,0 0 0 3px #c55b46}
+[data-world=wonder] .title-actions button:before{border:1px solid #e7d8bc;outline:1px solid #d4dcd346;outline-offset:-5px;background:#111413d6;box-shadow:none;transform:skew(-1deg)}
+[data-world=wonder] .title-actions button:first-child:before{background:#7f221cee;outline-color:#df926a;border-color:#49181a}
+[data-world=wonder] .title-actions button:is(:focus-visible,:hover):before{background:var(--foil)}
+/* Tyrant’s Court. A tapering ligature echoes the throne spires. */
+[data-world=court].title-open{--foil:#ffde9c;--black:#1c0b0e;--well:#150809dd;--ceiling:#1c0706bf;--crop:57% 45%;--mobile:72%;--logo:min(20.5vw,36.2svh)}
+[data-world=court] .title-lock h1{filter:drop-shadow(0 2px 1px #180804) drop-shadow(0 4px 8px #180804a6)}
+[data-world=court] #title-stage{padding-left:5.35vw}
+[data-world=court] .title-caption p{text-shadow:1px 1px 2px #110503,0 0 5px #080002,0 0 16px #0f0402}
+[data-world=court] .title-actions button{font-family:var(--serif);font-size:clamp(19px,1.58vw,32px);letter-spacing:.18em}
+@media(aspect-ratio>11/10){
+  [data-world=court].title-open .shade:after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 38% 50% at 8% 77%,#170503a6,transparent)}
+  .title-open:is([data-world=moderator],[data-world=milk],[data-world=five],[data-world=sushi],[data-world=vere]) .shade:after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 39% 31% at 23% 68%,var(--halo,#06132b50) 9%,transparent)}
+}
+[data-world=court] .title-genre{color:#f2d7a6;letter-spacing:.27em}
+[data-world=court] .title-genre:before{background:transparent;border:1px solid var(--foil);box-shadow:inset 0 0 0 2px #420b10,inset 0 0 0 6px #db3a21}
+[data-world=court] .title-sub{width:var(--logo);justify-content:center;letter-spacing:.68em;padding-left:.68em;font:400 clamp(20px,2.03vw,44px)/1.15 SimSun,'Songti SC',serif;transform:scaleX(.84);margin-top:1.2svh}
+[data-world=court] .title-sub svg{display:none}
+[data-world=court] .title-actions button:before{border:1px solid #f7d491;outline:1px solid #a6733f;outline-offset:4px;filter:none;transform:none;background:#230807d4;box-shadow:none}
+[data-world=court] .title-actions{gap:max(1.9svh,14px)}
+[data-world=court] .title-actions button:hover:before{background:var(--foil)}
+/* Moderator */
+[data-world=moderator].title-open{--foil:#ffedd5;--flash:#fff6de;--well:#031c26bc;--ceiling:#022e3db3;--halo:#07242f81;--crop:61% 42%;--mobile:74%;--black:#04191d;--logo:min(40vw,64svh)}
+[data-world=moderator] .title-lock h1{filter:drop-shadow(3px 2px #c93226)}
+[data-world=moderator] .title-genre:before{background:#ff4a32;transform:none}
+[data-world=moderator] .title-sub{font:700 clamp(18px,1.8vw,36px)/1.25 'Microsoft YaHei',sans-serif;letter-spacing:.24em}
+[data-world=moderator] .title-actions button:before{filter:none;border-color:#fbeed6;transform:none;box-shadow:none}
+[data-world=moderator] .title-actions button{font-family:Inter,"Microsoft YaHei",sans-serif;font-weight:700;font-size:clamp(19px,1.56vw,32px)}
+[data-world=moderator] #explore-title:before{box-shadow:-5px 0 #ff4227}
+/* The lettering bridges the valley. Both poles move with the letters. */
+[data-world=magnets].title-open{--foil:#fff0cc;--well:#0d2d52bd;--black:#112548;--ceiling:#08467b91;--crop:57% 30%;--mobile:61%}
+[data-world=magnets] .title-lock{position:absolute;left:60%;top:28%;translate:-50% -45%;width:min(58vw,112svh);rotate:-4deg}
+[data-world=magnets] .title-lock h1{width:100%;display:grid;grid-template-columns:1fr 5.7fr 1fr;align-items:center;filter:drop-shadow(0 .25vw #00366526)}
+[data-world=magnets] .title-lock h1 svg{overflow:visible}
+[data-world=magnets] .title-sub{margin:-.36em auto 0;font:400 min(3.1vw,5.9svh)/1.26 var(--inkhand);color:#19365a;letter-spacing:.18em;padding-left:.18em;text-shadow:0 2px #fffbdf8c}
+[data-world=magnets] .title-sub svg{display:none}
+[data-world=magnets] .title-actions button:before{border-radius:1.3em;box-shadow:0 4px 0 #18273f;background:#1f354aca;border-color:#efdbbc}
+[data-world=magnets] .title-actions button:hover:before{background:#ffe291}
+/* A damaged desktop */
+[data-world=vere].title-open{--foil:#ffe4ff;--black:#231c43;--well:#1c183fdd;--ceiling:#393c69a8;--crop:65% 48%;--mobile:74%;--logo:min(28vw,53svh)}
+[data-world=vere] .title-genre:before{transform:none;box-shadow:-2px 2px #e5379d,2px -2px #64efd3}
+[data-world=vere] .title-actions button:before{box-shadow:-4px 4px #965493,inset -2px -2px #7f6798;transform:none;filter:none}
+[data-world=vere] .title-sub{font-family:SimSun,monospace;font-weight:700}
+[data-world=vere] .title-lock h1{filter:drop-shadow(0 5px 0 #52386872)}
+/* A sloping athletic print */
+[data-world=milk].title-open{--foil:#fff4d3;--black:#091a30;--halo:#12408655;--crop:60% 50%;--mobile:74%;--well:#071964e3;--ceiling:#06447dba;--logo:min(34vw,56svh)}
+[data-world=milk] .title-actions button:before{transform:skew(-9deg);box-shadow:3px 3px #ff7340;border-color:#fff8db}
+[data-world=milk] .title-genre:before{transform:skew(-20deg);background:#ff8239;box-shadow:-.85em 0 #fffbd3}
+[data-world=milk] .title-sub{font:900 italic clamp(18px,1.8vw,38px)/1.2 Inter,'Microsoft YaHei',sans-serif;letter-spacing:.085em}
+[data-world=milk] .title-lock h1{margin-left:-.8vw}
+[data-world=five].title-open{--foil:#fff1d7;--well:#0d2035b5;--ceiling:#0b141bc9;--halo:#0c243ea3;--crop:60% 42%;--mobile:74%;--black:#181520;--logo:min(35.4vw,57svh)}
+[data-world=five]:lang(zh-Hans) .title-caption p{max-width:24em}
+[data-world=five] .title-genre:before{border-radius:100%;box-shadow:0 0 0 .18em #544022,0 0 0 .24em currentColor}
+[data-world=five] .title-lock h1{filter:drop-shadow(1px 3px 3px #102435ac)}
+[data-world=five] .title-actions button:before{transform:none;filter:none;border-color:#ffe7ad;outline:1px solid #ffda909e;outline-offset:-6px}
+[data-world=sushi].title-open{--foil:#fff8da;--black:#210f23;--well:#290d2bde;--mobile:72%;--crop:60% 47%;--ceiling:#2909238a;--logo:min(36.8vw,59svh)}
+[data-world=sushi] .title-actions button:before{border-radius:6px;border-color:#fff5cc;box-shadow:0 3px #ba392b}
+[data-world=sushi] .title-sub{font:700 clamp(21px,2.5vw,45px)/1 Caveat;letter-spacing:.07em}
+.title-actions button:is(:hover,:focus-visible):before{background:var(--foil)!important;border-color:var(--foil)}
+/* Keep the throne in view as a landscape screen approaches square. */
+@media(aspect-ratio>11/10) and (max-aspect-ratio:3/2){
+  [data-world=court].title-open{--crop:53% 42%;--logo:23vw}
+  [data-world=court].title-open .shade:after{background:radial-gradient(ellipse 32% 44% at 17% 76%,#1b0703f0 8%,transparent 96%)}
+  [data-world=moderator].title-open{--crop:62% 34%;--logo:36vw}
+  [data-world=milk].title-open{--crop:70% 50%}
+  [data-world=five].title-open{--crop:65% 38%}
+  [data-world=sushi].title-open{--crop:51% 43%;--logo:34vw}
+}
+@media(min-aspect-ratio:2/1){
+  [data-world=wonder] .title-lock h1{width:28svh;left:calc(14vw - 14svh)}
+}
+@media(max-aspect-ratio:11/10){
+  .title-open .gallery{min-height:570px}
+  .title-open .scenery{height:72%}
+  .title-open .shade{background:linear-gradient(#080d229e,transparent 14%,transparent 38%,color-mix(in srgb,var(--black) 54%,transparent) 55%,var(--black) 70.5%)}
+  .scenery .vista{object-position:var(--mobile) 40%}
+  #title-stage{flex-direction:column;align-items:stretch;justify-content:flex-end;gap:3.4svh;padding:6vh 7vw 10svh}
+  #title-card{flex:none}
+  .title-open .title-genre{margin-bottom:1.4svh;font-size:11px}
+  .title-caption p,:lang(en) .title-caption p{font-size:clamp(13px,2.5vw,17px);line-height:1.58;margin-top:1.8svh}
+  .title-open .title-sub{font-size:clamp(17px,4.5vw,32px);margin-top:1.4svh}
+  .title-actions{display:flex;justify-content:flex-start;gap:4vw;margin:0}
+  .title-open .title-actions button,.title-open :is(#eject,#notes-title){min-height:46px;padding:.5em .8em;font-size:clamp(16px,4.4vw,25px);gap:.6em}
+  .title-open :is(#eject,#notes-title){font-size:clamp(15px,3.5vw,21px)}
+  .title-actions button:after{display:none}
+  .title-nav{gap:9px;bottom:max(1.1svh,6px)}
+  [data-world=wonder] .title-lock h1{width:min(24svh,37vw);top:10%;left:-2vw;max-width:none}
+  [data-world=wonder] .title-sub{font-size:clamp(18px,5.9vw,40px);white-space:nowrap;gap:.65em;letter-spacing:.09em}
+  [data-world=wonder] .title-sub svg{height:.7em}
+  [data-world=wonder].title-open #top{background:none}
+  [data-world=wonder].title-open #back{color:#fffaeb;text-shadow:0 1px 4px #090707}
+  [data-world=wonder].title-open .shade{background:linear-gradient(#0b090993,transparent 12%,transparent 42%,#181918b6 59%,#181918 70%)}
+  [data-world=court].title-open{--logo:min(46vw,28svh)}
+  [data-world=court] #title-stage{padding-left:7vw}
+  [data-world=court] .title-sub{letter-spacing:.42em;padding-left:.42em}
+  [data-world=moderator].title-open{--logo:min(72vw,59svh)}
+  [data-world=magnets] .title-lock{width:94vw;left:50%;top:23%}
+  [data-world=magnets] .title-sub{margin-top:0;font-size:clamp(21px,6.6vw,39px)}
+  [data-world=vere].title-open{--logo:min(55vw,34svh)}
+  [data-world=milk].title-open{--logo:min(59vw,39svh)}
+  [data-world=five].title-open{--logo:min(63vw,47svh)}
+  [data-world=sushi].title-open{--logo:min(74vw,49svh)}
+  [data-world=sushi] .title-sub{font-size:clamp(22px,5.8vw,36px)}
+}
+@media(max-aspect-ratio:11/10) and (min-aspect-ratio:2/3){
+  [data-world=court].title-open{--mobile:66%}
+}
+@media(max-width:720px){
+  .title-open #nav button,.title-open #back,.title-open:lang(en) #nav button,.title-open:lang(en) #back{font-size:14px}
+  .title-open #selection{display:none}
+}
+@media(max-height:570px) and (orientation:landscape){
+  .title-open #top{height:48px}
+  .title-open .gallery{min-height:310px}
+  .title-open .shade{--canopy:linear-gradient(#15101cb3,transparent 23%);--well:#081229ec;background:
+    radial-gradient(ellipse 52% 67% at 12% 79%,var(--well),transparent 88%),
+    radial-gradient(ellipse 35% 51% at 90% 94%,#071426a6,transparent),var(--canopy)}
+  #title-stage{padding:10svh 6vw 14svh}
+  .title-caption p,:lang(en) .title-caption p{font-size:12px;line-height:1.42}
+  .title-actions{min-width:145px}
+  .title-open .title-actions button,.title-open :is(#eject,#notes-title){font-size:17px;min-height:35px}
+  .title-nav{bottom:.7vh}
+  .title-genre{font-size:10px}
+  [data-world=wonder] .title-lock h1{width:21.7svh;top:max(12%,45px);left:calc(15vw - 11svh)}
+  [data-world=wonder].title-open #back{color:#fffaeb;text-shadow:0 1px 4px #090707}
+  [data-world=court].title-open{--logo:28svh}
+  [data-world=court] .title-sub{font-size:14px;letter-spacing:.55em}
+}
+@media(max-width:360px){
+  .title-open .title-actions button,.title-open :is(#eject,#notes-title){font-size:14px;gap:.3em}
+}

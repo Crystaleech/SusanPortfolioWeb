@@ -1,7 +1,8 @@
 <!DOCTYPE html>
-<html lang="zh-CN" class="scroll-smooth">
+<html lang="zh-CN" data-edition="zhuguang">
 <head>
     <meta charset="UTF-8">
+    <style>@media(prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}</style>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>逐光 | Celine</title>
     <script>
@@ -29,526 +30,198 @@
             if (currentFile() !== target) location.replace(target + "?lang=" + code + (location.hash || ""));
         })();
     </script>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@300;400;500;600&family=Ma+Shan+Zheng&family=ZCOOL+QingKe+HuangYou&family=ZCOOL+XiaoWei&display=swap" rel="stylesheet">
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        'porcelain': '#fafafa',
-                        'mist': '#e8f1f0',
-                        'willow': '#a8c3b0',
-                        'ink': '#2c3e50',
-                        'shadow': '#d1d9e6',
-                        'paper': '#f5f2e9',
-                        'bamboo': '#8a9a5b',
-                        'lotus': '#e6a8a8',
-                    },
-                    fontFamily: {
-                        serif: ["Noto Serif SC", "serif"],
-                        script: ["Ma Shan Zheng", "cursive"],
-                        light: ["ZCOOL QingKe HuangYou", "sans-serif"],
-                        elegant: ["ZCOOL XiaoWei", "serif"]
-                    },
-                    animation: {
-                        'fade-in': 'fadeIn 0.8s ease-out',
-                        'slide-up': 'slideUp 0.6s ease-out',
-                    },
-                    keyframes: {
-                        fadeIn: {
-                            '0%': { opacity: '0' },
-                            '100%': { opacity: '1' }
-                        },
-                        slideUp: {
-                            '0%': { transform: 'translateY(20px)', opacity: '0' },
-                            '100%': { transform: 'translateY(0)', opacity: '1' }
-                        }
-                    }
-                }
-            }
-        };
-    </script>
-    <style>
-        body {
-            background:
-                linear-gradient(135deg, #f0f7f4 0%, #e8f1f0 25%, #e0ebe9 50%, #d8e5e2 75%, #d0dfdc 100%),
-                radial-gradient(circle at 20% 80%, rgba(168, 195, 176, 0.15) 0%, transparent 50%),
-                radial-gradient(circle at 80% 20%, rgba(138, 154, 91, 0.1) 0%, transparent 50%),
-                linear-gradient(45deg, rgba(255, 255, 255, 0.8) 0%, rgba(255, 255, 255, 0.4) 100%);
-            background-blend-mode: normal, normal, normal, overlay;
-            color: #2c3e50;
-            font-family: "Noto Serif SC", serif;
-            position: relative;
-            overflow-x: hidden;
-            min-height: 100vh;
-        }
-        body::before {
-            content: '';
-            position: fixed;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background-image:
-                radial-gradient(circle at 1px 1px, rgba(168, 195, 176, 0.05) 1px, transparent 0),
-                radial-gradient(circle at 1px 1px, rgba(138, 154, 91, 0.03) 1px, transparent 0);
-            background-size: 40px 40px, 60px 60px;
-            background-position: 0 0, 20px 20px;
-            pointer-events: none;
-            z-index: -1;
-            opacity: 0.6;
-        }
-        .minimal-nav {
-            backdrop-filter: blur(15px);
-            background: linear-gradient(135deg, rgba(255, 255, 255, 0.85) 0%, rgba(255, 255, 255, 0.92) 100%);
-            border-bottom: 1px solid rgba(168, 195, 176, 0.15);
-            box-shadow: 0 1px 20px rgba(168, 195, 176, 0.05);
-        }
-        .nav-link {
-            position: relative;
-            padding: 0.5rem 1rem;
-            color: #2c3e50;
-            transition: all 0.3s ease;
-            font-family: "ZCOOL XiaoWei", serif;
-            font-size: 0.9rem;
-        }
-        .nav-link::after {
-            content: '';
-            position: absolute;
-            bottom: 0;
-            left: 50%;
-            width: 0;
-            height: 1px;
-            background: #a8c3b0;
-            transition: all 0.3s ease;
-            transform: translateX(-50%);
-        }
-        .nav-link:hover::after {
-            width: 80%;
-        }
-        .clean-video {
-            border-radius: 12px;
-            overflow: hidden;
-            background: linear-gradient(135deg, rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0.98) 100%);
-            backdrop-filter: blur(10px);
-            border: 1px solid rgba(168, 195, 176, 0.25);
-            box-shadow:
-                0 8px 32px rgba(0, 0, 0, 0.08),
-                0 4px 16px rgba(168, 195, 176, 0.1),
-                inset 0 1px 0 rgba(255, 255, 255, 0.8);
-            transition: all 0.3s ease;
-            position: relative;
-        }
-        .clean-video::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            height: 1px;
-            background: linear-gradient(90deg, transparent, rgba(168, 195, 176, 0.3), transparent);
-            z-index: 1;
-        }
-        .clean-video:hover {
-            transform: translateY(-2px);
-            box-shadow:
-                0 12px 40px rgba(0, 0, 0, 0.12),
-                0 6px 20px rgba(168, 195, 176, 0.15),
-                inset 0 1px 0 rgba(255, 255, 255, 0.9);
-            border-color: rgba(168, 195, 176, 0.4);
-        }
-        .media-video-embed {
-            position: relative;
-            width: 100%;
-            border-radius: 14px;
-            overflow: hidden;
-            box-shadow: 0 8px 20px rgba(0,0,0,0.14);
-            background: #0b1220;
-        }
-        .media-video-embed::before {
-            content: "";
-            display: block;
-            padding-top: 56.25%;
-        }
-        .media-video-embed iframe {
-            position: absolute;
-            inset: 0;
-            width: 100%;
-            height: 100%;
-            border: 0;
-        }
-        .elegant-panel {
-            background: linear-gradient(135deg, rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0.98) 100%);
-            backdrop-filter: blur(10px);
-            border-radius: 12px;
-            padding: 1.5rem;
-            margin-bottom: 1.5rem;
-            box-shadow:
-                0 4px 20px rgba(0, 0, 0, 0.04),
-                0 1px 3px rgba(168, 195, 176, 0.1),
-                inset 0 1px 0 rgba(255, 255, 255, 0.8);
-            border: 1px solid rgba(255, 255, 255, 0.3);
-            transition: all 0.3s ease;
-            animation: slideUp 0.6s ease-out;
-            position: relative;
-            overflow: hidden;
-        }
-        .elegant-panel::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            height: 1px;
-            background: linear-gradient(90deg, transparent, rgba(168, 195, 176, 0.3), transparent);
-        }
-        .section-title {
-            font-family: "ZCOOL XiaoWei", serif;
-            font-size: 1.5rem;
-            color: #2c3e50;
-            margin-bottom: 1rem;
-            padding-bottom: 0.5rem;
-            position: relative;
-            font-weight: 500;
-        }
-        .section-title::after {
-            content: '';
-            position: absolute;
-            bottom: 0;
-            left: 0;
-            width: 40px;
-            height: 2px;
-            background: linear-gradient(90deg, #a8c3b0, transparent);
-        }
-        .mini-tag {
-            display: inline-block;
-            padding: 0.25rem 0.75rem;
-            background: linear-gradient(135deg, rgba(168, 195, 176, 0.15) 0%, rgba(168, 195, 176, 0.1) 100%);
-            backdrop-filter: blur(5px);
-            border-radius: 16px;
-            font-size: 0.75rem;
-            margin-right: 0.5rem;
-            margin-bottom: 0.5rem;
-            border: 1px solid rgba(168, 195, 176, 0.25);
-        }
-        .clean-list { list-style: none; padding-left: 0; }
-        .clean-list li { margin-bottom: 0.75rem; padding-left: 1.2rem; position: relative; line-height: 1.5; }
-        .clean-list li::before { content: "·"; position: absolute; left: 0; color: #a8c3b0; font-size: 1.2rem; }
-        .hero-section {
-            background: linear-gradient(135deg, rgba(255, 255, 255, 0.9) 0%, rgba(255, 255, 255, 0.95) 100%);
-            backdrop-filter: blur(10px);
-            border-radius: 16px;
-            padding: 2rem;
-            margin-bottom: 2rem;
-            border: 1px solid rgba(255, 255, 255, 0.4);
-        }
-        .game-title {
-            font-family: "Ma Shan Zheng", cursive;
-            font-size: 3.5rem;
-            line-height: 1;
-        }
-        .grid-small { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; }
-        .minimal-footer {
-            background: linear-gradient(135deg, rgba(255, 255, 255, 0.9) 0%, rgba(255, 255, 255, 0.95) 100%);
-            backdrop-filter: blur(10px);
-            border-top: 1px solid rgba(168, 195, 176, 0.15);
-            padding: 2rem 0;
-            margin-top: 4rem;
-        }
-        .light-divider {
-            height: 1px;
-            background: linear-gradient(90deg, transparent, rgba(168, 195, 176, 0.3), transparent);
-            margin: 1.5rem 0;
-        }
-        @media (max-width: 768px) {
-            .game-title { font-size: 2.5rem; }
-            .elegant-panel { padding: 1.25rem; }
-            .grid-small { grid-template-columns: 1fr; }
-        }
-        @media (max-width: 480px) {
-            .game-title { font-size: 2rem; }
-            .elegant-panel { padding: 1rem; }
-            .section-title { font-size: 1.25rem; }
-        }
-    </style>
+    <link rel="stylesheet" href="site-chrome.css">
+    <link rel="stylesheet" href="atelier/edition.css?v=27">
+    <link rel="stylesheet" href="atelier/binding.css?v=34">
+    <link rel="stylesheet" href="atelier/light-record.css?v=33">
+    <script defer src="site-nav.js"></script>
+    <script defer src="atelier/light.js?v=33"></script>
+    <script defer src="atelier/edition.js?v=27"></script>
+    <script defer src="atelier/light-record.js"></script>
 </head>
-<body class="antialiased">
-    <nav class="minimal-nav fixed top-0 w-full z-50">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 min-h-[4rem] py-2 flex flex-col sm:flex-row items-center justify-between gap-2 sm:gap-0">
-            <a href="projects.html" class="nav-link flex items-center gap-2 w-full sm:w-auto justify-center sm:justify-start">
-                <span class="text-willow">←</span>
-                <span>返回</span>
-            </a>
-            <div class="flex flex-wrap justify-center gap-3 sm:gap-6 items-center">
-                <a href="#overview" class="nav-link text-sm sm:text-base">概览</a>
-                <a href="#design" class="nav-link text-sm sm:text-base">系统</a>
-                <a href="#story" class="nav-link text-sm sm:text-base">挑战</a>
-                <a href="#video" class="nav-link text-sm sm:text-base">演示</a>
-                <button onclick="try{localStorage.setItem('siteLang','en')}catch(e){} window.location.href='zhuguang-en.html?lang=en'+(location.hash||'');" class="nav-link border border-willow/30 rounded-lg px-2 py-1 text-xs sm:text-sm">EN</button>
+<body>
+<nav class="case-nav" aria-label="设计记录导航">
+    <a class="case-nav__back" href="atelier/index.html?lang=zh#title-zhuguang"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>返回</a>
+    <div class="case-nav__items">
+        <div class="case-nav__links"><a class="case-nav__link" href="#overview">概览</a><a class="case-nav__link" href="#design">系统</a><a class="case-nav__link" href="#story">挑战</a><a class="case-nav__link" href="#video">演示</a><a class="case-nav__link" href="#plans">未实装设计</a></div>
+        <button class="case-nav__menu-button" type="button" data-menu-toggle aria-expanded="false" aria-controls="mobile-menu">目录</button>
+        <a class="lang-switch" hreflang="en" href="zhuguang-en.html?lang=en">EN</a>
+        <div class="case-menu" id="mobile-menu"><a href="#overview">概览</a><a href="#design">系统</a><a href="#story">挑战</a><a href="#video">演示</a><a href="#plans">未实装设计</a></div>
+    </div>
+</nav>
+<main>
+<header class="ed-book" data-print="zhuguang">
+    <div class="ed-front">
+        <div class="ed-paint" aria-hidden="true"><canvas id="light-cover" width="1920" height="1080" aria-hidden="true"></canvas></div>
+        <div class="ed-lettering">
+            <h1 aria-label="逐光"><img class="ed-mark" src="atelier/paint6/zhuguang-logo.svg" width="460" height="236" alt="逐光"><span lang="en">Zhuguang</span></h1>
+            <div class="ed-sub">第三人称潜行动作游戏原型</div>
+            <div class="ed-note">12 天原型开发</div>
+        </div>
+    </div>
+    <div class="ed-lead" id="overview"><div class="meta-chips"><span>尺度切换</span><span>博物馆潜行</span><span>精神攻击</span><span>收集钥匙与门禁卡</span><span>跳跃躲避激光</span></div></div>
+</header>
+<section class="record-intro">
+<div class="leaf">
+<div class="leaf-title"><h2>设计条件</h2></div>
+<div class="leaf-body">
+<p>这次开发有明确的命题限制，形式类似 Game Jam 或课程考核。</p>
+<p>项目开始时给出了两个关键词。<br>博物馆<br>尺度切换</p>
+<p>这两个关键词，一个限定了游戏场景，一个指明了核心机制的方向。</p>
+<p>之后的每一项设计都要同时满足这两个条件。</p>
+</div>
+</div>
+<div class="leaf">
+<div class="leaf-title"><h2>设计思路</h2></div>
+<div class="leaf-body">
+<p>看到这两个关键词，我最先想到的是潜行游戏。</p>
+<p>博物馆里有保安、有巡逻路线，也有出入受限的区域，天然适合做潜行关卡。</p>
+<p>但潜行是个很常见的思路，很多人都会想到。为了让项目有自己的特色，我保留了潜行玩法，把切入点放在玩家的身份上。</p>
+<p>我换了个角度想。假如玩家一开始就在博物馆里，根本不用潜入呢？</p>
+<p>顺着这个想法，玩家的身份就明确了。玩家扮演的是博物馆里的一件藏品。</p>
+</div>
+</div>
+<div class="leaf">
+<div class="leaf-title"><h2>核心概念</h2></div>
+<div class="leaf-body">
+<p>玩家扮演一件能在两种形态之间切换的馆藏器物。</p>
+<p>化身茶壶时，玩家体型小，行动更安全，适合潜行和移动。</p>
+<p>化为人形后，体型变大，更容易暴露，但可以与物件交互、发动攻击。</p>
+<p>每种形态都有各自的行动规则。</p>
+<p>玩家必须交替使用两种形态才能前进。同一关里，两套规则由此相互衔接。</p>
+</div>
+</div>
+<div class="leaf">
+<div class="leaf-title"><h2>世界设定</h2>
+<img src="atelier/light-record-display.svg" width="960" height="600" alt="" loading="lazy" decoding="async"></div>
+<div class="leaf-body"><p>故事发生在一座博物馆里，这里的藏品都有了自己的意识。</p>
+<p>赋予藏品意识的是人的关注。一件藏品受到的观赏和喜爱越多，力量就越强。</p>
+<p>藏品能投射出模糊的人影。人眼看得见这些身影，监控系统却识别不出来。</p>
+<p>藏品只在夜里闭馆后活动，聚在一起聊天、消磨时光。玩家扮演的茶壶曾摆在展厅里，因深受参观者喜爱而有了意识。后来，它渐渐被人遗忘，搬进了杂物间。</p>
+<p>关注它的人越来越少，它的意识也越来越弱。游戏开始时，它即使化为人形也无法离开茶壶本体，眼看就要彻底失去意识。</p>
+<p>一天，另一只茶壶找到了它。那只茶壶还在展出，却想逃离博物馆，于是提出一笔交易。它会在展柜里留下一个能维持四个小时的投影，免得有人发现它不见了。玩家必须在这段时间里逃出杂物间，穿过博物馆，避开保安，找齐钥匙打开沿途的门，最终抵达展厅。</p>
+<p>玩家的目标是回到展厅的灯光下，重新找回自己的存在。</p></div>
+</div>
+<div class="leaf">
+<div class="leaf-title"><h2>开发范围</h2></div>
+<div class="leaf-body spec">
+<h3>开发时长</h3>
+<ul><li>12 天</li></ul>
+<h3>开发工具</h3>
+<ul><li>Unity</li><li>Cinemachine</li><li>基础敌人 AI 脚本</li><li>界面与触发器系统</li></ul>
+<h3>原型内容</h3>
+<ul><li>一个从头到尾都可游玩的完整关卡</li><li>一套可实际操作的形态切换系统</li><li>一套敌人反应系统</li><li>一条从杂物间通往终点平台的完整路线</li></ul></div>
+</div>
+</section>
+<section id="design">
+    <div class="leaf">
+        <div class="leaf-title">
+            <h2>系统设计</h2>
+<p>原型只保留了几套核心系统，每套都围绕形态切换和潜行展开。</p>
+            <img src="atelier/light-record-keys.svg" width="960" height="600" alt="" loading="lazy" decoding="async">
+        </div>
+        <div class="leaf-body"><section class="item">
+<h3>关卡结构</h3>
+<p>关卡采用线性结构。玩家从杂物间出发，按固定顺序取得关键道具，逐步前进。</p>
+<p>这样的安排便于我把握关卡节奏、控制教学顺序，引导玩家关注当前的任务，也让玩家能在简短的演示版里体验完整的玩法循环。</p>
+</section><section class="item">
+<h3>关卡推进</h3>
+<p>玩家需要依次取得三件关键道具。</p>
+<ul><li>杂物间钥匙</li><li>走廊钥匙</li><li>展厅门禁卡</li></ul>
+<p>每件道具都能打开通往下一区域的门，任何一步都不能跳过。路线已经明确，玩家要解决的是如何在压力下安全地拿到这些道具。</p>
+</section></div>
+    </div>
+    <div class="leaf">
+        <div class="leaf-title">
+            <h3>核心玩法循环</h3>
+            <ol class="loop"><li>观察环境</li><li>切换形态</li><li>创造行动时机</li><li>取得关键道具</li><li>恢复潜行</li><li>进入下一区域</li></ol>
+            <p>我希望每个环节都清晰、可重复，让玩家在一轮轮潜行中把握时机、选择站位、控制风险。</p>
+        </div>
+        <div class="leaf-body"><section class="item">
+<h3>形态切换系统</h3>
+<p>茶壶形态下，玩家体型小，无法攻击，也不会被子弹击中，适合观察环境和移动。</p>
+<p>化为人形后，玩家体型变大，能发动精神攻击，也会暴露在敌人的火力下。玩家要用这一形态排除障碍、取得关键道具。</p>
+<p>每次切换形态，玩家都要在保证安全和采取行动之间做出选择。</p>
+</section><section class="item">
+<h3>敌人反应机制</h3>
+<p>敌人无法被击杀，只能暂时失去行动能力。</p>
+<p>精神攻击会降低敌人的精神稳定值。降至 0 时，敌人会眩晕 30 秒，期间无法移动或攻击，玩家可以趁机靠近并拿走道具。</p>
+<p>玩家第一次发动攻击后，第二名保安会加入巡逻。潜行压力随之增大，原先安全的路线可能就不安全了。</p>
+</section><section class="item">
+<h3>生命值与失败条件</h3>
+<p>茶壶和人形各有独立的生命值。</p>
+<ul><li>人形生命值归零时，玩家会被强制变回茶壶，并永久失去化为人形的能力。</li><li>茶壶生命值归零时，游戏结束。</li></ul>
+<p>人形能力强，风险也高。玩家必须借助人形才能推进关卡，因此更要谨慎选择变身时机。</p>
+</section><section class="item">
+<h3>潜行中的压力来源</h3>
+<p>巡逻的敌人、有限的安全通行时间，以及关卡后段需要穿越的激光区域，都会给玩家带来压力。</p>
+<ul><li>行动前先观察周围的情况</li><li>选择合适的攻击时机</li><li>在触发更高难度之前，先规划好下一步</li></ul>
+<p>我想让玩家在潜行时感到紧张，又始终能自己控制角色的行动。</p>
+</section></div>
+    </div>
+</section>
+<section id="story"><div class="leaf">
+<div class="leaf-title"><h2>设计难点与解决办法</h2><img src="atelier/light-record-patrol.svg" width="960" height="600" alt="" loading="lazy" decoding="async"></div>
+<div class="leaf-body">
+<p>最大的难点是怎样让两种形态玩起来有明显区别，又都能在同一关里发挥作用。</p>
+<p>差别太小，切换形态就没有意义。差别太大，两种玩法又很难衔接。</p>
+<div class="pause" aria-hidden="true"></div>
+<p>我的做法是明确两种形态各自的用途。茶壶形态安全，能做的事却有限。人形能力强，用起来也更冒险。</p>
+<p>两种形态的行动规则、交互方式和生存条件各不相同，玩家更容易判断当下该用哪一种。</p>
+<div class="pause" aria-hidden="true"></div>
+<p>另一个难点在于控制开发规模。只有 12 天，很难同时把多套系统都打磨好。</p>
+<p>我把精力集中在一个核心机制、一个关卡和一套完整的玩法循环上。其他想法经过测试后先从原型中移除，确保游戏运行稳定、流程完整。</p>
+</div>
+</div></section>
+<section id="video">
+    <div class="sequence">
+        <div class="sequence-top">
+            <h2>玩法演示</h2>
+            <p>玩法示意图</p>
+            <div class="turn" hidden>
+                <button type="button" data-step="-1" aria-label="上一幅">←</button>
+                <span class="count" aria-hidden="true">1 / 3</span>
+                <button type="button" data-step="1" aria-label="下一幅">→</button>
             </div>
         </div>
-    </nav>
-
-    <main class="pt-20 pb-12">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-            <section id="overview" class="hero-section animate-fade-in">
-                <div class="text-center mb-6">
-                    <div class="text-xs text-willow uppercase tracking-widest mb-2 font-elegant">第三人称动作潜行原型</div>
-                    <div class="text-xs text-willow uppercase tracking-widest mb-4 font-elegant">12 天原型冲刺</div>
-                    <h1 class="game-title mb-4">逐光</h1>
-                    <div class="flex flex-wrap justify-center gap-2 mb-6">
-                        <span class="mini-tag">尺度切换</span>
-                        <span class="mini-tag">博物馆潜入</span>
-                        <span class="mini-tag">精神攻击</span>
-                        <span class="mini-tag">钥匙卡推进</span>
-                        <span class="mini-tag">激光跳跃</span>
-                    </div>
-                </div>
-            </section>
-
-            <section class="mt-6">
-                <div class="grid md:grid-cols-2 gap-6">
-                    <div class="elegant-panel">
-                        <h2 class="section-title">设计约束</h2>
-                        <p class="text-ink/80 leading-relaxed">本项目在受限条件下开发，形式接近 Game Jam 或课程考核。</p>
-                        <p class="text-ink/80 leading-relaxed mt-3">初始关键词为：<br>博物馆<br>尺度切换</p>
-                        <p class="text-ink/80 leading-relaxed mt-3">两个关键词共同定义了环境与核心机制方向。</p>
-                        <p class="text-ink/80 leading-relaxed mt-3">所有设计决策都围绕这两个条件展开。</p>
-                    </div>
-                    <div class="elegant-panel">
-                        <h2 class="section-title">设计思考</h2>
-                        <p class="text-ink/80 leading-relaxed">看到关键词时，我最初想到的是潜行玩法。</p>
-                        <p class="text-ink/80 leading-relaxed mt-3">博物馆天然适合潜行：有保安、巡逻路线和受控的空间。</p>
-                        <p class="text-ink/80 leading-relaxed mt-3">但潜行是很常见的方向，很多人都会想到同样的点子。为了让项目脱颖而出，我没有改变玩法类型，而是改变了玩家的身份。</p>
-                        <p class="text-ink/80 leading-relaxed mt-3">我换了一个问题：如果玩家不是要进入博物馆，而是本来就在博物馆里呢？</p>
-                        <p class="text-ink/80 leading-relaxed mt-3">这个想法让方向变得清晰：玩家成为了博物馆里的一件藏品。</p>
-                    </div>
-                    <div class="elegant-panel">
-                        <h2 class="section-title">核心概念</h2>
-                        <p class="text-ink/80 leading-relaxed">玩家是可在两种形态间切换的馆藏器物。</p>
-                        <p class="text-ink/80 leading-relaxed mt-3">茶壶形态体型小且安全，用于潜行与移动。</p>
-                        <p class="text-ink/80 leading-relaxed mt-3">人形形态体型更大且更暴露，用于交互与攻击。</p>
-                        <p class="text-ink/80 leading-relaxed mt-3">两种形态遵循不同规则。</p>
-                        <p class="text-ink/80 leading-relaxed mt-3">玩家必须在两者间切换才能推进，从而形成同关卡内的双系统结构。</p>
-                    </div>
-                    <div class="elegant-panel">
-                        <h2 class="section-title">世界设定</h2>
-                        <p class="text-ink/80 leading-relaxed">故事发生在一座藏品拥有了意识的博物馆里。</p>
-                        <p class="text-ink/80 leading-relaxed mt-3">这种意识来源于人类的关注：一件藏品被观赏和喜爱得越多，就越强大。</p>
-                        <p class="text-ink/80 leading-relaxed mt-3">藏品可以投射出类人的形象——一个模糊的身影，人眼可以看见，监控系统却无法识别。</p>
-                        <p class="text-ink/80 leading-relaxed mt-3">它们只在闭馆后的夜晚活动，聚在一起交流、消磨时光。玩家是一只曾在展厅展出的茶壶，因受到参观者喜爱而获得了意识；但随着时间推移，它被遗忘，被移进了杂物间。</p>
-                        <p class="text-ink/80 leading-relaxed mt-3">随着关注逐渐消退，它的意识也越来越弱。游戏开始时，玩家已经无法以人形形态离开茶壶本体，几乎就要彻底失去意识。</p>
-                        <p class="text-ink/80 leading-relaxed mt-3">有一天，另一只茶壶找到了玩家。它仍在展出，却想逃离博物馆，于是提出了一笔交易：它会在展柜里留下一个投影，维持四个小时以免被发现。在这段时间里，玩家必须逃出杂物间、穿过博物馆、避开保安、找到钥匙打开一道道门，最终抵达展厅。</p>
-                        <p class="text-ink/80 leading-relaxed mt-3">目标是回到灯光之下，重新找回自己的存在。</p>
-                    </div>
-                    <div class="elegant-panel md:col-span-2">
-                        <h2 class="section-title">制作范围</h2>
-                        <h3 class="text-ink font-elegant text-lg mb-2">开发时长</h3>
-                        <ul class="clean-list text-ink/80 leading-relaxed mb-4"><li>12 天</li></ul>
-                        <h3 class="text-ink font-elegant text-lg mb-2">开发工具</h3>
-                        <ul class="clean-list text-ink/80 leading-relaxed mb-4">
-                            <li>Unity</li>
-                            <li>Cinemachine</li>
-                            <li>基础敌人 AI 脚本</li>
-                            <li>UI 与触发器系统</li>
-                        </ul>
-                        <h3 class="text-ink font-elegant text-lg mb-2">原型内容</h3>
-                        <ul class="clean-list text-ink/80 leading-relaxed">
-                            <li>一个完整可玩的关卡</li>
-                            <li>一个可运行的形态切换系统</li>
-                            <li>一个敌人响应系统</li>
-                            <li>一条从杂物间到终点平台的完整推进路径</li>
-                        </ul>
-                    </div>
-                </div>
-            </section>
-
-            <section id="design" class="mt-12">
-                <h2 class="text-2xl font-elegant text-ink mb-6 text-center">系统设计</h2>
-                <p class="text-ink/80 leading-relaxed mb-6 text-center">原型围绕少量核心系统构建，每个系统都服务于形态切换与潜行玩法。</p>
-                <div class="grid-small">
-                    <div class="elegant-panel">
-                        <h3 class="section-title">关卡结构</h3>
-                        <p class="text-ink/80 leading-relaxed">关卡采用线性推进。玩家从杂物间出发，按固定顺序获取关键道具。</p>
-                        <p class="text-ink/80 leading-relaxed mt-3">这种结构用于控制节奏、教学顺序与玩家的注意力，确保玩家能在一个简短的 Demo 中体验完整的循环。</p>
-                    </div>
-                    <div class="elegant-panel">
-                        <h3 class="section-title">推进系统</h3>
-                        <p class="text-ink/80 leading-relaxed">推进由三件关键道具驱动：</p>
-                        <ul class="clean-list text-ink/80 leading-relaxed mt-3">
-                            <li>杂物间钥匙</li>
-                            <li>走廊钥匙</li>
-                            <li>展厅门禁卡</li>
-                        </ul>
-                        <p class="text-ink/80 leading-relaxed mt-3">每件道具都会解锁下一个区域，玩家无法跳过任何一步。核心问题不是“去哪里”，而是“如何在压力下安全拿到这些道具”。</p>
-                    </div>
-                    <div class="elegant-panel">
-                        <h3 class="section-title">形态切换系统</h3>
-                        <p class="text-ink/80 leading-relaxed">茶壶形态：体型小、无法攻击、不会被子弹命中，用于观察与移动。</p>
-                        <p class="text-ink/80 leading-relaxed mt-3">人形形态：体型更大、可发动精神攻击、会暴露在敌人火力下，用于解决问题和拿取关键物品。</p>
-                        <p class="text-ink/80 leading-relaxed mt-3">该系统强制玩家在“安全”与“行动”之间做选择。</p>
-                    </div>
-                    <div class="elegant-panel">
-                        <h3 class="section-title">敌人响应系统</h3>
-                        <p class="text-ink/80 leading-relaxed">敌人不会死亡，只会被失能。</p>
-                        <p class="text-ink/80 leading-relaxed mt-3">精神攻击将敌方稳定值降至 0 后，触发 30 秒眩晕窗口：停止移动、停止攻击，玩家可贴近拿道具。</p>
-                        <p class="text-ink/80 leading-relaxed mt-3">首次攻击后第二名保安加入巡逻，提升压力并改变安全路径。</p>
-                    </div>
-                    <div class="elegant-panel">
-                        <h3 class="section-title">生命与失败规则</h3>
-                        <p class="text-ink/80 leading-relaxed">茶壶形态与人形形态的生命值相互独立。</p>
-                        <ul class="clean-list text-ink/80 leading-relaxed mt-3">
-                            <li>人形形态生命归零：强制变回茶壶形态，并永久失去人形形态</li>
-                            <li>茶壶形态生命归零：游戏结束</li>
-                        </ul>
-                        <p class="text-ink/80 leading-relaxed mt-3">人形形态被设计为高风险、高价值的手段：推进离不开它，但不能随意使用。</p>
-                    </div>
-                    <div class="elegant-panel">
-                        <h3 class="section-title">潜行压力设计</h3>
-                        <p class="text-ink/80 leading-relaxed">压力来源包括敌人巡逻、时机窗口与后段激光穿越。</p>
-                        <ul class="clean-list text-ink/80 leading-relaxed mt-3">
-                            <li>行动前先观察</li>
-                            <li>选择攻击时机</li>
-                            <li>触发高难度前先规划下一步</li>
-                        </ul>
-                        <p class="text-ink/80 leading-relaxed mt-3">目标是在不剥夺控制权的情况下制造张力。</p>
-                    </div>
-                </div>
-
-                <div class="elegant-panel mt-6">
-                    <h3 class="section-title">循环</h3>
-                    <div class="bg-white/60 p-4 rounded-lg backdrop-blur-sm border border-mist/40 overflow-x-auto">
-                        <pre class="font-mono text-sm leading-relaxed text-ink/80 whitespace-pre">观察空间
-        ↓
-切换形态
-        ↓
-制造机会
-        ↓
-获取推进道具
-        ↓
-回到潜行
-        ↓
-推进到下一区域</pre>
-                    </div>
-                    <p class="text-ink/80 leading-relaxed mt-4">目标是让每一步都清晰且可重复，循环聚焦时机、站位和风险控制。</p>
-                </div>
-            </section>
-
-            <section id="story" class="mt-12">
-                <h2 class="text-2xl font-elegant text-ink mb-6 text-center">挑战与解决</h2>
-                <div class="elegant-panel">
-                    <p class="text-ink/80 leading-relaxed">主要挑战是让两种形态足够不同，同时仍能在同一关卡中成立。</p>
-                    <p class="text-ink/80 leading-relaxed mt-3">差异太小，系统失去意义；差异太大，玩法会断裂。</p>
-                    <div class="light-divider"></div>
-                    <p class="text-ink/80 leading-relaxed">解决方案是明确分工：茶壶形态安全但受限，人形形态强大但有风险。</p>
-                    <p class="text-ink/80 leading-relaxed mt-3">两者拥有不同规则、交互与生存条件，因此玩家决策空间清晰。</p>
-                    <div class="light-divider"></div>
-                    <p class="text-ink/80 leading-relaxed">另一挑战是制作范围。12 天内无法高质量并行完成大量系统。</p>
-                    <p class="text-ink/80 leading-relaxed mt-3">因此聚焦一个核心机制、一个关卡、一个完整循环；其余想法测试后暂时移除以保证稳定与完成度。</p>
-                </div>
-            </section>
-
-            <section id="video" class="mt-12">
-                <h2 class="text-2xl font-elegant text-ink mb-6 text-center">玩法演示</h2>
-                <div class="elegant-panel">
-                    <p class="text-ink/80 leading-relaxed mb-4">该视频展示了完整可玩原型流程。</p>
-                    <p class="text-ink/80 leading-relaxed mb-4">内容覆盖形态切换、敌人交互与关卡推进。</p>
-                    <div class="clean-video w-full mx-auto">
-                        <div class="media-video-embed">
-                            <iframe src="https://player.bilibili.com/player.html?isOutside=true&aid=116215104143749&bvid=BV11dczz3Ef1&cid=36643602438&p=1"
-                                    scrolling="no"
-                                    border="0"
-                                    frameborder="no"
-                                    framespacing="0"
-                                    allowfullscreen="true"></iframe>
-                        </div>
-                    </div>
-                </div>
-                <div class="elegant-panel mt-6">
-                    <h2 class="section-title">未实现系统（范围限制）</h2>
-                    <p class="text-ink/80 leading-relaxed">部分系统已设计但未纳入最终构建，主要受时间限制。</p>
-                    <p class="text-ink/80 leading-relaxed mt-3">这些系统原本用于扩展玩家反馈与叙事结果。</p>
-
-                    <div class="light-divider"></div>
-                    <h3 class="section-title">1. 分数系统</h3>
-                    <p class="text-ink/80 leading-relaxed">玩家初始有 100 分，拿走钥匙会扣分；打开所有必要的门之后，玩家可以把钥匙放回原位，分数随之恢复。</p>
-                    <p class="text-ink/80 leading-relaxed mt-3">该系统鼓励谨慎行动与责任感，结局可随分数变化。</p>
-                    <p class="text-ink/80 leading-relaxed mt-3">例如：未归还钥匙会触发“钥匙失踪”新闻；表现良好则为“平静无事”新闻。</p>
-
-                    <div class="light-divider"></div>
-                    <h3 class="section-title">2. 监控系统</h3>
-                    <p class="text-ink/80 leading-relaxed">茶壶形态需规避摄像头，被识别会扣分。</p>
-                    <p class="text-ink/80 leading-relaxed mt-3">该系统在保安巡逻之外增加潜行压力，要求更细致的站位与路径规划。</p>
-
-                    <div class="light-divider"></div>
-                    <h3 class="section-title">3. 叙事反馈（报纸结局）</h3>
-                    <p class="text-ink/80 leading-relaxed">通关后显示次日报纸，内容依据玩家表现变化。</p>
-                    <p class="text-ink/80 leading-relaxed mt-3">可能出现：普通报道、钥匙失窃报道、暗示超自然事件的报道。</p>
-                    <p class="text-ink/80 leading-relaxed mt-3">该系统用于把玩家行为与叙事结果直接绑定。</p>
-
-                    <div class="light-divider"></div>
-                    <p class="text-ink/80 leading-relaxed">这些内容为保障 12 天内原型完整稳定而暂未实装。</p>
-                    <p class="text-ink/80 leading-relaxed mt-3">但设计已完成，可在后续迭代接入。目标是让行为影响结果，而非仅有成功/失败二值反馈。</p>
-                </div>
-            </section>
+        <div class="frames" aria-live="polite" aria-atomic="true">
+            <figure id="step-1"><img src="atelier/light-record-display.svg" width="960" height="600" alt="闭馆后的展厅与杂物间" loading="lazy" decoding="async"><figcaption>闭馆后，从杂物间出发</figcaption></figure><figure id="step-2"><img src="atelier/light-record-patrol.svg" width="960" height="600" alt="两道巡逻灯光下的钥匙" loading="lazy" decoding="async"><figcaption>观察巡逻路线，找准时机取物</figcaption></figure><figure id="step-3"><img src="atelier/light-record-keys.svg" width="960" height="600" alt="杂物间钥匙、走廊钥匙和展厅门禁卡" loading="lazy" decoding="async"><figcaption>依次取得两把钥匙和一张门禁卡</figcaption></figure>
         </div>
-    </main>
-
-    <footer class="minimal-footer">
-        <div class="max-w-6xl mx-auto px-4 text-center">
-            <p class="text-ink/50 text-sm">© 2026 逐光 Demo</p>
-            <p class="text-ink/30 text-xs mt-2">设计与文档：Celine</p>
+        <div class="archive">
+            <a href="https://www.bilibili.com/video/BV11dczz3Ef1/" target="_blank" rel="noopener noreferrer">原视频暂不可用 · Bilibili ↗</a>
+            <div><p>视频展示了可玩原型从开始到结束的完整流程。</p>
+<p>其中包括形态切换、与敌人的交互，以及如何逐步推进关卡。</p></div>
         </div>
-    </footer>
-
-    <script>
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function (e) {
-                e.preventDefault();
-                const targetId = this.getAttribute('href');
-                if (targetId === '#') return;
-                const targetElement = document.querySelector(targetId);
-                if (targetElement) {
-                    window.scrollTo({
-                        top: targetElement.offsetTop - 100,
-                        behavior: 'smooth'
-                    });
-                }
-            });
-        });
-
-        window.addEventListener('scroll', function() {
-            const nav = document.querySelector('nav');
-            if (window.scrollY > 20) {
-                nav.classList.add('shadow-sm');
-            } else {
-                nav.classList.remove('shadow-sm');
-            }
-        });
-
-        const observerOptions = {
-            threshold: 0.1,
-            rootMargin: '0px 0px -50px 0px'
-        };
-
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.style.opacity = '1';
-                    entry.target.style.transform = 'translateY(0)';
-                }
-            });
-        }, observerOptions);
-
-        document.querySelectorAll('.elegant-panel').forEach(panel => {
-            panel.style.opacity = '0';
-            panel.style.transform = 'translateY(20px)';
-            panel.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
-            observer.observe(panel);
-        });
-    </script>
+    </div>
+</section>
+<section id="plans"><div class="leaf">
+<div class="leaf-title"><h2>受开发周期限制，暂未实现的系统</h2></div>
+<div class="leaf-body">
+<p>有些系统已经完成了设计，主要因时间有限，未能纳入原型的最终版本。</p>
+<p>我原本计划用这些系统给玩家更丰富的反馈，让他们的行为影响故事结局。</p>
+<div class="pause" aria-hidden="true"></div>
+<h3>1. 计分系统</h3>
+<p>玩家初始有 100 分，拿走钥匙会被扣分。打开所有必要的门后，可以把钥匙放回原位，取回扣掉的分数。</p>
+<p>我希望计分能鼓励玩家谨慎行动，为自己的选择负责。最终得分也会影响结局。</p>
+<p>例如，没还齐钥匙，次日的报纸就会报道钥匙失踪。表现良好，报纸上写的便是平安无事的一夜。</p>
+<div class="pause" aria-hidden="true"></div>
+<h3>2. 监控系统</h3>
+<p>玩家处于茶壶形态时，需要避开监控摄像头。一旦被识别就会扣分。</p>
+<p>除了避开巡逻的保安，玩家还得躲开监控。多了这层压力，选站位、规划路线时就要更仔细。</p>
+<div class="pause" aria-hidden="true"></div>
+<h3>3. 叙事反馈（报纸结局）</h3>
+<p>通关后，玩家会看到第二天的报纸。报道内容取决于玩家在关卡中的表现。</p>
+<p>报纸可能刊登一则平常的消息，报道钥匙失窃，或暗示博物馆发生了超自然事件。</p>
+<p>这样，玩家能直接从报道中看到自己在游戏里的行为如何影响了故事的走向。</p>
+<div class="pause" aria-hidden="true"></div>
+<p>为了在 12 天内交付一个流程完整、运行稳定的可玩原型，这些系统暂未实装。</p>
+<p>相关设计已经完成，后续迭代可以加入。我希望玩家除了知道自己成功还是失败，也能看到自己的行为给故事带来了怎样的结果。</p>
+</div>
+</div></section>
+</main>
+<footer>
+<p>© 2026 逐光 Demo</p>
+<p>设计与文档：Celine</p>
+</footer>
 </body>
 </html>

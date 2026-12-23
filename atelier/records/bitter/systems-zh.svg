@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" lang="zh-CN" width="1322" height="1039" viewBox="0 0 1322 1039" role="img">
+<title>系统之间的衔接</title>
+<defs>
+ <pattern id="grid" width="9" height="9" patternUnits="userSpaceOnUse"><circle r="1" cx="4" cy="4" fill="#e3ecf3"/></pattern>
+ <marker id="end" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M1 1L7 4 1 7" fill="none" stroke="#536c2e" stroke-width="1.7"/></marker>
+ <marker id="alt" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M1 1L7 4 1 7" fill="none" stroke="#0074ea" stroke-width="1.7"/></marker>
+</defs>
+<rect width="100%" height="100%" fill="white"/><rect width="100%" height="100%" fill="url(#grid)"/>
+<g font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" text-anchor="middle" fill="#333">
+<rect x="192" y="57" width="276" height="184" fill="#f4f4db"/>
+<text x="330.0" y="100.0" font-size="23" fill="#50692d" font-weight="600">逐格行动</text>
+<text x="330.0" y="129.0" font-size="23" fill="#50692d" font-weight="600">（探索与战斗）</text>
+<text x="330.0" y="162.0" font-size="19" fill="#333" font-weight="400">移动、转向、使用技能，</text>
+<text x="330.0" y="188.0" font-size="19" fill="#333" font-weight="400">或花一回合制药。</text>
+<text x="330.0" y="214.0" font-size="19" fill="#333" font-weight="400">玩家行动后，敌人再行动。</text>
+<rect x="964" y="47" width="276" height="204" fill="#f4f4db"/>
+<text x="1102.0" y="100.0" font-size="23" fill="#50692d" font-weight="600">按路径制药</text>
+<text x="1102.0" y="129.0" font-size="23" fill="#50692d" font-weight="600">（制药）</text>
+<text x="1102.0" y="162.0" font-size="19" fill="#333" font-weight="400">每种材料都有自己的路径，</text>
+<text x="1102.0" y="188.0" font-size="19" fill="#333" font-weight="400">指针沿路径移动，最终的</text>
+<text x="1102.0" y="214.0" font-size="19" fill="#333" font-weight="400">落点决定制成哪种药丸。</text>
+<rect x="591" y="484" width="276" height="205" fill="#f4f4db"/>
+<text x="729.0" y="537.5" font-size="23" fill="#50692d" font-weight="600">接单与对症选药</text>
+<text x="729.0" y="566.5" font-size="23" fill="#50692d" font-weight="600">（订单）</text>
+<text x="729.0" y="599.5" font-size="19" fill="#333" font-weight="400">每种材料都有自己的路径，</text>
+<text x="729.0" y="625.5" font-size="19" fill="#333" font-weight="400">指针沿路径移动，最终的</text>
+<text x="729.0" y="651.5" font-size="19" fill="#333" font-weight="400">落点决定制成哪种药丸。</text>
+<rect x="191" y="740" width="276" height="180" fill="#b9faff"/>
+<text x="329.0" y="795.5" font-size="23" fill="#0065c2" font-weight="600">发现新药丸</text>
+<text x="329.0" y="828.5" font-size="19" fill="#333" font-weight="400">首次服用可获得永久强化。</text>
+<text x="329.0" y="854.5" font-size="19" fill="#333" font-weight="400">已经发现的药效信息</text>
+<text x="329.0" y="880.5" font-size="19" fill="#333" font-weight="400">也会一直保留。</text>
+<rect x="965" y="740" width="275" height="185" fill="#b9faff"/>
+<text x="1102.5" y="798.0" font-size="23" fill="#0065c2" font-weight="600">电话亭与关卡进度</text>
+<text x="1102.5" y="831.0" font-size="19" fill="#333" font-weight="400">玩家死亡后可从更靠后的</text>
+<text x="1102.5" y="857.0" font-size="19" fill="#333" font-weight="400">存档点继续游戏。</text>
+<text x="1102.5" y="883.0" font-size="19" fill="#333" font-weight="400">完成订单能解锁新区域。</text>
+<path d="M468 95H963" fill="none" stroke="#536c2e" stroke-width="2.2" marker-end="url(#end)"/>
+<path d="M964 195H469" fill="none" stroke="#536c2e" stroke-width="2.2" marker-end="url(#end)"/>
+<path d="M591 586H338Q330 586 330 578V242" fill="none" stroke="#536c2e" stroke-width="2.2" marker-end="url(#end)"/>
+<path d="M1102 251V578Q1102 586 1094 586H868" fill="none" stroke="#536c2e" stroke-width="2.2" marker-end="url(#end)"/>
+<path d="M964 234H829Q821 234 821 242V424Q821 432 813 432H432Q424 432 424 440V739" fill="none" stroke="#0074ea" stroke-width="2.2" marker-end="url(#alt)"/>
+<path d="M467 830H721Q729 830 729 822V690" fill="none" stroke="#0074ea" stroke-width="2.2" marker-end="url(#alt)"/>
+<path d="M867 641H1094Q1102 641 1102 649V739" fill="none" stroke="#0074ea" stroke-width="2.2" marker-end="url(#alt)"/>
+<path d="M192 132H106Q98 132 98 140V970Q98 978 106 978H1094Q1102 978 1102 970V926" fill="none" stroke="#0074ea" stroke-width="2.2" marker-end="url(#alt)"/>
+<rect x="608.0" y="83.0" width="216" height="25" fill="white"/>
+<text x="716" y="101.0" font-size="17" fill="#333" font-weight="400">击败敌人，获得制药材料。</text>
+<rect x="616.5" y="183.0" width="199" height="25" fill="white"/>
+<text x="716" y="201.0" font-size="17" fill="#333" font-weight="400">服药会影响后续的遭遇。</text>
+<rect x="236.0" y="413.0" width="188" height="45" fill="white"/>
+<text x="330" y="430.0" font-size="16" fill="#333" font-weight="400">为了完成订单，</text>
+<text x="330" y="451.0" font-size="16" fill="#333" font-weight="400">玩家需要寻找特定材料。</text>
+<rect x="1011.0" y="407.0" width="182" height="47" fill="white"/>
+<text x="1102" y="425.0" font-size="17" fill="#333" font-weight="400">了解药效后，就能</text>
+<text x="1102" y="447.0" font-size="17" fill="#333" font-weight="400">据此判断该用什么药。</text>
+<rect x="540.5" y="420.0" width="199" height="25" fill="white"/>
+<text x="640" y="438.0" font-size="17" fill="#333" font-weight="400">尝试制药可解锁新药丸。</text>
+<rect x="638.0" y="770.0" width="182" height="47" fill="white"/>
+<text x="729" y="788.0" font-size="17" fill="#333" font-weight="400">了解药效后，就能</text>
+<text x="729" y="810.0" font-size="17" fill="#333" font-weight="400">据此判断该用什么药。</text>
+<rect x="1002.5" y="647.0" width="199" height="25" fill="white"/>
+<text x="1102" y="665.0" font-size="17" fill="#333" font-weight="400">完成订单可解锁新区域。</text>
+<rect x="490.0" y="954.0" width="182" height="47" fill="white"/>
+<text x="581" y="972.0" font-size="17" fill="#333" font-weight="400">找到新的电话亭，</text>
+<text x="581" y="994.0" font-size="17" fill="#333" font-weight="400">就能解锁新的存档点。</text>
+</g></svg>

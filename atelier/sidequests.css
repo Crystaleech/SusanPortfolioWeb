@@ -1,0 +1,92 @@
+.sq{position:absolute;inset:0;isolation:isolate;overflow:hidden;background:#17333c;user-select:none;-webkit-user-select:none}
+.sq canvas,.sq:after,.sq section,.sq-end{position:absolute;inset:0;width:100%;height:100%}
+.sq canvas{object-fit:cover;z-index:-2}
+.sq:after{content:"";background:var(--grain);pointer-events:none;mix-blend-mode:multiply}
+.sq section,.sq-end{display:flex;align-items:center;justify-content:center;flex-direction:column;gap:clamp(8px,2.3vh,24px);text-align:center;padding:5vh 2vw 2vh}
+.sq-hint,.sq-end button,.sq-wages,.sq-meter{font:600 clamp(17px,2.45vmin,30px)/1.25 var(--serif);color:#fff9db;letter-spacing:.035em}
+.sq:lang(zh) :is(.sq-hint,.sq-end button,.sq-meter){font-family:var(--brush)}
+.sq-hint,.sq-end button,.sq-wages,.sq-meter{padding:.58em 1.65em;background:#242648e8;clip-path:polygon(0 4%,42% 0,100% 3%,98.7% 45%,100% 97%,55% 100%,.2% 96%,1.2% 60%)}
+.sq-hint{max-width:94vw;text-wrap:balance}
+.sq-end{z-index:2;background:#14273bbd;backdrop-filter:blur(5px);color:#fff7dc;font:600 clamp(20px,3.5vmin,40px) var(--serif);padding:6vw}
+.sq-end b{font:600 clamp(44px,8.5vmin,110px)/1 var(--serif)}
+.sq:lang(zh) .sq-end b{font-family:var(--brush);font-weight:400}
+.sq-end button{color:#2a2d41;background:#ffe7ac;margin-top:.65em}
+.sq-end button:hover,.sq-end button:focus-visible{background:#fff9de}
+.sq-rink,.sq-cedar{display:block;max-width:93vw;min-height:0;flex-shrink:1;touch-action:none;cursor:crosshair}
+.sq-rink{width:auto;height:61vh;filter:drop-shadow(0 7px #39749c) drop-shadow(0 12px 12px #0633586b)}
+.sq-meter,.sq-wages{display:flex;align-items:center;justify-content:center;gap:clamp(.7em,4vw,2em);padding:.5em 1.2em}
+.sq-meter div{display:flex;align-items:center;gap:.4em;white-space:nowrap}
+.sq-meter i{display:block;width:min(12vw,170px);background:#f4f3e0;height:.64em;transform:skew(-12deg)}
+.sq-meter i b{display:block;height:100%;background:var(--p)}
+.sq-meter span{display:inline-block;min-width:2.3em;font-variant-numeric:tabular-nums}
+.sq-sushi canvas{object-position:center 24%}
+.sq-cedar #sqPiece,.sq-cedar #sqRice,.sq-cedar #sqFillet,.sq-cedar #sqServed{filter:drop-shadow(2px 4px 0 #71331f40)}
+.sq-cedar #sqPiece{cursor:grab}
+.sq-cedar:active #sqPiece{cursor:grabbing}
+.sq-rink #sqBot{cursor:crosshair}
+.sq-meter b{transition:width .1s linear}
+@media(prefers-reduced-motion:no-preference){
+ .sq-end{animation:sq-finish .38s ease-out}
+}
+@keyframes sq-finish{from{opacity:0}}
+.sq-wages,.sq-sushi .sq-hint{background:#772f23}
+.sq-wages{min-width:min(280px,84vw);justify-content:space-between;transform:rotate(-1.3deg)}
+.sq-wages i{min-width:2em}
+.sq-cedar{width:min(95vw,92vh,990px);filter:drop-shadow(0 7px #783725) drop-shadow(0 16px 18px #24122a85)}
+@media(max-aspect-ratio:9/10){
+ .sq section{padding:10vh 2vw 5vh;gap:3.4vh}
+ .sq-rink{width:90vw;height:auto}
+}
+@media(max-height:510px){
+ .sq section{gap:6px;padding:2vh 2vw}
+ .sq-meter,.sq-wages,.sq-hint{font-size:15px;padding:.32em 1.1em}
+ .sq-cedar{height:66vh}
+}
+
+.sq-milk .sq-milkbar,.sq-milkhelp {
+  display:flex;align-items:center;gap:clamp(7px,2.3vmin,22px);justify-content:center;
+}
+.sq-milk .sq-milkbar,.sq-milk .sq-spray{
+  font:800 clamp(16px,2.35vmin,28px)/1.2 var(--serif);
+  color:#263453;font-variant-numeric:tabular-nums;
+}
+.sq-milk .sq-clock,.sq-milk .sq-phase,.sq-milk .sq-spray {
+  padding:.54em .94em;background:#fff8d7;white-space:nowrap;box-shadow:0 .19em #263453;
+  border-radius:.25em;transform:rotate(-1.5deg)
+}
+.sq-milk .sq-spray {background:#ffe86c;min-width:8em;cursor:pointer}
+.sq-milk .sq-spray:disabled{background:#e6e5df;color:#665478;cursor:default}
+.sq-milk .sq-spray:enabled:hover{background:#fff9be}
+.sq-milk .sq-meter{background:#202e56;clip-path:none;border-radius:.4em}
+.sq-milk .sq-hint {font-size:clamp(16px,2.3vmin,26px);line-height:1.5}
+.sq-milk .sq-rink{cursor:grab}
+.sq-milk .sq-rink:active{cursor:grabbing}
+.sq-milk .sq-splash svg{width:min(24vw,33vh);overflow:visible;filter:drop-shadow(0 6px #213352)}
+.sq-milk .sq-winner{transform-box:fill-box;transform-origin:center}
+.sq-milk .sq-pour{transform-origin:bottom}
+@media(prefers-reduced-motion:no-preference){
+  .sq-winner{animation:sq-champion .85s cubic-bezier(.22,1,.39,1)}
+  .sq-pour{animation:sq-wave .69s ease-out}
+  .sq-spray:enabled{animation:sq-move .25s ease-out}
+}
+@keyframes sq-champion{0%{transform:translateY(37px) scale(.3) rotate(-24deg);opacity:0}55%{transform:translateY(-16px) scale(1.45) rotate(6deg)}100%{transform:scale(1.25)}}
+@keyframes sq-wave{from{transform:scale(.26,.11)}50%{transform:scale(1.12,1.38)}}
+@keyframes sq-move{from{translate:0 -7%}to{translate:0 0}}
+@media(max-aspect-ratio:9/10){
+  .sq-milk section{padding-top:11vh;gap:2.1vh}
+  .sq-milk .sq-milkbar,.sq-milkhelp{flex-wrap:wrap;gap:8px}
+  .sq-milk .sq-meter{order:3;padding:.5em .8em;font-size:16px}
+  .sq-milk .sq-phase,.sq-milk .sq-clock{padding:.24em .9em}
+  .sq-milk .sq-rink{width:min(87vw,42vh);height:auto}
+  .sq-milk .sq-spray{padding:.45em}
+}
+@media(max-height:510px){
+ .sq-milk .sq-milkbar,.sq-milk .sq-spray,.sq-milk .sq-hint{font-size:14px}
+ .sq-milk .sq-phase,.sq-milk .sq-clock{padding:.22em .7em}
+}
+
+/* Other detail pages use a text back link. Milk keeps its arrow. */
+body.in-game[data-page=detail][data-world=milk] #top #back .ic{display:block}
+.sq-milk #sqZone{stroke-width:2}
+.sq-milk #sqMe,.sq-milk #sqBot{pointer-events:none}
+.sq-milk .sq-meter{font-variant-numeric:tabular-nums}

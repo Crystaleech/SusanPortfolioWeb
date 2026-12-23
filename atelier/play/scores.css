@@ -1,0 +1,25 @@
+.ps-curtain{--ink:#202e32;--stamp:#bd422f;position:absolute;inset:0;display:grid;place-items:center;z-index:5;padding:5vh 4vw;overflow:auto;background:#101c24ab;backdrop-filter:blur(6px)}
+.ps-card{width:min(780px,100%);min-height:min(390px,85vh);background:var(--grain),#fff2d8;color:var(--ink);box-shadow:0 18px 56px #100b0677;display:grid;grid-template-columns:1fr 1fr;font:500 clamp(14px,1.6vmin,18px)/1.5 Inter,system-ui}
+.ps-record,.ps-table{padding:clamp(18px,3vw,38px);display:flex;flex-direction:column;justify-content:center}
+.ps-record{gap:13px}
+.ps-record h2{font:700 2em var(--serif);margin:0}.ps-record>strong{font-size:3.35em;line-height:1;color:var(--stamp)}
+.ps-record small{font-size:.4em}
+.ps-record p,.ps-table h3{margin:0}
+.ps-table{justify-content:start;border-left:1px dashed #ba987a;padding-left:6%;padding-right:6%}
+.ps-table h3{border-bottom:2px solid;padding-bottom:8px;letter-spacing:.1em}
+.ps-table ol{padding:0;margin:10px 0;flex:1}
+.ps-table li{display:flex;gap:.8em;align-items:center;border-bottom:1px solid #503c2326;padding:.3em 0;font-variant-numeric:tabular-nums}
+.ps-table li b,.ps-table li small{opacity:.65;font-size:.86em}
+.ps-table li span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ps-this{color:var(--stamp);font-weight:700}
+.ps-table nav,.ps-record form,.ps-links{display:flex;gap:12px;align-items:center}
+.ps-record form{gap:0}
+.ps-record input{flex:1;min-width:0;background:#fff9ec;color:inherit;font:inherit;border:1px solid #8b7e69;border-radius:0;padding:.6em}
+.ps-record form button,.ps-links button{padding:.65em 1em;background:var(--ink);color:#fff9e6}
+.ps-record form button{background:var(--stamp)}
+.ps-record [role=status]{font-size:.88em}
+.ps-table nav{justify-content:space-between}
+.ps-card button:hover{opacity:.78}
+.ps-table nav button{font:700 1.4em Inter}
+.ps-table nav button:disabled{opacity:.24}
+@media(max-width:630px){.ps-card{max-width:420px;grid-template-columns:1fr}.ps-record{gap:9px}.ps-table{border-top:1px dashed #ba987a;border-left:none}.ps-record h2{font-size:1.5em}.ps-record>strong{font-size:2.6em}}

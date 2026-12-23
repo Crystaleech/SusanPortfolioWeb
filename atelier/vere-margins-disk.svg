@@ -1,0 +1,134 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 480 546" fill="none">
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="#5f73cc"/>
+      <stop offset=".39" stop-color="#84b9f5"/>
+      <stop offset=".81" stop-color="#ffd1da"/>
+      <stop offset="1" stop-color="#ffb7cc"/>
+    </linearGradient>
+    <linearGradient id="plastic" x2=".7" y2=".86">
+      <stop stop-color="#ff9cb5"/>
+      <stop offset=".45" stop-color="#ef82a9"/>
+      <stop offset=".69" stop-color="#ce6a9d"/>
+      <stop offset="1" stop-color="#9b5b99"/>
+    </linearGradient>
+    <linearGradient id="edge" x2="0" y2="1">
+      <stop stop-color="#bd6998"/>
+      <stop offset="1" stop-color="#553671"/>
+    </linearGradient>
+    <linearGradient id="tab" x2="1" y2=".6">
+      <stop stop-color="#e8b1c9"/>
+      <stop offset=".45" stop-color="#ffecd4"/>
+      <stop offset=".76" stop-color="#ffd9c5"/>
+      <stop offset="1" stop-color="#ffb6cd"/>
+    </linearGradient>
+    <linearGradient id="haze" x2="0" y2="1">
+      <stop stop-color="#fff9e5"/>
+      <stop offset="1" stop-color="#ffd3e8"/>
+    </linearGradient>
+    <linearGradient id="cliff" x2=".1" y2="1">
+      <stop stop-color="#513976"/>
+      <stop offset=".55" stop-color="#8162a3"/>
+      <stop offset="1" stop-color="#cf92c8"/>
+    </linearGradient>
+    <linearGradient id="meadow" x2="0" y2="1">
+      <stop stop-color="#533763"/>
+      <stop offset="1" stop-color="#31274b"/>
+    </linearGradient>
+    <radialGradient id="aura">
+      <stop stop-color="#bb86e8" stop-opacity=".32"/>
+      <stop offset="1" stop-color="#bd83dc" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="pastel" x="-6%" y="-6%" width="112%" height="112%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency=".36 .5" numOctaves="3" seed="24" result="paper"/>
+      <feDisplacementMap in="SourceGraphic" in2="paper" scale="2.15" xChannelSelector="R" yChannelSelector="G" result="edge"/>
+      <feColorMatrix in="paper" values=".18 0 0 0 .41 .18 0 0 0 .41 .18 0 0 0 .41 0 0 0 0 1"/>
+      <feComposite in2="edge" operator="in"/>
+      <feBlend in2="edge" mode="overlay"/>
+      <feComposite in2="edge" operator="in"/>
+    </filter>
+    <g id="block">
+      <path d="M1 2 3 0 13 0 13 10 10 14 0 13Z" fill="#865996" stroke="#473160" stroke-width="1.6"/>
+      <path d="m3 0 10 0 0 10-10 1Z" fill="currentColor"/>
+      <path d="M2 1 12 0 4 2 4 7 1 11Z" fill="#ffe4d7"/>
+    </g>
+    <g id="flower" stroke="#4e386a" stroke-width="1.6">
+      <path d="M0 0Q3-26-1-61M0-29Q-16-30-13-45M1-27Q15-25 15-40M1-45Q10-45 12-52M0-21Q-20-20-21-32"/>
+      <g fill="#ffa5ae" stroke-width="2.5">
+        <circle cx="12" cy="-53" r="3.6"/><circle cx="-1" cy="-61" r="4"/><circle cx="15" cy="-40" r="3.6"/>
+        <circle cx="-21" cy="-32" r="2.8"/><circle cx="-13" cy="-45" r="3.2"/>
+      </g>
+    </g>
+    <path id="glint" d="M0-18Q-1 0-10 0-1 0 0 16 1 0 10 0 1 0 0-18" fill="#ffe4bc"/>
+    <path id="stair" d="M0 0 9-5H33L26 0 23 12 1 13Z" fill="#ffa6b4" stroke="#82547c" stroke-width="1.3"/>
+  </defs>
+  <ellipse cx="240" cy="301" rx="239" ry="244" fill="url(#aura)"/>
+  <g filter="url(#pastel)" stroke-linejoin="round">
+    <use xlink:href="#glint" transform="translate(53 329) rotate(-12)"/>
+    <use xlink:href="#glint" transform="translate(60 139) rotate(3) scale(.68)"/>
+    <use xlink:href="#glint" transform="translate(414 82) scale(.97)"/>
+    <use xlink:href="#glint" transform="translate(393 412) scale(.8)"/>
+    <g transform="rotate(-12 233 268)">
+      <path d="M83 121 354 125 393 157 396 439 383 449 85 446 74 435 72 132Z" fill="url(#edge)" stroke="#392450" stroke-width="4"/>
+      <path d="M83 112Q83 107 90 107L355 111 397 150 398 430Q397 438 388 438L91 434Q80 434 81 426Z" fill="url(#plastic)" stroke="#543268" stroke-width="3"/>
+      <path d="M85 110 228 108 224 112 88 114 84 262ZM87 323 88 423 84 406Z" fill="#ffd6bf"/>
+      <path d="M95 125 110 123 113 140 101 144 93 141Z" fill="#985586"/>
+      <path d="M96 125 112 124 110 139 97 140Z" fill="#563565"/>
+      <path d="M98 127 110 126 109 132 98 134Z" fill="#302247"/>
+      <path d="M124 108 343 111 347 197Q347 209 332 207L134 205Q121 205 122 188Z" fill="#513360" stroke="#774775" stroke-width="3"/>
+      <path d="M138 118 175 118 174 191 135 191Z" fill="#322045"/>
+      <path d="M170 108 338 111 340 197Q338 201 330 201L177 197Q170 196 170 190Z" fill="url(#tab)"/>
+      <path d="M174 108 260 109 220 196 196 193 230 114 220 114 184 189 173 192Z" fill="#ffffdf" opacity=".5"/>
+      <path d="M275 120 317 121 317 188 277 187Z" fill="#593964"/>
+      <path d="M283 124 317 124 316 185 283 182Z" fill="#2e2249"/>
+      <path d="M276 188 317 189M181 194l77 1M183 188l30 1" stroke="#a4638d" stroke-width="1.8"/>
+      <path d="M109 424 108 232Q108 217 120 216L361 219Q375 220 375 232L375 426Z" fill="#533467"/>
+      <path d="M115 432 114 230Q114 219 125 220L358 222Q371 222 370 232L370 435Z" fill="url(#tab)"/>
+      <path d="M95 395 102 394 101 408 93 406ZM380 399 390 400 389 410 381 411Z" fill="#311c4b"/>
+      <path d="M127 232 358 234 358 426 125 423Z" fill="url(#sky)"/>
+      <path d="M136 279 222 255 152 277ZM226 262l55-17-36 14ZM307 286l49-17-37 16Z" fill="#fff8f7" opacity=".62"/>
+      <!-- The paper label opens into the same mountain pass as the title. -->
+      <path d="M126 309q18-18 34-13 11-10 21-6 7-7 19 1 23 2 26 23 23-8 28 14 18-10 32-4 9-15 27-15 17-35 45-33v92H126Z" fill="url(#haze)"/>
+      <path d="M126 343 181 272 191 293 199 297 220 328 239 309 272 341 318 284 356 316 357 382 126 364Z" fill="#b29ad1"/>
+      <path d="M126 344 181 273 154 329 152 319ZM199 343 240 308 222 335 220 331ZM292 315 318 284 308 308Z" fill="#fff1d9"/>
+      <path d="M286 245a20 20 0 1 1-23 22 17.5 17.5 0 1 0 23-22Z" fill="#fff9d9" stroke="#8979b9" stroke-width=".6"/>
+      <path d="M126 363q29-40 67-21 11-25 46-8 16 17 33 11 10-14 22-6 5-17 17-12l27 24 13 61H126Z" fill="#ffdfdb"/>
+      <path d="M187 381Q233 333 312 337L316 373Q242 342 190 411Z" fill="url(#cliff)"/>
+      <path d="M188 399Q245 346 301 362Q242 351 188 405Z" fill="#fff0cd"/>
+      <g>
+        <use xlink:href="#stair" transform="translate(174 376)"/>
+        <use xlink:href="#stair" transform="translate(198 367)"/>
+        <use xlink:href="#stair" transform="translate(222 358)"/>
+        <use xlink:href="#stair" transform="translate(246 349)"/>
+        <use xlink:href="#stair" transform="translate(270 340)"/>
+        <path d="m173 375 12-6 13 1v-4l12-5 13 1v-5l10-5 13 1v-5l11-5 13 1v-5l12-6 20 1-9 4-16 1-3 3-3 2-17 3-1 6-27 5-1 4-23 5-1 6Z" fill="#ffe6b8"/>
+      </g>
+      <path d="M295 334 325 327 376 334 396 354 395 428 336 428 333 399 309 394 310 375 289 369Z" fill="url(#cliff)"/>
+      <path d="m292 333 48-8 44 8 2 7-82-2-5 29-10 1ZM305 359l22-10-13 34-8-2Z" fill="#ffb1af"/>
+      <path d="M218 427q8-23 25-24 15-24 33-14 21-29 48-6 12-3 23 10 14-5 24 9 27-19 50 5 19-2 24 12h-43l-16 10Z" fill="url(#haze)"/>
+      <path d="M126 359 158 354 167 366 194 377 200 388 199 401 208 405 211 424 125 424Z" fill="url(#meadow)"/>
+      <path d="M125 360 156 353 168 365 183 367 193 378 164 369 153 358Z" fill="#ffb3a8"/>
+      <path d="M260 423 297 414 311 415 338 405 382 382 404 397 388 398 374 411 375 431 331 437Z" fill="url(#meadow)"/>
+      <use xlink:href="#flower" transform="translate(133 361) rotate(-17) scale(1.06)"/>
+      <use xlink:href="#flower" transform="translate(150 359) rotate(11) scale(.58)"/>
+      <use xlink:href="#flower" transform="translate(352 405) rotate(19) scale(1.16)"/>
+      <use xlink:href="#flower" transform="translate(322 411) rotate(27) scale(.59)"/>
+      <path d="M154 357l8-10m-4 12 14-9m147 59 11-15m-4 12 6-8m-42 17 7-12m-1 11 7-9m7 7 13-15" stroke="#82548b" stroke-width="1.5"/>
+      <path d="M75 145 72 233M397 157l3 45M85 446l81 1m-63-14 36 1m-33-208 1 83m266-91 1 72m-6-40 1 60m-40 130 62 1" stroke="#653a78" stroke-width="2.3"/>
+      <path d="M81 116 83 192M81 434l173 1M393 164l3 93M95 109l93 1M333 110l21 3 32 27" stroke="#ffdcbc" stroke-width="1.5"/>
+      <path d="M81 344 69 358m11-8-10 12m9-6-8 12m9-5-8 10m10-6-8 14M109 430l-14 12m22-9-14 11m22-12-14 13m20-12-12 13m51-254-12 10m14-6-9 9m14-10-10 9" stroke="#512e62" stroke-width="1.2"/>
+      <!-- A missing corner comes apart into the cartridge's square flecks. -->
+      <path d="M354 107h24v16h-24zM381 144h21v25h-21zM388 173h13v17h-13z" fill="#241c3b"/>
+      <use xlink:href="#block" color="#ffbad1" transform="translate(341 116) scale(1.37)"/>
+      <use xlink:href="#block" color="#ee89af" transform="translate(365 138) scale(1.35)"/>
+      <use xlink:href="#block" color="#fee2c6" transform="translate(380 116) scale(1.28)"/>
+      <use xlink:href="#block" color="#fec2bd" transform="translate(390 139) scale(1.45)"/>
+      <use xlink:href="#block" color="#b697ed" transform="translate(402 100) scale(.97)"/>
+      <use xlink:href="#block" color="#dd91bc" transform="translate(393 79) scale(1.12)"/>
+      <use xlink:href="#block" color="#ffd5c7" transform="translate(364 93) scale(.97)"/>
+      <use xlink:href="#block" color="#e29bcb" transform="translate(418 62) scale(.66)"/>
+      <use xlink:href="#block" color="#a384cd" transform="translate(439 72) scale(.42)"/>
+    </g>
+    <path d="M409 196 457 180 427 193ZM26 364l103-26-75 22Zm-6 18 58-17-42 15Z" fill="#ffa3bb" opacity=".7"/>
+  </g>
+</svg>

@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 310 568" fill="none">
+  <defs>
+    <linearGradient id="wash" x2=".15" y2="1">
+      <stop stop-color="#201d1c"/><stop offset=".5" stop-color="#151817"/><stop offset="1" stop-color="#191c1a"/>
+    </linearGradient>
+    <linearGradient id="chalk" x2=".45" y2="1">
+      <stop stop-color="#e5e3cd"/><stop offset=".55" stop-color="#cddad0"/><stop offset="1" stop-color="#89b6af"/>
+    </linearGradient>
+    <filter id="xylo" x="-5%" y="-4%" width="110%" height="108%">
+      <feTurbulence baseFrequency=".115 .208" numOctaves="3" result="rough" seed="55"/>
+      <feDisplacementMap in="SourceGraphic" in2="rough" scale="3.1" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <path id="flame" d="M91 177Q30 148 56 102C38 153 62 139 61 119Q70 128 73 154Q52 145 91 177Z"/>
+    <path id="disc" d="M155 23a111 111 0 1 1-1 0M155 30a104 104 0 1 1-1 0M155 37a97 97 0 1 1-1 0"/>
+    <g id="ticks" stroke-linecap="square">
+      <path d="M10 0H60M9 8H33M40 8H61M10 16H33M40 16H61" stroke-width="4"/>
+      <path d="M0 -3V19M67 -3V19" stroke-width="1"/>
+    </g>
+  </defs>
+  <g filter="url(#xylo)">
+    <g stroke="#8f231c" stroke-width="1.6">
+      <use href="#disc"/><circle cx="155" cy="134" r="118" stroke-width="3" stroke-dasharray="34 13 9 4 122 8"/>
+      <path d="M40 186V260h12V187h-5v60m223-113v200h-10V188h5v82M31 134h248M30 127h250" stroke-width="1"/>
+      <use href="#ticks" transform="translate(85 59) rotate(70)"/>
+      <use href="#ticks" transform="translate(225 59) scale(-1 1) rotate(70)"/>
+      <use href="#ticks" transform="translate(78 207) rotate(-105)"/>
+      <use href="#ticks" transform="translate(232 207) scale(-1 1) rotate(-105)"/>
+      <path d="M156 1v80M140 28l15-15 16 15-16 17zM30 139l-10-9 10-10 9 10zM280 139l-10-9 10-10 9 10z"/>
+    </g>
+    <path fill="url(#wash)" d="M87 39L114 39 120 36 172 40 222 37 224 126 221 192 224 200 222 341 224 353 220 455 222 449 218 501 215 487 214 521 209 509 206 517 190 512 179 518 171 515 165 529 158 517 145 518 133 514 126 520 117 516 110 520 106 506 105 527 102 494 98 508 94 499 87 513 89 478 86 488 88 310 86 160Z"/>
+    <g stroke="#b53928">
+      <path stroke-width="2.4" d="M92 493L93 47H216L215 491M99 456V54H211V488M219 66l1 340"/>
+      <path stroke-width="1.6" d="M111 49H199M108 280H96L88 271 80 280l8 9h7v-9M202 368h28l7-8 8 8-8 8-7-8V216M77 166v251M80 462v-77M227 498V369"/>
+      <path d="M110 157h37m17 0h35M107 268h33m29 0h29M110 378h35m17 0h35M106 490h96M107 498h86"/>
+      <circle cx="155" cy="157" r="5"/><circle cx="155" cy="268" r="5"/><circle cx="155" cy="378" r="5"/>
+    </g>
+    <g fill="#841b14">
+      <path d="M93 281Q59 281 49 305T19 327C31 332 45 326 54 309T93 281M77 400Q29 406 57 367Q68 353 55 339Q79 352 64 369Q45 397 77 400M231 366C245 315 288 341 280 284Q303 321 271 331T231 366Z"/>
+      <path d="M155 2L165 21 155 39 145 21Z"/>
+    </g>
+    <g stroke="url(#chalk)" stroke-width="5.6" stroke-linecap="round" stroke-linejoin="round">
+      <!-- 鬼 -->
+      <path d="M162 59Q157 69 137 72M121 117Q129 115 153 116Q181 116 188 118L187 85C187 64 123 66 122 85Z M125 93Q154 87 185 92M154 71V95Q154 135 113 147M163 117C161 148 167 149 191 144L195 135M179 119Q180 126 172 132L188 130 186 124"/>
+      <!-- 神 -->
+      <path d="M128 165L135 174M112 182 Q135 177 142 183Q136 201 112 220M128 205L128 256M133 209Q141 212 144 223M173 166V258M152 233V191C152 173 193 174 193 191V234Q173 226 152 233ZM154 205H191"/>
+      <!-- 奇 -->
+      <path d="M119 290Q154 284 190 290M155 277C155 298 147 307 115 316M155 288Q160 307 194 315M112 324Q144 320 197 323 M179 324L180 361Q180 374 164 367M124 357V340Q141 332 160 339V357Q137 353 124 357Z"/>
+      <!-- 谭 -->
+      <path d="M119 387Q129 390 135 398M112 409Q125 406 128 409L127 467Q136 460 141 454M143 390Q167 386 196 390M144 401Q167 396 193 401L193 417Q169 414 144 417ZM160 401V413M177 401V414M147 454V434Q148 422 169 424Q191 423 191 435V454Q168 451 147 454ZM149 439H189M140 466Q166 461 198 466M169 453V486"/>
+    </g>
+    <path d="M125 248L128 266 131 248M170 246L173 269 176 246M166 477L169 507 172 477" fill="#98b9af"/>
+    <path d="M132 512L155 535 178 512M155 513V563M150 539L155 549 160 539" stroke="#982b1e" stroke-width="2"/>
+  </g>
+</svg>

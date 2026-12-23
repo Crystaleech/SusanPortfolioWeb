@@ -1,0 +1,17 @@
+body[data-page=play] #gallery{min-height:0;height:100dvh}
+body[data-page=play] #top #back,body[data-page=play] #top #audio{width:50px;height:48px;display:grid;place-items:center;border-radius:50%;background:radial-gradient(ellipse,#11151d94,transparent 73%);color:#fff9e6;filter:drop-shadow(0 1px 2px #0006)}
+body[data-page=play] #top #back{width:58px}
+body[data-page=play] #top>.tools:not(#back){display:block;position:fixed;top:0;right:0;padding:0}
+body[data-page=play] #top>.tools>*:not(#audio),body[data-page=play] #top>.tools::before{display:none}
+body[data-page=play] #top #audio .ic{width:22px;height:22px}
+#arcade{position:fixed;inset:0;isolation:isolate;z-index:10;overflow:hidden;user-select:none;-webkit-user-select:none;overscroll-behavior:none}
+#arcade button{touch-action:manipulation}
+#arcade :focus-visible{outline:2px solid currentColor;outline-offset:3px}
+#demo21{position:fixed;z-index:7;bottom:3.3%;left:3%;display:inline-flex;gap:7px;align-items:center;color:#fffcea;text-shadow:0 1px 6px #080907;font:600 clamp(13px,1.05vw,19px) system-ui;letter-spacing:.09em;filter:drop-shadow(0 1px 1px #0008);padding:8px}
+#demo21 .ic{width:17px;height:17px}
+#demo21:hover{color:#ffe2a0}
+#demo21[hidden],#arcade[hidden],body:has(.through-screen) #demo21{display:none}
+@media(max-width:680px){#demo21{bottom:1%;left:1%}}
+body[data-page=play] #top #back .ic{display:block}
+
+body.still .sg-close:before,body.still .sg-close:after,body.still .mo-outcome:after{display:none}

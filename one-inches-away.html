@@ -1,15 +1,16 @@
 <!DOCTYPE html>
-<html lang="en">
+<html data-edition="magnets" lang="en">
 <head>
     <meta charset="UTF-8">
+<style>@media(prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}</style>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>One Inch Away | Celine</title>
     <link rel="stylesheet" href="site-chrome.css">
     <meta name="author" content="Celine">
     <meta name="description" content="One Inch Away is a group game-jam platformer. Celine worked as associate director and gameplay developer.">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&family=Nunito:wght@400;600;700&family=Patrick+Hand&display=swap" rel="stylesheet">
+    
+    
+    
     <style>
         :root {
             --bg-color: #FDFCF5;
@@ -564,6 +565,14 @@
             }
         }
     </style>
+    <link rel="stylesheet" href="atelier/edition.css?v=27">
+    <link rel="stylesheet" href="atelier/binding.css?v=34">
+    <link rel="preload" href="atelier/paint6/magnets-logo.svg" as="image">
+    <script defer src="atelier/planes/solstice.js?v=27"></script>
+    <script defer src="atelier/planes/print.js?v=27"></script>
+    <script defer src="atelier/planes/camera.js?v=27"></script>
+    <script defer src="atelier/sketches.js?v=27"></script>
+    <script defer src="atelier/edition.js?v=27"></script>
 </head>
 <body>
 
@@ -591,17 +600,23 @@
         </div>
     </nav>
 
-    <header>
-        <h1>
+    <div class="ed-book" data-print="magnets">
+    <div class="ed-front">
+        <div class="ed-paint" aria-hidden="true"><div class="ed-scene"></div><canvas></canvas></div>
+        <div class="ed-lettering">
+            <div class="ed-mark" aria-hidden="true"></div>
+            <h1>
             <span class="lang-en">One Inch Away</span>
             <span class="lang-zh">一寸之遥</span>
         </h1>
-        <br>
-        <span class="subtitle">
-            <span class="lang-en">A Cooperative Physics Platformer</span>
-            <span class="lang-zh">双人合作物理平台游戏</span>
-        </span>
-    </header>
+            <div class="ed-sub"><span class="subtitle">
+            <span class="lang-en">A Physics-Based Co-op Platformer</span>
+            <span class="lang-zh">双人合作物理平台跳跃游戏</span>
+        </span></div>
+        </div>
+    </div>
+</div>
+
 
     <div class="container">
         
@@ -612,7 +627,7 @@
                 <div class="fact fact-type">
                     <dt class="fact-label"><span class="lang-en">Project Type</span><span class="lang-zh">项目类型</span></dt>
                     <dd class="chip-row">
-                        <span class="chip chip-yellow"><span class="lang-en">Group</span><span class="lang-zh">团队</span></span>
+                        <span class="chip chip-yellow"><span class="lang-en">Team</span><span class="lang-zh">团队</span></span>
                         <span class="chip chip-blue">Game Jam</span>
                     </dd>
                 </div>
@@ -655,72 +670,72 @@
             <!-- Overview -->
             <div class="card overview" id="overview">
                 <h2><span class="lang-en">☁ Project Overview</span><span class="lang-zh">☁ 项目概览</span></h2>
-                <p><span class="lang-en">One Inch Away is a cooperative 2D platformer where two players control magnets with the same polarity, meaning they constantly repel each other.</span><span class="lang-zh">《一寸之遥》是一款双人合作 2D 平台游戏。两名玩家分别操控极性相同的磁铁，因此彼此会持续排斥。</span></p>
-                <p><span class="lang-en">Because they can never get close, the players must use their repulsive force to navigate platforms, manipulate the environment, and solve cooperative puzzles.</span><span class="lang-zh">由于两者无法靠近，玩家必须把排斥力当作移动与解谜工具，完成平台跳跃与环境交互。</span></p>
-                <p><span class="lang-en">The game explores a paradoxical relationship: two characters who cannot touch, yet must rely on each other to move forward.</span><span class="lang-zh">游戏探讨了一种矛盾的关系：两个无法触碰彼此的角色，却必须相互依靠才能前进。</span></p>
+                <p><span class="lang-en">One Inch Away is a 2D co-op platformer for two players. Each player controls a magnet. With like poles facing each other, the magnets constantly push each other apart.</span><span class="lang-zh">《一寸之遥》是一款双人合作的 2D 平台跳跃游戏。两名玩家各控制一块磁铁。两块磁铁同极相对，始终互相排斥。</span></p>
+                <p><span class="lang-en">The magnets can never get close enough to touch. Players use the force that keeps them apart to jump between platforms, manipulate the environment, and solve puzzles together.</span><span class="lang-zh">两块磁铁无法靠在一起。玩家必须借助这股斥力在平台间跳跃、与场景互动，合力解开谜题。</span></p>
+                <p><span class="lang-en">The game explores a paradox. The two characters can never touch, yet neither can move forward without the other.</span><span class="lang-zh">两个角色永远无法触碰彼此，却又必须相互依靠才能前进。游戏想探讨的正是这种看似矛盾的关系。</span></p>
             </div>
 
             <!-- Narrative -->
             <div class="card narrative">
-                <h2><span class="lang-en">♥ Narrative Premise</span><span class="lang-zh">♥ 叙事前提</span></h2>
-                <p><span class="lang-en">Two magnets dream of holding each other. But because their magnetic poles are the same, they are permanently pushed apart.</span><span class="lang-zh">两块磁铁渴望相拥，但因为极性相同，永远会被彼此推开。</span></p>
-                <p><span class="lang-en">A legend tells of a powerful magnet hidden beyond mountains and rivers that can reverse their polarity. Together, the two set out on a journey to find it.</span><span class="lang-zh">传说在千山万水之外，藏着一块能够逆转极性的强大磁铁。于是，两块磁铁一同踏上了寻找它的旅程。</span></p>
+                <h2><span class="lang-en">♥ Narrative Premise</span><span class="lang-zh">♥ 故事背景</span></h2>
+                <p><span class="lang-en">Two magnets dream of hugging each other. Every time they try, their matching poles push them apart.</span><span class="lang-zh">两块磁铁一心想要拥抱对方。可同极相斥，每次靠近，它们都会把彼此推开。</span></p>
+                <p><span class="lang-en">Legend has it that beyond the mountains and rivers lies a powerful magnet that can reverse their polarity. The two set off together to find it.</span><span class="lang-zh">传说千山万水之外藏着一块强大的磁铁，能让它们的磁极反转。于是，两块磁铁一同踏上了寻找它的旅程。</span></p>
                 <span class="narrative-quote"><span class="lang-en">“We may not be able to hold each other, but we will always be together.”</span><span class="lang-zh">“我们也许无法拥抱彼此，但我们会一直并肩前行。”</span></span>
             </div>
 
             <!-- Core Gameplay -->
             <div class="card gameplay" id="gameplay">
                 <h2><span class="lang-en">★ Core Gameplay</span><span class="lang-zh">★ 核心玩法</span></h2>
-                <p style="text-align: center; max-width: 800px; margin: 0 auto;"><span class="lang-en">The central mechanic is magnetic repulsion between the two players. Because the force is always active, movement becomes a constant negotiation.</span><span class="lang-zh">核心机制是双角色间的磁力排斥。排斥力持续存在，因此每一步移动都需要协商与配合。</span></p>
+                <p style="text-align: center; max-width: 800px; margin: 0 auto;"><span class="lang-en">The core mechanic is magnetic repulsion. Since the magnets never stop pushing each other away, the players have to negotiate every move.</span><span class="lang-zh">核心机制是两块磁铁之间的斥力。这股力始终存在，两名玩家每走一步都需要商量和配合。</span></p>
                 <div class="gameplay-list">
-                    <div class="gameplay-item"><span class="lang-en">Push each other across gaps</span><span class="lang-zh">借排斥力跨越间隙</span></div>
-                    <div class="gameplay-item"><span class="lang-en">Launch to higher platforms</span><span class="lang-zh">弹射到更高平台</span></div>
-                    <div class="gameplay-item"><span class="lang-en">Adjust movement via repulsion</span><span class="lang-zh">用排斥力微调位移</span></div>
+                    <div class="gameplay-item"><span class="lang-en">Push each other across gaps</span><span class="lang-zh">借斥力把对方推过缺口</span></div>
+                    <div class="gameplay-item"><span class="lang-en">Launch each other onto higher platforms</span><span class="lang-zh">把对方弹上更高的平台</span></div>
+                    <div class="gameplay-item"><span class="lang-en">Fine-tune your position with repulsion</span><span class="lang-zh">借斥力微调位置</span></div>
                 </div>
             </div>
 
             <!-- Mechanics 1 -->
             <div class="card mechanic">
                 <h3><span class="lang-en">Magnetic Repulsion</span><span class="lang-zh">磁力排斥</span></h3>
-                <p><span class="lang-en">The two characters continuously push each other away. Players must position themselves carefully to use the repulsion as a movement tool.</span><span class="lang-zh">两名角色会持续相互排斥。玩家需要精确站位，把排斥力转化为有效位移工具。</span></p>
+                <p><span class="lang-en">The two characters constantly repel each other. To use that force to move, each player has to position their character carefully in relation to the other.</span><span class="lang-zh">两块磁铁始终互相排斥。要借这股力移动，玩家就得准确把握自己与搭档的相对位置。</span></p>
                 <svg viewBox="0 0 360 120" role="img" aria-labelledby="magnetTitle magnetDesc" style="width:100%;max-width:420px;margin-top:16px;">
-                    <title id="magnetTitle">Repulsion diagram</title>
-                    <desc id="magnetDesc">Two magnets. When they stand closer, the arrows pushing them apart are longer.</desc>
+                    <title id="magnetTitle">Magnetic repulsion diagram</title>
+                    <desc id="magnetDesc">Longer arrows represent the stronger push between the two magnets as they move closer together.</desc>
                     <rect x="20" y="36" width="54" height="36" rx="6" fill="#7ec8ff"></rect>
                     <rect x="286" y="36" width="54" height="36" rx="6" fill="#ffb4c8"></rect>
                     <path d="M80 54 H150" stroke="#334" stroke-width="3"></path>
                     <path d="M280 54 H210" stroke="#334" stroke-width="3"></path>
                 </svg>
-                <p><span class="lang-en">Diagram only. Standing closer increases the push, so one player’s position changes where the other can land. The page does not record a numeric force value from tuning.</span><span class="lang-zh">这是示意图。站得更近，推力更强，所以一名玩家的位置会改变另一名玩家的落点。本页没有记录调参时的具体力度数值。</span></p>
+                <p><span class="lang-en">The diagram illustrates how distance affects repulsion. The closer the magnets get, the harder they push each other apart. One player’s position can change where the other lands. The exact force values used during tuning are not recorded here.</span><span class="lang-zh">上图仅示意斥力与距离的关系。两块磁铁离得越近，斥力越大，因此一名玩家改变站位，就会影响另一名玩家的落点。本页未记录调试时使用的具体斥力数值。</span></p>
             </div>
 
             <!-- Mechanics 2 -->
             <div class="card mechanic">
-                <h3><span class="lang-en">Platform Navigation</span><span class="lang-zh">平台穿越</span></h3>
-                <p><span class="lang-en">Levels contain obstacles that require coordination: large gaps, moving platforms, and vertical climbing sections.</span><span class="lang-zh">关卡包含需要协作处理的障碍：大跨度缺口、移动平台与垂直攀爬段落。</span></p>
+                <h3><span class="lang-en">Platforming Challenges</span><span class="lang-zh">平台跳跃挑战</span></h3>
+                <p><span class="lang-en">The levels require players to work together to clear wide gaps, navigate moving platforms, and climb vertical sections.</span><span class="lang-zh">两名玩家要配合跨越平台间的宽大缺口，借助移动平台前进，还要一起通过垂直攀爬路段。</span></p>
             </div>
 
             <!-- Mechanics 3 -->
             <div class="card mechanic">
                 <h3><span class="lang-en">Key & Portal</span><span class="lang-zh">钥匙与传送门</span></h3>
-                <p><span class="lang-en">Collect the Key to activate the exit portal. Once obtained, players can reach the portal to progress together.</span><span class="lang-zh">收集钥匙以激活出口传送门。取得钥匙后，玩家需共同抵达传送门继续前进。</span></p>
+                <p><span class="lang-en">Collecting the Key activates the exit portal. Both players must then reach the portal to move on together.</span><span class="lang-zh">拾取钥匙即可激活出口处的传送门。两名玩家都到达传送门后，才能一起继续前进。</span></p>
             </div>
 
             <!-- Loop -->
             <div class="card loop" id="loop">
-                <h2><span class="lang-en">↻ Gameplay Loop</span><span class="lang-zh">↻ 玩法循环</span></h2>
+                <h2><span class="lang-en">↻ Core Gameplay Loop</span><span class="lang-zh">↻ 核心玩法循环</span></h2>
                 <div class="loop-visual">
                     <span class="loop-node"><span class="lang-en">Explore</span><span class="lang-zh">探索</span></span>
                     <span class="loop-arrow">➜</span>
                     <span class="loop-node"><span class="lang-en">Coordinate</span><span class="lang-zh">协作</span></span>
                     <span class="loop-arrow">➜</span>
-                    <span class="loop-node"><span class="lang-en">Repel / Move</span><span class="lang-zh">排斥 / 位移</span></span>
+                    <span class="loop-node"><span class="lang-en">Move with Repulsion</span><span class="lang-zh">借斥力移动</span></span>
                     <span class="loop-arrow">➜</span>
-                    <span class="loop-node"><span class="lang-en">Collect Key</span><span class="lang-zh">收集钥匙</span></span>
+                    <span class="loop-node"><span class="lang-en">Collect the Key</span><span class="lang-zh">拾取钥匙</span></span>
                     <span class="loop-arrow">➜</span>
-                    <span class="loop-node"><span class="lang-en">Exit Together</span><span class="lang-zh">共同抵达终点</span></span>
+                    <span class="loop-node"><span class="lang-en">Exit Together</span><span class="lang-zh">一起抵达终点</span></span>
                 </div>
-                <p style="text-align: center; margin-top: 15px; color: #888; font-size: 0.9rem;"><span class="lang-en">Requires constant communication!</span><span class="lang-zh">全程都需要持续沟通！</span></p>
+                <p style="text-align: center; margin-top: 15px; color: #888; font-size: 0.9rem;"><span class="lang-en">Players need to communicate throughout the level!</span><span class="lang-zh">两名玩家一路上都得保持沟通！</span></p>
             </div>
 
             <!-- Controls -->
@@ -741,25 +756,25 @@
             <!-- Design Focus -->
             <div class="card reflection" id="design-focus">
                 <h2><span class="lang-en">✎ Design Focus & Reflection</span><span class="lang-zh">✎ 设计重点与复盘</span></h2>
-                <p><strong><span class="lang-en">Focus:</span><span class="lang-zh">重点：</span></strong><span class="lang-en"> Unlike traditional co-op games, players directly affect each other's movement through physics. This creates challenge and humor.</span><span class="lang-zh"> 不同于常规合作游戏，玩家会通过物理机制直接影响彼此位移，从而同时产生挑战与趣味。</span></p>
-                <p><strong><span class="lang-en">Reflection:</span><span class="lang-zh">复盘：</span></strong><span class="lang-en"> Developing a physics mechanic in 42 hours meant focusing on a single strong idea. Simple mechanics with emergent interactions can create deep gameplay.</span><span class="lang-zh"> 在 42 小时内做物理玩法，关键是聚焦一个核心创意。简单机制叠加涌现互动，也能形成有深度的体验。</span></p>
+                <p><strong><span class="lang-en">Our focus</span><span class="lang-zh">设计重点</span></strong><span class="lang-en"> was on the way each player directly affects the other’s movement through magnetic repulsion. This sets the game apart from more conventional co-op games and creates much of its challenge and humor.</span><span class="lang-zh"> 是让两名玩家借助磁力直接影响彼此的移动。和常见的合作游戏相比，这种配合方式既有挑战性，也有不少乐趣。</span></p>
+                <p><strong><span class="lang-en">Looking back,</span><span class="lang-zh">回顾这次开发，</span></strong><span class="lang-en"> I think the key to building a physics mechanic in 42 hours was to focus on a single strong idea. Even simple rules can produce emergent interactions that give the game depth.</span><span class="lang-zh"> 我觉得要在 42 小时内做出一套物理玩法，关键是集中精力做好一个核心创意。即使规则简单，玩家也能在配合中摸索出多种互动方式，让玩法更有深度。</span></p>
             </div>
 
             <!-- Contributions -->
             <div class="card contributions">
                 <h2><span class="lang-en">🛠 My Contributions</span><span class="lang-zh">🛠 我的贡献</span></h2>
                 <ul class="soft-list">
-                    <li><span class="lang-en">Gameplay programming for movement</span><span class="lang-zh">角色位移相关玩法程序</span></li>
-                    <li><span class="lang-en">Implementation of magnetic physics</span><span class="lang-zh">磁力物理机制实现</span></li>
-                    <li><span class="lang-en">Level interaction systems</span><span class="lang-zh">关卡交互系统搭建</span></li>
-                    <li><span class="lang-en">Gameplay tuning and debugging</span><span class="lang-zh">玩法调参与调试</span></li>
-                    <li><span class="lang-en">Collaboration on game direction: the associate-director work recorded here is that shared direction, together with the movement, repulsion, level interaction, and debugging listed above.</span><span class="lang-zh">参与整体方向协作：这里写到的副导演工作，就是这些共同方向，以及上面列出的移动、排斥、关卡交互和调试。</span></li>
+                    <li><span class="lang-en">Programmed character movement</span><span class="lang-zh">编写角色移动逻辑</span></li>
+                    <li><span class="lang-en">Implemented the physics of magnetic repulsion</span><span class="lang-zh">实现磁力排斥机制</span></li>
+                    <li><span class="lang-en">Built the level interaction systems</span><span class="lang-zh">搭建关卡交互系统</span></li>
+                    <li><span class="lang-en">Tuned and debugged gameplay</span><span class="lang-zh">调整玩法参数并排查程序问题</span></li>
+                    <li><span class="lang-en">As associate director, I helped the team shape the game’s overall direction. My work in that role also included the movement, magnetic repulsion, level interactions, and debugging described above.</span><span class="lang-zh">作为副导演，我和团队一起确定游戏的整体方向。我的职责还包括上面列出的角色移动、磁力排斥、关卡交互和调试工作。</span></li>
                 </ul>
             </div>
 
             <!-- Credits -->
             <div class="card credits">
-                <h2><span class="lang-en">Developer Team / Credits</span><span class="lang-zh">开发团队 / 致谢</span></h2>
+                <h2><span class="lang-en">Development Team and Credits</span><span class="lang-zh">开发团队 / 致谢</span></h2>
                 <ul class="soft-list">
                     <li><span class="lang-en">Faith Hwang - Director, Sound Director</span><span class="lang-zh">Faith Hwang - 导演、音效导演</span></li>
                     <li><span class="lang-en">Celine - Associate Director, Programmer</span><span class="lang-zh">Celine - 副导演、程序</span></li>
@@ -770,16 +785,16 @@
 
             <!-- Video + Level Gallery -->
             <div class="card media-showcase" id="media">
-                <h2><span class="lang-en">🎬 Gameplay Media</span><span class="lang-zh">🎬 实机视频与关卡画廊</span></h2>
+                <h2><span class="lang-en">🎬 Gameplay Video and Level Gallery</span><span class="lang-zh">🎬 实机视频与关卡画廊</span></h2>
                 <div class="media-video-wrap">
                     <div class="media-video-embed">
                         <iframe src="https://player.bilibili.com/player.html?isOutside=true&aid=116215037035690&bvid=BV1hxc6zDE5R&cid=36643276788&p=1" scrolling="no" border="0" frameborder="no" framespacing="0" allowfullscreen="true"></iframe>
                     </div>
                     <div class="media-caption">
-                        <span class="lang-en">Team playable build. The capture shows the co-op levels. My part of this build is movement, magnetic repulsion, level interaction, and tuning.</span>
-                        <span class="lang-zh">团队可玩版本。这段视频展示合作关卡。我在这个版本里负责移动、磁力排斥、关卡交互和调手感。</span>
+                        <span class="lang-en">This recording shows the co-op levels in our team’s playable build. I worked on movement, magnetic repulsion, level interactions, and gameplay tuning.</span>
+                        <span class="lang-zh">视频展示了团队可玩版本中的双人合作关卡。我在这个版本中负责角色移动、磁力排斥和关卡交互，并调校了操作手感。</span>
                     </div>
-                    <p style="margin-top:12px;"><a href="https://www.bilibili.com/video/BV1hxc6zDE5R" target="_blank" rel="noopener"><span class="lang-en">Watch the same video on Bilibili</span><span class="lang-zh">在哔哩哔哩打开同一段视频</span></a></p>
+                    <p style="margin-top:12px;"><a href="https://www.bilibili.com/video/BV1hxc6zDE5R" target="_blank" rel="noopener"><span class="lang-en">Watch this video on Bilibili</span><span class="lang-zh">在哔哩哔哩观看本段视频</span></a></p>
                 </div>
 
                 <div class="level-grid">

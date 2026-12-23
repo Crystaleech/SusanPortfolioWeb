@@ -1,44 +1,24 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html data-edition="vere" lang="en" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
+<style>@media(prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}</style>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Vere | Celine</title>
     <link rel="stylesheet" href="site-chrome.css">
     <meta name="author" content="Celine">
 
     <!-- Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&family=Fira+Code:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    
+    
 
     <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        navy: '#05030a', /* Very dark purple/black */
-                        purple: '#7e22ce',
-                        'light-purple': '#a855f7',
-                        'neon-purple': '#d8b4fe',
-                        white: '#e6f1ff',
-                        'deep-blue': '#00008B',
-                        'neon-green': '#39ff14',
-                    },
-                    fontFamily: {
-                        sans: ['Inter', 'system-ui', 'sans-serif'],
-                        mono: ['Fira Code', 'monospace'],
-                        display: ['Chakra Petch', 'sans-serif'],
-                    }
-                }
-            }
-        }
-    </script>
+    <link rel="stylesheet" href="atelier/plates/vere-layout.css?v=26">
+    
 
     <!-- Icons -->
-    <script src="https://unpkg.com/lucide@latest"></script>
+    
 
     <style>
         /* Global Overrides */
@@ -307,12 +287,21 @@
         }
 
     </style>
+    <link rel="stylesheet" href="atelier/edition.css?v=27">
+    <link rel="stylesheet" href="atelier/binding.css?v=34">
+    <link rel="stylesheet" href="atelier/vere-margins.css?v=1">
+    <link rel="preload" href="atelier/paint6/vere-logo.svg" as="image">
+    <script defer src="atelier/planes/horizons.js?v=27"></script>
+    <script defer src="atelier/planes/print.js?v=27"></script>
+    <script defer src="atelier/planes/camera.js?v=27"></script>
+    <script defer src="atelier/sketches.js?v=27"></script>
+    <script defer src="atelier/edition.js?v=27"></script>
 </head>
 <body class="antialiased font-sans min-h-screen flex flex-col">
 
     <!-- Navbar (Vere Specific) -->
     <nav class="case-nav" style="--case-nav:#07010f">
-        <a class="case-nav__back" href="projects.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg><span class="case-nav__long"><span class="lang-en">Back to Projects</span><span class="lang-zh">返回项目</span></span><span class="case-nav__short"><span class="lang-en">Projects</span><span class="lang-zh">项目</span></span></a>
+        <a class="case-nav__back" href="atelier/index.html?lang=en#title-vere"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg><span class="case-nav__long"><span class="lang-en">Back to Title</span><span class="lang-zh">返回标题</span></span><span class="case-nav__short"><span class="lang-en">Back</span><span class="lang-zh">返回</span></span></a>
         <div class="case-nav__items">
             <div class="case-nav__links">
                 <a class="case-nav__link" href="#overview"><span class="lang-en">Overview</span><span class="lang-zh">概览</span></a>
@@ -325,7 +314,7 @@
             <div class="case-menu">
                 <a href="#overview"><span class="lang-en">Overview</span><span class="lang-zh">概览</span></a>
                 <a href="#concept"><span class="lang-en">Concept</span><span class="lang-zh">概念</span></a>
-                <a href="#world"><span class="lang-en">World</span><span class="lang-zh">世界</span></a>
+                <a href="#world"><span class="lang-en">World</span><span class="lang-zh">世界观</span></a>
                 <a href="#role"><span class="lang-en">Role</span><span class="lang-zh">职责</span></a>
                 <a href="#team"><span class="lang-en">Team</span><span class="lang-zh">团队</span></a>
                 <a href="#controls"><span class="lang-en">Controls</span><span class="lang-zh">操作</span></a>
@@ -350,35 +339,40 @@
                 
                 <!-- Text Content -->
                 <div class="space-y-8 animate-fade-in delay-100 relative order-2 lg:order-1">
-                    <div class="glitch-wrapper mb-4">
-                        <h1 class="glitch text-8xl md:text-[10rem] font-display font-bold italic tracking-tighter leading-none" data-text="VERE">
+                    <div class="ed-book" data-print="vere">
+    <div class="ed-front">
+        <div class="ed-paint" aria-hidden="true"><div class="ed-scene"></div><canvas></canvas></div>
+        <div class="ed-lettering">
+            <div class="ed-mark" aria-hidden="true"></div>
+            <h1>
                             VERE
                         </h1>
-                    </div>
-                    
-                    <div class="border-l-4 border-neon-purple pl-6 py-4 bg-purple/5 backdrop-blur-sm">
+        </div>
+    </div>
+    <div class="ed-lead ed-quote"><div class="border-l-4 border-neon-purple pl-6 py-4 bg-purple/5 backdrop-blur-sm">
                         <p class="text-xl md:text-2xl text-white italic font-serif leading-relaxed opacity-90">
-                            <span class="lang-en">“Vere lives inside an Old Side-Scrolling RPG stored on a Forgotten Floppy Disk. As the disk decays, the boundary between the game world and the player interface starts to break. UI elements begin falling into the world, Glitch Holes open across the sky, and Vere is pulled deeper and deeper into a Broken World she does not understand.”</span>
-                            <span class="lang-zh">“Vere 生活在一张被遗忘的软盘里，那是一款老式横版 RPG。随着软盘逐渐损坏，游戏世界与玩家界面之间的边界开始破裂。UI 元素不断坠入世界，天空中裂开一个个故障黑洞（Glitch Holes），Vere 被越拉越深，坠入一个她无法理解的破碎世界。”</span>
+                            <span class="lang-en">“Vere lives in an old side-scrolling RPG saved on a forgotten floppy disk. As the disk deteriorates, the boundary between the game world and the player’s interface begins to break down. Pieces of the interface fall into the world, Glitch Holes tear open in the sky, and Vere is drawn ever deeper into a fractured world she can’t make sense of.”</span>
+                            <span class="lang-zh">“一张被人遗忘的软盘里，存着一款老式横版 RPG。维尔就生活在这款游戏里。随着软盘逐渐损坏，游戏世界与玩家界面之间的界限也开始消失。界面碎片纷纷坠入维尔的世界，天空中裂开一个个故障黑洞（Glitch Holes），把她卷入这个支离破碎的世界深处。她始终不明白，这一切到底是怎么回事。”</span>
                         </p>
                     </div>
 
                     <!-- Meta: Game Jam, Theme, Team, Engine -->
                     <div class="flex flex-wrap gap-2 font-mono text-purple/90 mb-4">
-                        <span class="meta-chip lang-en">Game Jam Project (42 Hours)</span>
-                        <span class="meta-chip lang-zh">Game Jam 项目（42 小时）</span>
+                        <span class="meta-chip lang-en">42-Hour Game Jam</span>
+                        <span class="meta-chip lang-zh">42 小时 Game Jam 项目</span>
                         <span class="meta-chip lang-en">Theme: Merge</span>
                         <span class="meta-chip lang-zh">主题：Merge（融合）</span>
-                        <span class="meta-chip lang-en">Team Size: 10</span>
-                        <span class="meta-chip lang-zh">团队规模：10 人</span>
+                        <span class="meta-chip lang-en">Team of 10</span>
+                        <span class="meta-chip lang-zh">团队规模 10 人</span>
                         <span class="meta-chip lang-en">Engine: Unity</span>
                         <span class="meta-chip lang-zh">引擎：Unity</span>
-                        <span class="meta-chip lang-en">Group / Game Jam</span>
-                        <span class="meta-chip lang-zh">团队 / Game Jam</span>
-                    </div>
-                    <div class="content-panel p-6">
+                        <span class="meta-chip lang-en">Team Project / Game Jam</span>
+                        <span class="meta-chip lang-zh">团队项目 / Game Jam</span>
+                    </div></div>
+</div>
+<div class="content-panel p-6">
                         <h2 class="text-2xl font-display font-bold italic text-white mb-3"><span class="lang-en">My Role</span><span class="lang-zh">我的职责</span></h2>
-                        <p class="text-slate-300 leading-relaxed"><span class="lang-en">I proposed UI as Environment, helped set the world and emotional direction, and implemented the opening camera plus selected interactions. The playable game is a 10-person jam build. Core prefabs were a team workflow, not a claim that I built every system alone.</span><span class="lang-zh">我提出了“界面即环境”，参与确定世界和情绪方向，并实现了开场镜头和部分交互。可玩版本是 10 人的 Game Jam 作品。可复用预制体是团队流程，不是我独自完成了每一个系统。</span></p>
+                        <p class="text-slate-300 leading-relaxed"><span class="lang-en">I pitched the idea of treating the interface as part of the environment. I helped shape the setting and emotional arc, then implemented the opening camera sequence and several gameplay interactions. All 10 of us worked on the playable jam build. We shared the core systems as prefabs, and their development was a team effort.</span><span class="lang-zh">我提出了「界面即环境」的概念，参与设定世界观、设计玩家的情绪变化，并实现了开场镜头和部分玩法交互。这个可玩版本由我们 10 人在 Game Jam 期间共同完成。核心系统由团队分工开发，做成预制体供大家复用，并非全由我独立实现。</span></p>
                     </div>
 
                     <!-- Buttons -->
@@ -400,7 +394,7 @@
                                 Your browser does not support the video tag.
                             </video>
                             <div class="absolute top-4 right-4 px-3 py-1 bg-neon-purple text-navy font-mono text-xs font-bold uppercase tracking-widest clip-sharp">
-                                <span class="lang-en">Team trailer. My opening camera is part of this build.</span><span class="lang-zh">团队预告。我做的开场镜头是这个版本的一部分。</span>
+                                <span class="lang-en">Our team’s trailer features the opening camera sequence I implemented for this build.</span><span class="lang-zh">这是团队制作的预告片，其中的开场镜头由我在这个版本中实现。</span>
                             </div>
                         </div>
                     </div>
@@ -432,45 +426,45 @@
         <section id="concept" class="py-24 bg-[#0a0510] border-t border-purple/10">
             <div class="max-w-7xl mx-auto px-4">
                 <h2 class="text-4xl font-display font-bold italic text-white mb-16 text-center tracking-[0.2em]">
-                    <span class="lang-en">Concept Development</span>
-                    <span class="lang-zh">概念发展</span>
+                    <span class="lang-en">Developing the Concept</span>
+                    <span class="lang-zh">创意的形成</span>
                 </h2>
                 <div class="grid md:grid-cols-2 gap-8">
                     <div class="content-panel p-8">
-                        <h3 class="text-neon-purple font-display font-bold italic text-2xl mb-4"><span class="lang-en">Game Jam Constraint</span><span class="lang-zh">Game Jam 约束</span></h3>
-                        <p class="text-slate-300 leading-relaxed"><span class="lang-en">This project was developed during a 42-hour game jam.</span><span class="lang-zh">这个项目诞生于一场 42 小时的 Game Jam。</span></p>
-                        <p class="text-slate-300 leading-relaxed mt-3"><span class="lang-en">The theme was Merge.</span><span class="lang-zh">主题是 Merge（融合）。</span></p>
-                        <p class="text-slate-300 leading-relaxed mt-3"><span class="lang-en">At the start, the team focused on what “merge” could mean beyond a simple mechanic.</span><span class="lang-zh">一开始，团队思考的是：除了作为一个简单的机制，“merge”还能意味着什么。</span></p>
-                        <p class="text-slate-300 leading-relaxed mt-3"><span class="lang-en">We explored how it could affect both gameplay and the world itself, instead of staying as a puzzle action or a visual trick.</span><span class="lang-zh">我们探索了它如何同时影响玩法与世界本身，而不只是停留在一个解谜动作或视觉技巧上。</span></p>
-                        <p class="text-slate-300 leading-relaxed mt-3"><span class="lang-en">The goal was to let the theme shape how players understand and read the game space.</span><span class="lang-zh">目标是让主题塑造玩家理解和解读游戏空间的方式。</span></p>
+                        <h3 class="text-neon-purple font-display font-bold italic text-2xl mb-4"><span class="lang-en">The Jam Brief</span><span class="lang-zh">创作条件</span></h3>
+                        <p class="text-slate-300 leading-relaxed"><span class="lang-en">We developed Vere during a 42-hour game jam.</span><span class="lang-zh">我们在一场为期 42 小时的 Game Jam 中完成了《维尔》。</span></p>
+                        <p class="text-slate-300 leading-relaxed mt-3"><span class="lang-en">The theme was “Merge.”</span><span class="lang-zh">主题是「融合」（Merge）。</span></p>
+                        <p class="text-slate-300 leading-relaxed mt-3"><span class="lang-en">We started by asking what “Merge” could mean for the game as a whole, beyond any one mechanic.</span><span class="lang-zh">一开始，我们就在想，除了用「融合」设计一个简单的玩法机制，还能用它做些什么？</span></p>
+                        <p class="text-slate-300 leading-relaxed mt-3"><span class="lang-en">We looked for ways to make merging part of both the gameplay and the world itself. A puzzle action or a visual trick alone seemed too narrow.</span><span class="lang-zh">如果只把「融合」做成一个解谜动作或一种视觉效果，能发挥的空间就太小了。我们想看看，它能怎样同时影响玩法和游戏世界。</span></p>
+                        <p class="text-slate-300 leading-relaxed mt-3"><span class="lang-en">We wanted the theme to shape how players read the space around them and make sense of it.</span><span class="lang-zh">我们想让这个主题影响玩家观察和理解关卡空间的方式。</span></p>
                     </div>
                     <div class="content-panel p-8">
-                        <h3 class="text-neon-purple font-display font-bold italic text-2xl mb-4"><span class="lang-en">Design Thinking</span><span class="lang-zh">设计思路</span></h3>
-                        <p class="text-slate-300 leading-relaxed"><span class="lang-en">The discussion began with game perspective rather than specific mechanics.</span><span class="lang-zh">讨论从游戏视角切入，而不是从具体机制开始。</span></p>
-                        <p class="text-slate-300 leading-relaxed mt-3"><span class="lang-en">Instead of asking what objects should merge, we asked what kinds of boundaries could disappear.</span><span class="lang-zh">我们没有问“哪些物体应该融合”，而是问“哪些边界可以消失”。</span></p>
-                        <p class="text-slate-300 leading-relaxed mt-3"><span class="lang-en">During this process, I proposed using UI as the starting point.</span><span class="lang-zh">在这个过程中，我提议以 UI 作为切入点。</span></p>
-                        <p class="text-slate-300 leading-relaxed mt-3"><span class="lang-en">UI normally exists outside the game world and belongs to the player’s screen.</span><span class="lang-zh">UI 通常存在于游戏世界之外，属于玩家的屏幕。</span></p>
-                        <p class="text-slate-300 leading-relaxed mt-3"><span class="lang-en">I suggested merging the interface into the game environment itself.</span><span class="lang-zh">我建议把界面直接融入游戏环境本身。</span></p>
-                        <p class="text-slate-300 leading-relaxed mt-3"><span class="lang-en">The idea was quickly accepted and became the foundation for the project direction.</span><span class="lang-zh">这个想法很快得到大家认同，并成为项目方向的基础。</span></p>
+                        <h3 class="text-neon-purple font-display font-bold italic text-2xl mb-4"><span class="lang-en">Design Rationale</span><span class="lang-zh">设计思路</span></h3>
+                        <p class="text-slate-300 leading-relaxed"><span class="lang-en">We began by discussing the player’s perspective. Specific mechanics came later.</span><span class="lang-zh">我们最先讨论的是游戏视角，之后才谈到具体机制。</span></p>
+                        <p class="text-slate-300 leading-relaxed mt-3"><span class="lang-en">We shifted the question from “Which objects could we merge?” to “Which boundaries could disappear?”</span><span class="lang-zh">我们把问题从「哪些物体可以融合」换成了「哪些界限可以消失」。</span></p>
+                        <p class="text-slate-300 leading-relaxed mt-3"><span class="lang-en">I proposed starting with the user interface.</span><span class="lang-zh">我提议从游戏界面（UI）入手。</span></p>
+                        <p class="text-slate-300 leading-relaxed mt-3"><span class="lang-en">The interface usually sits on the player’s screen, outside the world the character inhabits.</span><span class="lang-zh">通常，界面显示在玩家的屏幕上，独立于角色所在的游戏世界。</span></p>
+                        <p class="text-slate-300 leading-relaxed mt-3"><span class="lang-en">What if we merged that interface with the environment itself?</span><span class="lang-zh">我提出，能不能把这一层界面直接融入角色所处的环境？</span></p>
+                        <p class="text-slate-300 leading-relaxed mt-3"><span class="lang-en">The team took to the idea immediately, and it became the basis for the project.</span><span class="lang-zh">这个想法很快得到了团队的认同，我们就此定下了项目的方向。</span></p>
                     </div>
                     <div class="content-panel p-8">
                         <h3 class="text-neon-purple font-display font-bold italic text-2xl mb-4"><span class="lang-en">Core Concept</span><span class="lang-zh">核心概念</span></h3>
-                        <p class="text-slate-300 leading-relaxed"><span class="lang-en">From this point, the project was defined around a clear concept: UI becomes part of the environment.</span><span class="lang-zh">从这里开始，项目围绕一个清晰的概念展开：UI 成为环境的一部分。</span></p>
-                        <p class="text-slate-300 leading-relaxed mt-3"><span class="lang-en">Instead of staying on the screen, buttons, bars, and interface fragments appear inside the world as physical objects.</span><span class="lang-zh">按钮、进度条和界面碎片不再停留在屏幕上，而是作为实体物件出现在世界中。</span></p>
-                        <p class="text-slate-300 leading-relaxed mt-3"><span class="lang-en">This concept guided multiple parts of the project at the same time.</span><span class="lang-zh">这个概念同时指导了项目的多个方面。</span></p>
-                        <p class="text-slate-300 leading-relaxed mt-3"><span class="lang-en">It defined how the game looks, how the space feels, and how the story is communicated through the environment.</span><span class="lang-zh">它决定了游戏的视觉呈现、空间给人的感受，以及故事如何通过环境来传达。</span></p>
-                        <p class="text-slate-300 leading-relaxed mt-3"><span class="lang-en">As a result, the world is no longer stable.</span><span class="lang-zh">因此，这个世界不再稳定。</span></p>
-                        <p class="text-slate-300 leading-relaxed mt-3"><span class="lang-en">The boundary between system and environment is no longer clear.</span><span class="lang-zh">系统与环境之间的边界也不再清晰。</span></p>
+                        <p class="text-slate-300 leading-relaxed"><span class="lang-en">That gave us our core concept. The interface becomes part of the environment.</span><span class="lang-zh">「界面即环境」就这样成了游戏的核心概念。</span></p>
+                        <p class="text-slate-300 leading-relaxed mt-3"><span class="lang-en">Buttons, bars and fragments of the interface leave their fixed positions on the screen and become physical objects in the game world.</span><span class="lang-zh">按钮、进度条和界面碎片从屏幕上原本的位置掉下来，成了游戏世界里实实在在的物件。</span></p>
+                        <p class="text-slate-300 leading-relaxed mt-3"><span class="lang-en">That premise informed several aspects of the design at once.</span><span class="lang-zh">这个想法牵动了好几方面的设计。</span></p>
+                        <p class="text-slate-300 leading-relaxed mt-3"><span class="lang-en">It shaped the look of the game, the way its spaces feel and how the environment tells the story.</span><span class="lang-zh">从游戏的美术风格、空间给人的感受，到如何借场景讲故事，都由此展开。</span></p>
+                        <p class="text-slate-300 leading-relaxed mt-3"><span class="lang-en">The world begins to feel unstable.</span><span class="lang-zh">玩家开始感到这个世界不再稳定。</span></p>
+                        <p class="text-slate-300 leading-relaxed mt-3"><span class="lang-en">It becomes harder to tell where the game system ends and the environment begins.</span><span class="lang-zh">游戏系统与场景环境之间的界限也随之模糊。</span></p>
                     </div>
                     <div class="content-panel p-8">
                         <h3 class="text-neon-purple font-display font-bold italic text-2xl mb-4"><span class="lang-en">Design Direction</span><span class="lang-zh">设计方向</span></h3>
-                        <p class="text-slate-300 leading-relaxed"><span class="lang-en">With the core concept established, the team expanded the direction together.</span><span class="lang-zh">核心概念确立后，团队一起拓展了整体方向。</span></p>
-                        <p class="text-slate-300 leading-relaxed mt-3"><span class="lang-en">If UI can enter the world, then the world itself should feel unstable and unreliable.</span><span class="lang-zh">如果 UI 可以进入世界，那么世界本身就应该显得不稳定、不可靠。</span></p>
-                        <p class="text-slate-300 leading-relaxed mt-3"><span class="lang-en">Several directions were defined:</span><span class="lang-zh">我们确定了以下几个方向：</span></p>
-                        <p class="text-slate-300 leading-relaxed mt-3"><span class="lang-en">The environment becomes harder to read over time.</span><span class="lang-zh">环境会随着时间推移变得越来越难以辨读。</span></p>
-                        <p class="text-slate-300 leading-relaxed mt-3"><span class="lang-en">Glitch Holes pull Vere into deeper broken spaces, functioning as transitions between levels.</span><span class="lang-zh">Glitch Holes（故障黑洞）会把 Vere 拉进更深层的破碎空间，作为关卡之间的过渡。</span></p>
-                        <p class="text-slate-300 leading-relaxed mt-3"><span class="lang-en">Visual clarity gradually gives way to distortion.</span><span class="lang-zh">视觉上的清晰逐渐让位于扭曲。</span></p>
-                        <p class="text-slate-300 leading-relaxed mt-3"><span class="lang-en">These decisions shaped both the narrative tone and the visual direction of the project.</span><span class="lang-zh">这些决定共同塑造了项目的叙事基调与视觉方向。</span></p>
+                        <p class="text-slate-300 leading-relaxed"><span class="lang-en">Once we agreed on the concept, we worked out what it meant for the rest of the game.</span><span class="lang-zh">核心概念确定后，我们一起推敲它会怎样影响游戏的其他部分。</span></p>
+                        <p class="text-slate-300 leading-relaxed mt-3"><span class="lang-en">If the interface could fall into the world, the world itself should feel unstable. Players should begin to doubt whether they could rely on it.</span><span class="lang-zh">既然界面都能掉进游戏里，玩家就应该感到这个世界在动摇，连眼前的环境也未必靠得住。</span></p>
+                        <p class="text-slate-300 leading-relaxed mt-3"><span class="lang-en">We settled on three design principles.</span><span class="lang-zh">我们据此确定了三个设计方向。</span></p>
+                        <p class="text-slate-300 leading-relaxed mt-3"><span class="lang-en">The environment becomes harder to read as the game progresses.</span><span class="lang-zh">随着游戏推进，玩家越来越难看清周围的布局。</span></p>
+                        <p class="text-slate-300 leading-relaxed mt-3"><span class="lang-en">Glitch Holes pull Vere deeper into the fractured world, carrying her from one level to the next.</span><span class="lang-zh">故障黑洞把维尔卷入破碎世界的更深处，关卡之间的转场也通过这一过程完成。</span></p>
+                        <p class="text-slate-300 leading-relaxed mt-3"><span class="lang-en">The image starts out clear and gradually distorts.</span><span class="lang-zh">画面从清晰逐渐变得扭曲。</span></p>
+                        <p class="text-slate-300 leading-relaxed mt-3"><span class="lang-en">Together, these decisions set the tone for the story and established the visual style.</span><span class="lang-zh">这几项设计共同奠定了故事的基调和游戏的视觉风格。</span></p>
                     </div>
                 </div>
             </div>
@@ -481,104 +475,107 @@
             <div class="absolute inset-0 pointer-events-none opacity-5" style="background-image: linear-gradient(#7e22ce 1px, transparent 1px), linear-gradient(90deg, #7e22ce 1px, transparent 1px); background-size: 60px 60px;"></div>
             <div class="max-w-7xl mx-auto px-4 relative z-10">
                 <h2 class="text-4xl font-display font-bold italic text-white mb-16 text-center tracking-[0.16em]">
-                    <span class="lang-en">World Setup</span>
-                    <span class="lang-zh">世界设定</span>
+                    <span class="lang-en">The Game World</span>
+                    <span class="lang-zh">世界观</span>
                 </h2>
                 <div class="grid md:grid-cols-2 gap-8">
                     <div class="content-panel p-8">
-                        <h3 class="text-neon-purple font-display font-bold italic text-2xl mb-4"><span class="lang-en">World Setup</span><span class="lang-zh">世界设定</span></h3>
-                        <p class="text-slate-300 leading-relaxed"><span class="lang-en">Vere lives inside an Old Side-Scrolling RPG stored on a Forgotten Floppy Disk.</span><span class="lang-zh">Vere 生活在一张被遗忘的软盘里，那是一款老式横版 RPG。</span></p>
-                        <p class="text-slate-300 leading-relaxed mt-3"><span class="lang-en">The game once had a stable world, readable space, and a simple daily rhythm.</span><span class="lang-zh">这款游戏原本拥有稳定的世界、清晰可读的空间和简单的日常节奏。</span></p>
-                        <p class="text-slate-300 leading-relaxed mt-3"><span class="lang-en">That stability matters because the rest of the project breaks away from it.</span><span class="lang-zh">这份稳定很关键，因为后续内容正是从这里开始偏离。</span></p>
-                        <p class="text-slate-300 leading-relaxed mt-3"><span class="lang-en">As the Forgotten Floppy Disk decays, the world starts to fail. Its space becomes unstable. Its sound becomes damaged. Its visual logic begins to collapse.</span><span class="lang-zh">随着这张被遗忘的软盘逐渐损坏，世界开始失灵：空间变得不稳定，声音开始受损，视觉逻辑也逐渐崩塌。</span></p>
-                        <p class="text-slate-300 leading-relaxed mt-3"><span class="lang-en">Vere does not understand what is happening. She only sees that the world is changing and that familiar things no longer behave correctly.</span><span class="lang-zh">Vere 不理解正在发生什么。她只看到世界在变化，熟悉事物也不再按原本方式运作。</span></p>
+                        <h3 class="text-neon-purple font-display font-bold italic text-2xl mb-4"><span class="lang-en">Setting</span><span class="lang-zh">世界设定</span></h3>
+                        <p class="text-slate-300 leading-relaxed"><span class="lang-en">Vere lives in an old side-scrolling RPG saved on a forgotten floppy disk.</span><span class="lang-zh">一张被人遗忘的软盘里存着一款老式横版 RPG，维尔就生活在这款游戏里。</span></p>
+                        <p class="text-slate-300 leading-relaxed mt-3"><span class="lang-en">Her world was once stable. It was easy to find your way around, and each day followed a simple routine.</span><span class="lang-zh">维尔原本生活在一个安稳的世界里。周围的路一目了然，每天的生活也简单而规律。</span></p>
+                        <p class="text-slate-300 leading-relaxed mt-3"><span class="lang-en">That initial stability gives players a point of reference for everything that changes later.</span><span class="lang-zh">先让玩家熟悉这份安稳，他们才会察觉后来的一切偏离了原来的模样。</span></p>
+                        <p class="text-slate-300 leading-relaxed mt-3"><span class="lang-en">As the forgotten disk deteriorates, the world begins to fail. Spaces shift, the sound breaks up and the visual rules that once held everything together start to unravel.</span><span class="lang-zh">随着这张被遗忘的软盘逐渐损坏，游戏世界也开始出错。空间不再稳定，声音断断续续，画面里原本一贯的规律也开始瓦解。</span></p>
+                        <p class="text-slate-300 leading-relaxed mt-3"><span class="lang-en">Vere has no idea why. All she knows is that her world is changing and familiar things no longer work the way they used to.</span><span class="lang-zh">维尔不知道出了什么事。她只看见周围的世界在变，原本熟悉的东西也不再像从前那样运作。</span></p>
                     </div>
                     <div class="content-panel p-8">
                         <h3 class="text-neon-purple font-display font-bold italic text-2xl mb-4"><span class="lang-en">Environmental Storytelling</span><span class="lang-zh">环境叙事</span></h3>
-                        <p class="text-slate-300 leading-relaxed"><span class="lang-en">The story is not told mainly through dialogue.</span><span class="lang-zh">这个故事并不主要依靠对白讲述。</span></p>
-                        <p class="text-slate-300 leading-relaxed mt-3"><span class="lang-en">It is told through the environment.</span><span class="lang-zh">它通过环境来讲述。</span></p>
-                        <p class="text-slate-300 leading-relaxed mt-3"><span class="lang-en">Falling UI fragments, broken music, duplicated visuals, Glitch Holes, and empty spaces all show the state of the world.</span><span class="lang-zh">坠落的 UI 碎片、损坏音乐、重复画面、Glitch Holes 与空白空间共同展示世界状态。</span></p>
-                        <p class="text-slate-300 leading-relaxed mt-3"><span class="lang-en">This approach fit the game jam scope. It also supported the main concept more directly.</span><span class="lang-zh">这种方式符合 Game Jam 的制作范围，也能更直接地支撑核心概念。</span></p>
-                        <p class="text-slate-300 leading-relaxed mt-3"><span class="lang-en">The world itself explains what is happening.</span><span class="lang-zh">世界本身就在解释发生了什么。</span></p>
+                        <p class="text-slate-300 leading-relaxed"><span class="lang-en">Dialogue plays a secondary role in telling this story.</span><span class="lang-zh">在这个故事里，对白只起辅助作用。</span></p>
+                        <p class="text-slate-300 leading-relaxed mt-3"><span class="lang-en">The environment carries most of the narrative.</span><span class="lang-zh">主要的叙事任务由环境承担。</span></p>
+                        <p class="text-slate-300 leading-relaxed mt-3"><span class="lang-en">Falling UI fragments, music that cuts in and out, duplicated images, Glitch Holes and stretches of empty space all reveal the state of the world.</span><span class="lang-zh">从不断坠落的界面碎片、时断时续的音乐、重复出现的画面，到故障黑洞和大片空白，玩家处处都能看出这个世界出了什么问题。</span></p>
+                        <p class="text-slate-300 leading-relaxed mt-3"><span class="lang-en">We could tell the story this way within the limits of the jam, and it brought the central idea directly into play.</span><span class="lang-zh">这种叙事方式在 Game Jam 有限的开发时间内就能实现，也能更直接地体现「界面即环境」的核心概念。</span></p>
+                        <p class="text-slate-300 leading-relaxed mt-3"><span class="lang-en">Players can see what is happening simply by looking at the world around them.</span><span class="lang-zh">只要观察周围的环境，玩家就能明白正在发生什么。</span></p>
                     </div>
                     <div class="content-panel p-8">
                         <h3 class="text-neon-purple font-display font-bold italic text-2xl mb-4"><span class="lang-en">Visual Direction</span><span class="lang-zh">视觉方向</span></h3>
-                        <p class="text-slate-300 leading-relaxed"><span class="lang-en">After the world setup was clear, I helped define the Visual Direction.</span><span class="lang-zh">世界设定清晰后，我参与明确了视觉方向。</span></p>
-                        <p class="text-slate-300 leading-relaxed mt-3"><span class="lang-en">The world needed to feel like an old game that was slowly losing structure.</span><span class="lang-zh">世界需要呈现“老游戏正在逐步失去结构”的状态。</span></p>
-                        <p class="text-slate-300 leading-relaxed mt-3"><span class="lang-en">This led to several visual decisions.</span><span class="lang-zh">这带来了几项具体视觉决策。</span></p>
-                        <p class="text-slate-300 leading-relaxed mt-3"><span class="lang-en">UI fragments appear as physical level elements. Glitch Holes act as transitions and visual warnings. The environment becomes more blurred and unstable over time. Later spaces feel more distant, damaged, and emotionally cold than the early ones.</span><span class="lang-zh">UI 碎片成为关卡实体元素；Glitch Holes 作为过渡与视觉预警；环境随时间更模糊更不稳定；后期空间比前期更疏离、更破损、情绪更冷。</span></p>
-                        <p class="text-slate-300 leading-relaxed mt-3"><span class="lang-en">These choices supported both the story and the level atmosphere.</span><span class="lang-zh">这些选择同时服务了叙事与关卡氛围。</span></p>
+                        <p class="text-slate-300 leading-relaxed"><span class="lang-en">Once we had established the setting, I helped define the game’s visual style.</span><span class="lang-zh">世界观确定后，我参与制定了游戏的美术方向。</span></p>
+                        <p class="text-slate-300 leading-relaxed mt-3"><span class="lang-en">We wanted it to look like an old game slowly coming apart.</span><span class="lang-zh">我们希望玩家能看出，这是一款正在一点点散架的老游戏。</span></p>
+                        <p class="text-slate-300 leading-relaxed mt-3"><span class="lang-en">That goal guided several choices about what players would see.</span><span class="lang-zh">为了表现这一点，我们在画面上做了几项具体设计。</span></p>
+                        <p class="text-slate-300 leading-relaxed mt-3"><span class="lang-en">Pieces of the interface become physical objects in the level. Glitch Holes serve as visual warnings and carry Vere between levels. As the game progresses, the scenery blurs and grows less stable. Later areas feel more remote, more damaged and colder than the places where Vere started.</span><span class="lang-zh">界面碎片变成了关卡里的实体物件。故障黑洞既是视觉预警，也承担关卡转场的作用。随着流程推进，场景愈发模糊、动荡。与开场的环境相比，后面的区域破损得更严重，给人的感觉也更疏远、更冷清。</span></p>
+                        <p class="text-slate-300 leading-relaxed mt-3"><span class="lang-en">These choices helped tell the story and set the mood of each level.</span><span class="lang-zh">这些设计既推动了叙事，也烘托了各关的氛围。</span></p>
                     </div>
                     <div class="content-panel p-8">
-                        <h3 class="text-neon-purple font-display font-bold italic text-2xl mb-4"><span class="lang-en">Environmental UI Ideas</span><span class="lang-zh">环境化 UI 想法</span></h3>
-                        <p class="text-slate-300 leading-relaxed"><span class="lang-en">Based on this direction, our team developed several ideas for what UI could do inside the level.</span><span class="lang-zh">基于这个方向，我们团队构思了 UI 在关卡中可以发挥作用的几种方式。</span></p>
-                        <p class="text-slate-300 leading-relaxed mt-3"><span class="lang-en">Design exploration: a pause button could become a physical object that stops environmental motion, and a health bar could become part of the play space. These lines are ideas. The implemented pause and health systems listed later were shared team prefabs.</span><span class="lang-zh">设计探索：暂停按钮可以变成会停下环境运动的实体，血条也可以进入玩法空间。这几句是想法。后面列出的暂停和生命系统，是团队共享的预制体。</span></p>
-                        <p class="text-slate-300 leading-relaxed mt-3"><span class="lang-en">These ideas allowed Environmental Storytelling and gameplay function to support each other.</span><span class="lang-zh">这些想法让环境叙事与玩法功能形成互相支撑。</span></p>
+                        <h3 class="text-neon-purple font-display font-bold italic text-2xl mb-4"><span class="lang-en">Exploring UI as Part of the Level</span><span class="lang-zh">界面融入关卡的设计构想</span></h3>
+                        <p class="text-slate-300 leading-relaxed"><span class="lang-en">With that direction in mind, we explored several roles the interface could play in a level.</span><span class="lang-zh">沿着这个方向，我们设想了几种让界面参与关卡玩法的方式。</span></p>
+                        <p class="text-slate-300 leading-relaxed mt-3"><span class="lang-en">We considered turning the pause button into an object that could stop movement in the environment, or making the health bar part of the playable space. Both were design proposals. The pause and health systems we implemented, described below, were prefabs shared across the team.</span><span class="lang-zh">比如，暂停键可以变成场景里的一件物品，触发后让周围的物体停止运动。生命条也可以成为关卡空间的一部分。这些都是设计构想。下文提到的暂停系统和生命值系统则是实际实现的功能，团队将它们做成了共用的预制体。</span></p>
+                        <p class="text-slate-300 leading-relaxed mt-3"><span class="lang-en">In each proposal, the same object could tell part of the story and give the player a way to interact with the world.</span><span class="lang-zh">这样一来，同一个物件既能通过环境讲故事，也能让玩家实际参与其中。</span></p>
                     </div>
                 </div>
             </div>
         </section>
 
         <!-- Player Experience Goal -->
-        <section class="py-20 bg-[#0a0510] border-t border-purple/10">
+        <section id="experience" class="py-20 bg-[#0a0510] border-t border-purple/10">
             <div class="max-w-5xl mx-auto px-4">
                 <h2 class="text-4xl font-display font-bold italic text-white mb-10 text-center tracking-[0.14em]">
-                    <span class="lang-en">Player Experience Goal</span>
+                    <span class="lang-en">Player Experience Goals</span>
                     <span class="lang-zh">玩家体验目标</span>
                 </h2>
                 <div class="content-panel p-8 md:p-10">
-                    <p class="text-slate-300 leading-relaxed"><span class="lang-en">The player should begin with curiosity.</span><span class="lang-zh">玩家体验应从好奇开始。</span></p>
-                    <p class="text-slate-300 leading-relaxed mt-3"><span class="lang-en">At first, the world still feels readable. The player sees strange changes, but the space is still understandable.</span><span class="lang-zh">前期世界仍然可读。玩家能看到异常变化，但空间依然可理解。</span></p>
-                    <p class="text-slate-300 leading-relaxed mt-3"><span class="lang-en">As the game continues, the player should feel less certain. The world becomes more damaged. The level becomes harder to read. The same systems feel less trustworthy.</span><span class="lang-zh">随着流程推进，玩家应逐步失去确定感：世界更破损、关卡更难读、原有系统更不可信。</span></p>
-                    <p class="text-slate-300 leading-relaxed mt-3"><span class="lang-en">By the end, the player should feel distance, instability, and quiet loss.</span><span class="lang-zh">到结尾时，玩家应感到距离感、不稳定与安静的失落。</span></p>
-                    <p class="text-slate-300 leading-relaxed mt-3"><span class="lang-en">The goal is not loud fear. The goal is a slow emotional drift from familiarity to disorientation.</span><span class="lang-zh">目标不是强烈的惊吓，而是一种从熟悉走向迷失的缓慢情绪漂移。</span></p>
+                    <p class="text-slate-300 leading-relaxed"><span class="lang-en">We want players to start out curious.</span><span class="lang-zh">我们希望玩家最先感受到的是好奇。</span></p>
+                    <p class="text-slate-300 leading-relaxed mt-3"><span class="lang-en">Early on, players can still make sense of their surroundings. They notice strange changes but have little trouble reading the layout.</span><span class="lang-zh">起初，玩家虽然会注意到一些反常的变化，但仍能一眼看清周围的布局，知道自己身在何处。</span></p>
+                    <p class="text-slate-300 leading-relaxed mt-3"><span class="lang-en">We want that confidence to fade as the world deteriorates. The layout gets harder to read, and players begin to doubt systems they could once rely on.</span><span class="lang-zh">随着世界一点点破损，玩家应该越来越没把握。关卡布局更难辨认，原先用得得心应手的系统也开始让人信不过。</span></p>
+                    <p class="text-slate-300 leading-relaxed mt-3"><span class="lang-en">By the end, we want players to feel a sense of distance and instability, along with a quiet sense of loss.</span><span class="lang-zh">到了结尾，我们希望玩家在疏离和不安之余，还能感到一丝淡淡的失落。</span></p>
+                    <p class="text-slate-300 leading-relaxed mt-3"><span class="lang-en">The shift from familiarity to disorientation should be gradual. We wanted players to feel that slow change without relying on a big scare.</span><span class="lang-zh">我们希望玩家从熟悉一点点走向迷失，慢慢感受到这种情绪变化，无需靠强烈的惊吓来推动。</span></p>
                 </div>
                 <div class="content-panel p-8 md:p-10 mt-8">
                     <h3 class="text-neon-purple font-display font-bold italic text-2xl mb-4">
-                        <span class="lang-en">Narrative and Gameplay Integration</span>
-                        <span class="lang-zh">叙事与玩法整合</span>
+                        <span class="lang-en">Bringing Story and Play Together</span>
+                        <span class="lang-zh">叙事与玩法的结合</span>
                     </h3>
                     <p class="text-slate-300 leading-relaxed">
-                        <span class="lang-en">UI elements exist directly inside the level as physical objects.</span>
-                        <span class="lang-zh">UI 元素以实体物体形式直接存在于关卡中。</span>
+                        <span class="lang-en">Interface elements have a physical presence in the level.</span>
+                        <span class="lang-zh">界面元素在关卡里都有实体。</span>
                     </p>
                     <p class="text-slate-300 leading-relaxed mt-3">
-                        <span class="lang-en">Buttons, bars, and interface fragments appear inside the space. Players can stand on them, trigger them, and use them to move forward. Interaction becomes slightly unfamiliar from the start, which creates a sense of uncertainty.</span>
-                        <span class="lang-zh">按钮、条形组件和界面碎片会出现在空间中。玩家可以站上去、触发它们，并利用它们前进。交互从一开始就带有陌生感，从而制造不确定性。</span>
+                        <span class="lang-en">Players can land on buttons, bars and pieces of the interface, trigger them and use them to move forward. Even the first interactions feel slightly unfamiliar, leaving players unsure of what to expect.</span>
+                        <span class="lang-zh">玩家可以踩上按钮、进度条和界面碎片，触发它们，借此继续前进。从第一次交互起，这些熟悉的东西用起来就有点陌生，让人拿不准接下来会发生什么。</span>
                     </p>
                     <p class="text-slate-300 leading-relaxed mt-3">
-                        <span class="lang-en">The opening uses a controlled camera to introduce the space as already unstable. Movement feels normal at first, but small inconsistencies begin to appear in layout and interaction.</span>
-                        <span class="lang-zh">开场通过受控镜头语言展示“空间已不稳定”。起初移动看似正常，但布局与交互中的细微不一致会逐步出现。</span>
+                        <span class="lang-en">A scripted camera sequence establishes the instability of the space from the opening shot. Movement feels normal at first, but small inconsistencies in the layout and interactions begin to surface.</span>
+                        <span class="lang-zh">开场的预设镜头先让玩家看到，这片空间已经不太稳定了。刚开始移动时，操作感觉一切正常，随后场景布局和交互中才逐渐显出细微的异常。</span>
                     </p>
                     <p class="text-slate-300 leading-relaxed mt-3">
-                        <span class="lang-en">As players progress, the environment becomes harder to read. Shapes lose clarity. Platforms feel less reliable. The space starts to look distorted, and depth becomes harder to judge.</span>
-                        <span class="lang-zh">随着推进，环境会越来越难读。形状变得模糊，平台可信度下降。空间开始扭曲，景深也更难判断。</span>
+                        <span class="lang-en">As players advance, it gets harder to read the environment. Outlines blur and platforms seem less dependable. As the space distorts, it becomes difficult to judge how far away things are.</span>
+                        <span class="lang-zh">越往前走，玩家就越难判断周围的情况。物体的轮廓渐渐模糊，平台看起来也没那么牢靠。空间一旦扭曲，连远近都很难判断。</span>
                     </p>
                     <p class="text-slate-300 leading-relaxed mt-3">
-                        <span class="lang-en">Visual glitches increase over time. UI fragments flicker, stretch, and break apart. These effects appear before the player fully understands the system, creating tension and unease.</span>
-                        <span class="lang-zh">视觉故障会逐步增强。UI 碎片闪烁、拉伸、破裂。这些变化会在玩家尚未完全理解系统前出现，制造紧张与不安。</span>
+                        <span class="lang-en">Visual glitches become more frequent. Pieces of the interface flicker, stretch and break apart. These effects build tension and unease before players have fully grasped the rules.</span>
+                        <span class="lang-zh">画面故障越来越频繁，界面碎片开始闪烁、拉伸、断裂。玩家还没摸清系统的运作规律，这些异常就已经出现，紧张和不安也随之而来。</span>
                     </p>
                     <p class="text-slate-300 leading-relaxed mt-3">
-                        <span class="lang-en">Sound follows the same progression. Clear feedback slowly turns into noise. Music becomes less stable and more fragmented. Audio no longer fully matches what the player sees, which increases the feeling that the system is failing.</span>
-                        <span class="lang-zh">声音也遵循同样的递进。清晰反馈逐步变成噪声，音乐变得不稳定且碎片化。音画逐渐失配，强化“系统正在失效”的感受。</span>
+                        <span class="lang-en">The sound deteriorates at the same pace. Once distinct audio cues dissolve into noise. The music wavers and breaks into fragments. As the sound falls out of sync with the image, the sense that the system is failing grows stronger.</span>
+                        <span class="lang-zh">声音也在同步变化。原本清晰的反馈音逐渐变成噪声，音乐时断时续，越来越零碎。听到的声音渐渐和眼前的画面对不上，玩家也越发感觉到系统正在失灵。</span>
                     </p>
                     <p class="text-slate-300 leading-relaxed mt-3">
-                        <span class="lang-en">Vere shows small reactions during this process. These moments suggest awareness and reinforce that something is changing, not only in the world but in the character’s state.</span>
-                        <span class="lang-zh">在这一过程中，Vere 会出现细微反应。这些时刻暗示其自我意识，并强化“变化不仅发生在世界，也发生在角色状态中”。</span>
+                        <span class="lang-en">Vere reacts in small ways as this happens. Her reactions suggest she is becoming aware of the changes. Something is shifting in her, too.</span>
+                        <span class="lang-zh">这时，维尔会有一些细微的反应，暗示她也察觉到了异样。周围的世界在变，她自身的状态也在变。</span>
                     </p>
                     <p class="text-slate-300 leading-relaxed mt-3">
-                        <span class="lang-en">Because the environment does not follow clear rules, players stop relying on familiar platforming logic. They begin to observe, test, and question each step. Movement becomes cautious. Curiosity replaces certainty.</span>
-                        <span class="lang-zh">由于环境不再遵循清晰规则，玩家会逐步放弃熟悉的平台跳跃逻辑，转而观察、测试并质疑每一步。移动更谨慎，好奇取代确定。</span>
+                        <span class="lang-en">As the rules grow less predictable, players can no longer rely on familiar platforming conventions. They observe, experiment and question each step. They move more cautiously, and certainty gives way to curiosity.</span>
+                        <span class="lang-zh">当环境不再遵循明确的规则，即便熟悉平台跳跃游戏，玩家也很难凭经验判断下一步该怎么走。每迈出一步，他们都会先观察、试探，再判断。行动变得谨慎，原本的笃定也渐渐变成了好奇。</span>
                     </p>
                     <p class="text-slate-300 leading-relaxed mt-3">
-                        <span class="lang-en">At the final moment, the player realizes that the space is no longer just a game world. The character appears on the player’s own desktop environment. The boundary between game and reality collapses.</span>
-                        <span class="lang-zh">在最终时刻，玩家会意识到这不再只是游戏空间。角色出现在玩家自己的桌面环境中，游戏与现实的边界被打破。</span>
+                        <span class="lang-en">At the very end, Vere appears on the player’s own desktop. In that moment, players realize the space extends beyond the game world. The boundary between the game and reality falls away.</span>
+                        <span class="lang-zh">最后，维尔出现在玩家自己的电脑桌面上。直到这一刻，玩家才意识到，眼前的空间已经延伸到了游戏世界之外。游戏与现实之间的界限就此消失。</span>
                     </p>
                     <p class="text-slate-300 leading-relaxed mt-3">
-                        <span class="lang-en">This shift creates a strong emotional impact. The player is no longer exploring a broken world. They are inside it.</span>
-                        <span class="lang-zh">这一转折会产生强烈情绪冲击。玩家不再只是探索一个破碎世界，而是置身其中。</span>
+                        <span class="lang-en">The impact comes from a sudden realization. The players themselves are now inside the fractured world they have been exploring.</span>
+                        <span class="lang-zh">这一刻的冲击来自一个突如其来的发现。玩家一路都在探索那个破碎的世界，如今自己也身在其中。</span>
                     </p>
                 </div>
+            </div>
+            <div class="vere-plate" aria-hidden="true">
+                <img src="atelier/vere-margins-fall.svg" width="364" height="658" alt="" loading="lazy" decoding="async">
             </div>
         </section>
 
@@ -588,16 +585,16 @@
                 <div class="grid md:grid-cols-2 gap-16 items-center">
                     <div>
                         <h2 class="text-4xl font-display font-bold italic text-white mb-12 border-l-8 border-neon-purple pl-6">
-                            <span class="lang-en">CONTROLS / IMPLEMENTED FEATURES</span>
-                            <span class="lang-zh">操作 / 已实现功能</span>
+                            <span class="lang-en">Controls and Implemented Features</span>
+                            <span class="lang-zh">操作与已实现的功能</span>
                         </h2>
                         <p class="text-slate-300 leading-relaxed mb-8">
-                            <span class="lang-en">The control scheme was kept simple so the player could focus on movement, timing, and reading the environment.</span>
-                            <span class="lang-zh">操作方案保持简洁，让玩家把注意力放在移动、时机与环境阅读上。</span>
+                            <span class="lang-en">We kept the controls simple so players could concentrate on movement, timing and reading their surroundings.</span>
+                            <span class="lang-zh">我们简化了操作，让玩家能专注于走位、把握时机和观察周围的环境。</span>
                         </p>
                         <p class="text-slate-300 leading-relaxed mb-8">
-                            <span class="lang-en">This supported the game jam scope and kept attention on the world, not on complicated inputs.</span>
-                            <span class="lang-zh">这符合 Game Jam 的制作范围，也让注意力集中在世界本身，而不是复杂的操作输入上。</span>
+                            <span class="lang-en">This kept the work manageable during the jam and let players focus on the world without having to master complex inputs.</span>
+                            <span class="lang-zh">这样既能把开发量控制在比赛时限内，玩家也不必分心去记复杂的按键组合，可以把注意力留给游戏世界。</span>
                         </p>
                         <ul class="space-y-6 font-mono text-sm md:text-base">
                             <li class="flex items-center justify-between border-b border-purple/30 pb-4 group hover:pl-4 transition-all">
@@ -654,16 +651,19 @@
                             <span class="lang-zh">我的职责</span>
                         </h2>
                         <div class="space-y-4 text-slate-300 leading-relaxed">
-                            <p><span class="lang-en">My role focused on defining the project’s core direction and design foundation.</span><span class="lang-zh">我的职责聚焦于定义项目的核心方向与设计基础。</span></p>
-                            <p><span class="lang-en">I introduced the concept of UI as Environment and used it to guide the overall vision of the project.</span><span class="lang-zh">我提出了“UI 即环境”（UI as Environment）的概念，并用它指导项目的整体愿景。</span></p>
-                            <p><span class="lang-en">Based on this concept, I helped establish:</span><span class="lang-zh">基于该概念，我参与建立了：</span></p>
+                            <p><span class="lang-en">My main responsibility was to establish the creative direction and lay the groundwork for the game design.</span><span class="lang-zh">我主要负责确定游戏的整体方向和基本设计思路。</span></p>
+                            <p><span class="lang-en">I proposed “UI as Environment” as the guiding idea for the project.</span><span class="lang-zh">我提出「界面即环境」（UI as Environment），并以此把握项目的整体设计方向。</span></p>
+                            <p><span class="lang-en">I helped develop two aspects of the game around that idea.</span><span class="lang-zh">围绕这一概念，我参与了两方面的设计。</span></p>
                             <ul class="mt-1 ml-5 list-disc space-y-1">
-                                <li><span class="lang-en">the world setup</span><span class="lang-zh">世界设定</span></li>
-                                <li><span class="lang-en">the emotional progression of the game</span><span class="lang-zh">游戏情绪递进</span></li>
+                                <li><span class="lang-en">The setting</span><span class="lang-zh">世界观设定</span></li>
+                                <li><span class="lang-en">The emotional arc of the game</span><span class="lang-zh">游戏过程中玩家的情绪变化</span></li>
                             </ul>
-                            <p><span class="lang-en">On the gameplay side, I defined how the transformation between forms creates different player behaviors and decision-making.</span><span class="lang-zh">在玩法层面，我定义了形态切换如何产生不同的玩家行为与决策。</span></p>
-                            <p><span class="lang-en">In addition to design direction, I implemented several key features, including the opening camera sequence and selected gameplay interactions.</span><span class="lang-zh">除设计方向外，我还实现了若干关键功能，包括开场镜头序列与部分玩法交互。</span></p>
-                            <p><span class="lang-en">My role connected concept development, narrative direction, gameplay design, and partial implementation.</span><span class="lang-zh">我的职责连接了概念开发、叙事方向、玩法设计与部分实现。</span></p>
+                            <p><span class="lang-en">For the gameplay design, I defined how switching forms would change the way players act and the decisions they make.</span><span class="lang-zh">在玩法设计上，我确定了切换形态会如何影响玩家的行动方式和决策。</span></p>
+                            <p><span class="lang-en">Alongside this design work, I implemented several key features, including the opening camera sequence and a selection of gameplay interactions.</span><span class="lang-zh">除了把握设计方向，我还实现了几项关键功能，包括开场镜头和部分玩法交互。</span></p>
+                            <p><span class="lang-en">My work spanned concept development, narrative direction, gameplay design and the implementation of specific features.</span><span class="lang-zh">我的工作涵盖了前期构思、叙事方向、玩法设计和部分功能的实现。</span></p>
+                        </div>
+                        <div class="vere-plate" aria-hidden="true">
+                            <div><img src="atelier/vere-margins-disk.svg" width="480" height="546" alt="" loading="lazy" decoding="async"></div>
                         </div>
                     </div>
 
@@ -675,37 +675,37 @@
                             <span class="lang-zh">协作</span>
                         </h2>
                         <div class="space-y-6 text-slate-300 leading-relaxed">
-                            <p><span class="lang-en">Bedi led the team and asked me to coordinate with the artists. I turned the UI-as-environment direction into requests they could build, then checked those results against the scenes.</span><span class="lang-zh">Bedi 负责带领团队，并让我与美术沟通。我把“界面即环境”的方向转成美术可以制作的要求，再把结果放回场景里核对。</span></p>
+                            <p><span class="lang-en">Bedi led the team and asked me to coordinate with the artists. I translated the idea of “UI as Environment” into concrete art briefs and checked the finished assets in the scenes where they would appear.</span><span class="lang-zh">团队负责人 Bedi 安排我与美术成员对接。我把「界面即环境」拆解成具体的美术需求，再把做好的素材放回相应场景，核对实际效果。</span></p>
                             <div>
-                                <h3 class="text-neon-purple font-display font-bold italic text-lg mb-3"><span class="lang-en">Team Structure</span><span class="lang-zh">团队结构</span></h3>
-                                <p><span class="lang-en">The team followed a support-based workflow to allow all members to contribute within a short development time.</span><span class="lang-zh">团队采用支持型工作流，让所有成员在短开发周期内都能参与贡献。</span></p>
-                                <p class="mt-2"><span class="lang-en">The team built core systems in advance and shared them as reusable prefabs, so level design could continue. That does not mean I independently built every core prefab. Core system work was handled by experienced members.</span><span class="lang-zh">团队先做好核心系统，再以可复用预制体共享，关卡设计因此可以继续。这不表示我独立开发了每一个核心预制体。核心系统由经验更丰富的成员负责。</span></p>
+                                <h3 class="text-neon-purple font-display font-bold italic text-lg mb-3"><span class="lang-en">Team Organization</span><span class="lang-zh">团队分工</span></h3>
+                                <p><span class="lang-en">With so little time to develop the game, we organized the work so team members could support one another and everyone could contribute.</span><span class="lang-zh">开发周期很短。为了让每个人都能参与制作，我们从分工时就考虑好了成员之间如何配合。</span></p>
+                                <p class="mt-2"><span class="lang-en">Experienced team members built the core systems early and shared them as reusable prefabs so work on the levels could continue. I worked within that shared process. I did not build every core prefab myself.</span><span class="lang-zh">经验丰富的成员先搭好核心系统，封装成预制体供全组复用，关卡设计就能继续推进。我也参与了这套协作流程，核心预制体并非全部由我独立开发。</span></p>
                             </div>
                             <div>
                                 <h3 class="text-neon-purple font-display font-bold italic text-lg mb-3"><span class="lang-en">Production Workflow</span><span class="lang-zh">制作流程</span></h3>
-                                <p><span class="lang-en">Reusable gameplay systems were developed and packaged as prefabs.</span><span class="lang-zh">可复用玩法系统被开发并封装为预制体。</span></p>
-                                <p class="mt-2"><span class="lang-en">These included:</span><span class="lang-zh">包括：</span></p>
+                                <p><span class="lang-en">We built the gameplay systems for reuse and packaged them as prefabs.</span><span class="lang-zh">我们把可以复用的玩法系统封装成预制体。</span></p>
+                                <p class="mt-2"><span class="lang-en">The team shared the following systems.</span><span class="lang-zh">团队共用了以下几套系统。</span></p>
                                 <ul class="mt-2 ml-5 list-disc space-y-1">
-                                    <li><span class="lang-en">interaction-based pause system</span><span class="lang-zh">基于交互的暂停系统</span></li>
-                                    <li><span class="lang-en">hazard systems such as spikes</span><span class="lang-zh">尖刺等危险机关系统</span></li>
-                                    <li><span class="lang-en">health system linked to UI and in-world feedback</span><span class="lang-zh">关联 UI 与场景反馈的生命系统</span></li>
+                                    <li><span class="lang-en">A pause system triggered by player interaction</span><span class="lang-zh">由玩家交互触发的暂停系统</span></li>
+                                    <li><span class="lang-en">Hazards such as spikes</span><span class="lang-zh">尖刺等危险机关</span></li>
+                                    <li><span class="lang-en">A health system with feedback in both the interface and the game world</span><span class="lang-zh">同时在界面和场景中提供反馈的生命值系统</span></li>
                                 </ul>
-                                <p class="mt-2"><span class="lang-en">These prefabs were shared with the team so they could directly build levels using them.</span><span class="lang-zh">这些预制体会共享给团队，成员可直接用于关卡搭建。</span></p>
-                                <p class="mt-2"><span class="lang-en">When new design needs appeared, systems were evaluated and extended to support those ideas.</span><span class="lang-zh">当出现新设计需求时，系统会被评估并扩展以支持实现。</span></p>
+                                <p class="mt-2"><span class="lang-en">With these prefabs available to everyone, team members could use them to build levels directly.</span><span class="lang-zh">预制体共享后，团队成员可以直接用它们搭建关卡。</span></p>
+                                <p class="mt-2"><span class="lang-en">As new design needs arose, we reviewed the existing systems and extended them to accommodate those ideas.</span><span class="lang-zh">有了新的设计需求，我们就评估现有系统，再按需扩展功能。</span></p>
                             </div>
                             <div>
-                                <h3 class="text-neon-purple font-display font-bold italic text-lg mb-3"><span class="lang-en">Division of Work</span><span class="lang-zh">分工方式</span></h3>
-                                <p><span class="lang-en">Work was divided between system support, level design, and visual implementation.</span><span class="lang-zh">工作分为系统支持、关卡设计和视觉实现三个方向。</span></p>
-                                <p class="mt-2"><span class="lang-en">Core system development and technical setup were handled by experienced members.</span><span class="lang-zh">核心系统开发与技术搭建由经验更丰富的成员负责。</span></p>
-                                <p class="mt-2"><span class="lang-en">Other team members focused on building level layouts and gameplay using the provided tools.</span><span class="lang-zh">其他成员使用已提供工具完成关卡布局与玩法搭建。</span></p>
-                                <p class="mt-2"><span class="lang-en">Visual effects and environmental polish were developed alongside the narrative direction.</span><span class="lang-zh">视觉特效与环境打磨同步配合叙事方向推进。</span></p>
-                                <p class="mt-2"><span class="lang-en">Final stages included asset integration, level polish, and bug fixing.</span><span class="lang-zh">最后阶段包含资源整合、关卡打磨与问题修复。</span></p>
+                                <h3 class="text-neon-purple font-display font-bold italic text-lg mb-3"><span class="lang-en">Division of Responsibilities</span><span class="lang-zh">职责分配</span></h3>
+                                <p><span class="lang-en">We split the work into systems support, level design and visual implementation.</span><span class="lang-zh">团队工作分为系统支持、关卡设计和视觉实现三部分。</span></p>
+                                <p class="mt-2"><span class="lang-en">Experienced members developed the core systems and handled the technical setup.</span><span class="lang-zh">经验丰富的成员负责开发核心系统、搭建技术环境。</span></p>
+                                <p class="mt-2"><span class="lang-en">Other members used those tools to design the layouts and build the gameplay for each level.</span><span class="lang-zh">其他成员用这些工具规划关卡布局，搭建关卡中的玩法。</span></p>
+                                <p class="mt-2"><span class="lang-en">We developed the visual effects and refined the environments in parallel with the narrative design.</span><span class="lang-zh">我们一边推进叙事设计，一边配合故事的走向制作特效、打磨场景。</span></p>
+                                <p class="mt-2"><span class="lang-en">In the final stages, we integrated the assets, polished the levels and fixed bugs.</span><span class="lang-zh">最后，我们整合了项目资源，进一步打磨关卡并修复了程序错误。</span></p>
                             </div>
                             <div>
-                                <h3 class="text-neon-purple font-display font-bold italic text-lg mb-3"><span class="lang-en">Scope Challenge</span><span class="lang-zh">范围挑战</span></h3>
-                                <p><span class="lang-en">The main challenge was limited development time.</span><span class="lang-zh">主要挑战是开发时间有限。</span></p>
-                                <p class="mt-2"><span class="lang-en">The solution was to centralize system creation and distribute reusable tools.</span><span class="lang-zh">解决方案是集中系统开发并分发可复用工具。</span></p>
-                                <p class="mt-2"><span class="lang-en">This allowed faster iteration and kept the project consistent across design, visuals, and gameplay.</span><span class="lang-zh">这让迭代更快，并保持设计、视觉与玩法的一致性。</span></p>
+                                <h3 class="text-neon-purple font-display font-bold italic text-lg mb-3"><span class="lang-en">Managing Scope</span><span class="lang-zh">控制开发规模</span></h3>
+                                <p><span class="lang-en">Our biggest constraint was time.</span><span class="lang-zh">最大的限制是开发时间太短。</span></p>
+                                <p class="mt-2"><span class="lang-en">We concentrated systems development in one part of the team and put reusable tools in everyone’s hands.</span><span class="lang-zh">我们集中人手开发系统，再把可复用的工具交给全组使用。</span></p>
+                                <p class="mt-2"><span class="lang-en">That let us iterate faster while keeping the design, visuals and gameplay consistent.</span><span class="lang-zh">这样一来，团队能更快地迭代，也能让设计意图、美术表现和实际玩法保持一致。</span></p>
                             </div>
                         </div>
                     </div>
@@ -723,7 +723,7 @@
     <script src="site-lang.js"></script>
     <script src="site-nav.js"></script>
     <script>
-        lucide.createIcons();
+        
 
         function toggleMobileMenu() {
             const menu = document.getElementById('mobile-menu');
@@ -738,6 +738,7 @@
             const isZh = (window.SiteLang ? SiteLang.resolve() : 'en') === 'zh';
             document.body.classList.toggle('zh-mode', isZh);
             document.documentElement.lang = isZh ? 'zh' : 'en';
+            document.querySelector('.case-nav__back').href = 'atelier/index.html?lang=' + document.documentElement.lang + '#title-vere';
             document.title = isZh ? 'Vere | Celine' : 'Vere | Celine';
         }
 

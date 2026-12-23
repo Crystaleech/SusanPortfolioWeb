@@ -1,7 +1,8 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html data-edition="court" lang="zh-CN">
 <head>
     <meta charset="UTF-8">
+<style>@media(prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}</style>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>朝堂之上 | Celine</title>
     <link rel="stylesheet" href="site-chrome.css">
@@ -31,472 +32,16 @@
             if (currentFile() !== target) location.replace(target + "?lang=" + code + (location.hash || ""));
         })();
     </script>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Crimson+Text:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
-    <style>
-        :root {
-            --bg-deep: #0a0812;
-            --bg-dark: #120b1a;
-            --bg-card: rgba(26, 18, 40, 0.75);
-            --bg-card-light: rgba(34, 23, 51, 0.7);
-            --gold: #d4a853;
-            --gold-light: #e8c878;
-            --gold-dark: #a67c3d;
-            --gold-glow: rgba(212, 168, 83, 0.3);
-            --purple: #8b5cf6;
-            --purple-light: #a78bfa;
-            --purple-dark: #6d28d9;
-            --purple-glow: rgba(139, 92, 246, 0.25);
-            --text: #f5f0e8;
-            --text-muted: #c4b998;
-            --text-dim: #8a7f6a;
-            --border-gold: rgba(212, 168, 83, 0.4);
-            --border-purple: rgba(139, 92, 246, 0.3);
-        }
-        * { box-sizing: border-box; }
-        html { scroll-behavior: smooth; scroll-padding-top: 96px; }
-        a:focus-visible, button:focus-visible { outline: 2px solid #e8c878; outline-offset: 3px; }
-        .snapshot-grid, .iter-table { width: 100%; border-collapse: collapse; margin: 1rem 0 0; }
-        .snapshot-grid th, .snapshot-grid td, .iter-table th, .iter-table td { border: 1px solid rgba(212, 168, 83, 0.4); padding: 0.7rem 0.8rem; text-align: left; vertical-align: top; }
-        .section img { max-width: 100%; height: auto; }
-        .play-frame { width: min(960px, 100%); aspect-ratio: 16 / 10; background: #0a0812; border: 1px solid rgba(212, 168, 83, 0.4); margin-top: 1rem; }
-        .play-frame iframe { width: 100%; height: 100%; border: 0; display: block; }
-        @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
-        body {
-            margin: 0;
-            padding: 0;
-            font-family: "Crimson Text", Georgia, serif;
-            background: var(--bg-deep);
-            color: var(--text);
-            line-height: 1.8;
-            min-height: 100vh;
-            font-size: 17.5px;
-        }
-        body::before {
-            content: "";
-            position: fixed;
-            inset: 0;
-            pointer-events: none;
-            z-index: 0;
-            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'%3E%3Cpolygon points='48,2 94,48 48,94 2,48' fill='none' stroke='%23d6b978' stroke-opacity='0.28' stroke-width='1.2'/%3E%3Cpolygon points='48,14 82,48 48,82 14,48' fill='none' stroke='%23d6b978' stroke-opacity='0.22' stroke-width='1'/%3E%3Cpolygon points='48,25 71,48 48,71 25,48' fill='none' stroke='%23d6b978' stroke-opacity='0.18' stroke-width='0.9'/%3E%3Cpolygon points='48,34 62,48 48,62 34,48' fill='%23d6b978' fill-opacity='0.24'/%3E%3C/svg%3E");
-            background-size: 86px 86px;
-            background-repeat: repeat;
-            opacity: 0.36;
-        }
-        body::after {
-            content: "";
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background:
-                radial-gradient(ellipse 80% 50% at 50% 0%, rgba(139, 92, 246, 0.15) 0%, transparent 50%),
-                radial-gradient(ellipse 60% 40% at 80% 20%, rgba(212, 168, 83, 0.1) 0%, transparent 40%),
-                radial-gradient(ellipse 50% 30% at 20% 80%, rgba(220, 38, 38, 0.08) 0%, transparent 40%);
-            pointer-events: none;
-            z-index: 0;
-        }
-
-        .top-nav-bar {
-            position: fixed;
-            top: 0;
-            left: 0;
-            right: 0;
-            z-index: 100;
-            background: rgba(10, 8, 18, 0.92);
-            backdrop-filter: blur(12px);
-            border-bottom: 1px solid rgba(212, 168, 83, 0.2);
-        }
-        .top-nav-bar-inner {
-            width: min(1200px, 95vw);
-            margin: 0 auto;
-            height: 64px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            padding: 0 20px;
-        }
-        .back-link {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            color: var(--text-muted);
-            text-decoration: none;
-            font-family: "Cinzel", serif;
-            font-size: 0.85rem;
-            letter-spacing: 0.08em;
-            text-transform: uppercase;
-            transition: all 0.3s ease;
-        }
-        .back-link:hover { color: var(--gold-light); }
-        .back-link svg { width: 16px; height: 16px; }
-        .top-nav-actions { display: flex; align-items: center; gap: 18px; }
-        .quick-nav { display: flex; align-items: center; gap: 28px; }
-        .quick-nav a {
-            color: var(--text-dim);
-            text-decoration: none;
-            font-family: "Cinzel", serif;
-            font-size: 0.86rem;
-            letter-spacing: 0.1em;
-            text-transform: uppercase;
-            transition: all 0.3s ease;
-            position: relative;
-        }
-        .quick-nav a::after {
-            content: "";
-            position: absolute;
-            bottom: -4px;
-            left: 0;
-            width: 0;
-            height: 1px;
-            background: var(--gold);
-            transition: width 0.3s ease;
-        }
-        .quick-nav a:hover { color: var(--gold-light); }
-        .quick-nav a:hover::after { width: 100%; }
-        .lang-switch {
-            border: 1px solid var(--border-gold);
-            color: var(--gold-light);
-            background: rgba(212, 168, 83, 0.08);
-            padding: 0.32rem 0.62rem;
-            font-family: "Cinzel", serif;
-            font-size: 0.72rem;
-            letter-spacing: 0.08em;
-            text-transform: uppercase;
-            cursor: pointer;
-            transition: all 0.25s ease;
-        }
-        .lang-switch:hover { background: rgba(212, 168, 83, 0.18); color: #fff3d6; }
-
-        .page {
-            position: relative;
-            z-index: 1;
-            width: min(1100px, 94vw);
-            margin: 0 auto;
-            padding: 40px 0 80px;
-        }
-        .hero {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 45px;
-            align-items: center;
-            padding: 50px;
-            margin-bottom: 45px;
-            background: linear-gradient(135deg, var(--bg-card) 0%, rgba(18, 11, 26, 0.85) 100%);
-            border: 1px solid var(--border-gold);
-            border-radius: 8px;
-            overflow: hidden;
-        }
-        .hero-content .subtitle {
-            font-family: "Cinzel", serif;
-            font-size: 0.75rem;
-            letter-spacing: 0.2em;
-            text-transform: uppercase;
-            color: var(--gold);
-            margin-bottom: 12px;
-        }
-        .hero-content h1 {
-            margin: 0 0 18px;
-            font-family: "Cinzel", serif;
-            font-size: clamp(2.2rem, 4vw, 3rem);
-            font-weight: 700;
-            letter-spacing: 0.08em;
-            text-transform: uppercase;
-            color: var(--gold-light);
-            text-shadow: 0 0 30px var(--gold-glow);
-            line-height: 1.1;
-        }
-        .hero-content .tagline {
-            font-size: 1.25rem;
-            font-style: italic;
-            color: var(--text-muted);
-            margin-bottom: 20px;
-            padding-left: 12px;
-            border-left: 2px solid var(--gold);
-        }
-        .hero-content .description {
-            font-size: 1.14rem;
-            color: var(--text);
-            line-height: 1.8;
-        }
-        .hero-image {
-            position: relative;
-            aspect-ratio: 4/3;
-            background: linear-gradient(135deg, rgba(34, 23, 51, 0.8), rgba(26, 18, 40, 0.9));
-            border: 1px solid var(--border-gold);
-            border-radius: 6px;
-            overflow: hidden;
-        }
-        .hero-image img { width: 100%; height: 100%; object-fit: cover; }
-
-        .video-section {
-            margin-bottom: 40px;
-            padding: 35px 40px;
-            background: linear-gradient(135deg, var(--bg-card) 0%, rgba(18, 11, 26, 0.82) 100%);
-            border: 1px solid var(--border-gold);
-            border-radius: 6px;
-        }
-        .section-title {
-            font-family: "Cinzel", serif;
-            font-size: 1.25rem;
-            font-weight: 600;
-            letter-spacing: 0.08em;
-            text-transform: uppercase;
-            color: var(--gold-light);
-            margin: 0 0 25px;
-            padding-left: 12px;
-            border-left: 3px solid var(--gold);
-        }
-        .video-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 20px;
-        }
-        .video-card {
-            position: relative;
-            background: linear-gradient(135deg, rgba(30, 22, 45, 0.9), rgba(20, 14, 32, 0.95));
-            border: 1px solid var(--border-purple);
-            border-radius: 6px;
-            overflow: hidden;
-            transition: all 0.3s ease;
-            display: flex;
-            flex-direction: column;
-        }
-        .video-card:hover { border-color: var(--purple-light); box-shadow: 0 0 25px var(--purple-glow); }
-        .video-media-wrap { position: relative; width: 100%; aspect-ratio: 16/9; background: #000; }
-        .video-media {
-            position: absolute;
-            inset: 0;
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            background: #000;
-            z-index: 1;
-        }
-        .video-info {
-            position: static;
-            padding: 14px 16px;
-            background: linear-gradient(180deg, rgba(8, 5, 14, 0.95), rgba(8, 5, 14, 0.88));
-            border-top: 1px solid rgba(126, 34, 206, 0.28);
-        }
-        .video-info h3 {
-            margin: 0 0 3px;
-            font-family: "Cinzel", serif;
-            font-size: 0.95rem;
-            font-weight: 600;
-            color: var(--gold-light);
-        }
-        .video-info p { margin: 0; font-size: 0.96rem; color: var(--text-dim); }
-
-        .section {
-            position: relative;
-            margin-bottom: 35px;
-            padding: 38px 42px;
-            background: linear-gradient(135deg, var(--bg-card) 0%, rgba(18, 11, 26, 0.8) 100%);
-            border: 1px solid var(--border-gold);
-            border-radius: 6px;
-        }
-        .section h2 {
-            position: relative;
-            display: inline-block;
-            margin: 0 0 25px;
-            font-family: "Cinzel", serif;
-            font-size: 1.45rem;
-            font-weight: 600;
-            letter-spacing: 0.08em;
-            text-transform: uppercase;
-            color: var(--gold-light);
-        }
-        .section h2::after {
-            content: "";
-            position: absolute;
-            bottom: -8px;
-            left: 0;
-            width: 100%;
-            height: 1px;
-            background: linear-gradient(90deg, var(--gold), transparent);
-        }
-        .section p { margin: 0 0 18px; font-size: 1.14rem; color: var(--text); }
-        .section p:last-child { margin-bottom: 0; }
-
-        .card-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 18px;
-            margin-top: 25px;
-        }
-        .step-card {
-            position: relative;
-            padding: 24px 20px 20px;
-            background: linear-gradient(135deg, var(--bg-card-light) 0%, var(--bg-card) 100%);
-            border: 1px solid var(--border-purple);
-            border-radius: 6px;
-            transition: all 0.3s ease;
-        }
-        .step-card:hover { border-color: var(--purple-light); box-shadow: 0 0 20px var(--purple-glow); }
-        .step-card::before {
-            content: "";
-            position: absolute;
-            top: 0;
-            left: 20px;
-            width: 35px;
-            height: 3px;
-            background: linear-gradient(90deg, var(--purple), transparent);
-            border-radius: 0 0 4px 4px;
-        }
-        .step-card h3 {
-            margin: 0 0 12px;
-            font-family: "Cinzel", serif;
-            font-size: 0.9rem;
-            font-weight: 600;
-            letter-spacing: 0.1em;
-            text-transform: uppercase;
-            color: var(--purple-light);
-        }
-        .step-card p { margin: 0; font-size: 1.06rem; line-height: 1.75; color: var(--text); }
-        .step-card p + p { margin-top: 12px; }
-
-        .timeline-note {
-            position: relative;
-            margin-top: 24px;
-            padding: 16px 22px;
-            background: linear-gradient(135deg, rgba(212, 168, 83, 0.1), rgba(212, 168, 83, 0.03));
-            border: 1px solid var(--border-gold);
-            border-left: 3px solid var(--gold);
-            border-radius: 4px;
-            color: var(--text-muted);
-            font-size: 1.02rem;
-            font-style: italic;
-        }
-        .timeline-note::before {
-            content: "◆";
-            position: absolute;
-            left: -10px;
-            top: 50%;
-            transform: translateY(-50%);
-            color: var(--gold);
-            font-size: 0.6rem;
-        }
-
-        .status-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 18px;
-            margin-top: 25px;
-        }
-        .status-card {
-            position: relative;
-            padding: 26px 22px;
-            background: linear-gradient(135deg, var(--bg-card-light) 0%, var(--bg-card) 100%);
-            border: 1px solid var(--border-gold);
-            border-radius: 6px;
-        }
-        .status-card.improved { border-color: rgba(110, 195, 165, 0.4); background: linear-gradient(135deg, rgba(110, 195, 165, 0.08), var(--bg-card)); }
-        .status-card.improved::before {
-            content: "";
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            height: 2px;
-            background: linear-gradient(90deg, transparent, #6ec3a5, transparent);
-            border-radius: 6px 6px 0 0;
-        }
-        .status-card.unresolved { border-color: rgba(226, 179, 122, 0.4); background: linear-gradient(135deg, rgba(226, 179, 122, 0.08), var(--bg-card)); }
-        .status-card.unresolved::before {
-            content: "";
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            height: 2px;
-            background: linear-gradient(90deg, transparent, #e2b27a, transparent);
-            border-radius: 6px 6px 0 0;
-        }
-        .status-card h3 {
-            margin: 0 0 12px;
-            font-family: "Cinzel", serif;
-            font-size: 0.95rem;
-            font-weight: 600;
-            letter-spacing: 0.1em;
-            text-transform: uppercase;
-        }
-        .status-card.improved h3 { color: #6ec3a5; }
-        .status-card.unresolved h3 { color: #e2b27a; }
-        .status-card p { margin: 0; font-size: 1.06rem; line-height: 1.75; }
-
-        .insight-block {
-            position: relative;
-            margin-top: 28px;
-            padding: 28px 26px;
-            background: linear-gradient(135deg, rgba(139, 92, 246, 0.1) 0%, var(--bg-card) 100%);
-            border: 1px solid var(--purple);
-            border-radius: 6px;
-            box-shadow: 0 4px 20px rgba(139, 92, 246, 0.15);
-        }
-        .insight-block .label {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            margin-bottom: 12px;
-            font-family: "Cinzel", serif;
-            font-size: 0.85rem;
-            font-weight: 600;
-            letter-spacing: 0.12em;
-            text-transform: uppercase;
-            color: var(--purple-light);
-        }
-        .insight-block .label svg { width: 16px; height: 16px; fill: var(--purple-light); }
-        .insight-block p { margin: 0; font-size: 1.05rem; line-height: 1.8; color: #e8e0f5; }
-
-        .minimal-footer {
-            position: relative;
-            z-index: 1;
-            margin-top: 26px;
-            padding: 1.35rem 0 2rem;
-            border-top: 1px solid rgba(212, 168, 83, 0.24);
-            background: linear-gradient(180deg, rgba(18, 11, 26, 0.45), rgba(10, 8, 18, 0.75));
-            text-align: center;
-        }
-        .minimal-footer .footer-line-main {
-            margin: 0;
-            font-family: "Cinzel", serif;
-            letter-spacing: 0.08em;
-            text-transform: uppercase;
-            font-size: 0.88rem;
-            color: var(--text-muted);
-        }
-        .minimal-footer .footer-line-sub {
-            margin: 0.5rem 0 0;
-            font-size: 0.86rem;
-            color: var(--text-dim);
-        }
-
-        @media (max-width: 960px) {
-            .hero {
-                grid-template-columns: 1fr;
-                gap: 30px;
-                padding: 40px 30px;
-            }
-            .hero-image { order: -1; }
-            .video-grid { grid-template-columns: 1fr; }
-        }
-        @media (max-width: 768px) {
-            .card-grid,
-            .status-grid { grid-template-columns: 1fr; }
-            .section { padding: 30px 24px; }
-            .section h2 { font-size: 1.25rem; }
-            .quick-nav { display: none; }
-            .video-section { padding: 30px 24px; }
-        }
-        ::-webkit-scrollbar { width: 10px; }
-        ::-webkit-scrollbar-track { background: var(--bg-deep); }
-        ::-webkit-scrollbar-thumb { background: linear-gradient(180deg, var(--purple-dark), var(--gold-dark)); border-radius: 5px; }
-        ::-webkit-scrollbar-thumb:hover { background: linear-gradient(180deg, var(--purple), var(--gold)); }
-        ::selection { background: var(--purple); color: var(--text); }
-    </style>
+    <link rel="stylesheet" href="atelier/edition.css?v=27">
+    <link rel="stylesheet" href="atelier/binding.css?v=34">
+    <link rel="preload" href="atelier/paint6/court-logo.svg" as="image">
+    <script defer src="atelier/planes/solstice.js?v=27"></script>
+    <script defer src="atelier/planes/print.js?v=27"></script>
+    <script defer src="atelier/planes/camera.js?v=27"></script>
+    <script defer src="atelier/sketches.js?v=27"></script>
+    <script defer src="atelier/edition.js?v=27"></script>
+    <link rel="stylesheet" href="atelier/court-scroll.css?v=34">
+    <script defer src="atelier/court-scroll.js?v=32"></script>
 </head>
 <body>
     <nav class="case-nav" style="--case-nav:#120b1a">
@@ -522,47 +67,57 @@
         </div>
     </nav>
 
+    <canvas class="court-silk" aria-hidden="true"></canvas>
     <main class="page">
-        <header class="hero">
-            <div class="hero-content">
-                <div class="subtitle">个人 / 课程项目</div>
-                <h1>朝堂之上</h1>
-                <p class="tagline">系统设计与试玩驱动的迭代</p>
-                <p class="description">一款关于信息、暴露与共享风险的卡牌原型。现行版本取消了直接攻击。玩家靠持有证据获得优势，也会因为证据暴露而承担风险。</p>
-            </div>
-            <div class="hero-image">
-                <img src="king_cover_v3.png" alt="朝堂之上封面图">
-            </div>
-        </header>
+        <div class="ed-book" data-print="court">
+    <div class="ed-front">
+        <div class="ed-paint" aria-hidden="true"><div class="ed-scene"></div><canvas></canvas></div>
+        <div class="ed-lettering">
+            <div class="ed-mark" aria-hidden="true"></div>
+            <div class="ed-note"><div class="subtitle">个人 / 课程项目</div></div>
+            <h1>朝堂之上</h1>
+            <div class="ed-sub"><p class="tagline">系统设计与基于试玩反馈的迭代</p></div>
+        </div>
+    </div>
+    <div class="ed-lead ed-story"><p class="description">这是一款围绕信息博弈、证据暴露和共同风险设计的卡牌游戏原型。现行版本取消了直接攻击。持有证据能让玩家占据优势，一旦证据暴露，持有者也要承担相应的风险。</p></div>
+</div>
 
+
+        <div class="ed-pair">
+        <div class="hero-image">
+                <img src="king_cover_v3.png" width="2048" height="2048" alt="朝堂之上封面图">
+            </div>
         <section id="snapshot" class="section">
             <h2>项目概要</h2>
             <div class="info-panel">
                 <div><span>项目类型</span><strong>个人</strong></div>
-                <div><span>创建背景</span><strong>课程项目</strong></div>
+                <div><span>项目背景</span><strong>课程项目</strong></div>
                 <div><span>职责</span><strong>独立设计师</strong></div>
-                <div><span>时间</span><strong>2026.02 – 2026.04</strong></div>
+                <div><span>开发时间</span><strong>2026.02 – 2026.04</strong></div>
                 <div><span>工具</span><strong>Unity 6</strong></div>
                 <div><span>形式</span><strong>可玩原型</strong></div>
-                <div class="span-all"><span>当前状态</span><strong>两个本地可玩原型：初版与修改版</strong></div>
-                <div class="span-all"><span>成果</span><strong>下面两个原型，以及这份迭代记录</strong></div>
+                <div class="span-all"><span>当前状态</span><strong>已完成初版和修改版两个原型，均可在本地试玩</strong></div>
+                <div class="span-all"><span>成果</span><strong>下方展示的两个原型及本篇迭代记录</strong></div>
             </div>
-            <p>下面的视频是本地版本的录屏。</p>
-            <p id="ai-use" class="ai-line">本项目使用了 AI 生成的图像素材，代码部分也使用了 AI 生成。我的贡献包括游戏机制与系统设计，并依据玩家反馈和试玩测试进行迭代。</p>
+            <p>下方两段视频均录自本地运行的原型。</p>
+            <p id="ai-use" class="ai-line">本项目使用了 AI 生成的图像素材和代码。我负责游戏机制与系统设计，并根据试玩中的观察和玩家反馈反复调整规则。</p>
         </section>
+        </div>
         <section id="current" class="section">
+            <div class="current-rules">
             <h2>现行规则</h2>
-            <p>这里写的是修改后的版本。后面的生命值交换、直接攻击、能力抽取，以及只有君主能使用的嫌疑牌，都属于初版。</p>
+            <p>本节介绍修改版的规则。后文提到的交换生命值、直接攻击、开局前选取能力，以及只有君主才能打出的「嫌疑」牌，均属于初版设计。</p>
             <ol>
-                <li>玩家通过生成、暴露和管理证据来行动。修改版的文字没有再列出一套独立的回合菜单。</li>
-                <li>证据是优势。持有更多证据，也意味着更高的暴露。</li>
-                <li>每轮结束时，证据会被结算，并按暴露施加惩罚。修改版仍然使用证据与嫌疑系统，但没有重写初版里的生命值损失，也没有重写只有君主能打出的嫌疑牌。</li>
-                <li>直接攻击已经取消。玩家仍然能影响彼此，因为一个人的证据会改变这一轮结束时的共同惩罚。</li>
-                <li>修改版没有重写胜利条件。初版是在生命值被清空后，再按身份判定胜负。那条规则不自动带到现行版本。</li>
+                <li>玩家可以生成、揭露和管理证据，以此影响局势。修改版的规则说明未单独列出每回合的可选行动。</li>
+                <li>持有证据能让玩家占据优势。手中的证据越多，暴露程度也越高。</li>
+                <li>每轮结束时，系统统一结算证据，根据每名玩家的暴露程度判定惩罚。修改版沿用证据与嫌疑系统，但规则说明未交代是否保留了初版的生命值扣除规则和君主专属的「嫌疑」牌。</li>
+                <li>玩家无法再直接攻击对方，但依然能相互牵制。任何一名玩家手中的证据都会影响本轮结束时全体玩家的惩罚结算。</li>
+                <li>修改版的规则说明未列出胜利条件。初版中，玩家生命值归零后出局，最终胜负取决于各自身份的胜利条件。仅凭现有记录，无法确定修改版是否沿用了这一规则。</li>
             </ol>
+            </div>
             <figure>
-                <img src="Tyrant.png" alt="朝堂之上标题界面，中间有开始游戏按钮">
-                <figcaption>可玩原型的标题界面。它展示的是进入游戏的界面，不是一回合中的证据决策。</figcaption>
+                <img src="Tyrant.png" width="1903" height="1074" alt="朝堂之上标题界面，中间有开始游戏按钮">
+                <figcaption>这是可玩原型的标题界面。玩家从这里开始游戏，画面中还看不到他们在回合内如何处理证据。</figcaption>
             </figure>
         </section>
         <section id="gameplay" class="video-section">
@@ -577,7 +132,7 @@
                     </div>
                     <div class="video-info">
                         <h3>初版</h3>
-                        <p>看较早的版本：更多系统同时出现，包括直接互动。这不是现行规则。</p>
+                        <p>这段录像展示了初版中多个系统同时运作的情形，包括玩家之间的直接互动。录像中的规则与现行版本不同。</p>
                     </div>
                 </article>
                 <article class="video-card">
@@ -589,158 +144,169 @@
                     </div>
                     <div class="video-info">
                         <h3>修改版</h3>
-                        <p>看证据、暴露，以及没有直接攻击的玩法。两段视频都是我为这个个人课程项目做的本地 Unity 原型。</p>
+                        <p>这段录像展示了取消直接攻击后，玩家如何利用证据并应对暴露风险。两段视频中的 Unity 原型均由我为这门课程独立制作，在本地运行。</p>
                     </div>
                 </article>
             </div>
         </section>
 
+        <div class="court-acts">
+        <div class="court-deal" aria-hidden="true">
+            <i class="court-card weapon"></i>
+            <i class="court-card watch"></i>
+            <i class="court-card letter"></i>
+        </div>
+        <div class="court-text">
         <section id="overview" class="section">
             <h2>游戏概述</h2>
-            <p>《朝堂之上》是一款多人卡牌博弈游戏，核心体验围绕玩家互动、隐藏身份与策略决策展开。</p>
-            <p>玩家通过卡牌、能力与共享系统进行博弈。整体玩法强调玩家之间的张力、信息的不确定性与对时机的判断。玩家需要观察他人、管理风险，并根据局势变化随时调整行动。</p>
-            <p>游戏建立在玩家间的冲突、间接互动，以及“获取力量”与“承担风险”之间的取舍之上。</p>
+            <p>《朝堂之上》是一款多人策略卡牌游戏，玩家在隐藏身份的同时，还要根据其他人的举动决定自己的策略。</p>
+            <p>玩家通过卡牌、能力和一套共用的系统相互牵制。每个人掌握的信息都不完整，又得把握出手时机，对局也因此充满张力。玩家需要观察其他人的行动，权衡风险，随局势变化调整策略。</p>
+            <p>玩家之间的冲突往往通过间接互动展开。为了扩大优势，每个人都得考虑自己愿意冒多大的风险。</p>
         </section>
 
         <section id="initial" class="section">
             <h2>初版</h2>
-            <p>这一节只描述第一版。初版设计把多个系统整合进同一个体验中：带有不同胜利条件的隐藏身份、对局中使用的卡牌系统，以及基于“证据”与“嫌疑”的资源系统。</p>
-            <p>一个关键机制在开局之前就已出现。准备阶段中，除“君主”以外的所有玩家都会从共享能力池中挑选能力。每位玩家可以选择多个能力，在对局中获得强大的优势。</p>
-            <p>但每选择一项能力，也会同时给君主带来增益，例如额外抽牌或获得额外效果。由此形成一种共享代价机制：玩家在变强的同时，也在壮大共同的威胁。</p>
-            <p>这一准备阶段带来了一个早期抉择：在游戏开始前，玩家必须权衡自己要拿走多少力量，又愿意让君主获得多少优势。</p>
-            <p>准备阶段结束后，游戏进入以卡牌为核心的互动环节。玩家在自己的回合中抽牌、使用能力，并以其他玩家为目标采取行动。</p>
-            <p>部分卡牌会产生“证据”，既可以给自己，也可以给指定的目标玩家。证据不属于任何阵营，是一种可以灵活运用的资源：玩家可以消耗证据要挟另一名玩家并与其交换生命值，也可以把它当作防御牌，抵消一次来袭的攻击。</p>
-            <p>为了防止证据过强，系统引入了“嫌疑”。嫌疑是一张只有君主才能使用的卡牌，打出后会影响场上所有玩家：每位玩家失去与手中证据牌数量相等的生命值。于是，手握的证据越多，力量越大，处境也越危险。</p>
-            <p>所有玩家开局时都有一定的基础生命值，可能因攻击或系统效果被淘汰。生命值归零的玩家将退出游戏，但出局并不等于直接失败——最终结果取决于剩余玩家是否达成各自身份的胜利条件。</p>
+            <p>本节仅介绍初版设计。初版中，每名玩家都有一个隐藏身份，不同身份各有自己的胜利条件。对局还结合了两套系统，一套负责卡牌互动，另一套是围绕「证据」与「嫌疑」设计的资源系统。</p>
+            <p>第一个关键抉择出现在开局前的准备阶段。除「君主」外，每名玩家都可以从同一个能力池中选取多项能力，在对局中获得显著优势。</p>
+            <p>玩家每选取一项能力，君主也会获得一项增益，例如额外抽牌或触发附加效果。每个人在增强自身实力的同时，都在让共同的对手变得更强。个人选择的代价因此要由大家一起承担。</p>
+            <p>因此，玩家在开局前就得考虑，自己想获得多大的优势，又愿意为此让君主变得多强。</p>
+            <p>准备阶段结束后，玩家主要通过卡牌互动。每名玩家在自己的回合内抽牌、使用能力，也可以指定其他玩家为行动目标。</p>
+            <p>部分卡牌可以为自己或指定的其他玩家生成证据。证据不属于任何阵营，用途也很灵活。玩家可以消耗证据要挟另一名玩家，与其交换生命值，也可以把证据当作防御牌打出，抵消一次攻击。</p>
+            <p>为了限制证据的强度，我设计了只有君主才能打出的「嫌疑」牌。这张牌一旦打出，场上每名玩家都要扣除生命值，扣除量等于自己手中的证据牌数量。手握的证据越多，玩家的优势就越大，面临的风险也越高。</p>
+            <p>所有玩家开局时都有一定的基础生命值。攻击或系统效果都可能使玩家的生命值降至零，导致其出局。出局的玩家仍有可能获胜，最终结果取决于留在场上的玩家是否达成各自身份的胜利条件。</p>
         </section>
 
         <section id="iteration1" class="section">
             <h2>迭代一</h2>
             <div class="card-grid">
                 <article class="step-card">
-                    <h3>玩家体验（测试一）</h3>
-                    <p>第一轮测试中，不同玩家身上反复出现同一个问题：难点不在于难度，而在于理解。</p>
-                    <p>玩家很难弄清自己的目标，也不理解能力、卡牌与资源之间的关系。他们大部分时间都花在阅读卡牌文字上，而不是做决策；在对局前期，策略思考始终没有出现。</p>
-                    <p>玩家形容这段体验“混乱、让人应接不暇”，仿佛需要预先掌握很多知识才能上手。他们感受到的不是紧张感，而是不知道该做什么的茫然。</p>
+                    <h3>第一轮试玩观察</h3>
+                    <p>第一轮试玩中，多名玩家遇到了同样的问题。比起应对游戏本身的挑战，弄懂规则对他们来说更难。</p>
+                    <p>玩家弄不清自己的目标，也看不出能力、卡牌和资源之间有什么联系。对局前期，他们把大部分时间都花在读牌上，几乎没有余力做决定，更谈不上规划策略。</p>
+                    <p>玩家形容这段体验“混乱、让人应接不暇”，觉得上手前就得懂很多东西。我原本希望对局能让玩家感到紧张，他们却只觉得茫然，连下一步该做什么都拿不准。</p>
                 </article>
                 <article class="step-card">
                     <h3>原因分析</h3>
-                    <p>问题出在系统的引入方式上。</p>
-                    <p>玩家需要同时消化隐藏身份、能力效果、卡牌互动和资源系统，认知负荷过高。</p>
-                    <p>由于玩家无法判断什么才是重要的，也就无法做出有意义的决策。原本设想的策略感与紧张感，被困惑取代了。</p>
+                    <p>问题出在我向玩家介绍各套系统的方式上。</p>
+                    <p>玩家一开始就得同时理解隐藏身份、能力效果、卡牌间的相互作用和资源系统，认知负荷过高。</p>
+                    <p>玩家分不清眼下哪些信息最重要，自然也难以做出有意义的选择。原本应该充满策略和紧张感的对局，玩起来却让人困惑。</p>
                 </article>
                 <article class="step-card">
                     <h3>设计调整</h3>
-                    <p>设计方向转向简化与清晰。</p>
-                    <p>系统被重构为聚焦一个核心机制：证据与嫌疑之间的关系。其他系统被删减或延后引入，让玩家先理解一个核心概念。</p>
-                    <p>这一调整旨在减少困惑，帮助玩家更早地投入到系统之中。</p>
+                    <p>这轮调整的首要目标是简化规则，让玩家更容易上手。</p>
+                    <p>我精简了部分系统，把另一些留到后面再引入，让玩家先弄懂证据和嫌疑如何相互影响。</p>
+                    <p>我希望玩家少花些时间摸索规则，更早开始思考如何运用这些机制。</p>
                 </article>
                 <article class="step-card">
-                    <h3>落地实现</h3>
-                    <p>通过减少对局前期同时生效的机制数量，游戏结构得到简化；牌池也被缩减，以突出核心互动。</p>
-                    <p>同时，通过多套对局设置，引入了循序渐进的学习过程。</p>
-                    <p>第一套设置中，玩家在没有惩罚的情况下接触证据，了解它作为隐藏力量如何运作。</p>
-                    <p>第二套设置引入嫌疑，让持有证据开始伴随风险。</p>
-                    <p>第三套设置中，两个系统在更高的压力下相互作用，要求玩家考虑时机与决策。</p>
-                    <p>这种方式让玩家通过游玩来学习，而不是依赖讲解。</p>
+                    <h3>具体改动</h3>
+                    <p>我减少了对局前期同时生效的机制，简化了开局流程，也缩小了牌池，让证据与嫌疑的关系更容易看清。</p>
+                    <p>我把教学分成三局，每局的规则略有不同，让玩家逐步熟悉这套机制。</p>
+                    <p>第一局，玩家可以放心积累证据，不会因此受到惩罚。他们能先体会到，手中尚未公开的证据能带来怎样的优势。</p>
+                    <p>第二局引入嫌疑，玩家开始承担持有证据的风险。</p>
+                    <p>第三局加大了压力。证据与嫌疑相互作用，玩家既要判断该做什么，也要把握出手时机。</p>
+                    <p>经过这三局，玩家可以靠实际操作学会规则，减少对讲解的依赖。</p>
                 </article>
             </div>
-            <div class="timeline-note">演进路径：初版设计 → 玩家困惑 → 原因分析 → 简化为可教学的核心循环。</div>
+            <div class="timeline-note">初版设计 → 玩家对规则感到困惑 → 分析原因 → 简化核心循环，便于分步教学</div>
         </section>
 
         <section id="iteration2" class="section">
             <h2>迭代二</h2>
             <div class="card-grid">
                 <article class="step-card">
-                    <h3>玩家体验（测试二）</h3>
-                    <p>完成这些调整后，进行了第二轮测试。</p>
-                    <p>玩家理解系统的速度明显加快，也更早开始做出决策。机制之间的关系更加清晰，玩家的投入度也更高。</p>
-                    <p>但新的问题随之出现：一些玩家觉得游戏缺乏鲜明的特色；部分回合显得被动，玩家之间没有形成强烈的互动。</p>
+                    <h3>第二轮试玩观察</h3>
+                    <p>完成上述调整后，我组织了第二轮试玩。</p>
+                    <p>这一次，玩家上手明显更快，也更早开始做决定。各项机制之间的关系更容易理解了，玩家也玩得更投入。</p>
+                    <p>新的问题也随之显现。部分玩家觉得游戏缺少自己的特色。有些回合里，玩家只能被动应对，彼此之间也很少互动。</p>
                 </article>
                 <article class="step-card">
                     <h3>原因分析</h3>
-                    <p>第二个问题与参与感和游戏特色有关。</p>
-                    <p>虽然玩家理解了系统，但体验仍和其他卡牌游戏大同小异，核心机制还不足以定义这款游戏。</p>
-                    <p>设计中包含多个系统：能力系统、卡牌系统，以及证据与嫌疑系统。每个系统单独看都很有趣，却没有融合成一个聚焦的玩法体验。</p>
-                    <p>因此，整体体验显得零散。玩家说不清这款游戏到底在玩什么，也没有一个统领玩法的核心机制。</p>
-                    <p>缺乏焦点也影响了玩家的投入度：许多行动更像是被动应对，而非主动谋划，玩家对自己的决策缺乏掌控感。</p>
-                    <p>对于一款单局时长较短的卡牌游戏来说，这让体验缺少辨识度，也更难让玩家持续投入。</p>
+                    <p>第二轮试玩暴露出两个相互关联的问题。玩家的参与感还不够强，游戏的特色也不够鲜明。</p>
+                    <p>玩家虽然理解了规则，玩起来却觉得和其他卡牌游戏大同小异。核心机制还不足以让这款游戏脱颖而出。</p>
+                    <p>当时的设计包含能力系统、卡牌系统，以及证据与嫌疑系统。每套系统单独看都很有趣，组合起来却各有侧重，很难形成统一的玩法。</p>
+                    <p>对局因此显得零散。没有一项核心机制贯穿整个玩法，玩家也说不清这款游戏究竟在玩什么。</p>
+                    <p>玩法缺少重心也影响了玩家的投入程度。很多行动都只是临时应对，玩家很少有机会按自己的计划行事，因而对自己的决策缺乏掌控感。</p>
+                    <p>对一款单局时间较短的卡牌游戏来说，这既削弱了玩法的辨识度，也让玩家很难一直投入其中。</p>
                 </article>
                 <article class="step-card">
                     <h3>设计调整</h3>
-                    <p>设计方向再次调整，转向强化核心系统。</p>
-                    <p>游戏围绕“证据”这一核心机制重新构建：取消玩家之间的直接伤害，所有后果都交由共享系统结算。</p>
-                    <p>这一调整把重心从直接对抗转向以信息为核心的互动。</p>
+                    <p>这一次，我把调整的重点放在强化核心系统上。</p>
+                    <p>我围绕证据重新设计了整套玩法，取消玩家之间的直接伤害，将所有行动的后果交由同一套系统结算。</p>
+                    <p>玩家之间的较量也由直接对抗转向了信息博弈。</p>
                 </article>
                 <article class="step-card">
-                    <h3>落地实现</h3>
-                    <p>新版本取消了玩家之间的直接攻击，所有互动都通过证据与嫌疑系统进行。</p>
-                    <p>玩家通过生成、揭露和管理证据来影响局势。每轮结束时，系统会结算证据，并根据玩家的暴露程度施加惩罚。</p>
-                    <p>核心玩法：<br>玩家通过积累证据获得力量，但也更容易受到惩罚。每一个决定都会同时放大优势与风险。</p>
-                    <p>由此形成以信息、时机和风险控制为核心的玩法结构：玩家比拼的是如何管理自身的暴露，而不是直接造成伤害。</p>
+                    <h3>具体改动</h3>
+                    <p>修改版取消了玩家之间的直接攻击，所有互动都通过证据与嫌疑系统进行。</p>
+                    <p>玩家可以生成、揭露和管理证据，以此影响局势。每轮结束时，系统统一结算证据，根据每名玩家的暴露程度判定惩罚。</p>
+                    <p>核心玩法<br>玩家积累的证据越多，优势就越大，也越容易受到惩罚。每次决定都会同时放大收益和风险。</p>
+                    <p>取消直接伤害后，玩家要靠控制自身的暴露程度与对手周旋。如何利用信息、把握时机和控制风险，也就成了对局的核心。</p>
                 </article>
             </div>
-            <div class="timeline-note">演进路径：理解更清晰 → 发现特色不足 → 强化核心机制 → 重新设计交互模型。</div>
+            <div class="timeline-note">玩家更容易上手 → 发现玩法缺少特色 → 强化核心机制 → 重新设计玩家之间的互动方式</div>
         </section>
+
+        </div>
+        </div>
 
         <section id="iterations" class="section">
             <h2>迭代记录</h2>
-            <table class="iter-table">
+            <div class="table-scroll"><table class="iter-table">
                 <thead>
-                    <tr><th>阶段</th><th>观察到的问题</th><th>设计决定</th><th>实际修改</th><th>结果或剩余问题</th></tr>
+                    <tr><th>阶段</th><th>观察到的问题</th><th>设计决策</th><th>具体改动</th><th>结果与遗留问题</th></tr>
                 </thead>
                 <tbody>
                     <tr>
                         <td>初版</td>
-                        <td>玩家看不清身份、能力、卡牌和证据如何连在一起。时间花在读牌上。</td>
-                        <td>先只教一个关系：证据与嫌疑。</td>
-                        <td>减少前期机制，缩小牌池，并用三个逐步加入风险的局面来教学。</td>
-                        <td>玩家可以开始做决定。游戏仍然显得分散。</td>
+                        <td>玩家理不清身份、能力、卡牌和证据之间的关系，把大部分时间花在了读牌上。</td>
+                        <td>先让玩家弄懂证据与嫌疑的关系。</td>
+                        <td>精简前期机制，缩小牌池，分三局教学，逐步引入风险。</td>
+                        <td>玩家开始做决定，但玩法仍显得分散。</td>
                     </tr>
                     <tr>
-                        <td>第一次修改</td>
-                        <td>有些回合很被动，玩家也说不清这款游戏在做什么。</td>
-                        <td>让证据成为唯一中心，并取消直接伤害。</td>
-                        <td>取消了直接攻击。后果改到每轮结束时的暴露结算。</td>
-                        <td>辨识度更清楚。牌池、安静的回合，以及随机抽牌仍然是限制。</td>
+                        <td>第一次迭代</td>
+                        <td>部分回合中玩家只能被动应对，也说不清这款游戏的核心玩法。</td>
+                        <td>让证据成为贯穿对局的唯一核心机制，取消直接伤害。</td>
+                        <td>取消直接攻击，改为每轮结束时根据暴露程度统一结算。</td>
+                        <td>游戏特色更鲜明了。牌池较小、部分回合互动不足和抽牌的随机性仍限制了玩法。</td>
                     </tr>
                     <tr>
                         <td>修改版</td>
-                        <td>第二轮之后，这些限制还在。</td>
-                        <td>把暴露的取舍保留为现行设计。</td>
-                        <td>可玩的修改版就是第二段视频里的版本。</td>
-                        <td>玩家觉得它更集中。深度、安静回合，以及面对随机抽牌的规划仍然开放。</td>
+                        <td>第二轮迭代后，这些问题依然存在。</td>
+                        <td>保留持有证据带来的优势与暴露风险之间的取舍。</td>
+                        <td>第二段视频展示了修改版的可玩原型。</td>
+                        <td>玩家觉得玩法的重心更明确了。如何增加策略深度、改善部分回合互动不足的问题，以及让玩家在随机抽牌的情况下仍能提前规划，都有待探索。</td>
                     </tr>
                 </tbody>
-            </table>
+            </table></div>
         </section>
         <section id="result" class="section">
-            <h2>结果</h2>
+            <h2>迭代结果</h2>
             <div class="status-grid">
                 <article class="status-card improved">
-                    <h3>已改进</h3>
-                    <p>经过这轮迭代，游戏形成了更鲜明的特色。玩家认为系统更聚焦、更容易理解，核心机制在对局中也更加突出。</p>
+                    <h3>已有改进</h3>
+                    <p>这轮迭代让游戏的特色更加鲜明。玩家觉得系统的重点更明确，也更容易理解。实际对局中，证据这一核心机制的作用也更突出了。</p>
                 </article>
                 <article class="status-card unresolved">
                     <h3>仍待解决</h3>
-                    <p>目前仍存在一些局限：牌池仍然有限，削弱了策略深度；部分回合缺乏强烈的互动；随机抽牌也让长期规划变得困难。</p>
+                    <p>牌池偏小，限制了策略深度。有些回合中，玩家之间的互动依然偏少。抽牌的随机性也让玩家很难做长远规划。</p>
                 </article>
             </div>
         </section>
 
         <section id="reflection" class="section">
+            <div class="court-end" aria-hidden="true"></div>
             <h2>反思</h2>
-            <p>这个项目展示了玩家反馈如何引导设计决策。</p>
-            <p>第一轮迭代通过降低复杂度提升了清晰度；第二轮迭代通过聚焦核心机制提升了参与感。</p>
-            <p>两次调整都基于玩家的真实体验，分别针对理解与互动中的具体问题。</p>
-            <p>在今后的项目中，系统会以更循序渐进的方式引入，并在组合之前先单独测试。</p>
-            <p>玩家反馈不仅会用来修正问题，也会用来指引设计的方向。</p>
+            <p>在这个项目中，玩家反馈直接影响了我的设计决策。</p>
+            <p>第一轮迭代，我通过简化规则让玩家更快上手。第二轮迭代，我让玩家的决策围绕证据展开，增强了他们的参与感。</p>
+            <p>两次调整都源于玩家的实际体验，分别针对他们在理解规则和相互博弈时遇到的具体问题。</p>
+            <p>在今后的项目中，我会先单独测试每套系统，再把它们组合起来，并让玩家逐步接触这些系统。</p>
+            <p>玩家反馈既能帮我发现和修正问题，也能帮我决定下一步该往哪个方向设计。</p>
             <div class="insight-block">
                 <span class="label">
                     <svg viewBox="0 0 24 24"><path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"/></svg>
-                    关键洞察
+                    设计体会
                 </span>
-                <p>当反馈被当作“指引方向的证据”而非“错误清单”时，以玩家为中心的设计才最有效。清晰度与参与感的提升，必须建立在可观察的玩家行为与机制响应之间的直接联系上。</p>
+                <p>对我来说，以玩家为中心，首先要把反馈当作判断设计方向的依据。如果只把反馈整理成一份待修正的问题清单，就很难发挥它的全部价值。要让玩家更容易理解规则、更投入地参与对局，我得先看清玩家实际做了什么，以及游戏机制如何回应这些行动。</p>
             </div>
         </section>
     </main>

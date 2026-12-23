@@ -1,0 +1,88 @@
+body:is([data-page=bio],[data-page=goals]) #top{background:#13314b;color:#fff5db;box-shadow:none;text-shadow:none;border-color:#ffefbe24}
+body:is([data-page=bio],[data-page=goals]) #nav button{font:400 clamp(17px,1.45vw,28px)/1.25 var(--inkhand)}
+body:is([data-page=bio],[data-page=goals]) #overlay{background:var(--grain),radial-gradient(ellipse at 18% 60%,#296181,#102541 79%);scrollbar-color:#5d8eaa #102541}
+.cv-journal{width:min(91%,1380px);margin:auto;color:#fff3cd;display:grid;grid-template-columns:32% 61%;justify-content:space-between;align-items:start;padding:clamp(32px,6svh,85px) 0 8svh;font:400 clamp(15px,1.1vw,18px)/1.85 Inter,'Microsoft YaHei',sans-serif}
+.cv-journal .ic{vertical-align:middle;width:2em;height:.78em;margin-inline-start:.7em;transition:translate .2s}
+.cv-journal :is(a,button):hover .ic{translate:4px 0}
+.profile-leaf{position:sticky;top:5svh;padding-left:2vw}
+.profile-print{position:relative;width:min(92%,47svh);box-shadow:2px 5px #85684c,4px 10px 26px #04193866;background:#fcedcd;color:#203957;padding:2.3% 2.3% 1.2%;transform:rotate(-4deg);margin:0 0 5svh}
+.profile-print:before{content:'';position:absolute;inset:-5% 30% 93% 33%;background:var(--grain),#d9bf7bbf;clip-path:polygon(1% 0,99% 3%,97% 15%,100% 40%,98% 59%,100% 100%,1% 96%,3% 78%,0 66%,3% 58%);rotate:2deg}
+.profile-print:after{content:'';position:absolute;inset:0;background:var(--grain);opacity:.64;pointer-events:none}
+.profile-print canvas{width:100%;display:block}
+.profile-print figcaption{font:700 clamp(17px,2.4svh,28px)/1.6 Caveat;text-align:center}
+.cv-who h1{font:700 clamp(35px,3.65vw,59px)/1.1 Caveat;margin:0 0 .12em;letter-spacing:-.015em}
+.cv-who h1 small{display:inline-block;font:400 .42em var(--inkhand);margin-left:.12em;vertical-align:middle;letter-spacing:.08em}
+.cv-who strong{font-size:.86em;letter-spacing:.17em;text-transform:uppercase;color:#ffd276}
+.cv-who p{color:#f2efe1;margin:.95em 0 1.55em}
+.profile-links{display:flex;gap:2em;align-items:center}
+.profile-links .journey-action{font-size:clamp(17px,1.36vw,23px);gap:.4em;white-space:nowrap}
+.profile-links .journey-action span{font:700 .66em Inter;letter-spacing:.05em}
+.profile-links button,.cv-turn{font:400 1.23em var(--inkhand)}
+.cv-journal .cv-turn{margin-top:2em;font-size:1.1em;color:#ffde98;border-bottom:1px dashed;padding-bottom:.32em}
+.record-paper{position:relative;background-color:#f9f1d8;background-image:var(--grain),linear-gradient(90deg,transparent 4.4%,#cb665456 4.45% 4.6%,transparent 4.65%);box-shadow:4px 5px #aa987d,10px 11px #e4d4ac,18px 22px 38px #05152e80;padding:6.5% 8% 6% 9%;color:#2a3a4c;line-height:1.86}
+.record-paper:before{content:'';position:absolute;inset:1.5em auto 2em 1.5%;width:10px;background:radial-gradient(circle at 50% 50%,#283c48 4px,#fffadf 4.5px,transparent 5px) 50% 0/10px 42px repeat-y}
+.record-paper:after{content:'';position:absolute;right:6%;top:-12px;width:clamp(24px,3.4vw,55px);height:clamp(53px,5vw,84px);background:var(--grain),linear-gradient(100deg,#c4352a,#ee5736);clip-path:polygon(0 0,100% 0,100% 98%,50% 76%,0 100%);rotate:2deg}
+.cv-heading{display:flex;align-items:baseline;gap:1.6em;border-bottom:3px double #22546994;padding-bottom:1.3em}
+.cv-heading span{font:700 .74em Inter;letter-spacing:.19em;color:#ab4c35}
+.cv-heading h2{font:400 clamp(33px,3.2vw,68px)/1.1 var(--inkhand);margin:0;color:#19384d}
+.record-paper h3{font-size:1.15em;letter-spacing:.1em;text-transform:uppercase;color:#a73525;display:flex;gap:.8em;align-items:center;margin:1.7em 0 .58em}
+.record-paper h3:after{content:'';height:1px;background:#9d866759;flex:1}
+.record-paper h4{font-size:1.16em;line-height:1.45;color:#153950;margin:0 0 .28em}
+.record-paper h4 :is(button,a){text-align:left}
+.record-paper h4 .ic{color:#bb4527}
+.record-paper h4 :is(button,a):hover,.record-paper footer :is(button,a):hover{color:#b33820}
+.record-paper b,.cv-edu time{font-size:.87em;color:#356273;font-weight:600;line-height:1.6;display:block}
+.record-paper p{margin:.48em 0}
+.cv-edu time{margin-top:.22em}
+.cv-job+.cv-job{margin-top:1.85em;padding-top:1.7em;border-top:1px dashed #956d445e}
+.cv-job .sample-count{font-weight:600;color:#326470}
+.cv-skills dl{display:grid;grid-template-columns:max-content 1fr;gap:.36em 1.5em}
+.cv-skills dt{font-weight:700;color:#396172}
+.cv-skills dd{margin:0}
+.record-paper footer{margin-top:2em;border-top:3px double #22546994;padding-top:1.6em;display:flex;align-items:center;justify-content:space-between;gap:.7em;flex-wrap:wrap;font-weight:600;font-size:.93em}
+.record-paper footer p{width:100%;font-weight:400;font-size:.86em;opacity:.8}
+.record-paper :focus-visible{outline-color:#ab3c2c}
+.print-details{display:none}
+@media(max-height:770px){.profile-print{width:min(82%,37svh);margin-bottom:3.8svh}.profile-leaf{top:3.5svh}}
+@media(max-height:680px),(max-width:1060px){.profile-leaf{position:static;padding-left:0}.profile-links{gap:1.1em;flex-wrap:wrap}}
+@media(max-width:870px){
+  .cv-journal{display:block;width:90%;font-size:15px}
+  .profile-leaf{display:flow-root;margin-bottom:2em}
+  .profile-print{float:right;margin:1em .8em 1.8em 1.5em;width:36%;padding:1.1%}
+  .profile-links{gap:1.7em}.cv-journal .cv-turn{margin-top:1.6em}
+  .record-paper{padding:8% 6% 6% 9%}
+}
+@media(max-width:550px){
+  .cv-journal{width:91%;font-size:14px;padding-top:2.4em}
+  .profile-leaf{padding-inline:2vw}
+  .profile-print{width:32%;margin:-.7em 0 .9em .6em}
+  .profile-print figcaption{font-size:10px}
+  .cv-who h1{font-size:29px}.cv-who h1 small{font-size:.56em}
+  .cv-who p{clear:both}.profile-links{gap:1.3em}
+  .cv-heading{gap:1.2em}
+  .record-paper:before{left:1%;background-size:7px 32px}
+  .record-paper{box-shadow:3px 4px #aa987d,6px 7px #e4d4ac}
+  .cv-skills dl{display:block}.cv-skills dt{margin-top:.55em}
+  .record-paper h4{font-size:1.05em}
+}
+@page{size:A4;margin:0}
+@media print{
+  :root,body,body.project-open{width:210mm;height:auto;overflow:visible!important;background:white!important;color-scheme:light}
+  body #top,body #desk,body #gallery,.profile-print,.profile-links,.cv-turn,.record-paper footer,.cv-heading,.cv-journal .ic,.record-paper:before,.record-paper:after,.cv-who p{display:none!important}
+  body #overlay#overlay,body #view{background:white!important;position:static;display:block;overflow:visible;width:auto;height:auto;animation:none}
+  body #view .cv-journal{display:block;width:100%;margin:0;padding:11mm 15mm 7mm;font:400 10pt/1.44 Inter,'Microsoft YaHei',sans-serif;color:#213446;animation:none;letter-spacing:.008em}
+  #view .cv-journal:lang(en){font-size:9.4pt;line-height:1.33;letter-spacing:0}
+  .profile-leaf,.record-paper{position:static;box-shadow:none;padding:0;margin:0;background:none;display:block;line-height:inherit}
+  .cv-who{border-bottom:1.8pt solid #183d5b;margin-bottom:3mm;padding-bottom:2mm;display:grid;grid-template-columns:1fr auto;align-items:center}
+  .cv-who h1{font-size:31pt}.cv-who h1 small{font:500 13pt 'Microsoft YaHei'}
+  .cv-who strong{font-size:12pt;color:#993a22}
+  .print-details{display:block;grid-column:span 2;font-size:9.2pt}
+  .record-paper h3{margin:3.7mm 0 1.4mm;font-size:11.4pt;line-height:1.3;color:#a43e29}
+  .record-paper h4{display:inline;margin-right:2.3mm;font-size:10.7pt;line-height:1.35}
+  .record-paper b,.cv-edu time{display:inline;font-size:9pt}
+  .cv-edu time{margin-left:5mm}
+  .record-paper p{margin:.9mm 0}
+  .cv-job+.cv-job{margin-top:2.2mm;padding-top:2.2mm}
+  .cv-job .sample-count{font-weight:500}
+  .cv-skills dl{margin:0;gap:.7mm 5mm;font-size:9.5pt;display:grid}
+}

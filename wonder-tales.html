@@ -1,38 +1,18 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html data-edition="wonder" lang="en" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
+<style>@media(prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}</style>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Wonder Tales | Celine</title>
     <link rel="stylesheet" href="site-chrome.css">
     <meta name="author" content="Celine">
     <meta name="description" content="Wonder Tales is a narrative card horror game in development as a playable paper prototype by Celine. A digital version is not implemented.">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Cormorant+Garamond:wght@400;500;600;700&family=Chakra+Petch:wght@400;500;600;700&family=Fira+Code:wght@400;500;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        ink: '#09060f',
-                        wine: '#612533',
-                        ember: '#d46a57',
-                        parchment: '#f4ece1',
-                        fog: '#b7aba0'
-                    },
-                    fontFamily: {
-                        sans: ['Inter', 'system-ui', 'sans-serif'],
-                        mono: ['Fira Code', 'monospace'],
-                        display: ['Chakra Petch', 'sans-serif'],
-                        title: ['Cinzel Decorative', 'serif'],
-                        body: ['Cormorant Garamond', 'serif']
-                    }
-                }
-            }
-        }
-    </script>
+    
+    
+    
+    <link rel="stylesheet" href="atelier/plates/wonder-layout.css?v=26">
+    
     <style>
         html {
             font-size: 100%;
@@ -990,13 +970,27 @@
             }
         }
     </style>
+    <link rel="stylesheet" href="atelier/edition.css?v=27">
+    <link rel="stylesheet" href="atelier/binding.css?v=34">
+    <link rel="preload" href="atelier/paint6/wonder-logo.svg" as="image">
+    <script defer src="atelier/planes/cinnabar.js?v=27"></script>
+    <script defer src="atelier/planes/solstice.js?v=27"></script>
+    <script defer src="atelier/planes/print.js?v=27"></script>
+    <script defer src="atelier/planes/camera.js?v=27"></script>
+    <script defer src="atelier/sketches.js?v=27"></script>
+    <script defer src="atelier/edition.js?v=27"></script>
+    <style>
+        #wt-overview .wt-opening p + p { margin-top: .82em }
+        #gdd .wt-overview-link { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .24em }
+        #gdd .wt-overview-link::after { content: " ↑"; font-size: .8em }
+    </style>
 </head>
 <body class="antialiased font-body">
     <nav class="case-nav" style="--case-nav:#140c12;--case-ink:#f4ece1">
-        <a class="case-nav__back" href="projects.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg><span class="case-nav__long"><span class="lang-en">Back to Projects</span><span class="lang-zh">返回项目</span></span><span class="case-nav__short"><span class="lang-en">Projects</span><span class="lang-zh">项目</span></span></a>
+        <a class="case-nav__back" href="atelier/index.html?lang=en#title-wonder"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg><span class="case-nav__long"><span class="lang-en">Back to Title</span><span class="lang-zh">返回标题</span></span><span class="case-nav__short"><span class="lang-en">Back</span><span class="lang-zh">返回</span></span></a>
         <div class="case-nav__items">
             <div class="case-nav__links">
-                <a class="case-nav__link" href="#snapshot"><span class="lang-en">Overview</span><span class="lang-zh">概览</span></a>
+                <a class="case-nav__link" href="#wt-overview"><span class="lang-en">Overview</span><span class="lang-zh">概览</span></a>
                 <a class="case-nav__link" href="#paper"><span class="lang-en">Prototype</span><span class="lang-zh">原型</span></a>
                 <a class="case-nav__link" href="#research"><span class="lang-en">Research</span><span class="lang-zh">研究</span></a>
                 <a class="case-nav__link" href="#gdd"><span class="lang-en">GDD</span><span class="lang-zh">文档</span></a>
@@ -1004,7 +998,7 @@
             <button class="case-nav__menu-button" type="button" data-menu-toggle aria-expanded="false"><span class="lang-en">Contents</span><span class="lang-zh">目录</span></button>
             <button onclick="toggleLang()" class="lang-switch" type="button"><span class="lang-en">中文</span><span class="lang-zh">EN</span></button>
             <div class="case-menu">
-                <a href="#snapshot"><span class="lang-en">Overview</span><span class="lang-zh">概览</span></a>
+                <a href="#wt-overview"><span class="lang-en">Overview</span><span class="lang-zh">概览</span></a>
                 <a href="#summary"><span class="lang-en">Design question</span><span class="lang-zh">设计问题</span></a>
                 <a href="#paper"><span class="lang-en">Prototype</span><span class="lang-zh">原型</span></a>
                 <a href="#research"><span class="lang-en">Research</span><span class="lang-zh">研究</span></a>
@@ -1015,67 +1009,70 @@
     </nav>
 
     <main class="pt-8">
-        <section class="min-h-[78vh] line-grid flex items-center">
-            <div class="max-w-7xl mx-auto px-4 py-10 md:py-12 grid lg:grid-cols-2 gap-14 items-center">
-                <div class="space-y-8">
-                    <div class="font-mono text-xs tracking-[0.35em] text-ember uppercase"><span class="lang-en">SOLO · In Development</span><span class="lang-zh">独立 · 开发中</span></div>
-                    <h1 class="font-title text-6xl md:text-8xl text-parchment leading-[0.95] tracking-[0.08em]">
+        <div class="ed-book" data-print="wonder">
+    <div class="ed-front">
+        <div class="ed-paint" aria-hidden="true"><div class="ed-scene"></div><canvas></canvas></div>
+        <div class="ed-lettering">
+            <div class="ed-mark" aria-hidden="true"></div>
+            <div class="ed-note"><div class="font-mono text-xs tracking-[0.35em] text-ember uppercase"><span class="lang-en">SOLO · In Development</span><span class="lang-zh">独立 · 开发中</span></div></div>
+            <h1>
                         <span class="lang-en">WONDER<br>TALES</span>
                         <span class="lang-zh">鬼神奇谭</span>
                     </h1>
-                    <p class="text-lg md:text-2xl italic text-fog border-l-4 border-ember pl-6">
-                        <span class="lang-en">A narrative card horror game in development as a playable paper prototype.</span>
-                        <span class="lang-zh">一个仍在开发中的叙事卡牌恐怖游戏，目前以可玩的纸面原型呈现。</span>
-                    </p>
-                    <p class="max-w-xl text-xl leading-relaxed text-fog/90">
-                        <span class="lang-en">Wonder Tales explores how investigation, narrative choices, and cards can introduce players to Chinese folk horror. I independently developed the game design and paper prototype. The project is still in development, and a digital version has not yet been implemented.</span>
-                        <span class="lang-zh">Wonder Tales 是一个仍在开发中的叙事卡牌恐怖游戏项目，目前以可玩的纸面原型呈现。我独立完成了游戏设计与纸面原型，探索如何通过调查、叙事选择和卡牌互动，让玩家逐步理解中国民俗恐怖。项目尚未实现数字版本。</span>
-                    </p>
-                    <p class="font-mono text-sm tracking-wide text-ember"><span class="lang-en">Playable Prototype · Paper Prototype</span><span class="lang-zh">可玩原型 · 纸面原型</span></p>
-                    <div class="gold-divider" aria-hidden="true">
-                        <span class="end-diamond left"></span>
-                        <span class="ornament"><i></i></span>
-                        <span class="end-diamond right"></span>
-                    </div>
-                </div>
+            <div class="ed-sub"><p class="text-lg md:text-2xl italic text-fog border-l-4 border-ember pl-6">
+                        <span class="lang-en">A story-driven horror card game in development, currently playable as a paper prototype.</span>
+                        <span class="lang-zh">一款以叙事为主的恐怖卡牌游戏，仍在开发中，目前可试玩纸面原型。</span>
+                    </p></div>
+        </div>
+    </div>
+    <div class="ed-lead ed-story" id="wt-overview">
+        <div class="wt-opening">
+            <p>Wonder Tales is a story-driven 2D horror card game that combines Chinese folklore with Western cosmic horror. The player takes on the role of an investigator in unfamiliar surroundings. As events unfold, the player chooses skills, uses cards, and consults the journal to understand local rituals, trace relationships, and uncover the hidden rules governing supernatural events.</p>
+            <p>Players gradually discover how the world works. They piece together what the game leaves unexplained by observing their surroundings, interacting with the world, and seeing how its systems respond over time.</p>
+            <p>Curiosity gives way to uncertainty and eventually to dread. The player gradually realizes that the world follows unfamiliar rules and that survival depends on understanding them.</p>
+        </div>
+        <p class="font-mono text-sm tracking-wide text-ember"><span class="lang-en">Playable Prototype · Paper Prototype</span><span class="lang-zh">可玩原型 · 纸面原型</span></p>
+    </div>
+</div>
 
-                <div class="hero-portrait-wrap">
+
+        <div class="ed-pair">
+        <div class="hero-portrait-wrap">
                     <div class="hero-portrait-frame">
                         <div class="hero-portrait-window">
                             <img src="images/human-live-in-a-peaceful-world.png" alt="Wonder Tales key visual" class="hero-portrait-image">
                         </div>
                     </div>
                 </div>
-            </div>
-        </section>
-
+            
         <section id="snapshot" class="pt-4 pb-8">
             <div class="max-w-7xl mx-auto px-4">
                 <div class="section-frame p-8">
                     <h2 class="section-head text-3xl text-parchment mb-6"><span class="sigil lt"></span><span class="sigil rt"></span><span class="sigil lb"></span><span class="sigil rb"></span><span class="title-text"><span class="lang-en">Project Snapshot</span><span class="lang-zh">项目概要</span></span></h2>
                     <div class="grid md:grid-cols-2 gap-4 text-fog">
                         <div class="mini-panel"><h4><span class="lang-en">Creator</span><span class="lang-zh">创作者</span></h4>Celine</div>
-                        <div class="mini-panel"><h4><span class="lang-en">Project Type</span><span class="lang-zh">项目类型</span></h4><span class="lang-en">Individual</span><span class="lang-zh">个人</span></div>
+                        <div class="mini-panel"><h4><span class="lang-en">Project Type</span><span class="lang-zh">项目类型</span></h4><span class="lang-en">Solo project</span><span class="lang-zh">个人项目</span></div>
                         <div class="mini-panel"><h4><span class="lang-en">Role</span><span class="lang-zh">职责</span></h4><span class="lang-en">Game Designer / Narrative Designer</span><span class="lang-zh">游戏设计 / 叙事设计</span></div>
                         <div class="mini-panel"><h4><span class="lang-en">Format</span><span class="lang-zh">形式</span></h4><span class="lang-en">Playable Paper Prototype</span><span class="lang-zh">可玩纸面原型</span></div>
                         <div class="mini-panel"><h4><span class="lang-en">Current Status</span><span class="lang-zh">当前状态</span></h4><span class="lang-en">In Development</span><span class="lang-zh">开发中</span></div>
-                        <div class="mini-panel"><h4><span class="lang-en">Current Deliverables</span><span class="lang-zh">现有成果</span></h4><span class="lang-en">Game design documentation and paper prototype</span><span class="lang-zh">游戏设计文档与纸面原型</span></div>
-                        <div class="mini-panel"><h4><span class="lang-en">Digital Implementation</span><span class="lang-zh">数字实现</span></h4><span class="lang-en">Not yet implemented</span><span class="lang-zh">尚未实现</span></div>
+                        <div class="mini-panel"><h4><span class="lang-en">Current Deliverables</span><span class="lang-zh">现有成果</span></h4><span class="lang-en">Game design document and paper prototype</span><span class="lang-zh">游戏设计文档与纸面原型</span></div>
+                        <div class="mini-panel"><h4><span class="lang-en">Digital Version</span><span class="lang-zh">数字版</span></h4><span class="lang-en">Not yet implemented</span><span class="lang-zh">尚未实现</span></div>
                     </div>
                 </div>
             </div>
         </section>
+        </div>
 
         <section id="summary" class="pt-8 pb-24">
             <div class="max-w-7xl mx-auto px-4 space-y-10">
                 <div class="-mt-8 md:-mt-10">
-                    <h3 class="section-head text-3xl text-parchment mb-8"><span class="sigil lt"></span><span class="sigil rt"></span><span class="sigil lb"></span><span class="sigil rb"></span><span class="title-text">Early Design Question</span></h3>
-                    <p class="lead-copy mb-6">This project started with a simple design question: can a card-based narrative structure support a horror experience that feels tense, readable, and emotionally engaging?</p>
+                    <h3 class="section-head text-3xl text-parchment mb-8"><span class="sigil lt"></span><span class="sigil rt"></span><span class="sigil lb"></span><span class="sigil rb"></span><span class="title-text">The Initial Design Question</span></h3>
+                    <p class="lead-copy mb-6">I began with a simple question. Could a card game tell a horror story that players could follow and care about while keeping them on edge?</p>
                     <p class="text-fog text-xl leading-relaxed mb-6">
-                        At the beginning, I was not starting from a full world setting yet. I was more interested in the relationship between cards, narrative, and horror. I wanted to know whether cards could do more than carry items or choices. I wanted them to help organize story information, control pacing, and make each decision feel heavier.
+                        I had yet to build out the world. What interested me was how cards, storytelling, and horror might work together. Could cards do more than represent items or offer choices? I wanted to use them to organize story information, control the pace, and give each decision more weight.
                     </p>
                     <p class="text-fog text-xl leading-relaxed mb-6">
-                        This led to the first direction of the project: a narrative horror game where players move through story events with choices and cards, while gradually uncovering danger through play.
+                        That question gave the project its first direction. In this narrative horror game, players would make choices and use cards to move from one event to the next, gradually uncovering the dangers behind them.
                     </p>
                 </div>
             </div>
@@ -1084,44 +1081,44 @@
         <section id="paper" class="pt-0 pb-16">
             <div class="max-w-7xl mx-auto px-4 space-y-8">
                 <div class="section-frame p-8">
-                    <h2 class="section-head text-3xl md:text-4xl text-parchment mb-6"><span class="sigil lt"></span><span class="sigil rt"></span><span class="sigil lb"></span><span class="sigil rb"></span><span class="title-text"><span class="lang-en">How the Paper Prototype Works</span><span class="lang-zh">纸面原型如何游玩</span></span></h2>
-                    <p class="text-fog text-xl leading-relaxed mb-4"><span class="lang-en">This is a facilitated paper prototype. I host the session. No computer resolves actions, updates a log, or runs a build.</span><span class="lang-zh">这是一个由主持人引导的纸面原型。由我主持。没有电脑来判定行动、更新日志或运行游戏。</span></p>
+                    <h2 class="section-head text-3xl md:text-4xl text-parchment mb-6"><span class="sigil lt"></span><span class="sigil rt"></span><span class="sigil lb"></span><span class="sigil rb"></span><span class="title-text"><span class="lang-en">How to Play the Paper Prototype</span><span class="lang-zh">纸面原型的玩法</span></span></h2>
+                    <p class="text-fog text-xl leading-relaxed mb-4"><span class="lang-en">I facilitate playtests of the paper prototype. We resolve actions and update the journal by hand, with no computer or digital build involved.</span><span class="lang-zh">纸面原型需要一名主持人，试玩时由我担任。我们手动判定行动结果、更新日志，无需借助电脑或运行数字版游戏。</span></p>
                     <ul class="space-y-3 text-fog text-lg leading-relaxed list-disc pl-5">
-                        <li><span class="lang-en">The facilitator reads a written scene. In the first test I also used music and sound.</span><span class="lang-zh">主持人朗读写好的场景。第一轮测试里，我还使用了音乐和声音。</span></li>
-                        <li><span class="lang-en">Players receive a role and cards. The first version used self-created identities. The revised direction uses a defined outsider investigator.</span><span class="lang-zh">玩家拿到身份和卡牌。第一版使用玩家自创身份。修改后的方向改为明确的外来调查者。</span></li>
-                        <li><span class="lang-en">A player chooses an action by picking a skill or narrative option for that scene.</span><span class="lang-zh">玩家针对当前场景选择一项技能或叙事行动。</span></li>
-                        <li><span class="lang-en">The written resolution is a 1–100 roll compared with the chosen skill. In the paper session, a person rolls the dice and the facilitator says what that result means.</span><span class="lang-zh">文档中的判定是 1–100 的掷骰，并与所选技能比较。在纸面局里，由人掷骰，再由主持人说明这个结果意味着什么。</span></li>
-                        <li><span class="lang-en">The facilitator or the player writes the outcome by hand. That note changes which scene or information the facilitator presents next. It is not an automatic journal.</span><span class="lang-zh">主持人或玩家用手写下结果。这条记录会改变主持人接下来给出的场景或信息。它不是自动日志。</span></li>
+                        <li><span class="lang-en">The facilitator reads the scene aloud from a script. In the first playtest, I also used music and sound effects.</span><span class="lang-zh">主持人朗读事先写好的场景描述。第一次试玩时，我还配了音乐和音效。</span></li>
+                        <li><span class="lang-en">Each player takes on a role and receives a set of cards. In the first version, players created their own characters. In the revised design, they play a prewritten investigator who is new to the region.</span><span class="lang-zh">每位玩家扮演一个角色，拿到相应的卡牌。初版由玩家自创角色。修改后，玩家扮演一名初到当地、已有明确身份的调查者。</span></li>
+                        <li><span class="lang-en">To act, the player chooses a skill or one of the story options available in the current scene.</span><span class="lang-zh">玩家根据当前场景，从可用的技能或剧情选项中选择一项行动。</span></li>
+                        <li><span class="lang-en">The rules call for a percentile roll (1–100) against the chosen skill’s rating. At the table, a participant rolls the dice and the facilitator explains the outcome.</span><span class="lang-zh">按规则，玩家掷百分骰（1–100），将点数与所选技能值进行比较。纸面试玩时，参与者亲手掷骰，主持人根据检定结果说明接下来会发生什么。</span></li>
+                        <li><span class="lang-en">The facilitator or a player writes down the outcome. The facilitator uses this note to decide which scene or information to present next. Journal entries are kept entirely by hand.</span><span class="lang-zh">主持人或玩家写下行动结果。主持人据此决定接下来呈现哪个场景，或透露哪些信息。纸面原型的日志需要手写，无法自动更新。</span></li>
                     </ul>
-                    <p class="text-fog text-lg leading-relaxed mt-6 mb-3"><span class="lang-en">Diagram of the designed paper loop. This is not a photograph of a test.</span><span class="lang-zh">已设计的纸面循环示意图。这不是测试现场照片。</span></p>
+                    <p class="text-fog text-lg leading-relaxed mt-6 mb-3"><span class="lang-en">The diagram below shows the intended gameplay loop for the paper prototype. No playtest photographs are shown here.</span><span class="lang-zh">下图是根据设计绘制的纸面原型玩法循环图，未使用试玩现场照片。</span></p>
                     <div class="loop-diagram text-fog" aria-hidden="true">
                         <span><span class="lang-en">Scene</span><span class="lang-zh">场景</span></span>
                         <span>→</span>
-                        <span><span class="lang-en">Chosen action</span><span class="lang-zh">选择行动</span></span>
+                        <span><span class="lang-en">Choose an action</span><span class="lang-zh">选择行动</span></span>
                         <span>→</span>
-                        <span><span class="lang-en">Dice</span><span class="lang-zh">掷骰</span></span>
+                        <span><span class="lang-en">Roll the dice</span><span class="lang-zh">掷骰</span></span>
                         <span>→</span>
-                        <span><span class="lang-en">Facilitator result</span><span class="lang-zh">主持人给出结果</span></span>
+                        <span><span class="lang-en">Facilitator explains the outcome</span><span class="lang-zh">主持人说明结果</span></span>
                         <span>→</span>
-                        <span><span class="lang-en">Handwritten note</span><span class="lang-zh">手写记录</span></span>
+                        <span><span class="lang-en">Record the outcome by hand</span><span class="lang-zh">手写记录结果</span></span>
                     </div>
                     <p class="text-fog text-lg leading-relaxed mt-6"><span class="lang-en">The opening letter later on this page is a narrative voice sample. It is not a logged play.</span><span class="lang-zh">本页后面的开场信是一段叙事口吻示例，不是一局被记录下来的试玩。</span></p>
                 </div>
                 <div class="section-frame p-8">
-                    <h2 class="section-head text-3xl text-parchment mb-6"><span class="sigil lt"></span><span class="sigil rt"></span><span class="sigil lb"></span><span class="sigil rb"></span><span class="title-text"><span class="lang-en">Designed, Tested, and Planned</span><span class="lang-zh">设计、测试与计划</span></span></h2>
+                    <h2 class="section-head text-3xl text-parchment mb-6"><span class="sigil lt"></span><span class="sigil rt"></span><span class="sigil lb"></span><span class="sigil rb"></span><span class="title-text"><span class="lang-en">Design, Playtesting, and Digital Plans</span><span class="lang-zh">设计内容、试玩情况与数字版计划</span></span></h2>
                     <table class="status-table text-fog">
                         <thead>
                             <tr>
-                                <th><span class="lang-en">Designed</span><span class="lang-zh">已写入设计</span></th>
-                                <th><span class="lang-en">Tested in paper</span><span class="lang-zh">纸面测试过</span></th>
-                                <th><span class="lang-en">Planned digital version</span><span class="lang-zh">计划中的数字版</span></th>
+                                <th><span class="lang-en">Documented design</span><span class="lang-zh">已写入设计文档</span></th>
+                                <th><span class="lang-en">Paper playtest</span><span class="lang-zh">纸面试玩情况</span></th>
+                                <th><span class="lang-en">Planned digital version</span><span class="lang-zh">数字版计划</span></th>
                             </tr>
                         </thead>
                         <tbody>
                             <tr>
-                                <td><span class="lang-en">Investigation loop, skill list, dice bands, cards, trust, and chapter structure in the design document.</span><span class="lang-zh">设计文档中的调查循环、技能表、骰点区间、卡牌、信任值和章节结构。</span></td>
-                                <td><span class="lang-en">A facilitated TRPG-style paper session. Players needed folklore explained, attention split across the group, and self-made characters often sat outside the story.</span><span class="lang-zh">一次主持人引导的 TRPG 式纸面局。玩家需要别人解释民俗，群体注意力被拆开，自创角色也常常落在故事之外。</span></td>
-                                <td><span class="lang-en">A single-player PC build, automatic journal, live stat updates, and the proposed chapter and full-game lengths. None of these exist as software.</span><span class="lang-zh">单人 PC 版本、自动日志、实时属性更新，以及文档里提出的章节时长和整局时长。这些都还没有做成软件。</span></td>
+                                <td><span class="lang-en">The design document covers the investigation loop, skill list, dice thresholds, cards, trust values, and chapter structure.</span><span class="lang-zh">设计文档列出了调查循环、技能清单、掷骰检定的点数区间、卡牌、信任值和章节结构。</span></td>
+                                <td><span class="lang-en">I ran a paper playtest in the style of a tabletop role-playing game (TRPG). Players needed help understanding the folklore. It was difficult to keep everyone engaged, and the characters players created often had little connection to the story.</span><span class="lang-zh">我以桌上角色扮演游戏（TRPG）的形式主持了一次纸面试玩。玩家需要我解释民俗背景。多人一起玩时，很难让每个人都保持投入，玩家自创的角色也常常与剧情缺乏联系。</span></td>
+                                <td><span class="lang-en">The design calls for a single-player PC game with automatic journal entries and real-time stat updates. It also sets target playtimes for each chapter and the full game. These plans have yet to be implemented in software.</span><span class="lang-zh">数字版计划在 PC 上单人游玩，自动记录日志并实时更新角色属性。文档也列出了单章和完整流程的目标时长。这些规划尚未在软件中实现。</span></td>
                             </tr>
                         </tbody>
                     </table>
@@ -1132,11 +1129,11 @@
         <section id="design" class="-mt-6 pt-0 pb-20">
             <div class="max-w-7xl mx-auto px-4 space-y-10">
                 <div class="section-frame p-8">
-                    <h2 class="section-head text-3xl md:text-4xl text-parchment mb-7"><span class="sigil lt"></span><span class="sigil rt"></span><span class="sigil lb"></span><span class="sigil rb"></span><span class="title-text">Core Statement</span></h2>
-                    <p class="lead-copy mb-6">To answer the design question, the core statement of the project became clear:</p>
-                    <p class="text-fog text-xl leading-relaxed mb-6">Wonder Tales explores how a narrative card game can present culturally specific horror in a way that stays readable to players, even if they are unfamiliar with the source culture.</p>
-                    <p class="text-fog text-xl leading-relaxed mb-6">Following the core statement, the design then focused on a structured investigation loop. Players do not learn the world through long explanation. Instead, they learn by making choices, unlocking narrative cards, updating relationships, and slowly understanding the logic behind the horror.</p>
-                    <p class="text-fog text-xl leading-relaxed">The goal is to let clarity, immersion, and dread grow together through play.</p>
+                    <h2 class="section-head text-3xl md:text-4xl text-parchment mb-7"><span class="sigil lt"></span><span class="sigil rt"></span><span class="sigil lb"></span><span class="sigil rb"></span><span class="title-text">Core Design Statement</span></h2>
+                    <p class="lead-copy mb-6">As I worked through that question, I settled on the idea at the heart of the project.</p>
+                    <p class="text-fog text-xl leading-relaxed mb-6">With Wonder Tales, I wanted to see how a narrative card game could convey the horror rooted in a particular culture to players who knew little about it.</p>
+                    <p class="text-fog text-xl leading-relaxed mb-6">I built the design around an investigation loop. As players make choices, unlock narrative cards, and see their relationships change, they gradually piece together the rules behind the horror. The investigation gives them the context they need without lengthy explanations.</p>
+                    <p class="text-fog text-xl leading-relaxed">My aim was for each discovery to make the world clearer, draw players further in, and deepen their sense of dread.</p>
                     <div class="rhythm-divider"></div>
                 </div>
 
@@ -1155,35 +1152,35 @@
 
         <section id="pillars" class="-mt-8 pt-2 pb-10">
             <div class="max-w-7xl mx-auto px-4">
-                <h2 class="section-head text-3xl md:text-4xl text-parchment mb-10"><span class="sigil lt"></span><span class="sigil rt"></span><span class="sigil lb"></span><span class="sigil rb"></span><span class="title-text">Game Pillars</span></h2>
-                <p class="lead-copy mb-6">Based on the core statement, I built four game pillars to guide the project:</p>
+                <h2 class="section-head text-3xl md:text-4xl text-parchment mb-10"><span class="sigil lt"></span><span class="sigil rt"></span><span class="sigil lb"></span><span class="sigil rb"></span><span class="title-text">Game Design Pillars</span></h2>
+                <p class="lead-copy mb-6">I used four design pillars to put that idea into practice.</p>
                 <div class="grid md:grid-cols-2 xl:grid-cols-4 gap-6 pillars-grid">
                     <article class="section-frame p-6">
-                        <h3 class="font-display text-2xl text-ember mb-4 uppercase">Discovery Over Explanation</h3>
+                        <h3 class="font-display text-2xl text-ember mb-4 uppercase">Discovery Through Play</h3>
                         <ul class="space-y-2 text-fog">
-                            <li>Players should learn the world through interaction and progression.</li>
-                            <li>If the setting only works when someone explains it from outside the game, the design is not doing its job.</li>
+                            <li>Players should come to understand the world as they interact with it and advance the story.</li>
+                            <li>If players need someone outside the game to explain the setting for it to make sense, the design has fallen short.</li>
                         </ul>
                     </article>
                     <article class="section-frame p-6">
                         <h3 class="font-display text-2xl text-ember mb-4 uppercase">Horror Through Interpretation</h3>
                         <ul class="space-y-2 text-fog">
-                            <li>Fear should come from understanding, not only from surprise.</li>
-                            <li>The more players learn about the world, the more threatening that world should become.</li>
+                            <li>Players can feel fear in a moment of surprise, but also in the moment they understand what they have seen.</li>
+                            <li>The more players learn about the world, the more threatening it should feel.</li>
                         </ul>
                     </article>
                     <article class="section-frame p-6">
-                        <h3 class="font-display text-2xl text-ember mb-4 uppercase">Clarity Enables Immersion</h3>
+                        <h3 class="font-display text-2xl text-ember mb-4 uppercase">Clarity Supports Immersion</h3>
                         <ul class="space-y-2 text-fog">
-                            <li>Players should always understand who they are, what they can do, and what their short-term goal is.</li>
-                            <li>Mystery should come from the world itself, not from unclear systems.</li>
+                            <li>Players should always know who they are, what they can do, and what they are trying to achieve next.</li>
+                            <li>The world should be full of mysteries. The rules for investigating them should be clear.</li>
                         </ul>
                     </article>
                     <article class="section-frame p-6">
                         <h3 class="font-display text-2xl text-ember mb-4 uppercase">Structure Supports Freedom</h3>
                         <ul class="space-y-2 text-fog">
-                            <li>Narrative freedom only works when the player has a clear structure to act within.</li>
-                            <li>Choices, cards, and progression need to form a loop that players can trust and understand.</li>
+                            <li>Players need to understand how they can act within the story before they can freely shape its course.</li>
+                            <li>Choices, card play, and progression should form a loop that players can understand and rely on.</li>
                         </ul>
                     </article>
                 </div>
@@ -1193,22 +1190,22 @@
         <section class="pt-0 pb-16">
             <div class="max-w-7xl mx-auto px-4 space-y-10">
                 <div class="section-frame p-8">
-                    <h2 class="section-head text-4xl text-parchment mb-8"><span class="sigil lt"></span><span class="sigil rt"></span><span class="sigil lb"></span><span class="sigil rb"></span><span class="title-text">Experience Design Priorities</span></h2>
-                    <p class="lead-copy mb-6">After defining the game pillars, I translated them into concrete experience design priorities. These priorities helped me decide what the player should feel first, what should stay clear, and what should change over time.</p>
+                    <h2 class="section-head text-4xl text-parchment mb-8"><span class="sigil lt"></span><span class="sigil rt"></span><span class="sigil lb"></span><span class="sigil rb"></span><span class="title-text">Player Experience Priorities</span></h2>
+                    <p class="lead-copy mb-6">I used the four pillars to set priorities for the player experience. They helped me decide what players should feel first, what they should always understand, and what should change as they play.</p>
                     <div class="grid md:grid-cols-2 gap-5 text-fog mini-panel-grid stagger-panels">
-                        <div class="mini-panel paper-lite"><h4>Accessible Cultural Discovery</h4>Players should learn unfamiliar folklore through play, perspective, and progression, not through long outside explanation.</div>
-                        <div class="mini-panel paper-lite"><h4>Controlled Horror Escalation</h4>The experience should begin with curiosity, move into tension, and slowly grow into dread.</div>
-                        <div class="mini-panel paper-lite"><h4>Clear Investigative Role</h4>At every stage, players should understand who they are, what they know, and what kind of action the game is asking them to take.</div>
-                        <div class="mini-panel paper-lite"><h4>Meaningful Narrative Consequences</h4>Choices should not only change dialogue. They should also affect relationships, information access, and the direction of the investigation.</div>
+                        <div class="mini-panel paper-lite"><h4>Discovering Unfamiliar Customs</h4>Players should learn about unfamiliar customs through their character’s eyes as the story unfolds, without lengthy explanations from outside the game.</div>
+                        <div class="mini-panel paper-lite"><h4>Pacing the Horror</h4>Players should feel curious at first. Curiosity should give way to tension, which slowly builds into dread.</div>
+                        <div class="mini-panel paper-lite"><h4>A Clear Role in the Investigation</h4>At each stage, players should know who they are, what they have learned, and what kind of action the situation calls for.</div>
+                        <div class="mini-panel paper-lite"><h4>Choices with Consequences</h4>A choice should affect the dialogue, the player’s relationships, what they can learn, and where the investigation leads.</div>
                     </div>
                     <div class="rhythm-divider"></div>
                 </div>
 
                 <div class="section-frame p-8">
-                    <h3 class="section-head text-3xl text-parchment mb-8"><span class="sigil lt"></span><span class="sigil rt"></span><span class="sigil lb"></span><span class="sigil rb"></span><span class="title-text">Theme and World Direction</span></h3>
-                    <p class="lead-copy mb-6">After defining the core statement, game pillars, and experience priorities, I began shaping the game’s theme and world direction.</p>
-                    <p class="text-fog text-xl leading-relaxed mb-6">At this stage, I decided to ground the project in Chinese folk horror. I chose this direction because it offers a strong mix of ritual, taboo, symbolic objects, and socially rooted supernatural belief. These qualities fit the kind of horror I wanted to build: fear that grows through interpretation, uncertainty, and gradual understanding.</p>
-                    <p class="text-fog text-xl leading-relaxed">This choice also created a new design challenge. Because many players may not already know this cultural context, the world needed to stay specific without becoming hard to follow. So the setting direction became clear: build a horror world with strong cultural identity, but present it through a structure that players can enter step by step.</p>
+                    <h3 class="section-head text-3xl text-parchment mb-8"><span class="sigil lt"></span><span class="sigil rt"></span><span class="sigil lb"></span><span class="sigil rb"></span><span class="title-text">Theme and Setting</span></h3>
+                    <p class="lead-copy mb-6">Once I had the core idea, design pillars, and priorities for the player experience, I turned to the theme and setting.</p>
+                    <p class="text-fog text-xl leading-relaxed mb-6">I chose Chinese folk horror for its rituals, taboos, symbolic objects, and supernatural beliefs woven into everyday social life. They lent themselves to the kind of fear I wanted to evoke. Players would question what they saw, try to interpret it, and feel a growing sense of dread as the pieces fell into place.</p>
+                    <p class="text-fog text-xl leading-relaxed">That choice posed a design challenge. Many players might be unfamiliar with these customs, and I wanted them to follow the story without losing the cultural detail that made it distinctive. I decided to keep that detail at the heart of the horror and introduce the world to players one step at a time.</p>
                     <div class="rhythm-divider"></div>
                 </div>
             </div>
@@ -1217,24 +1214,24 @@
         <section id="research" class="pt-0 pb-24 bg-transparent">
             <div class="max-w-7xl mx-auto px-4 space-y-10">
                 <div class="section-frame p-8 panel-shift-up-12">
-                    <h2 class="section-head text-4xl text-parchment mb-8"><span class="sigil lt"></span><span class="sigil rt"></span><span class="sigil lb"></span><span class="sigil rb"></span><span class="title-text">First Stage Research: Chinese Folklore</span></h2>
-                    <p class="lead-copy mb-6">Once the theme direction was clear, I began the first stage of research. The goal of this stage was to find folklore elements that could become playable sources of mystery, tension, and horror.</p>
+                    <h2 class="section-head text-4xl text-parchment mb-8"><span class="sigil lt"></span><span class="sigil rt"></span><span class="sigil lb"></span><span class="sigil rb"></span><span class="title-text">First Round of Research · Chinese Folklore</span></h2>
+                    <p class="lead-copy mb-6">With the theme in place, I began looking for elements of Chinese folklore that could create mystery, tension, and fear through play.</p>
                     <div class="grid md:grid-cols-2 gap-6 text-fog mini-panel-grid stagger-panels">
-                        <div class="mini-panel"><h4>Paper Dolls</h4>Paper dolls suggest a blurry line between object and spirit. They are useful for horror because they make symbolic objects feel alive and unsettling.</div>
-                        <div class="mini-panel"><h4>Ghost Marriage</h4>Ghost marriage introduces ritual, obligation, death, and unfinished relationships. It creates emotional horror rooted in custom and social meaning.</div>
-                        <div class="mini-panel"><h4>Puppetry</h4>Puppetry brings ideas of control, imitation, and unseen manipulation. It is especially useful for a game about agency, misdirection, and fear of hidden forces.</div>
-                        <div class="mini-panel"><h4>Witchcraft</h4>Witchcraft creates overlap between healing, revenge, protection, and danger. It allows ritual behavior to become both worldbuilding and gameplay logic.</div>
+                        <div class="mini-panel"><h4>Paper Dolls</h4>Paper dolls blur the boundary between an object and a spirit. What makes them unsettling is the sense that a symbolic object might have a life of its own.</div>
+                        <div class="mini-panel"><h4>Ghost Marriage</h4>Ghost marriage brings together ritual, obligation, death, and relationships left unresolved. The horror lies in the emotional pull of these bonds and the demands that custom places on people.</div>
+                        <div class="mini-panel"><h4>Puppetry</h4>Puppetry evokes imitation, control, and the hand of an unseen puppeteer. It offers a way to explore player agency, misdirection, and the fear of hidden forces.</div>
+                        <div class="mini-panel"><h4>Witchcraft</h4>In witchcraft, healing, revenge, protection, and danger can overlap. The rituals can help define the world and provide the basis for gameplay rules.</div>
                     </div>
-                    <p class="text-fog text-xl leading-relaxed mt-6">This research gave the project a stronger cultural base and helped define what kinds of horror the game could use.</p>
+                    <p class="text-fog text-xl leading-relaxed mt-6">This first round of research gave the setting a firmer cultural foundation and helped me identify the kinds of horror I could build into the game.</p>
                     <div class="rhythm-divider"></div>
                 </div>
 
                 <div class="section-frame p-8">
-                    <h2 class="section-head text-4xl text-parchment mb-8"><span class="sigil lt"></span><span class="sigil rt"></span><span class="sigil lb"></span><span class="sigil rb"></span><span class="title-text">Moodboard and Atmosphere</span></h2>
-                    <p class="lead-copy mb-6">After the first research stage, I used moodboards to define the game’s emotional and visual direction.</p>
-                    <p class="text-fog text-xl leading-relaxed mb-6">The atmosphere I wanted was something eerie, ancient, ritualistic, and quietly oppressive. The emotional flow needed to start with curiosity, then move into unease, and only later open into deeper horror.</p>
-                    <p class="text-fog text-xl leading-relaxed mb-6">At this stage, the moodboards helped me make the project more concrete. They turned abstract research into a clearer visual tone that could support future design and prototyping.</p>
-                    <p class="text-fog text-lg leading-relaxed mb-6"><span class="lang-en">These boards are visual reference for tone. They are not photographs of the paper prototype, and the files do not record a separate image credit.</span><span class="lang-zh">这些图板是气氛参考。它们不是纸面原型的照片，文件里也没有单独的图片署名。</span></p>
+                    <h2 class="section-head text-4xl text-parchment mb-8"><span class="sigil lt"></span><span class="sigil rt"></span><span class="sigil lb"></span><span class="sigil rb"></span><span class="title-text">Mood Boards and Atmosphere</span></h2>
+                    <p class="lead-copy mb-6">After the first round of research, I made mood boards to define how I wanted the game to look and feel.</p>
+                    <p class="text-fog text-xl leading-relaxed mb-6">I wanted the world to feel ancient, eerie, and steeped in ritual, with a quiet sense of oppression. Curiosity would come first, then unease. Only later would that unease deepen into fear.</p>
+                    <p class="text-fog text-xl leading-relaxed mb-6">The boards gave the ideas I had gathered in my research a concrete visual form. I could refer back to that visual tone as I developed the design and built the prototype.</p>
+                    <p class="text-fog text-lg leading-relaxed mb-6"><span class="lang-en">These mood boards serve as visual references for the game’s atmosphere. They contain no photographs of the paper prototype. The files do not list individual image credits.</span><span class="lang-zh">这些情绪板为游戏的氛围设计提供视觉参考，未收录纸面原型的照片。文件中也没有为每张图片单独标注署名。</span></p>
                     <div class="aligned-gallery harmony-200">
                         <div class="aligned-item"><img src="images/moodboard-1.png" alt="Moodboard 1"></div>
                         <div class="aligned-item"><img src="images/moodboard-2.png" alt="Moodboard 2"></div>
@@ -1246,27 +1243,27 @@
                 </div>
 
                 <div class="section-frame p-8">
-                    <h2 class="section-head text-4xl text-parchment mb-8"><span class="sigil lt"></span><span class="sigil rt"></span><span class="sigil lb"></span><span class="sigil rb"></span><span class="title-text">Initial Design Direction</span></h2>
-                    <p class="lead-copy mb-6">With the research and moodboards in place, I formed the project’s first clear design direction for paper prototype testing.</p>
-                    <p class="text-fog text-xl leading-relaxed mb-6">In this version, players entered the world through self-created identities. The game used a multiplayer TRPG-style format, where live narration, group roleplay, and card-supported story events worked together to create immersion.</p>
-                    <p class="text-fog text-xl leading-relaxed mb-6">At the time, this approach made sense because it seemed flexible and atmospheric. It allowed players to react freely, make narrative choices, and experience the setting in a social way.</p>
-                    <p class="text-fog text-xl leading-relaxed mb-6">However, this version also carried a hidden risk: it depended heavily on player improvisation, facilitator explanation, and prior understanding of the setting. That risk became much more visible during playtesting.</p>
+                    <h2 class="section-head text-4xl text-parchment mb-8"><span class="sigil lt"></span><span class="sigil rt"></span><span class="sigil lb"></span><span class="sigil rb"></span><span class="title-text">The First Prototype Design</span></h2>
+                    <p class="lead-copy mb-6">Drawing on the research and mood boards, I settled on a design I could test with a paper prototype.</p>
+                    <p class="text-fog text-xl leading-relaxed mb-6">In this version, players created their own characters and entered the story together. I chose a multiplayer tabletop role-playing format to draw players into the setting through live narration, group role-play, and story events that involved playing cards.</p>
+                    <p class="text-fog text-xl leading-relaxed mb-6">I liked how much room this format left for improvisation and how well it seemed to suit the atmosphere. Players could respond freely, make choices that shaped the story, and explore the setting together.</p>
+                    <p class="text-fog text-xl leading-relaxed mb-6">Playtesting exposed a risk I had overlooked. The experience depended heavily on the players’ ability to improvise, the facilitator’s explanations, and how much the players already knew about the setting.</p>
                     <div class="rhythm-divider"></div>
                 </div>
 
                 <div class="section-frame p-8">
-                    <h2 class="section-head text-4xl text-parchment mb-8"><span class="sigil lt"></span><span class="sigil rt"></span><span class="sigil lb"></span><span class="sigil rb"></span><span class="title-text">First Stage Playtest (TRPG Format)</span></h2>
-                    <p class="text-fog text-xl leading-relaxed mb-6">To test the first design direction, I ran a paper prototype in a live-narrated TRPG format.</p>
-                    <p class="text-fog text-xl leading-relaxed mb-6">In this playtest, I acted as the facilitator. I used music, sound, and written scenes to guide players through the story. Players created their own identities, entered the setting as a group, responded through roleplay and choices, and used cards as part of narrative progression.</p>
-                    <p class="text-fog text-xl leading-relaxed mb-6">The results were mixed. The atmosphere worked well, and many players were curious about the setting. The format created strong moments of immersion, especially during live narration.</p>
-                    <p class="text-fog text-xl leading-relaxed mb-4">However, three major problems appeared:</p>
+                    <h2 class="section-head text-4xl text-parchment mb-8"><span class="sigil lt"></span><span class="sigil rt"></span><span class="sigil lb"></span><span class="sigil rb"></span><span class="title-text">First Playtest (TRPG Format)</span></h2>
+                    <p class="text-fog text-xl leading-relaxed mb-6">To test the first design, I ran a tabletop role-playing session with the paper prototype and narrated the scenes live.</p>
+                    <p class="text-fog text-xl leading-relaxed mb-6">As the facilitator, I guided the group through the story using music, sound effects, and scenes I had written in advance. Players created their own characters and entered the setting together. They responded to events in character, made choices, and used cards to advance the story.</p>
+                    <p class="text-fog text-xl leading-relaxed mb-6">The results were mixed. The atmosphere worked well, and many players were curious about the setting. At times the group became fully absorbed in the story, especially when I was narrating a scene.</p>
+                    <p class="text-fog text-xl leading-relaxed mb-4">Three problems stood out during the session.</p>
                     <div class="mini-panel paper-lite text-fog text-xl mb-6">
-                        <p class="mb-3">Non-Chinese players needed frequent explanation to understand folklore references.</p>
-                        <p class="mb-3">Multiplayer pacing made attention uneven across the group.</p>
-                        <p>Self-created characters often felt disconnected from the story’s internal logic.</p>
+                        <p class="mb-3">Non-Chinese players often needed me to explain references to Chinese folklore.</p>
+                        <p class="mb-3">The pace of group play made it difficult to keep everyone equally engaged.</p>
+                        <p>The characters players created often had little reason to be involved in the events of the story.</p>
                     </div>
-                    <p class="text-fog text-xl leading-relaxed mb-6">This led to an important design insight: the problem was not lack of interest. The problem was that the experience depended too much on explanation, improvisation, and facilitation.</p>
-                    <p class="text-fog text-xl leading-relaxed mb-6">Based on the playtest results, I decided the next version needed a clearer player role, a more controlled narrative structure, and a format that could explain concepts naturally through the player’s in-game role, without constant outside guidance.</p>
+                    <p class="text-fog text-xl leading-relaxed mb-6">The playtest showed me that players were interested in the story. The challenge was how heavily the experience depended on my explanations and guidance as the facilitator, and on the players’ ability to improvise.</p>
+                    <p class="text-fog text-xl leading-relaxed mb-6">For the next version, I wanted to define the player’s role more clearly and give myself more control over the narrative structure. The role itself needed to give players a natural way to learn unfamiliar concepts without constant guidance from a facilitator.</p>
                     <div class="rhythm-divider"></div>
                 </div>
             </div>
@@ -1275,34 +1272,34 @@
         <section id="setting" class="py-24 pb-28">
             <div class="max-w-7xl mx-auto px-4 space-y-10">
                 <div class="section-frame p-8 panel-shift-up-36">
-                    <h2 class="section-head text-4xl text-parchment mb-8"><span class="sigil lt"></span><span class="sigil rt"></span><span class="sigil lb"></span><span class="sigil rb"></span><span class="title-text">Second Stage Research and Design</span></h2>
-                    <p class="lead-copy mb-6">After the first playtest, I moved into a second stage of research and redesign.</p>
-                    <p class="text-fog text-xl leading-relaxed mb-6">The goal of this stage was to create a structure that could keep the cultural core of the project, while making the player’s role easier to understand and the story easier to follow for everyone, regardless of cultural background.</p>
-                    <p class="text-fog text-xl leading-relaxed mb-6">With this goal in mind, a new question came up: how can we explain unfamiliar cultural concepts without breaking immersion?</p>
-                    <p class="text-fog text-xl leading-relaxed mb-6">In the first version, players often needed direct explanation to understand folklore elements. Every time the game paused to explain a term, the sense of immersion dropped.</p>
-                    <p class="text-fog text-xl leading-relaxed mb-6">So instead of trying to remove explanation, I started thinking about how to hide it inside the experience.</p>
-                    <p class="text-fog text-xl leading-relaxed mb-6">Then an idea came up: what if the player is not a local person, but an outsider?</p>
-                    <p class="text-fog text-xl leading-relaxed mb-6">This led to introducing Western investigator characters and a Western knowledge framework. Since the protagonists are not familiar with the local culture, it feels natural for them to question what they see, take notes, and try to understand unfamiliar terms.</p>
+                    <h2 class="section-head text-4xl text-parchment mb-8"><span class="sigil lt"></span><span class="sigil rt"></span><span class="sigil lb"></span><span class="sigil rb"></span><span class="title-text">Second Round of Research and Redesign</span></h2>
+                    <p class="lead-copy mb-6">After the first playtest, I returned to my research and began reworking the design.</p>
+                    <p class="text-fog text-xl leading-relaxed mb-6">I wanted a structure that would preserve the cultural heart of the game while making it easier for players from any background to understand their role and follow the story.</p>
+                    <p class="text-fog text-xl leading-relaxed mb-6">That raised a question. How could I explain unfamiliar cultural ideas without pulling players out of the story?</p>
+                    <p class="text-fog text-xl leading-relaxed mb-6">In the first version, players often needed me to explain a reference to folklore. Each time I paused to define a term, it broke the group’s immersion.</p>
+                    <p class="text-fog text-xl leading-relaxed mb-6">Players still needed those explanations. I began looking for ways to weave them into the experience itself.</p>
+                    <p class="text-fog text-xl leading-relaxed mb-6">What if the player were a newcomer to the area, still learning about local customs?</p>
+                    <p class="text-fog text-xl leading-relaxed mb-6">I introduced investigators from the West and gave them a Western frame of reference. Unfamiliar with the local culture, they have every reason to question what they see, take notes, and ask what an unfamiliar term means.</p>
                     <div class="mini-panel paper-lite text-fog text-xl mb-6">
-                        <p class="mb-3">As a result:</p>
-                        <p class="mb-3">Self-explanation becomes part of character behavior</p>
-                        <p class="mb-3">Journal updates and notes feel like investigation, not UI</p>
-                        <p>Re-reading information supports discovery instead of repetition</p>
+                        <p class="mb-3">This gave three aspects of play a natural place in the story.</p>
+                        <p class="mb-3">Investigators can reason through what they have seen and arrive at their own explanations.</p>
+                        <p class="mb-3">Taking notes and updating the journal feel like investigative work, even when players are using the interface.</p>
+                        <p>Rereading a note can lead to a discovery even when the text is familiar.</p>
                     </div>
-                    <p class="text-fog text-xl leading-relaxed mb-6">This way, explanation no longer interrupts the experience. It becomes part of the story, the environment, and the player’s role.</p>
-                    <p class="text-fog text-xl leading-relaxed mb-6">At the same time, I realized I already had a useful reference from the way I tested the first version.</p>
-                    <p class="text-fog text-xl leading-relaxed mb-6">The project started as a TRPG-style prototype, and besides Dungeons &amp; Dragons, another well-known TRPG system is Call of Cthulhu (COC, full name: Call of Cthulhu Role-Playing Game).</p>
-                    <p class="text-fog text-xl leading-relaxed mb-6">So instead of building everything from scratch, I decided to borrow part of its structure. I set the protagonists as investigators connected to Miskatonic University, which naturally supports note-taking, research, and investigation as core behaviors.</p>
-                    <p class="text-fog text-xl leading-relaxed mb-6">This choice made the player role much clearer. It also gave a strong narrative reason for why characters would document what they see, question unfamiliar events, and gradually uncover hidden truths.</p>
-                    <p class="text-fog text-xl leading-relaxed mb-4">The main references in this stage were:</p>
+                    <p class="text-fog text-xl leading-relaxed mb-6">Explanations can now emerge from the story, the surroundings, and the investigator’s actions without interrupting play.</p>
+                    <p class="text-fog text-xl leading-relaxed mb-6">I also realized that the format of the first playtest pointed me toward a useful precedent.</p>
+                    <p class="text-fog text-xl leading-relaxed mb-6">I had started with a tabletop role-playing prototype. Alongside Dungeons &amp; Dragons, one of the best-known systems in that tradition is Call of Cthulhu (COC), formally titled Call of Cthulhu Role-Playing Game.</p>
+                    <p class="text-fog text-xl leading-relaxed mb-6">I borrowed part of its structure as a starting point. I gave the investigators ties to Miskatonic University, making note-taking, research, and investigation a natural part of their work.</p>
+                    <p class="text-fog text-xl leading-relaxed mb-6">The connection helped define the player’s role. It also gave the characters a compelling reason to document what they saw, question strange events, and gradually uncover the truth.</p>
+                    <p class="text-fog text-xl leading-relaxed mb-4">Three references shaped this stage of the design.</p>
                     <div class="space-y-4 text-fog">
-                        <div class="mini-panel"><h4>Cthulhu Mythos</h4>A strong model for mystery, gradual revelation, and hidden forces beyond normal understanding.</div>
-                        <div class="mini-panel"><h4>Call of Cthulhu TRPG</h4>It clarified the structure of investigation and helped define what the player actually does in the story.</div>
-                        <div class="mini-panel"><h4>Miskatonic University</h4>It provided a clear narrative anchor, explaining why the protagonists travel, investigate, and confront supernatural events.</div>
+                        <div class="mini-panel"><h4>Cthulhu Mythos</h4>The mythos showed me how to build a mystery, reveal it gradually, and suggest the presence of hidden forces beyond human understanding.</div>
+                        <div class="mini-panel"><h4>Call of Cthulhu TRPG</h4>Its investigation structure helped me define what players actually do as the story unfolds.</div>
+                        <div class="mini-panel"><h4>Miskatonic University</h4>The investigators’ ties to the university explain why they travel, pursue leads, and confront supernatural events.</div>
                         <div class="mini-panel paper-lite">
-                            <h4>Visual Language Strategy</h4>
-                            <p>At the same time, I also started thinking more clearly about visual storytelling.</p>
-                            <p class="mt-4">Since this is a 2D narrative game, I explored using color contrast to separate the outsider world from the local supernatural world. This became a way to show the player’s gradual involvement with the setting, moving from observation to deeper entanglement.</p>
+                            <h4>Visual Storytelling</h4>
+                            <p>I also began to consider how the visuals could tell part of the story.</p>
+                            <p class="mt-4">For this 2D narrative game, I explored using contrasting palettes to distinguish the world familiar to the investigators from the supernatural world they encounter locally. The contrast could show how, over time, the player moves from observing events to becoming caught up in them.</p>
                         </div>
                     </div>
                     <div class="rhythm-divider"></div>
@@ -1312,16 +1309,16 @@
                     <div class="max-w-7xl mx-auto px-4">
                         <h2 class="section-head text-4xl md:text-5xl text-parchment mb-8"><span class="sigil lt"></span><span class="sigil rt"></span><span class="sigil lb"></span><span class="sigil rb"></span><span class="title-text">Character Overview</span></h2>
                         <p class="lead-copy character-overview-copy mb-10">
-                            <span class="lang-en">As part of the second-stage redesign, I replaced self-created player characters with defined outsider protagonists. The portraits are concept art for that direction.</span><span class="lang-zh">在第二阶段的重做里，我用明确的外来主角替换了玩家自创角色。这些肖像是该方向的概念图。</span>
+                            <span class="lang-en">In the second round of design, I replaced player-created characters with prewritten protagonists who are new to the region. These portraits are concept art for the revised cast.</span><span class="lang-zh">第二轮设计时，我把玩家自创的角色换成了几位初到当地、已有明确身份的主角。下方是这些角色的肖像概念图。</span>
                         </p>
                         <p class="text-fog text-xl leading-relaxed mb-6">
-                            All four protagonists are connected to Miskatonic University, but each one enters China from a different background, with different expertise, emotional tone, and investigative strengths. This change gave the story stronger internal logic and made the player role much easier to understand.
+                            All four protagonists have ties to Miskatonic University. Each arrives in China with a different background, area of expertise, and set of investigative strengths. Each also brings a distinct emotional tone to the story. These differences made the story more coherent and the player’s role easier to understand.
                         </p>
                         <p class="text-fog text-xl leading-relaxed mb-6">
-                            It also created new design value: clearer onboarding, more controlled narrative framing, route variation, and replayability through different perspectives.
+                            The change also gave players a clearer introduction to the game and gave me more control over how to frame the story. Each protagonist could take a different route, giving players a reason to return and see events from another perspective.
                         </p>
                         <p class="text-fog text-xl leading-relaxed mb-10">
-                            In this version of the project, the characters are not just story decoration. They are part of the game structure itself.
+                            In this version, the protagonists shape both the story and the structure of play.
                         </p>
                         <div class="character-row">
                             <div class="character-box">
@@ -1353,51 +1350,51 @@
                 </section>
 
                 <div class="section-frame p-8">
-                    <h2 class="section-head text-4xl text-parchment mb-8"><span class="sigil lt"></span><span class="sigil rt"></span><span class="sigil lb"></span><span class="sigil rb"></span><span class="title-text">Second Stage Playtest Report</span></h2>
-                    <p class="text-fog text-xl leading-relaxed mb-6"><span class="lang-en">The revision was meant to test whether a defined investigator role and a tighter sequence would lower the explanation burden from the first session.</span><span class="lang-zh">这次修改想检验：明确的调查者身份和更紧的流程，能否降低第一轮里的解释负担。</span></p>
-                    <p class="text-fog text-xl leading-relaxed mb-6"><span class="lang-en">The current write-up does not include a separate log for that round, so this page does not treat “easier to understand” or “less explanation” as a measured result.</span><span class="lang-zh">现有文字没有这一轮的单独记录，因此本页不把“更容易理解”或“更少解释”写成已经测得的结果。</span></p>
-                    <p class="text-fog text-xl leading-relaxed"><span class="lang-en">The next test question is whether a player can tell who they are and which action to take with less host explanation. Pacing, replay, and how information arrives across routes are still open.</span><span class="lang-zh">下一步要测的是：玩家能否在主持人更少解释的情况下知道自己是谁、该做什么。节奏、重玩，以及不同路线如何给出信息，仍然是开放问题。</span></p>
+                    <h2 class="section-head text-4xl text-parchment mb-8"><span class="sigil lt"></span><span class="sigil rt"></span><span class="sigil lb"></span><span class="sigil rb"></span><span class="title-text">Second Playtest Report</span></h2>
+                    <p class="text-fog text-xl leading-relaxed mb-6"><span class="lang-en">In the first session, I often had to pause to explain the setting. I wanted to see whether giving players a clear role as investigators and tightening the sequence of events would reduce the need for those explanations.</span><span class="lang-zh">第一轮试玩时，我经常得停下来解释背景。这次我想看看，明确调查者的身份、让事件衔接得更紧凑，能否减少玩家对主持人讲解的依赖。</span></p>
+                    <p class="text-fog text-xl leading-relaxed mb-6"><span class="lang-en">The available documentation includes no separate playtest log for this round, so I cannot report “easier to understand” or “less explanation” as measured results.</span><span class="lang-zh">现有资料里没有这一轮的独立试玩记录，因此还不能把“更容易理解”或“更少解释”当作实测结果。</span></p>
+                    <p class="text-fog text-xl leading-relaxed"><span class="lang-en">In the next playtest, I want to see whether players can tell who they are and decide what to do next with less help from the facilitator. Pacing, replayability, and the way each route reveals information are still open questions.</span><span class="lang-zh">下次试玩时，我想少做一些解释，看看玩家能否弄清自己扮演的是谁、下一步该怎么做。游戏节奏、重玩价值以及各条路线如何揭示信息，也都还有待验证。</span></p>
                     <div class="rhythm-divider"></div>
                 </div>
 
                 <div class="section-frame p-8">
-                    <h2 class="section-head text-4xl text-parchment mb-8"><span class="sigil lt"></span><span class="sigil rt"></span><span class="sigil lb"></span><span class="sigil rb"></span><span class="title-text">Final Game Setting (For Now)</span></h2>
-                    <p class="lead-copy mb-6">After the second-stage redesign and testing, the project arrived at its current version.</p>
+                    <h2 class="section-head text-4xl text-parchment mb-8"><span class="sigil lt"></span><span class="sigil rt"></span><span class="sigil lb"></span><span class="sigil rb"></span><span class="title-text">The Current Setting</span></h2>
+                    <p class="lead-copy mb-6">The current version took shape during the second round of design and playtesting.</p>
                     <div class="grid md:grid-cols-2 gap-6 text-fog mini-panel-grid stagger-panels">
-                        <div class="mini-panel"><h4>Time and Place</h4>The game is set in the late eighteenth century, in a version of China shaped by historical isolation, folklore logic, and fictional supernatural disturbance.</div>
-                        <div class="mini-panel"><h4>Main Characters</h4>Players take the role of foreign investigators connected to Miskatonic University. Each protagonist brings a different perspective, background, and route into the story.</div>
-                        <div class="mini-panel"><h4>Story Premise</h4>What first appears to be a culturally unfamiliar but fascinating world slowly reveals deeper supernatural instability and hidden cosmic pressure.</div>
-                        <div class="mini-panel"><h4>Player Goal</h4>Players investigate events, interpret rituals and local beliefs, make narrative choices, use cards, and progress through branching storylines in order to survive and understand the truth.</div>
+                        <div class="mini-panel"><h4>Time and Place</h4>The story takes place in a fictionalized China in the late eighteenth century. The setting draws on the country’s historical isolation, the internal logic of folk beliefs, and imagined supernatural disturbances.</div>
+                        <div class="mini-panel"><h4>Main Characters</h4>Players take on the role of a foreign investigator with ties to Miskatonic University. Each protagonist has a distinct background, perspective, and route into the story.</div>
+                        <div class="mini-panel"><h4>Story Premise</h4>At first, the investigators are fascinated by an unfamiliar culture. Gradually, they notice signs of supernatural unrest and sense the weight of hidden cosmic forces.</div>
+                        <div class="mini-panel"><h4>Player Goal</h4>Players investigate events and interpret local rituals and beliefs. They use cards and make choices to navigate the branching story, uncover the truth, and stay alive.</div>
                     </div>
                     <p class="text-fog text-xl leading-relaxed mt-6">
-                        In this current version, Chinese folklore remains the world foundation, while cosmic horror works as a pressure layer that deepens dread and supports the investigation structure.
+                        Chinese folklore remains the foundation of the setting. Cosmic horror adds a sense of pressure that deepens the dread and helps structure the investigation.
                     </p>
                     <div class="rhythm-divider"></div>
                 </div>
 
                 <div class="section-frame p-8">
-                    <h2 class="section-head text-4xl text-parchment mb-8"><span class="sigil lt"></span><span class="sigil rt"></span><span class="sigil lb"></span><span class="sigil rb"></span><span class="title-text">Iteration Path and Next Problems</span></h2>
-                    <p class="text-fog text-xl leading-relaxed mb-6">The overall iteration path of the project is now clear:</p>
+                    <h2 class="section-head text-4xl text-parchment mb-8"><span class="sigil lt"></span><span class="sigil rt"></span><span class="sigil lb"></span><span class="sigil rb"></span><span class="title-text">Design Iterations and Open Questions</span></h2>
+                    <p class="text-fog text-xl leading-relaxed mb-6">The two versions show how the design has evolved.</p>
                     <div class="mini-panel paper-lite text-fog text-xl mb-6">
-                        <p class="mb-3">Version 1 was a folklore-focused multiplayer paper TRPG with self-created identities.</p>
-                        <p>Version 2 shifted toward defined outsider investigators, clearer narrative structure, East-West horror integration, and a more solo-friendly direction.</p>
+                        <p class="mb-3">Version 1 was a multiplayer paper TRPG centered on folklore. Players created their own characters.</p>
+                        <p>Version 2 introduced prewritten investigators from abroad and a clearer narrative structure. I brought Eastern and Western horror traditions together and adapted the design for solo play.</p>
                     </div>
-                    <p class="text-fog text-xl leading-relaxed mb-6">This change made the project more readable, more scalable, and closer to the intended player experience.</p>
-                    <p class="text-fog text-xl leading-relaxed mb-4">However, several design problems still remain:</p>
+                    <p class="text-fog text-xl leading-relaxed mb-6">I found the revised design easier to follow and expand, and closer to the experience I had in mind for players.</p>
+                    <p class="text-fog text-xl leading-relaxed mb-4">Several design questions remain open.</p>
                     <div class="grid md:grid-cols-2 gap-4 text-fog mini-panel-grid stagger-panels">
-                        <div class="mini-panel"><h4>Open Problem 1</h4>How can the game deliver cultural information clearly without breaking discovery and immersion?</div>
-                        <div class="mini-panel"><h4>Open Problem 2</h4>How can relationship progression, card unlock pacing, and mystery escalation stay meaningful across multiple playthroughs?</div>
-                        <div class="mini-panel"><h4>Open Problem 3</h4>How can a digital version preserve horror intensity without relying on live narration and facilitator performance?</div>
-                        <div class="mini-panel"><h4>Next Step</h4>The next step is to build a focused vertical slice around one chapter and test whether the revised structure can support clarity, immersion, and branching progression on its own.</div>
+                        <div class="mini-panel"><h4>Open Question 1</h4>How can I make the cultural context clear while keeping players immersed and giving them the pleasure of discovering it for themselves?</div>
+                        <div class="mini-panel"><h4>Open Question 2</h4>How should relationships develop, when should cards unlock, and how should the mystery deepen so that each of these still matters on repeat playthroughs?</div>
+                        <div class="mini-panel"><h4>Open Question 3</h4>How can a digital version be just as frightening without a facilitator narrating and acting out scenes in person?</div>
+                        <div class="mini-panel"><h4>Next Step</h4>I plan to build a vertical slice around one chapter and test whether the revised structure alone can keep players immersed, help them follow the story, and guide them through its branches.</div>
                     </div>
                     <div class="rhythm-divider"></div>
                 </div>
 
                 <div class="section-frame p-8">
                     <h2 class="section-head text-3xl md:text-4xl text-parchment mb-7"><span class="sigil lt"></span><span class="sigil rt"></span><span class="sigil lb"></span><span class="sigil rb"></span><span class="title-text">My Role</span></h2>
-                    <p class="lead-copy mb-6">Game Designer · Narrative Designer · System Designer</p>
-                    <p class="text-fog text-xl leading-relaxed mb-6">I designed the core concept, narrative structure, branching routes, player role framing, card-based progression, and relationship logic for the project.</p>
-                    <p class="text-fog text-xl leading-relaxed">I also planned and ran the paper prototype playtests, observed where players became confused or disengaged, and used that feedback to restructure the project from a freeform multiplayer prototype into a clearer and more scalable narrative game direction.</p>
+                    <p class="lead-copy mb-6">Game Designer · Narrative Designer · Systems Designer</p>
+                    <p class="text-fog text-xl leading-relaxed mb-6">I developed the core concept, defined the player’s role, and designed the narrative structure and branching paths. I also designed how cards drive progression and how relationships change.</p>
+                    <p class="text-fog text-xl leading-relaxed">I also planned and ran the paper playtests, watching for moments when players became confused or disengaged. Those observations led me to rework the freeform multiplayer prototype into a narrative game with a clearer structure and more room to expand.</p>
                     <div class="rhythm-divider"></div>
                 </div>
 
@@ -1451,65 +1448,62 @@
                 <div class="section-frame p-8">
                     <details id="gdd" class="wt-gdd-details">
                     <summary class="section-head text-4xl text-parchment mb-6"><span class="sigil lt"></span><span class="sigil rt"></span><span class="sigil lb"></span><span class="sigil rb"></span><span class="title-text"><span class="lang-en">Full Design Documentation</span><span class="lang-zh">完整设计文档</span></span></summary>
-                    <p class="text-fog text-lg leading-relaxed mb-6"><span class="lang-en">The document below is the design target for a future digital version. PC play, automatic logs, live stat changes, and the stated chapter lengths are proposed. They are not features of the current paper prototype.</span><span class="lang-zh">下面的文档是未来数字版的设计目标。PC 游玩、自动日志、实时属性变化，以及写明的章节时长都还是计划。它们不是当前纸面原型的功能。</span></p>
+                    <p class="text-fog text-lg leading-relaxed mb-6"><span class="lang-en">The following document sets out the design goals for a future digital version. PC play, automatic journal entries, and real-time stat updates are planned features. The current paper prototype has none of these features, and the chapter lengths listed here are targets for the digital version.</span><span class="lang-zh">以下文档描述的是数字版的设计目标。PC 端游玩、自动记录日志和实时更新角色属性都属于规划中的功能，当前纸面原型尚不具备。文中所列的章节时长也是数字版的设计目标。</span></p>
                     <div class="wt-gdd-wrap">
                         <div class="wt-gdd-window">
                             <div class="wt-gdd-doc-title">Wonder Tales</div>
                             <div class="wt-gdd-subtitle">Game Design Document</div>
 
                             <section class="wt-gdd-block">
-                                <h3>Game Overview</h3>
-                                <p>Wonder Tales is a 2D narrative-driven card horror game that combines Chinese folklore with Western cosmic horror. The player takes the role of an outsider investigator entering an unfamiliar world. Through narrative events, skill-based decisions, card interactions, and journal records, the player uncovers rituals, relationships, and hidden supernatural systems.</p>
-                                <p>The game focuses on gradual understanding. The player is not given full explanations. Instead, knowledge is built through interaction, observation, and repeated engagement with the system.</p>
-                                <p>The core experience moves from curiosity to uncertainty and then to dread. The player slowly realizes the world follows a logic that is different from their own, and that understanding this logic is necessary to survive.</p>
-                                <p>A digital version is planned as a single-player PC experience. No computer build has been implemented.</p>
+                                <h3><a href="#wt-overview" class="wt-overview-link">Game Overview</a></h3>
+                                <p>The digital version is planned as a single-player PC game. No digital build exists yet.</p>
                             </section>
 
                             <section class="wt-gdd-block">
                                 <h3>Core Fantasy</h3>
-                                <p>The player is an outsider investigator who does not fully understand the world they have entered. They must observe, interpret, and record information in order to make decisions. The player is not powerful. Their strength comes from knowledge, preparation, and interpretation.</p>
+                                <p>The player is an outsider investigating a world they do not yet understand. Each decision calls for close observation, careful notes, and an interpretation of the evidence. The investigator has little power and must rely on knowledge, preparation, and the ability to make sense of what they find.</p>
                             </section>
 
                             <section class="wt-gdd-block">
-                                <h3>Core Loop</h3>
-                                <p>The player enters a story scene and reads the situation. The player selects a skill to respond to the situation. A dice roll determines the outcome based on the selected skill. The result updates multiple systems, including relationships, cards, and journal entries. New information is unlocked, and the next scene becomes available. This loop repeats throughout the chapter.</p>
-                                <p>Each loop reinforces learning. The player understands more about the world through the consequences of their actions.</p>
-                                <div class="wt-gdd-mini-title">Core Loop Flow Diagram</div>
+                                <h3>Core Gameplay Loop</h3>
+                                <p>The player enters a scene, assesses the situation, and chooses a skill. A roll against the selected skill determines the outcome. The game then updates relationships, cards, and journal entries, reveals new information, and opens the next scene. This loop repeats throughout the chapter.</p>
+                                <p>Each time the loop repeats, the consequences of the player’s actions reveal more about how the world works.</p>
+                                <div class="wt-gdd-mini-title">Core Gameplay Loop Diagram</div>
                                 <div class="wt-gdd-flow">
-                                    <span class="wt-gdd-node">Scene Start</span><span class="wt-gdd-arrow">→</span>
-                                    <span class="wt-gdd-node">Player Reads Situation</span><span class="wt-gdd-arrow">→</span>
-                                    <span class="wt-gdd-node">Choose Skill</span><span class="wt-gdd-arrow">→</span>
-                                    <span class="wt-gdd-node">Dice Roll</span><span class="wt-gdd-arrow">→</span>
-                                    <span class="wt-gdd-node">Result</span><span class="wt-gdd-arrow">→</span>
-                                    <span class="wt-gdd-node">Update Systems</span><span class="wt-gdd-arrow">→</span>
+                                    <span class="wt-gdd-node">Enter Scene</span><span class="wt-gdd-arrow">→</span>
+                                    <span class="wt-gdd-node">Assess Situation</span><span class="wt-gdd-arrow">→</span>
+                                    <span class="wt-gdd-node">Choose a Skill</span><span class="wt-gdd-arrow">→</span>
+                                    <span class="wt-gdd-node">Roll Dice</span><span class="wt-gdd-arrow">→</span>
+                                    <span class="wt-gdd-node">Resolve Action</span><span class="wt-gdd-arrow">→</span>
+                                    <span class="wt-gdd-node">Update Game State</span><span class="wt-gdd-arrow">→</span>
                                     <span class="wt-gdd-node">Unlock Next Node</span>
                                 </div>
-                                <div class="wt-gdd-subnote">Update Systems: Journal / Trust / Cards</div>
+                                <div class="wt-gdd-subnote">Updated Systems · Journal / Trust / Cards</div>
                             </section>
 
                             <section class="wt-gdd-block">
                                 <h3>Player Role and Perspective</h3>
-                                <p>The player controls a Western investigator connected to Miskatonic University. The character is not familiar with local customs, rituals, or beliefs.</p>
-                                <p>This role is designed to solve the problem of explanation. Since the character is an outsider, asking questions, taking notes, and misunderstanding events are natural behaviors. This allows explanation to exist inside the narrative instead of interrupting it.</p>
-                                <p>The player’s knowledge is limited and grows over time. The player must rely on recorded information, previous events, and interpretation.</p>
+                                <p>The player controls a Western investigator with ties to Miskatonic University. Local customs, rituals, and beliefs are unfamiliar to the investigator.</p>
+                                <p>The investigator’s background gives the story a natural way to explain unfamiliar concepts. A newcomer has good reason to ask questions, take notes, and occasionally misread events. The story can provide context through these actions without interrupting play.</p>
+                                <p>The player starts with limited knowledge and learns more as the investigation progresses. To decide how to proceed, the player must interpret their notes in light of earlier events.</p>
                                 <div class="wt-gdd-mini-title">Player Knowledge Model</div>
                                 <div class="wt-gdd-steps">
-                                    <div class="wt-gdd-step">Player Knowledge</div>
-                                    <div class="wt-gdd-step">Character Knowledge</div>
-                                    <div class="wt-gdd-step">World Truth</div>
+                                    <div class="wt-gdd-step">What the Player Knows</div>
+                                    <div class="wt-gdd-step">What the Character Knows</div>
+                                    <div class="wt-gdd-step">What Is True in the World</div>
                                 </div>
                             </section>
 
                             <section class="wt-gdd-block">
                                 <h3>Game Structure</h3>
-                                <p>The game is divided into chapters. Each chapter features one main companion character and a contained investigation. A chapter includes multiple narrative nodes, branching paths, key events, and a final deduction phase.</p>
-                                <p>For a future digital version, each chapter is intended to take approximately forty-five to seventy-five minutes. The full game is proposed to last four to six hours depending on player choices and replay. These figures are design targets, not measured times from the paper prototype.</p>
+                                <p>The game is divided into chapters. Each chapter centers on one main companion and a self-contained investigation. Multiple story nodes, branching paths, and key events lead to a final deduction phase.</p>
+                                <p>The target playtime for the digital version is approximately 45–75 minutes per chapter and 4–6 hours in total, depending on player choices and how much content they replay. These figures are design targets. They do not represent measured playtimes for the paper prototype.</p>
                                 <div class="wt-gdd-mini-title">Chapter Structure Diagram</div>
                                 <div class="wt-gdd-flow">
                                     <span class="wt-gdd-node">Start</span><span class="wt-gdd-arrow">→</span>
                                     <span class="wt-gdd-node">Branching Nodes</span><span class="wt-gdd-arrow">→</span>
                                     <span class="wt-gdd-node">Key Event</span><span class="wt-gdd-arrow">→</span>
-                                    <span class="wt-gdd-node">More Nodes</span><span class="wt-gdd-arrow">→</span>
+                                    <span class="wt-gdd-node">Subsequent Nodes</span><span class="wt-gdd-arrow">→</span>
                                     <span class="wt-gdd-node">Deduction Phase</span><span class="wt-gdd-arrow">→</span>
                                     <span class="wt-gdd-node">Ending</span>
                                 </div>
@@ -1517,11 +1511,11 @@
 
                             <section class="wt-gdd-block">
                                 <h3>Skill System</h3>
-                                <p>The game uses a simplified skill system inspired by Call of Cthulhu. Skills represent different ways the player can interact with the world.</p>
-                                <p>The final skill set includes Observe, Listen, Search, Insight, Occult, History, Medicine, Language, Persuade, Charm, Intimidate, Stealth, Dexterity, and Willpower.</p>
-                                <p>Each narrative node presents a situation. The player selects one skill to respond. The player cannot retry the same node. Failure is permanent and becomes part of the experience.</p>
-                                <p>Skills are not just mechanical tools. They define how the player approaches problems and shape the narrative outcome.</p>
-                                <div class="wt-gdd-mini-title">Skill Categories Table</div>
+                                <p>The simplified skill system draws on Call of Cthulhu. Each skill gives the player a different way to interact with the world.</p>
+                                <p>The final skill list includes Observe, Listen, Search, Insight, Occult, History, Medicine, Language, Persuade, Charm, Intimidate, Stealth, Dexterity, and Willpower.</p>
+                                <p>At each story node, the player chooses one skill to address the situation. Each node allows a single attempt. A failed check stands, and play continues with its consequences.</p>
+                                <p>A skill choice determines how the player tackles a problem and can change how the story unfolds.</p>
+                                <div class="wt-gdd-mini-title">Skills by Category</div>
                                 <table class="wt-gdd-table">
                                     <tr><th>Category</th><th>Skills</th></tr>
                                     <tr><td>Investigation</td><td>Observe, Listen, Search, Insight</td></tr>
@@ -1532,43 +1526,43 @@
                             </section>
 
                             <section class="wt-gdd-block">
-                                <h3>Dice System</h3>
-                                <p>The game uses a dice-based resolution system.</p>
-                                <p>The player rolls a number between one and one hundred. The result is compared to the selected skill value.</p>
-                                <p>If the result is less than or equal to the skill value, the action succeeds. If the result is greater than the skill value, the action fails.</p>
-                                <p>If the result is less than or equal to half of the skill value, the action is a strong success. If the result is very high, it can trigger a critical failure.</p>
-                                <p>This system allows different levels of outcomes and supports varied narrative responses.</p>
-                                <div class="wt-gdd-mini-title">Dice Result Table</div>
+                                <h3>Dice Resolution</h3>
+                                <p>The game uses dice rolls to resolve skill checks.</p>
+                                <p>The player makes a percentile roll (1–100) and compares the result with the selected skill’s rating.</p>
+                                <p>The action succeeds if the roll is equal to or below the skill rating. A roll above the rating results in failure.</p>
+                                <p>A roll of half the skill rating or less is a strong success. A very high roll can trigger a critical failure.</p>
+                                <p>These degrees of success and failure allow the story to respond differently to the same attempted action.</p>
+                                <div class="wt-gdd-mini-title">Skill Check Outcomes</div>
                                 <div class="wt-gdd-flow">
-                                    <span class="wt-gdd-node">Select Skill</span><span class="wt-gdd-arrow">→</span>
-                                    <span class="wt-gdd-node">Roll Dice</span><span class="wt-gdd-arrow">→</span>
-                                    <span class="wt-gdd-node">Compare Value</span><span class="wt-gdd-arrow">→</span>
-                                    <span class="wt-gdd-node">Output Result</span>
+                                    <span class="wt-gdd-node">Select a Skill</span><span class="wt-gdd-arrow">→</span>
+                                    <span class="wt-gdd-node">Make a Roll</span><span class="wt-gdd-arrow">→</span>
+                                    <span class="wt-gdd-node">Compare with Skill Rating</span><span class="wt-gdd-arrow">→</span>
+                                    <span class="wt-gdd-node">Determine Outcome</span>
                                 </div>
                                 <table class="wt-gdd-table">
-                                    <tr><th>Roll Result</th><th>Outcome</th></tr>
-                                    <tr><td>&le; 50% Skill</td><td>Strong Success</td></tr>
-                                    <tr><td>&le; Skill</td><td>Success</td></tr>
-                                    <tr><td>&gt; Skill</td><td>Failure</td></tr>
+                                    <tr><th>Roll</th><th>Outcome</th></tr>
+                                    <tr><td>&le; 50% of skill rating</td><td>Strong Success</td></tr>
+                                    <tr><td>&le; Skill rating</td><td>Success</td></tr>
+                                    <tr><td>&gt; Skill rating</td><td>Failure</td></tr>
                                     <tr><td>&ge; 95</td><td>Critical Failure</td></tr>
                                 </table>
                             </section>
 
                             <section class="wt-gdd-block">
                                 <h3>Card System</h3>
-                                <p>The game uses cards to represent characters, items, and knowledge.</p>
-                                <p>Character cards represent key figures in the story. Each chapter includes one main companion character who stays with the player. This character also serves as the center of the relationship system.</p>
-                                <p>Item cards represent physical objects. They can be equipped to provide bonuses or enable specific interactions.</p>
-                                <p>Memory cards represent knowledge, clues, and past experiences. They can also be equipped and often unlock new choices or improve understanding of events.</p>
-                                <p>Cards can modify skill values, provide passive effects, or create conditional bonuses. Players can equip cards to themselves and to the companion character. The card system replaces traditional inventory and knowledge tracking systems.</p>
-                                <div class="wt-gdd-mini-title">Card Types Diagram</div>
+                                <p>Cards represent characters, items, and knowledge.</p>
+                                <p>Character cards represent key figures in the story. In each chapter, one main companion stays with the player throughout the investigation. The relationship system centers on that companion.</p>
+                                <p>Item cards represent physical objects. Equipping an item card grants a bonus or makes a specific interaction available.</p>
+                                <p>Memory cards represent knowledge, clues, and past experiences. Players can equip them as well. A memory card often opens up new choices or helps the player understand an event.</p>
+                                <p>Cards can modify skill ratings, grant passive effects, or provide bonuses under specific conditions. The player can equip both the investigator and their companion with cards. Cards replace the conventional inventory and the system for tracking what the player has learned.</p>
+                                <div class="wt-gdd-mini-title">Card Types</div>
                                 <div class="wt-gdd-flow">
                                     <span class="wt-gdd-node">Cards</span><span class="wt-gdd-arrow">→</span>
                                     <span class="wt-gdd-node">Character Card</span><span class="wt-gdd-arrow">→</span>
                                     <span class="wt-gdd-node">Item Card</span><span class="wt-gdd-arrow">→</span>
                                     <span class="wt-gdd-node">Memory Card</span>
                                 </div>
-                                <div class="wt-gdd-mini-title">Equip System Diagram</div>
+                                <div class="wt-gdd-mini-title">Equipment Slots</div>
                                 <div class="wt-gdd-two-col">
                                     <div class="wt-gdd-box">
                                         <h4>Player</h4>
@@ -1580,25 +1574,25 @@
                                         <p>1 Support Slot</p>
                                     </div>
                                 </div>
-                                <div class="wt-gdd-mini-title">Card Effect Types Table</div>
+                                <div class="wt-gdd-mini-title">Card Effects and Examples</div>
                                 <table class="wt-gdd-table">
                                     <tr><th>Type</th><th>Example</th></tr>
-                                    <tr><td>Skill Modifier</td><td>+10 Observe</td></tr>
-                                    <tr><td>Passive</td><td>Reduce failure penalty</td></tr>
-                                    <tr><td>Conditional</td><td>Night + Stealth</td></tr>
+                                    <tr><td>Skill Modifier</td><td>+10 to Observe</td></tr>
+                                    <tr><td>Passive Effect</td><td>Reduced penalty on failure</td></tr>
+                                    <tr><td>Conditional Bonus</td><td>Stealth bonus at night</td></tr>
                                 </table>
                             </section>
 
                             <section class="wt-gdd-block">
                                 <h3>Relationship System</h3>
-                                <p>Each companion character has a trust value ranging from zero to one hundred.</p>
-                                <p>Trust directly affects gameplay. High trust makes skill checks easier. Low trust makes them harder.</p>
-                                <p>Trust also affects narrative access. High trust can unlock new dialogue, additional information, and alternative paths. Low trust can limit information and reduce available options.</p>
-                                <p>This system connects narrative decisions to mechanical outcomes.</p>
-                                <div class="wt-gdd-mini-title">Trust Range Table</div>
+                                <p>Each companion has a trust score ranging from 0 to 100.</p>
+                                <p>Trust directly affects the difficulty of skill checks. High trust makes checks easier to pass, while low trust makes them harder.</p>
+                                <p>Trust also determines which parts of the story the player can access. High trust can unlock new dialogue, additional information, and alternate routes. Low trust can restrict what the player learns and leave fewer choices available.</p>
+                                <p>The trust system gives story choices a direct effect on the mechanics of play.</p>
+                                <div class="wt-gdd-mini-title">Skill Modifiers by Trust Range</div>
                                 <table class="wt-gdd-table">
                                     <tr><th>Trust Range</th><th>Effect</th></tr>
-                                    <tr><td>80-100</td><td>+20 skill</td></tr>
+                                    <tr><td>80-100</td><td>+20 to skill rating</td></tr>
                                     <tr><td>60-79</td><td>+10</td></tr>
                                     <tr><td>40-59</td><td>No change</td></tr>
                                     <tr><td>20-39</td><td>-10</td></tr>
@@ -1608,16 +1602,16 @@
 
                             <section class="wt-gdd-block">
                                 <h3>Journal System</h3>
-                                <p>In the planned digital version, the journal is intended as an automatic recording system that would store events, clues, and outcomes. In the paper prototype, the facilitator or the player writes those notes by hand.</p>
-                                <p>The journal records information based on what the character experiences, not the objective truth.</p>
-                                <p>If a player fails a skill check, the journal records the failed perception. For example, failing a listening check results in an entry stating that nothing was heard.</p>
-                                <p>The journal can be reviewed at any time. It supports investigation and helps the player track information across the chapter.</p>
-                                <p>Missing key information can lead to incorrect conclusions later in the game.</p>
+                                <p>In the planned digital version, the journal will automatically record events, clues, and outcomes. In the paper prototype, the facilitator or a player makes these entries by hand.</p>
+                                <p>Journal entries reflect the investigator’s experience, which may differ from what actually happened.</p>
+                                <p>When a skill check fails, the journal still records the investigator’s impression of events. For example, after a failed Listen check, the journal states that the investigator heard nothing.</p>
+                                <p>The player can consult the journal at any time to pursue the investigation and keep track of information gathered throughout the chapter.</p>
+                                <p>Overlooking a key detail can lead the player to draw the wrong conclusion later.</p>
                                 <div class="wt-gdd-mini-title">Journal Structure Diagram</div>
                                 <div class="wt-gdd-flow">
                                     <span class="wt-gdd-node">Journal</span><span class="wt-gdd-arrow">→</span>
-                                    <span class="wt-gdd-node">Confirmed Info</span><span class="wt-gdd-arrow">→</span>
-                                    <span class="wt-gdd-node">Failed Info</span><span class="wt-gdd-arrow">→</span>
+                                    <span class="wt-gdd-node">Confirmed Information</span><span class="wt-gdd-arrow">→</span>
+                                    <span class="wt-gdd-node">Failed Checks</span><span class="wt-gdd-arrow">→</span>
                                     <span class="wt-gdd-node">Suspicion</span>
                                 </div>
                                 <div class="wt-gdd-subnote">Confirmed: The ritual needs blood</div>
@@ -1627,66 +1621,66 @@
 
                             <section class="wt-gdd-block">
                                 <h3>Deduction System</h3>
-                                <p>At the end of each chapter, the player enters a deduction phase.</p>
-                                <p>The player reviews journal entries and selects key information to form a conclusion.</p>
-                                <p>If the player has enough correct information, they reach a successful outcome. If important information is missing or misinterpreted, the player reaches a negative outcome.</p>
-                                <p>This system gives weight to earlier decisions and reinforces the importance of careful observation.</p>
+                                <p>Each chapter ends with a deduction phase.</p>
+                                <p>The player reviews the journal, selects the most important clues, and draws a conclusion.</p>
+                                <p>The investigation succeeds if the player has enough accurate information. Missing or misinterpreting a crucial detail leads to an unfavorable ending.</p>
+                                <p>The deduction phase gives weight to earlier decisions and rewards careful observation throughout the investigation.</p>
                                 <div class="wt-gdd-mini-title">Deduction Flow Diagram</div>
                                 <div class="wt-gdd-flow">
-                                    <span class="wt-gdd-node">Collect Info</span><span class="wt-gdd-arrow">→</span>
-                                    <span class="wt-gdd-node">Review Journal</span><span class="wt-gdd-arrow">→</span>
+                                    <span class="wt-gdd-node">Gather Information</span><span class="wt-gdd-arrow">→</span>
+                                    <span class="wt-gdd-node">Review the Journal</span><span class="wt-gdd-arrow">→</span>
                                     <span class="wt-gdd-node">Select Key Clues</span><span class="wt-gdd-arrow">→</span>
-                                    <span class="wt-gdd-node">Form Conclusion</span><span class="wt-gdd-arrow">→</span>
-                                    <span class="wt-gdd-node">Check Result</span><span class="wt-gdd-arrow">→</span>
+                                    <span class="wt-gdd-node">Draw a Conclusion</span><span class="wt-gdd-arrow">→</span>
+                                    <span class="wt-gdd-node">Determine the Outcome</span><span class="wt-gdd-arrow">→</span>
                                     <span class="wt-gdd-node">Ending</span>
                                 </div>
-                                <div class="wt-gdd-result-note">Enough key information leads to a successful outcome. Missing key information leads to a negative outcome.</div>
+                                <div class="wt-gdd-result-note">With enough key information, the investigation succeeds. Missing key information leads to an unfavorable ending.</div>
                             </section>
 
                             <section class="wt-gdd-block">
                                 <h3>Narrative Design</h3>
-                                <p>The narrative is built around gradual revelation. Information is not given all at once. The player must connect fragments over time.</p>
-                                <p>Horror is created through interpretation, not sudden shock. The more the player understands, the more threatening the world becomes.</p>
-                                <p>Choices are meaningful. Each decision affects relationships, information access, and progression.</p>
-                                <p>The story is structured to support replay. Different skills, card setups, and relationship levels lead to different outcomes.</p>
+                                <p>The story reveals information in stages. The player must connect the fragments that emerge over the course of the investigation.</p>
+                                <p>The horror comes from interpreting the evidence. The more players understand, the more threatening the world feels, even in the absence of sudden scares.</p>
+                                <p>Each decision has consequences for the player’s relationships, the information they can obtain, and the course of the investigation.</p>
+                                <p>The narrative structure supports repeat playthroughs. Different skills, card loadouts, and levels of trust can lead to different outcomes.</p>
                             </section>
 
                             <section class="wt-gdd-block">
                                 <h3>Visual Direction</h3>
-                                <p>The game uses color contrast as a storytelling tool.</p>
-                                <p>The outsider world is presented with more natural and stable colors. The supernatural world is represented with high contrast and controlled color accents.</p>
-                                <p>As the player progresses, elements of the supernatural world begin to appear more frequently. This visual shift reflects the player’s deeper involvement with the setting.</p>
-                                <p>The visual design supports the transition from observation to immersion.</p>
-                                <div class="wt-gdd-mini-title">Visual Direction Color Logic</div>
+                                <p>The game uses contrasting colors to tell the story.</p>
+                                <p>The world familiar to the investigators uses a consistent palette of natural colors. The supernatural world features strong contrasts and a carefully controlled use of accent colors.</p>
+                                <p>As the investigation progresses, supernatural elements appear more frequently. Their growing presence on screen reflects the player’s increasing involvement in events.</p>
+                                <p>The changing palette helps players feel part of a world they initially observe from a distance.</p>
+                                <div class="wt-gdd-mini-title">Color Palettes by World</div>
                                 <div class="wt-gdd-two-col">
                                     <div class="wt-gdd-box">
-                                        <h4>Outsider World</h4>
-                                        <p>Neutral and stable colors</p>
+                                        <h4>The Investigator’s World</h4>
+                                        <p>A consistent palette of neutral colors</p>
                                     </div>
                                     <div class="wt-gdd-box">
                                         <h4>Supernatural World</h4>
-                                        <p>High contrast and controlled accents</p>
+                                        <p>High contrast with selective color accents</p>
                                     </div>
                                 </div>
                             </section>
 
                             <section class="wt-gdd-block">
                                 <h3>Technical Requirements</h3>
-                                <p>A future digital version would need to support branching narrative structures. Player choices and outcomes would need to be recorded and affect future events. This is a proposed requirement, not an implemented system.</p>
-                                <p>The system must track skill values, modifiers, and dice results. Card effects must be applied dynamically.</p>
-                                <p>The journal system must record and display entries based on player actions.</p>
-                                <p>The relationship system must update in real time and influence gameplay outcomes.</p>
-                                <p>The system must support multiple endings based on player performance in the deduction phase.</p>
+                                <p>The digital version must support a branching narrative. It must record player choices and their outcomes and use both to determine how later events unfold. This requirement is still at the design stage and has yet to be implemented.</p>
+                                <p>The system must track skill ratings, modifiers, and dice rolls, and apply card effects dynamically.</p>
+                                <p>The journal must create and display entries based on the player’s actions.</p>
+                                <p>The relationship system must update in real time and affect gameplay outcomes.</p>
+                                <p>The game must support multiple endings determined by the player’s performance in the deduction phase.</p>
                             </section>
 
                             <section class="wt-gdd-block">
                                 <h3>MVP Scope</h3>
-                                <p>The proposed minimum digital version would include one complete chapter.</p>
-                                <p>That proposed chapter would include one companion character, a limited set of skills, a card system, a journal, and a deduction phase. None of this digital scope is implemented.</p>
-                                <p>The goal of the MVP is to test whether the core loop, skill system, and narrative structure can work together without external explanation.</p>
-                                <div class="wt-gdd-mini-title">MVP Scope Strip</div>
+                                <p>The proposed minimum viable product (MVP) for the digital version covers one complete chapter.</p>
+                                <p>The chapter would include one companion, a limited selection of skills, a card system, a journal, and a deduction phase. None of these features have been implemented digitally yet.</p>
+                                <p>The MVP will test whether the core loop, skill system, and narrative structure work together well enough for players to progress without outside explanations.</p>
+                                <div class="wt-gdd-mini-title">MVP Components</div>
                                 <div class="wt-gdd-strip">
-                                    <div class="wt-gdd-chip">Core Loop</div>
+                                    <div class="wt-gdd-chip">Core Gameplay Loop</div>
                                     <div class="wt-gdd-chip">Skill System</div>
                                     <div class="wt-gdd-chip">Card System</div>
                                     <div class="wt-gdd-chip">Journal</div>
@@ -1721,143 +1715,143 @@
             "Project Detail / Wonder Tales": "项目详情 / 鬼神奇谭",
             "A 2D narrative-driven card horror game concept blending ancient Chinese folklore with Western cosmic horror": "一款 2D 叙事驱动卡牌恐怖游戏概念，融合中国古代民间传说与西方宇宙恐怖。",
             "Players take the role of outsider investigators entering a mysterious version of ancient China, progressing through branching story events with narrative choices, card-based interactions, relationship shifts, and journal updates as they uncover spirits, rituals, curses, and hidden cosmic forces.": "玩家将扮演外来调查者进入一个神秘化的古代中国，在分支叙事事件中通过叙事选择、卡牌交互、关系变化与日志更新推进探索，逐步揭开幽灵、仪式、诅咒与潜伏的宇宙力量。",
-            "Early Design Question": "早期设计问题",
-            "This project started with a simple design question: can a card-based narrative structure support a horror experience that feels tense, readable, and emotionally engaging?": "这个项目始于一个简单的设计问题：以卡牌为基础的叙事结构，能否支撑一种紧张、易读、又能让人投入情感的恐怖体验？",
-            "At the beginning, I was not starting from a full world setting yet. I was more interested in the relationship between cards, narrative, and horror. I wanted to know whether cards could do more than carry items or choices. I wanted them to help organize story information, control pacing, and make each decision feel heavier.": "在开始阶段，我并未先从完整世界观出发，而是更关注卡牌、叙事与恐怖之间的关系。我希望卡牌不只是承载物品或选项，而是能组织叙事信息、控制节奏，并让每次决策更有分量。",
-            "This led to the first direction of the project: a narrative horror game where players move through story events with choices and cards, while gradually uncovering danger through play.": "由此形成了项目的第一个方向：一款叙事恐怖游戏，玩家借助选择与卡牌推进故事事件，并在游玩中逐步揭开潜藏的危险。",
-            "Core Statement": "核心陈述",
-            "To answer the design question, the core statement of the project became clear:": "为回答这个设计问题，项目的核心陈述逐渐明确：",
-            "Wonder Tales explores how a narrative card game can present culturally specific horror in a way that stays readable to players, even if they are unfamiliar with the source culture.": "《鬼神奇谭》探索的是：如何让叙事卡牌游戏在呈现文化特异性恐怖时，仍对不熟悉该文化来源的玩家保持可读性。",
-            "Following the core statement, the design then focused on a structured investigation loop. Players do not learn the world through long explanation. Instead, they learn by making choices, unlocking narrative cards, updating relationships, and slowly understanding the logic behind the horror.": "基于这一核心陈述，设计进一步聚焦于“结构化调查循环”。玩家不通过长篇讲解理解世界，而是通过做选择、解锁叙事卡牌、更新关系，逐步理解恐怖背后的运行逻辑。",
-            "The goal is to let clarity, immersion, and dread grow together through play.": "目标是让清晰度、沉浸感与恐惧感在游玩过程中同步增长。",
-            "Game Pillars": "游戏支柱",
-            "Based on the core statement, I built four game pillars to guide the project:": "基于核心陈述，我确立了四大游戏支柱来指导项目：",
-            "Discovery Over Explanation": "发现优先于解释",
-            "Players should learn the world through interaction and progression.": "玩家应通过互动与推进来理解世界。",
-            "If the setting only works when someone explains it from outside the game, the design is not doing its job.": "如果设定必须依赖游戏外解释才能成立，就说明设计本身没有完成任务。",
+            "The Initial Design Question": "最初的设计问题",
+            "I began with a simple question. Could a card game tell a horror story that players could follow and care about while keeping them on edge?": "项目最初源于一个简单的问题。用卡牌讲一个恐怖故事，能不能既让玩家感到紧张，又让他们跟得上剧情，在意故事里发生的一切？",
+            "I had yet to build out the world. What interested me was how cards, storytelling, and horror might work together. Could cards do more than represent items or offer choices? I wanted to use them to organize story information, control the pace, and give each decision more weight.": "那时我还没有搭建完整的世界观。我更关心卡牌、叙事和恐怖体验之间的关系。除了代表物品或列出选项，卡牌还能做些什么？我想用它们来梳理剧情线索、把握叙事节奏，也让每一次选择都更有分量。",
+            "That question gave the project its first direction. In this narrative horror game, players would make choices and use cards to move from one event to the next, gradually uncovering the dangers behind them.": "这是我对游戏最初的构想。在这款叙事恐怖游戏里，玩家做出选择、使用卡牌，在推动剧情发展的过程中逐步察觉事件背后隐藏的危险。",
+            "Core Design Statement": "核心设计主张",
+            "As I worked through that question, I settled on the idea at the heart of the project.": "在寻找答案的过程中，我逐渐明确了这款游戏最核心的设计主张。",
+            "With Wonder Tales, I wanted to see how a narrative card game could convey the horror rooted in a particular culture to players who knew little about it.": "我想通过《鬼神奇谭》探索一个问题。怎样用叙事卡牌游戏呈现一种文化中特有的恐怖，让不熟悉这种文化的玩家也能理解其中的可怕之处？",
+            "I built the design around an investigation loop. As players make choices, unlock narrative cards, and see their relationships change, they gradually piece together the rules behind the horror. The investigation gives them the context they need without lengthy explanations.": "围绕这个目标，我设计了一套调查循环。玩家做出选择、解锁叙事卡牌，和其他角色的关系也随之改变。通过一次次调查，玩家能逐渐摸清这些可怕现象背后的规律，无需停下来听长篇解说。",
+            "My aim was for each discovery to make the world clearer, draw players further in, and deepen their sense of dread.": "我希望玩家对这个世界了解得越清楚，就越能沉浸其中，也越感到害怕。",
+            "Game Design Pillars": "游戏设计支柱",
+            "I used four design pillars to put that idea into practice.": "我把这一主张归纳成四条设计支柱，用来指导后续设计。",
+            "Discovery Through Play": "让玩家自己发现",
+            "Players should come to understand the world as they interact with it and advance the story.": "玩家应当在与游戏世界互动、推进剧情的过程中，逐渐了解这个世界。",
+            "If players need someone outside the game to explain the setting for it to make sense, the design has fallen short.": "如果还得靠游戏外的人讲解，玩家才能弄懂设定，说明设计没有达到目的。",
             "Horror Through Interpretation": "恐惧源于解读",
-            "Fear should come from understanding, not only from surprise.": "恐惧应来自理解，而不只是惊吓。",
-            "The more players learn about the world, the more threatening that world should become.": "玩家对世界理解越深，世界应当越具威胁。",
-            "Clarity Enables Immersion": "清晰带来沉浸",
-            "Players should always understand who they are, what they can do, and what their short-term goal is.": "玩家应始终清楚自己是谁、能做什么、短期目标是什么。",
-            "Mystery should come from the world itself, not from unclear systems.": "谜团应来自世界本身，而不是来自含糊不清的系统。",
-            "Structure Supports Freedom": "结构支撑自由",
-            "Narrative freedom only works when the player has a clear structure to act within.": "只有当玩家拥有清晰的行动框架时，叙事自由才能真正成立。",
-            "Choices, cards, and progression need to form a loop that players can trust and understand.": "选择、卡牌与推进需要形成一个玩家可理解、可依赖的循环。",
-            "Experience Design Priorities": "体验设计优先级",
-            "After defining the game pillars, I translated them into concrete experience design priorities. These priorities helped me decide what the player should feel first, what should stay clear, and what should change over time.": "在明确游戏支柱后，我把它们转译为具体的体验设计优先级，以决定玩家先感受到什么、哪些要保持清晰、哪些应随进度变化。",
-            "Accessible Cultural Discovery": "易于进入的文化探索",
-            "Players should learn unfamiliar folklore through play, perspective, and progression, not through long outside explanation.": "玩家应通过游玩过程、角色视角与进程推进来理解陌生民俗，而不是依赖外部长篇讲解。",
-            "Controlled Horror Escalation": "可控的恐怖升级",
-            "The experience should begin with curiosity, move into tension, and slowly grow into dread.": "体验应从好奇开始，进入紧张，再缓慢升级为恐惧。",
-            "Clear Investigative Role": "清晰的调查者身份",
-            "At every stage, players should understand who they are, what they know, and what kind of action the game is asking them to take.": "在每个阶段，玩家都应清楚自己是谁、知道什么、以及当前应采取什么行动。",
-            "Meaningful Narrative Consequences": "有意义的叙事后果",
-            "Choices should not only change dialogue. They should also affect relationships, information access, and the direction of the investigation.": "选择不应只改变对白，还应影响关系变化、信息获取与调查方向。",
-            "Theme and World Direction": "主题与世界方向",
-            "After defining the core statement, game pillars, and experience priorities, I began shaping the game’s theme and world direction.": "在明确核心陈述、游戏支柱与体验优先级后，我开始塑造游戏的主题与世界方向。",
-            "At this stage, I decided to ground the project in Chinese folk horror. I chose this direction because it offers a strong mix of ritual, taboo, symbolic objects, and socially rooted supernatural belief. These qualities fit the kind of horror I wanted to build: fear that grows through interpretation, uncertainty, and gradual understanding.": "在这一阶段，我决定以中国民俗恐怖作为项目的根基。之所以选择这个方向，是因为它融合了仪式、禁忌、象征物以及根植于社会生活的超自然信仰。这些特质契合我想营造的恐怖：一种随着解读、不确定与逐步理解而不断滋长的恐惧。",
-            "This choice also created a new design challenge. Because many players may not already know this cultural context, the world needed to stay specific without becoming hard to follow. So the setting direction became clear: build a horror world with strong cultural identity, but present it through a structure that players can enter step by step.": "这一选择也带来了新的设计挑战：许多玩家并不熟悉这套文化语境，世界既要保留文化特色，又不能让人难以理解。因此，设定方向也随之明确：构建一个文化身份鲜明的恐怖世界，并通过玩家可以逐步进入的结构来呈现它。",
-            "First Stage Research: Chinese Folklore": "第一阶段研究：中国民间传说",
-            "Once the theme direction was clear, I began the first stage of research. The goal of this stage was to find folklore elements that could become playable sources of mystery, tension, and horror.": "当主题方向明确后，我开始了第一阶段研究。该阶段目标是寻找可转化为玩法的民俗元素，用于构建谜团、张力与恐怖来源。",
+            "Players can feel fear in a moment of surprise, but also in the moment they understand what they have seen.": "意料之外的事会吓到玩家。等玩家看懂眼前这一幕意味着什么时，也应该感到害怕。",
+            "The more players learn about the world, the more threatening it should feel.": "玩家对这个世界了解得越深，越应该感受到其中的威胁。",
+            "Clarity Supports Immersion": "目标清楚，才能沉浸其中",
+            "Players should always know who they are, what they can do, and what they are trying to achieve next.": "玩家应当始终清楚自己扮演的是谁、能做什么、眼下的目标是什么。",
+            "The world should be full of mysteries. The rules for investigating them should be clear.": "游戏世界可以充满谜团，调查这些谜团的规则却要清楚。",
+            "Structure Supports Freedom": "清晰的结构让选择更自由",
+            "Players need to understand how they can act within the story before they can freely shape its course.": "玩家首先要清楚自己在故事里能怎样行动，才有可能自由地选择剧情走向。",
+            "Choices, card play, and progression should form a loop that players can understand and rely on.": "做出选择、使用卡牌和推进剧情这几个环节要彼此衔接，形成一套玩家能理解、也能信赖的循环。",
+            "Player Experience Priorities": "玩家体验的设计重点",
+            "I used the four pillars to set priorities for the player experience. They helped me decide what players should feel first, what they should always understand, and what should change as they play.": "有了这四条设计支柱，我就能具体考虑玩家体验的几个重点。玩家起初应该有什么感受？哪些信息要一直交代清楚？哪些体验应该随游戏进程发生变化？",
+            "Discovering Unfamiliar Customs": "在游玩中读懂民俗",
+            "Players should learn about unfamiliar customs through their character’s eyes as the story unfolds, without lengthy explanations from outside the game.": "玩家应能从角色的视角出发，随着剧情推进逐渐读懂陌生的民俗，尽量少依赖游戏外的长篇讲解。",
+            "Pacing the Horror": "把握恐怖氛围的节奏",
+            "Players should feel curious at first. Curiosity should give way to tension, which slowly builds into dread.": "我希望玩家一开始感到好奇，接着紧张起来，恐惧感再慢慢积累。",
+            "A Clear Role in the Investigation": "明确调查者的身份",
+            "At each stage, players should know who they are, what they have learned, and what kind of action the situation calls for.": "在调查的每个阶段，玩家都应该清楚自己的身份、已经掌握了哪些信息，以及眼下的情形需要他们采取哪类行动。",
+            "Choices with Consequences": "让选择影响剧情走向",
+            "A choice should affect the dialogue, the player’s relationships, what they can learn, and where the investigation leads.": "玩家的选择既要改变对话，也要影响角色关系、能获得的信息和接下来的调查方向。",
+            "Theme and Setting": "主题与世界观",
+            "Once I had the core idea, design pillars, and priorities for the player experience, I turned to the theme and setting.": "明确了核心设计主张、设计支柱和玩家体验的重点之后，我开始构思游戏的主题和世界观。",
+            "I chose Chinese folk horror for its rituals, taboos, symbolic objects, and supernatural beliefs woven into everyday social life. They lent themselves to the kind of fear I wanted to evoke. Players would question what they saw, try to interpret it, and feel a growing sense of dread as the pieces fell into place.": "我决定以中国民俗恐怖为基础。仪式、禁忌、带有象征意义的物件，还有扎根于日常生活和人际关系中的鬼神信仰，都很适合营造我想要的恐怖感。玩家起初对所见之事心存疑虑，试着解读其中的含义，越是想得明白，就越觉得可怕。",
+            "That choice posed a design challenge. Many players might be unfamiliar with these customs, and I wanted them to follow the story without losing the cultural detail that made it distinctive. I decided to keep that detail at the heart of the horror and introduce the world to players one step at a time.": "这个选择也带来了一个难题。许多玩家可能对这些习俗知之甚少，怎样才能保留鲜明的文化特色，又让他们跟得上剧情？我决定让这些具体的民俗细节成为恐怖感的来源，再从叙事结构入手，让玩家一步步走进这个世界。",
+            "First Round of Research · Chinese Folklore": "第一阶段调研 · 中国民间传说",
+            "With the theme in place, I began looking for elements of Chinese folklore that could create mystery, tension, and fear through play.": "主题确定后，我开始了第一阶段的调研，寻找能融入玩法的民俗元素，看看它们如何在游戏里制造悬念、紧张感和恐惧。",
             "Paper Dolls": "纸人",
-            "Paper dolls suggest a blurry line between object and spirit. They are useful for horror because they make symbolic objects feel alive and unsettling.": "纸人模糊了“器物”与“灵体”的边界。它在恐怖设计中有效，因为能让象征物呈现出“似活非活”的不安感。",
+            "Paper dolls blur the boundary between an object and a spirit. What makes them unsettling is the sense that a symbolic object might have a life of its own.": "纸人模糊了器物与灵体之间的界限。原本只具有象征意义的纸人，看起来仿佛有了生命，因而格外令人不安。",
             "Ghost Marriage": "冥婚",
-            "Ghost marriage introduces ritual, obligation, death, and unfinished relationships. It creates emotional horror rooted in custom and social meaning.": "冥婚引入了仪式、义务、死亡与未完成关系，能够构建根植于习俗与社会意义的情绪恐怖。",
+            "Ghost marriage brings together ritual, obligation, death, and relationships left unresolved. The horror lies in the emotional pull of these bonds and the demands that custom places on people.": "冥婚把仪式、责任、死亡和未了的情缘牵到了一起。习俗背后的人情牵绊和社会义务，也正是这种恐怖感的来源。",
             "Puppetry": "傀儡戏",
-            "Puppetry brings ideas of control, imitation, and unseen manipulation. It is especially useful for a game about agency, misdirection, and fear of hidden forces.": "傀儡戏带来“控制、模仿、不可见操纵”等主题，尤其适合强调能动性、误导与隐藏力量恐惧的游戏。",
+            "Puppetry evokes imitation, control, and the hand of an unseen puppeteer. It offers a way to explore player agency, misdirection, and the fear of hidden forces.": "傀儡戏让人想到模仿、控制，也让人想到藏在幕后的操纵者。玩家在多大程度上能自主行动，又会怎样受到误导？傀儡戏既适合探讨这些问题，也能表现人对未知力量的恐惧。",
             "Witchcraft": "巫术",
-            "Witchcraft creates overlap between healing, revenge, protection, and danger. It allows ritual behavior to become both worldbuilding and gameplay logic.": "巫术让治疗、复仇、保护与危险彼此重叠，使仪式行为既能用于世界观构建，也能成为玩法逻辑。",
-            "This research gave the project a stronger cultural base and helped define what kinds of horror the game could use.": "这轮研究为项目建立了更稳固的文化基础，并帮助明确了游戏可使用的恐怖类型。",
-            "Moodboard and Atmosphere": "情绪板与氛围",
-            "After the first research stage, I used moodboards to define the game’s emotional and visual direction.": "第一阶段研究后，我通过情绪板明确了游戏的情绪与视觉方向。",
-            "The atmosphere I wanted was something eerie, ancient, ritualistic, and quietly oppressive. The emotional flow needed to start with curiosity, then move into unease, and only later open into deeper horror.": "我想要的氛围诡异、古老、充满仪式感，并带着一种无声的压迫。情绪节奏应先从好奇开始，再进入不安，之后才逐步展开更深层的恐怖。",
-            "At this stage, the moodboards helped me make the project more concrete. They turned abstract research into a clearer visual tone that could support future design and prototyping.": "在这一阶段，情绪板帮助我把项目具体化，将抽象研究转化为更清晰的视觉基调，支持后续设计与原型制作。",
-            "Initial Design Direction": "初版设计方向",
-            "With the research and moodboards in place, I formed the project’s first clear design direction for paper prototype testing.": "完成研究与情绪板后，我确立了项目第一个清晰的设计方向，用于纸面原型测试。",
-            "In this version, players entered the world through self-created identities. The game used a multiplayer TRPG-style format, where live narration, group roleplay, and card-supported story events worked together to create immersion.": "该版本中，玩家通过自建身份进入世界。游戏采用多人 TRPG 式结构，现场叙述、群体角色扮演与卡牌事件共同构成沉浸体验。",
-            "At the time, this approach made sense because it seemed flexible and atmospheric. It allowed players to react freely, make narrative choices, and experience the setting in a social way.": "当时这个方法是合理的，因为它兼具灵活性与氛围感。玩家可以自由反应、进行叙事选择，并以社交方式体验设定。",
-            "However, this version also carried a hidden risk: it depended heavily on player improvisation, facilitator explanation, and prior understanding of the setting. That risk became much more visible during playtesting.": "但这一版本也暗藏风险：它高度依赖玩家的即兴发挥、主持人的讲解，以及玩家对设定的预先了解。这一风险在试玩中变得格外明显。",
-            "First Stage Playtest (TRPG Format)": "第一阶段试玩（TRPG 形式）",
-            "To test the first design direction, I ran a paper prototype in a live-narrated TRPG format.": "为验证第一版设计方向，我进行了现场主持叙事的纸面 TRPG 测试。",
-            "In this playtest, I acted as the facilitator. I used music, sound, and written scenes to guide players through the story. Players created their own identities, entered the setting as a group, responded through roleplay and choices, and used cards as part of narrative progression.": "在该测试中我担任主持人，使用音乐、音效与文字场景引导玩家推进故事。玩家自建身份，以群体形式进入设定，通过角色扮演与选择回应事件，并用卡牌参与叙事推进。",
-            "The results were mixed. The atmosphere worked well, and many players were curious about the setting. The format created strong moments of immersion, especially during live narration.": "结果喜忧参半。氛围营造得不错，许多玩家对设定充满好奇；这种形式也带来了很强的沉浸时刻，尤其是在现场叙述的环节。",
-            "However, three major problems appeared:": "但同时出现了三个主要问题：",
-            "Non-Chinese players needed frequent explanation to understand folklore references.": "非中文背景玩家需要频繁解释才能理解民俗指涉。",
-            "Multiplayer pacing made attention uneven across the group.": "多人节奏导致注意力在小组内分配不均。",
-            "Self-created characters often felt disconnected from the story’s internal logic.": "自建角色常与故事内部逻辑脱节。",
-            "This led to an important design insight: the problem was not lack of interest. The problem was that the experience depended too much on explanation, improvisation, and facilitation.": "由此得到关键洞察：问题不在于玩家缺乏兴趣，而在于体验过度依赖解释、即兴与主持引导。",
-            "Based on the playtest results, I decided the next version needed a clearer player role, a more controlled narrative structure, and a format that could explain concepts naturally through the player’s in-game role, without constant outside guidance.": "基于测试结果，我决定下一版需要更清晰的玩家角色、更可控的叙事结构，以及一种能借助玩家在游戏中的身份自然解释概念、而不必持续依赖外部引导的形式。",
-            "Second Stage Research and Design": "第二阶段研究与设计",
-            "After the first playtest, I moved into a second stage of research and redesign.": "第一轮试玩后，我进入了第二阶段的研究与重构。",
-            "The goal of this stage was to create a structure that could keep the cultural core of the project, while making the player’s role easier to understand and the story easier to follow for everyone, regardless of cultural background.": "这一阶段的目标是建立一种结构：既保留项目的文化核心，又让不同文化背景的玩家都能更容易理解自己的角色、跟上剧情。",
-            "With this goal in mind, a new question came up: how can we explain unfamiliar cultural concepts without breaking immersion?": "基于这一目标，一个新问题出现了：如何在不破坏沉浸的前提下解释陌生文化概念？",
-            "In the first version, players often needed direct explanation to understand folklore elements. Every time the game paused to explain a term, the sense of immersion dropped.": "在第一版中，玩家常需要直接解释才能理解民俗元素。每次为了说明术语而暂停，沉浸感都会下降。",
-            "So instead of trying to remove explanation, I started thinking about how to hide it inside the experience.": "因此我不再追求“去掉解释”，而是思考如何把解释隐藏进体验内部。",
-            "Then an idea came up: what if the player is not a local person, but an outsider?": "随后出现了一个想法：如果玩家不是本地人，而是外来者呢？",
-            "This led to introducing Western investigator characters and a Western knowledge framework. Since the protagonists are not familiar with the local culture, it feels natural for them to question what they see, take notes, and try to understand unfamiliar terms.": "这促成了西方调查者角色与西方知识框架的引入。由于主角本就不熟悉当地文化，他们对所见提出疑问、记录笔记、理解陌生术语都会显得自然。",
-            "As a result:": "由此产生了：",
-            "Self-explanation becomes part of character behavior": "自我解释成为角色行为的一部分",
-            "Journal updates and notes feel like investigation, not UI": "日志更新与笔记呈现为调查行为，而非界面提示",
-            "Re-reading information supports discovery instead of repetition": "信息回看不再是重复，而是支持探索推进",
-            "This way, explanation no longer interrupts the experience. It becomes part of the story, the environment, and the player’s role.": "这样一来，解释不再打断体验，而是成为故事、环境与玩家角色的一部分。",
-            "At the same time, I realized I already had a useful reference from the way I tested the first version.": "同时我意识到，第一版测试方式本身已经提供了可借鉴的参考。",
-            "The project started as a TRPG-style prototype, and besides Dungeons & Dragons, another well-known TRPG system is Call of Cthulhu (COC, full name: Call of Cthulhu Role-Playing Game).": "项目最初就是 TRPG 形式原型。除《龙与地下城》外，另一套成熟且知名的 TRPG 系统是《克苏鲁的呼唤》（COC，Call of Cthulhu Role-Playing Game）。",
-            "So instead of building everything from scratch, I decided to borrow part of its structure. I set the protagonists as investigators connected to Miskatonic University, which naturally supports note-taking, research, and investigation as core behaviors.": "因此我没有从零重造，而是借用了其部分结构。我将主角设定为与米斯卡托尼克大学相关的调查者，使“记录、研究、调查”自然成为核心行为。",
-            "This choice made the player role much clearer. It also gave a strong narrative reason for why characters would document what they see, question unfamiliar events, and gradually uncover hidden truths.": "这一选择显著提升了玩家角色清晰度，也为角色“记录所见、质疑异象、逐步揭示真相”提供了强叙事动机。",
-            "The main references in this stage were:": "这一阶段的主要参考包括：",
+            "In witchcraft, healing, revenge, protection, and danger can overlap. The rituals can help define the world and provide the basis for gameplay rules.": "在巫术中，治病与复仇、保护与危险可能交织在一起。相关的仪式既能丰富世界观，也能成为设计游戏规则的依据。",
+            "This first round of research gave the setting a firmer cultural foundation and helped me identify the kinds of horror I could build into the game.": "这轮调研让我为世界观找到了更扎实的文化依据，也帮我想清楚游戏可以营造哪些不同的恐怖体验。",
+            "Mood Boards and Atmosphere": "情绪板与氛围",
+            "After the first round of research, I made mood boards to define how I wanted the game to look and feel.": "第一阶段调研结束后，我用情绪板来确定游戏的视觉风格和情绪基调。",
+            "I wanted the world to feel ancient, eerie, and steeped in ritual, with a quiet sense of oppression. Curiosity would come first, then unease. Only later would that unease deepen into fear.": "我想营造一种古老、诡异、充满仪式感的氛围，透着一股无声的压迫感。玩家起初会好奇，接着隐约感到不安，直到后来，那份不安才逐渐变成恐惧。",
+            "The boards gave the ideas I had gathered in my research a concrete visual form. I could refer back to that visual tone as I developed the design and built the prototype.": "情绪板让调研中那些抽象的想法有了具体的画面。后续做设计、搭原型时，我也有了可以参照的视觉基调。",
+            "The First Prototype Design": "初版原型设计",
+            "Drawing on the research and mood boards, I settled on a design I could test with a paper prototype.": "结合前期调研和情绪板，我确定了第一版设计，准备先做成纸面原型来测试。",
+            "In this version, players created their own characters and entered the story together. I chose a multiplayer tabletop role-playing format to draw players into the setting through live narration, group role-play, and story events that involved playing cards.": "初版让玩家自创角色，一起进入故事。我采用了多人桌上角色扮演游戏（TRPG）的形式。主持人现场讲述场景，玩家以各自的角色互动，用卡牌回应剧情事件。我希望这些环节能让大家沉浸在故事里。",
+            "I liked how much room this format left for improvisation and how well it seemed to suit the atmosphere. Players could respond freely, make choices that shaped the story, and explore the setting together.": "我当时看中的是这种形式既灵活，又容易营造氛围。玩家可以自由回应眼前的事件，做出影响剧情的选择，还能在彼此互动中一起探索这个世界。",
+            "Playtesting exposed a risk I had overlooked. The experience depended heavily on the players’ ability to improvise, the facilitator’s explanations, and how much the players already knew about the setting.": "试玩让我意识到一个原先没看清的风险。这种体验很大程度上取决于玩家能否即兴发挥、主持人能否把背景讲清楚，以及玩家事先对设定了解多少。",
+            "First Playtest (TRPG Format)": "第一轮试玩（TRPG 形式）",
+            "To test the first design, I ran a tabletop role-playing session with the paper prototype and narrated the scenes live.": "为了检验初版设计，我用纸面原型组织了一次 TRPG 试玩，现场讲述剧情。",
+            "As the facilitator, I guided the group through the story using music, sound effects, and scenes I had written in advance. Players created their own characters and entered the setting together. They responded to events in character, made choices, and used cards to advance the story.": "这次由我担任主持人。我用音乐、音效和事先写好的场景描述引导大家进入故事。玩家各自创建角色，一同进入游戏世界，以角色的身份回应事件、做出选择，再用手中的卡牌推动剧情。",
+            "The results were mixed. The atmosphere worked well, and many players were curious about the setting. At times the group became fully absorbed in the story, especially when I was narrating a scene.": "试玩的结果有好有坏。氛围达到了预期，许多玩家都对设定感到好奇。有几个片段大家格外投入，尤其是我现场讲述场景的时候。",
+            "Three problems stood out during the session.": "试玩中有三个问题尤其明显。",
+            "Non-Chinese players often needed me to explain references to Chinese folklore.": "没有中文背景的玩家经常需要我解释故事里提到的民俗。",
+            "The pace of group play made it difficult to keep everyone equally engaged.": "多人一起玩时，受游戏节奏影响，有的玩家很投入，有的却容易走神。",
+            "The characters players created often had little reason to be involved in the events of the story.": "从剧情的发展来看，玩家自创的角色常常缺乏参与事件的理由。",
+            "The playtest showed me that players were interested in the story. The challenge was how heavily the experience depended on my explanations and guidance as the facilitator, and on the players’ ability to improvise.": "这让我意识到，玩家其实很有兴趣。问题在于，游戏太依赖主持人讲解和引导，也太依赖玩家的即兴发挥。",
+            "For the next version, I wanted to define the player’s role more clearly and give myself more control over the narrative structure. The role itself needed to give players a natural way to learn unfamiliar concepts without constant guidance from a facilitator.": "因此，我决定在下一版中明确玩家的身份，让我能更好地控制叙事结构。我还希望玩家能通过扮演角色，自然地弄懂陌生的概念，减少对主持人反复讲解的依赖。",
+            "Second Round of Research and Redesign": "第二阶段调研与设计调整",
+            "After the first playtest, I returned to my research and began reworking the design.": "第一次试玩结束后，我开始了第二阶段的调研，重新梳理游戏设计。",
+            "I wanted a structure that would preserve the cultural heart of the game while making it easier for players from any background to understand their role and follow the story.": "我想找到一种合适的叙事结构，既能保留游戏的文化内核，又能让不同文化背景的玩家都容易弄清自己的角色，跟得上剧情。",
+            "That raised a question. How could I explain unfamiliar cultural ideas without pulling players out of the story?": "这就引出了一个问题。怎样才能把陌生的文化概念讲清楚，又不让玩家出戏？",
+            "In the first version, players often needed me to explain a reference to folklore. Each time I paused to define a term, it broke the group’s immersion.": "初版里，玩家遇到不熟悉的民俗，往往得等我解释才明白。每停下来讲一个词，大家就会从故事里抽离一次。",
+            "Players still needed those explanations. I began looking for ways to weave them into the experience itself.": "这些解释仍然有必要。我开始琢磨，怎样把它们自然地写进游戏里？",
+            "What if the player were a newcomer to the area, still learning about local customs?": "如果让玩家扮演一个初来乍到、还不熟悉当地习俗的外来者呢？",
+            "I introduced investigators from the West and gave them a Western frame of reference. Unfamiliar with the local culture, they have every reason to question what they see, take notes, and ask what an unfamiliar term means.": "于是，我把主角设定为来自西方的调查者，让他们用自己熟悉的西方知识体系来理解眼前的事。他们本来就不了解当地文化，对所见提出疑问、做笔记、弄清陌生词语的意思，都顺理成章。",
+            "This gave three aspects of play a natural place in the story.": "这样一来，几个原本不容易融入剧情的环节就变得自然了。",
+            "Investigators can reason through what they have seen and arrive at their own explanations.": "调查者可以一边观察，一边试着给眼前的现象找出合理的解释。",
+            "Taking notes and updating the journal feel like investigative work, even when players are using the interface.": "做笔记、更新日志这些界面操作，也成了调查本身的一部分。",
+            "Rereading a note can lead to a discovery even when the text is familiar.": "回头翻看已经读过的记录，也可能有新的发现。",
+            "Explanations can now emerge from the story, the surroundings, and the investigator’s actions without interrupting play.": "这样一来，玩家能从剧情、周围环境和调查者的行动中得到解释，游戏就不必为讲解而中断。",
+            "I also realized that the format of the first playtest pointed me toward a useful precedent.": "我也意识到，第一次试玩采用的形式本身就给了我一个可以借鉴的方向。",
+            "I had started with a tabletop role-playing prototype. Alongside Dungeons & Dragons, one of the best-known systems in that tradition is Call of Cthulhu (COC), formally titled Call of Cthulhu Role-Playing Game.": "初版原型采用的是 TRPG 形式。除了《龙与地下城》，还有一套广为人知的 TRPG 规则可以参考，那就是《克苏鲁的呼唤》（COC，全称 Call of Cthulhu Role-Playing Game）。",
+            "I borrowed part of its structure as a starting point. I gave the investigators ties to Miskatonic University, making note-taking, research, and investigation a natural part of their work.": "我借鉴了其中一部分结构，把主角设定为与米斯卡托尼克大学有联系的调查者。这样，记笔记、查资料和实地调查自然就成了他们的主要工作。",
+            "The connection helped define the player’s role. It also gave the characters a compelling reason to document what they saw, question strange events, and gradually uncover the truth.": "有了这层联系，玩家的身份就明确多了。角色为什么要记录见闻、追问异常事件的缘由，继而一步步揭开真相，在故事里也有了充分的动机。",
+            "Three references shaped this stage of the design.": "这一阶段的设计主要参考了以下三项。",
             "Cthulhu Mythos": "克苏鲁神话",
-            "A strong model for mystery, gradual revelation, and hidden forces beyond normal understanding.": "为谜团、渐进揭示与超越常识的潜在力量提供了强参考模型。",
+            "The mythos showed me how to build a mystery, reveal it gradually, and suggest the presence of hidden forces beyond human understanding.": "从克苏鲁神话中，我学到了如何设置谜团、逐步揭示真相，暗示背后还潜藏着超出人类认知的力量。",
             "Call of Cthulhu TRPG": "《克苏鲁的呼唤》TRPG",
-            "It clarified the structure of investigation and helped define what the player actually does in the story.": "它明确了调查结构，并帮助定义玩家在故事中“实际要做什么”。",
+            "Its investigation structure helped me define what players actually do as the story unfolds.": "这套规则帮我梳理了调查流程，也让我想清楚玩家在故事里具体要做些什么。",
             "Miskatonic University": "米斯卡托尼克大学",
-            "It provided a clear narrative anchor, explaining why the protagonists travel, investigate, and confront supernatural events.": "它提供了清晰叙事锚点，解释主角为何出行、调查并面对超自然事件。",
-            "Visual Language Strategy": "视觉语言策略",
-            "At the same time, I also started thinking more clearly about visual storytelling.": "与此同时，我也开始更明确地思考视觉叙事。",
-            "Since this is a 2D narrative game, I explored using color contrast to separate the outsider world from the local supernatural world. This became a way to show the player’s gradual involvement with the setting, moving from observation to deeper entanglement.": "由于本作是 2D 叙事游戏，我尝试用色彩对比区分“外来者世界”与“本地超自然世界”。这成为表现玩家从观察走向卷入的视觉路径。",
+            "The investigators’ ties to the university explain why they travel, pursue leads, and confront supernatural events.": "主角与这所大学的联系，可以解释他们为什么要远行、追查线索，甚至直面超自然事件。",
+            "Visual Storytelling": "视觉叙事",
+            "I also began to consider how the visuals could tell part of the story.": "与此同时，我开始具体考虑画面可以承担哪些叙事任务。",
+            "For this 2D narrative game, I explored using contrasting palettes to distinguish the world familiar to the investigators from the supernatural world they encounter locally. The contrast could show how, over time, the player moves from observing events to becoming caught up in them.": "这是一款 2D 叙事游戏。我尝试用色彩对比区分调查者熟悉的世界和当地的超自然世界，让玩家从画面中感受到，自己正从旁观者一步步卷入事件之中。",
             "Character Overview": "角色概览",
             "As part of the second-stage redesign, I replaced self-created player characters with defined outsider protagonists.": "作为第二阶段重构的一部分，我将玩家自建角色改为“定义明确的外来者主角”。",
-            "All four protagonists are connected to Miskatonic University, but each one enters China from a different background, with different expertise, emotional tone, and investigative strengths. This change gave the story stronger internal logic and made the player role much easier to understand.": "四位主角都与米斯卡托尼克大学相关，但各自以不同背景进入中国，拥有不同专长、情绪色调与调查优势。这一改动强化了故事内部逻辑，也让玩家角色更易理解。",
-            "It also created new design value: clearer onboarding, more controlled narrative framing, route variation, and replayability through different perspectives.": "它还带来了新的设计价值：更清晰的上手路径、更可控的叙事框架、路线差异化，以及由不同视角带来的重玩价值。",
-            "In this version of the project, the characters are not just story decoration. They are part of the game structure itself.": "在当前版本中，角色不再只是叙事装饰，而是游戏结构的一部分。",
+            "All four protagonists have ties to Miskatonic University. Each arrives in China with a different background, area of expertise, and set of investigative strengths. Each also brings a distinct emotional tone to the story. These differences made the story more coherent and the player’s role easier to understand.": "四位主角都与米斯卡托尼克大学有联系。他们各自带着不同的经历来到中国，专长和擅长的调查方式各不相同，也为故事带来了不同的情绪基调。这些差异让故事在逻辑上更连贯，也让玩家更容易理解自己扮演的角色。",
+            "The change also gave players a clearer introduction to the game and gave me more control over how to frame the story. Each protagonist could take a different route, giving players a reason to return and see events from another perspective.": "这也让玩家更容易上手，让我能更好地把握故事的切入点。每位主角都有各自的剧情路线，玩家也就有了重玩一次、换个视角看同一段故事的理由。",
+            "In this version, the protagonists shape both the story and the structure of play.": "在这一版里，主角既是故事中的人物，也是游戏结构的一部分。",
             "Casper Galatea": "卡斯珀·加莱提亚",
             "Randall Galatea": "兰德尔·加莱提亚",
             "Valeria Ravilins": "瓦莱里娅·拉维林斯",
             "Maurice Ravilins": "莫里斯·拉维林斯",
-            "Second Stage Playtest Report": "第二阶段试玩报告",
+            "Second Playtest Report": "第二轮试玩报告",
             "The second-stage playtest was used to check whether the revised structure actually solved the main problems from the first version.": "第二阶段测试用于验证：修订后的结构是否真正解决了第一版的核心问题。",
             "The results were much stronger. Players understood the investigator role earlier, followed the narrative more easily, and needed less outside explanation to stay oriented. The story felt more readable, while the atmosphere and cultural tone were still preserved.": "结果明显更好。玩家更早理解调查者身份，更容易跟上叙事，也更少依赖外部解释即可保持方向感。故事可读性提升，同时氛围与文化调性仍被保留。",
             "This confirmed that the redesign was moving in the right direction. The outsider protagonist structure, clearer narrative framing, and more controlled progression all helped the experience become more stable and easier to understand.": "这证明重构方向是正确的。外来者主角结构、更清晰的叙事框架与更可控的推进共同让体验更稳定、更易理解。",
             "At the same time, the test also showed that future work is still needed in pacing, replay value, and how information is revealed across routes.": "同时测试也显示，后续仍需在节奏、重玩价值与跨路线信息揭示方式上继续优化。",
-            "Final Game Setting (For Now)": "最终游戏设定（当前版本）",
-            "After the second-stage redesign and testing, the project arrived at its current version.": "经过第二阶段的重构与测试，项目形成了目前的版本。",
+            "The Current Setting": "当前版本的游戏设定",
+            "The current version took shape during the second round of design and playtesting.": "经过第二轮设计调整和试玩，游戏形成了目前的版本。",
             "Time and Place": "时间与地点",
-            "The game is set in the late eighteenth century, in a version of China shaped by historical isolation, folklore logic, and fictional supernatural disturbance.": "游戏设定在十八世纪末，一个由闭关锁国的历史背景、民俗逻辑与虚构的超自然异变共同塑造的中国。",
+            "The story takes place in a fictionalized China in the late eighteenth century. The setting draws on the country’s historical isolation, the internal logic of folk beliefs, and imagined supernatural disturbances.": "故事发生在十八世纪末的中国。游戏以当时闭关锁国的历史背景为基础，融入民间信仰中自有的规律和虚构的超自然异变。",
             "Main Characters": "主要角色",
-            "Players take the role of foreign investigators connected to Miskatonic University. Each protagonist brings a different perspective, background, and route into the story.": "玩家将扮演与米斯卡托尼克大学相关的外国调查者。每位主角都带来不同视角、背景与进入故事的路径。",
-            "Story Premise": "剧情前提",
-            "What first appears to be a culturally unfamiliar but fascinating world slowly reveals deeper supernatural instability and hidden cosmic pressure.": "最初看似陌生却迷人的文化世界，会逐步显露更深层的超自然失稳与隐藏的宇宙压力。",
+            "Players take on the role of a foreign investigator with ties to Miskatonic University. Each protagonist has a distinct background, perspective, and route into the story.": "玩家扮演一名与米斯卡托尼克大学有联系的外国调查者。每位主角的背景和视角各不相同，进入故事的方式也有所区别。",
+            "Story Premise": "故事背景",
+            "At first, the investigators are fascinated by an unfamiliar culture. Gradually, they notice signs of supernatural unrest and sense the weight of hidden cosmic forces.": "起初，调查者被眼前陌生的文化所吸引。渐渐地，他们发现了一些超自然异变的迹象，也感受到暗处某种宇宙力量带来的压迫。",
             "Player Goal": "玩家目标",
-            "Players investigate events, interpret rituals and local beliefs, make narrative choices, use cards, and progress through branching storylines in order to survive and understand the truth.": "玩家通过调查事件、解读仪式与本地信仰，结合叙事选择与卡牌系统推进分支剧情，以求生存并接近真相。",
-            "In this current version, Chinese folklore remains the world foundation, while cosmic horror works as a pressure layer that deepens dread and supports the investigation structure.": "在当前版本中，中国民俗仍是世界基础，宇宙恐怖作为压力层用于加深恐惧并支撑调查结构。",
-            "Iteration Path and Next Problems": "迭代路径与下一步问题",
-            "The overall iteration path of the project is now clear:": "项目整体迭代路径现已清晰：",
-            "Version 1 was a folklore-focused multiplayer paper TRPG with self-created identities.": "版本 1 是以民俗为核心、玩家自建身份的多人纸面 TRPG。",
-            "Version 2 shifted toward defined outsider investigators, clearer narrative structure, East-West horror integration, and a more solo-friendly direction.": "版本 2 转向“定义明确的外来调查者”、更清晰叙事结构、东西方恐怖整合，以及更适配单人推进的方向。",
-            "This change made the project more readable, more scalable, and closer to the intended player experience.": "这一变化让项目更可读、更可扩展，也更贴近目标玩家体验。",
-            "However, several design problems still remain:": "但仍有若干设计问题待解决：",
-            "Open Problem 1": "待解问题 1",
-            "How can the game deliver cultural information clearly without breaking discovery and immersion?": "如何清晰传递文化信息，同时不破坏探索感与沉浸感？",
-            "Open Problem 2": "待解问题 2",
-            "How can relationship progression, card unlock pacing, and mystery escalation stay meaningful across multiple playthroughs?": "如何让关系推进、卡牌解锁节奏与谜团升级在多周目中始终保持意义？",
-            "Open Problem 3": "待解问题 3",
-            "How can a digital version preserve horror intensity without relying on live narration and facilitator performance?": "在不依赖现场主持演绎的前提下，数字版本如何保持恐怖强度？",
+            "Players investigate events and interpret local rituals and beliefs. They use cards and make choices to navigate the branching story, uncover the truth, and stay alive.": "玩家调查事件，解读当地的仪式与信仰，通过使用卡牌和做出选择推进分支剧情，设法活下来并查明真相。",
+            "Chinese folklore remains the foundation of the setting. Cosmic horror adds a sense of pressure that deepens the dread and helps structure the investigation.": "当前版本仍以中国民俗为世界观的基础。我将宇宙恐怖带来的压迫感融入调查流程，让玩家越是深入调查，越能感到恐惧。",
+            "Design Iterations and Open Questions": "设计迭代与待解问题",
+            "The two versions show how the design has evolved.": "从前后两个版本可以看出设计思路的变化。",
+            "Version 1 was a multiplayer paper TRPG centered on folklore. Players created their own characters.": "版本 1 是一款以民俗为核心的多人纸面 TRPG，玩家自行创建角色。",
+            "Version 2 introduced prewritten investigators from abroad and a clearer narrative structure. I brought Eastern and Western horror traditions together and adapted the design for solo play.": "版本 2 改用预先设定好身份的外来调查者，叙事结构也更加清晰。我尝试将东西方恐怖元素结合起来，逐步让游戏更适合单人游玩。",
+            "I found the revised design easier to follow and expand, and closer to the experience I had in mind for players.": "在我看来，修改后的设计更容易理解，也更便于扩展，离我希望带给玩家的体验更近了一步。",
+            "Several design questions remain open.": "还有几个设计问题需要解决。",
+            "Open Question 1": "待解问题 1",
+            "How can I make the cultural context clear while keeping players immersed and giving them the pleasure of discovering it for themselves?": "怎样才能把文化背景交代清楚，又让玩家沉浸在故事里，享受自己发现线索的乐趣？",
+            "Open Question 2": "待解问题 2",
+            "How should relationships develop, when should cards unlock, and how should the mystery deepen so that each of these still matters on repeat playthroughs?": "角色关系该怎样发展，卡牌该在什么时候解锁，谜团又该如何逐步加深，才能让这些变化在多次游玩时依然有意义？",
+            "Open Question 3": "待解问题 3",
+            "How can a digital version be just as frightening without a facilitator narrating and acting out scenes in person?": "数字版没有主持人现场讲述和演绎，怎样才能保留同样强烈的恐怖感？",
             "Next Step": "下一步",
-            "The next step is to build a focused vertical slice around one chapter and test whether the revised structure can support clarity, immersion, and branching progression on its own.": "下一步将围绕单个章节制作一个聚焦的垂直切片，验证修订后的结构能否独立支撑清晰度、沉浸感与分支推进。",
+            "I plan to build a vertical slice around one chapter and test whether the revised structure alone can keep players immersed, help them follow the story, and guide them through its branches.": "下一步，我计划选取一个章节制作垂直切片，测试仅靠调整后的叙事结构，能否让玩家看懂剧情、保持投入，并沿不同分支继续推进。",
             "My Role": "我的职责",
-            "Game Designer · Narrative Designer · System Designer": "游戏设计 · 叙事设计 · 系统设计",
-            "I designed the core concept, narrative structure, branching routes, player role framing, card-based progression, and relationship logic for the project.": "我负责项目的核心概念、叙事结构、分支路线、玩家角色框架、卡牌推进逻辑与关系系统设计。",
-            "I also planned and ran the paper prototype playtests, observed where players became confused or disengaged, and used that feedback to restructure the project from a freeform multiplayer prototype into a clearer and more scalable narrative game direction.": "我还负责纸面原型试玩的规划与执行，观察玩家在哪些环节感到困惑或失去投入，并据此将项目从自由式多人原型重构为更清晰、更具扩展性的叙事游戏方向。",
+            "Game Designer · Narrative Designer · Systems Designer": "游戏设计 · 叙事设计 · 系统设计",
+            "I developed the core concept, defined the player’s role, and designed the narrative structure and branching paths. I also designed how cards drive progression and how relationships change.": "我负责构思游戏的核心概念，设定玩家身份，设计叙事结构和分支路线，也负责设计卡牌如何推动进程、角色关系如何变化。",
+            "I also planned and ran the paper playtests, watching for moments when players became confused or disengaged. Those observations led me to rework the freeform multiplayer prototype into a narrative game with a clearer structure and more room to expand.": "我还负责策划并主持纸面试玩，观察玩家在哪些环节会感到困惑或失去兴趣。根据这些反馈，我重新设计了原本自由度较高的多人原型，让叙事结构更清晰，也为后续扩展留出空间。",
             "Narrative Preview": "叙事预览",
             "To support the final direction of the project, I also began exploring the game’s opening narrative voice. The excerpt below is an early sample of how the player’s outsider perspective, historical framing, and slow-building dread might be introduced in the final experience.": "为支撑项目最终方向，我也开始探索开场叙事语气。下方节选是早期样稿，用于测试如何在最终体验中引入玩家的外来者视角、历史语境与缓慢累积的恐惧。",
             "December, 1797": "1797 年 12 月",
@@ -1882,48 +1876,48 @@
             "Game Design Document": "游戏设计文档",
             "Wonder Tales": "鬼神奇谭",
             "Game Overview": "游戏概览",
-            "Wonder Tales is a 2D narrative-driven card horror game that combines Chinese folklore with Western cosmic horror. The player takes the role of an outsider investigator entering an unfamiliar world. Through narrative events, skill-based decisions, card interactions, and journal records, the player uncovers rituals, relationships, and hidden supernatural systems.": "《鬼神奇谭》是一款结合中国民俗与西方宇宙恐怖的 2D 叙事驱动卡牌恐怖游戏。玩家扮演外来调查者进入陌生世界，通过叙事事件、技能决策、卡牌交互与日志记录，逐步揭开仪式、人际关系与隐藏的超自然体系。",
-            "The game focuses on gradual understanding. The player is not given full explanations. Instead, knowledge is built through interaction, observation, and repeated engagement with the system.": "游戏强调“渐进理解”。玩家不会被一次性告知全部信息，而是通过互动、观察以及与系统的反复接触，逐步建立认知。",
-            "The core experience moves from curiosity to uncertainty and then to dread. The player slowly realizes the world follows a logic that is different from their own, and that understanding this logic is necessary to survive.": "核心体验从好奇推进到不确定，再走向恐惧。玩家会逐渐意识到这个世界遵循异于自身认知的逻辑，而理解这套逻辑是生存前提。",
-            "A digital version is planned as a single-player PC experience. No computer build has been implemented.": "数字版计划做成单人 PC 体验。目前没有电脑端实现。",
+            "Wonder Tales is a story-driven 2D horror card game that combines Chinese folklore with Western cosmic horror. The player takes on the role of an investigator in unfamiliar surroundings. As events unfold, the player chooses skills, uses cards, and consults the journal to understand local rituals, trace relationships, and uncover the hidden rules governing supernatural events.": "《鬼神奇谭》是一款以叙事为主的 2D 恐怖卡牌游戏，融合了中国民俗和西方宇宙恐怖。玩家扮演一名初到异乡的调查者，在剧情事件中选择技能、使用卡牌、查阅调查日志，逐步了解当地的仪式，理清人物关系，找出超自然现象背后隐藏的规律。",
+            "Players gradually discover how the world works. They piece together what the game leaves unexplained by observing their surroundings, interacting with the world, and seeing how its systems respond over time.": "游戏不会一次讲清所有设定。玩家需要观察周围的环境，在一次次互动中留意系统的反馈，逐渐摸清这个世界的规律。",
+            "Curiosity gives way to uncertainty and eventually to dread. The player gradually realizes that the world follows unfamiliar rules and that survival depends on understanding them.": "玩家起初感到好奇，继而心生疑虑，最后感到恐惧。随着调查深入，玩家会逐渐意识到，这个世界的运行方式有别于自己的常识。要想活下来，就得弄懂其中的规律。",
+            "The digital version is planned as a single-player PC game. No digital build exists yet.": "数字版计划开发为一款 PC 单人游戏，目前尚未实现。",
             "Core Fantasy": "核心幻想",
-            "The player is an outsider investigator who does not fully understand the world they have entered. They must observe, interpret, and record information in order to make decisions. The player is not powerful. Their strength comes from knowledge, preparation, and interpretation.": "玩家是一名并不完全理解自己所处世界的外来调查者，必须通过观察、解读与记录信息来做出决策。玩家并不强大，真正的力量来自知识、准备与解读。",
-            "Core Loop": "核心循环",
-            "The player enters a story scene and reads the situation. The player selects a skill to respond to the situation. A dice roll determines the outcome based on the selected skill. The result updates multiple systems, including relationships, cards, and journal entries. New information is unlocked, and the next scene becomes available. This loop repeats throughout the chapter.": "玩家进入叙事场景并判断局势，选择一项技能进行应对。掷骰会根据所选技能决定结果，结果会同时更新多个系统，包括关系、卡牌与日志。新的信息随之解锁，下一个场景也随即开放。这一循环贯穿整个章节。",
-            "Each loop reinforces learning. The player understands more about the world through the consequences of their actions.": "每一轮循环都会强化学习。玩家通过行动后果不断加深对世界的理解。",
-            "Core Loop Flow Diagram": "核心循环流程图",
-            "Scene Start": "场景开始",
-            "Player Reads Situation": "玩家判断局势",
-            "Choose Skill": "选择技能",
-            "Dice Roll": "掷骰",
-            "Result": "结果",
-            "Update Systems": "更新系统",
+            "The player is an outsider investigating a world they do not yet understand. Each decision calls for close observation, careful notes, and an interpretation of the evidence. The investigator has little power and must rely on knowledge, preparation, and the ability to make sense of what they find.": "玩家扮演一名外来调查者，需要在自己还不熟悉的环境中做出判断。为此，玩家必须观察周围的情况、记录见闻、解读线索。调查者自身的力量有限，能依靠的是掌握的知识、事前的准备和解读线索的能力。",
+            "Core Gameplay Loop": "核心玩法循环",
+            "The player enters a scene, assesses the situation, and chooses a skill. A roll against the selected skill determines the outcome. The game then updates relationships, cards, and journal entries, reveals new information, and opens the next scene. This loop repeats throughout the chapter.": "玩家进入剧情场景，判断局势，选择一项技能。系统根据掷骰点数和所选技能值判定行动结果，再据此更新角色关系、卡牌和日志条目，解锁新信息并开放下一个场景。这个循环贯穿整个章节。",
+            "Each time the loop repeats, the consequences of the player’s actions reveal more about how the world works.": "每完成一轮循环，玩家都能从行动的后果中进一步了解这个世界的规律。",
+            "Core Gameplay Loop Diagram": "核心玩法循环图",
+            "Enter Scene": "进入场景",
+            "Assess Situation": "判断局势",
+            "Choose a Skill": "选择技能",
+            "Roll Dice": "掷骰",
+            "Resolve Action": "判定结果",
+            "Update Game State": "更新游戏状态",
             "Unlock Next Node": "解锁下一节点",
-            "Update Systems: Journal / Trust / Cards": "更新系统：日志 / 信任 / 卡牌",
+            "Updated Systems · Journal / Trust / Cards": "更新内容 · 日志 / 信任值 / 卡牌",
             "Player Role and Perspective": "玩家角色与视角",
-            "The player controls a Western investigator connected to Miskatonic University. The character is not familiar with local customs, rituals, or beliefs.": "玩家操控一名与米斯卡托尼克大学相关的西方调查者。这个角色并不熟悉当地的习俗、仪式与信仰。",
-            "This role is designed to solve the problem of explanation. Since the character is an outsider, asking questions, taking notes, and misunderstanding events are natural behaviors. This allows explanation to exist inside the narrative instead of interrupting it.": "该角色设定用于解决“解释问题”。由于角色是外来者，提问、做笔记、误解事件都合理自然，从而让解释存在于叙事内部而不是打断叙事。",
-            "The player’s knowledge is limited and grows over time. The player must rely on recorded information, previous events, and interpretation.": "玩家掌握的信息有限，并会随时间逐渐增加。玩家必须依靠已记录的信息、过往事件和自己的解读来推进。",
+            "The player controls a Western investigator with ties to Miskatonic University. Local customs, rituals, and beliefs are unfamiliar to the investigator.": "玩家操控一名与米斯卡托尼克大学有联系的西方调查者。调查者并不熟悉当地的习俗、仪式和信仰。",
+            "The investigator’s background gives the story a natural way to explain unfamiliar concepts. A newcomer has good reason to ask questions, take notes, and occasionally misread events. The story can provide context through these actions without interrupting play.": "调查者是外来者，遇到不懂的事会提问、做笔记，也难免误解眼前发生的事。游戏可以借这些合乎角色身份的行为，自然地交代背景、解释陌生概念，避免打断叙事。",
+            "The player starts with limited knowledge and learns more as the investigation progresses. To decide how to proceed, the player must interpret their notes in light of earlier events.": "玩家一开始掌握的信息有限，随着调查推进才会逐渐了解更多。下一步该怎么做，需要玩家结合已有记录和先前发生的事自行判断。",
             "Player Knowledge Model": "玩家知识模型",
-            "Player Knowledge": "玩家知识",
-            "Character Knowledge": "角色知识",
-            "World Truth": "世界真相",
+            "What the Player Knows": "玩家掌握的信息",
+            "What the Character Knows": "角色掌握的信息",
+            "What Is True in the World": "世界的真相",
             "Game Structure": "游戏结构",
-            "The game is divided into chapters. Each chapter features one main companion character and a contained investigation. A chapter includes multiple narrative nodes, branching paths, key events, and a final deduction phase.": "游戏按章节划分。每章围绕一位主要同伴角色展开一段独立完整的调查，并由多个叙事节点、分支路径、关键事件与最终推理阶段构成。",
-            "For a future digital version, each chapter is intended to take approximately forty-five to seventy-five minutes. The full game is proposed to last four to six hours depending on player choices and replay. These figures are design targets, not measured times from the paper prototype.": "对未来的数字版，单章的设计目标大约是 45–75 分钟。整局游戏拟定为 4–6 小时，取决于玩家选择与重玩。这些是设计目标，不是纸面原型测得的时长。",
+            "The game is divided into chapters. Each chapter centers on one main companion and a self-contained investigation. Multiple story nodes, branching paths, and key events lead to a final deduction phase.": "游戏分为若干章节。每章围绕一名主要同伴和一段独立完整的调查展开，包含多个叙事节点、分支路线和关键事件，章末进入推理阶段。",
+            "The target playtime for the digital version is approximately 45–75 minutes per chapter and 4–6 hours in total, depending on player choices and how much content they replay. These figures are design targets. They do not represent measured playtimes for the paper prototype.": "数字版的单章目标时长约为 45–75 分钟，完整流程预计为 4–6 小时，具体时长取决于玩家的选择和重玩情况。以上均为设计目标，不能视作纸面原型的实测时长。",
             "Chapter Structure Diagram": "章节结构图",
             "Start": "开始",
             "Branching Nodes": "分支节点",
             "Key Event": "关键事件",
-            "More Nodes": "后续节点",
+            "Subsequent Nodes": "后续节点",
             "Deduction Phase": "推理阶段",
             "Ending": "结局",
             "Skill System": "技能系统",
-            "The game uses a simplified skill system inspired by Call of Cthulhu. Skills represent different ways the player can interact with the world.": "游戏采用受《克苏鲁的呼唤》启发的简化技能系统。技能代表玩家与世界互动的不同方式。",
-            "The final skill set includes Observe, Listen, Search, Insight, Occult, History, Medicine, Language, Persuade, Charm, Intimidate, Stealth, Dexterity, and Willpower.": "最终技能集合包括：观察、聆听、搜索、洞察、神秘学、历史、医学、语言、说服、魅力、威吓、潜行、敏捷与意志。",
-            "Each narrative node presents a situation. The player selects one skill to respond. The player cannot retry the same node. Failure is permanent and becomes part of the experience.": "每个叙事节点对应一个情境，玩家选择一项技能应对。同一节点不可重试，失败将被保留并成为体验的一部分。",
-            "Skills are not just mechanical tools. They define how the player approaches problems and shape the narrative outcome.": "技能不仅是机制工具，它定义了玩家解决问题的方式并影响叙事结果。",
-            "Skill Categories Table": "技能分类表",
+            "The simplified skill system draws on Call of Cthulhu. Each skill gives the player a different way to interact with the world.": "本作借鉴《克苏鲁的呼唤》，采用简化的技能系统。每项技能都对应一种与游戏世界互动的方式。",
+            "The final skill list includes Observe, Listen, Search, Insight, Occult, History, Medicine, Language, Persuade, Charm, Intimidate, Stealth, Dexterity, and Willpower.": "最终确定的技能包括观察、聆听、搜索、洞察、神秘学、历史、医学、语言、说服、魅力、威吓、潜行、敏捷和意志。",
+            "At each story node, the player chooses one skill to address the situation. Each node allows a single attempt. A failed check stands, and play continues with its consequences.": "每个叙事节点都会给出一个具体情境，玩家选择一项技能来应对。同一节点只有一次尝试机会。检定失败后无法重试，失败的后果会保留在后续流程中。",
+            "A skill choice determines how the player tackles a problem and can change how the story unfolds.": "技能的选择既决定玩家采用什么办法解决问题，也会影响剧情结果。",
+            "Skills by Category": "技能分类表",
             "Category": "类别",
             "Skills": "技能",
             "Investigation": "调查",
@@ -1934,63 +1928,63 @@
             "Persuade, Charm, Intimidate": "说服、魅力、威吓",
             "Survival": "生存",
             "Stealth, Dexterity, Willpower": "潜行、敏捷、意志",
-            "Dice System": "骰点系统",
-            "The game uses a dice-based resolution system.": "游戏使用基于骰点的结算系统。",
-            "The player rolls a number between one and one hundred. The result is compared to the selected skill value.": "玩家掷出 1 到 100 的数值，并与所选技能值比较。",
-            "If the result is less than or equal to the skill value, the action succeeds. If the result is greater than the skill value, the action fails.": "若结果小于等于技能值则成功；若大于技能值则失败。",
-            "If the result is less than or equal to half of the skill value, the action is a strong success. If the result is very high, it can trigger a critical failure.": "若结果小于等于技能值的一半，为强成功；若结果极高，可能触发大失败。",
-            "This system allows different levels of outcomes and supports varied narrative responses.": "该系统支持不同层级结果，从而形成多样叙事反馈。",
-            "Dice Result Table": "骰点结果表",
-            "Select Skill": "选择技能",
-            "Roll Dice": "掷骰",
-            "Compare Value": "比较数值",
-            "Output Result": "输出结果",
-            "Roll Result": "掷骰结果",
-            "Outcome": "结果",
-            "≤ 50% Skill": "≤ 技能值 50%",
+            "Dice Resolution": "掷骰检定",
+            "The game uses dice rolls to resolve skill checks.": "技能检定采用掷骰的方式。",
+            "The player makes a percentile roll (1–100) and compares the result with the selected skill’s rating.": "玩家掷百分骰（1–100），将点数与所选技能值进行比较。",
+            "The action succeeds if the roll is equal to or below the skill rating. A roll above the rating results in failure.": "点数小于或等于技能值时，行动成功。点数高于技能值时，行动失败。",
+            "A roll of half the skill rating or less is a strong success. A very high roll can trigger a critical failure.": "点数小于或等于技能值的一半时，判为强成功。点数过高时，可能触发大失败。",
+            "These degrees of success and failure allow the story to respond differently to the same attempted action.": "同一项行动可能有不同程度的成功或失败，剧情会根据检定结果给出相应的反馈。",
+            "Skill Check Outcomes": "检定结果表",
+            "Select a Skill": "选择技能",
+            "Make a Roll": "掷骰",
+            "Compare with Skill Rating": "对照技能值",
+            "Determine Outcome": "判定结果",
+            "Roll": "掷骰点数",
+            "Outcome": "检定结果",
+            "≤ 50% of skill rating": "≤ 技能值的 50%",
             "Strong Success": "强成功",
-            "≤ Skill": "≤ 技能值",
+            "≤ Skill rating": "≤ 技能值",
             "Success": "成功",
-            "> Skill": "> 技能值",
+            "> Skill rating": "> 技能值",
             "Failure": "失败",
             "≥ 95": "≥ 95",
             "Critical Failure": "大失败",
             "Card System": "卡牌系统",
-            "The game uses cards to represent characters, items, and knowledge.": "游戏使用卡牌来承载角色、物品与知识信息。",
-            "Character cards represent key figures in the story. Each chapter includes one main companion character who stays with the player. This character also serves as the center of the relationship system.": "角色卡代表故事中的关键人物。每章都有一位主要同伴角色全程陪伴玩家，该角色同时也是关系系统的核心。",
-            "Item cards represent physical objects. They can be equipped to provide bonuses or enable specific interactions.": "物品卡代表实体道具，可装备后提供增益或开启特定交互。",
-            "Memory cards represent knowledge, clues, and past experiences. They can also be equipped and often unlock new choices or improve understanding of events.": "记忆卡代表知识、线索与过往经历，也可装备，并常用于解锁新选择或提升事件理解。",
-            "Cards can modify skill values, provide passive effects, or create conditional bonuses. Players can equip cards to themselves and to the companion character. The card system replaces traditional inventory and knowledge tracking systems.": "卡牌可修改技能值、提供被动效果或触发条件加成。玩家可为自己与同伴装备卡牌，卡牌系统将替代传统背包与知识追踪系统。",
-            "Card Types Diagram": "卡牌类型图",
+            "Cards represent characters, items, and knowledge.": "卡牌分别代表角色、物品和知识。",
+            "Character cards represent key figures in the story. In each chapter, one main companion stays with the player throughout the investigation. The relationship system centers on that companion.": "角色卡代表故事中的关键人物。每章都有一名主要同伴与玩家一起完成整段调查，关系系统也围绕这名同伴展开。",
+            "Item cards represent physical objects. Equipping an item card grants a bonus or makes a specific interaction available.": "物品卡代表实体道具。装备物品卡后，玩家可以获得加成或解锁特定的交互方式。",
+            "Memory cards represent knowledge, clues, and past experiences. Players can equip them as well. A memory card often opens up new choices or helps the player understand an event.": "记忆卡代表知识、线索和过往经历。玩家也可以装备记忆卡。这类卡牌往往能解锁新的选项，或帮助玩家理解事件的来龙去脉。",
+            "Cards can modify skill ratings, grant passive effects, or provide bonuses under specific conditions. The player can equip both the investigator and their companion with cards. Cards replace the conventional inventory and the system for tracking what the player has learned.": "卡牌可以修正技能值、提供被动效果，也可以在满足特定条件时给予加成。玩家可以为调查者和同伴装备卡牌。卡牌系统取代了传统的背包和知识记录系统。",
+            "Card Types": "卡牌类型图",
             "Cards": "卡牌",
             "Character Card": "角色卡",
             "Item Card": "物品卡",
             "Memory Card": "记忆卡",
-            "Equip System Diagram": "装备系统图",
+            "Equipment Slots": "卡牌装备槽位图",
             "Player": "玩家",
             "2 Item Slots": "2 个物品槽",
             "2 Memory Slots": "2 个记忆槽",
             "Companion": "同伴",
             "1 Support Slot": "1 个支援槽",
-            "Card Effect Types Table": "卡牌效果类型表",
+            "Card Effects and Examples": "卡牌效果类型与示例",
             "Type": "类型",
             "Example": "示例",
             "Skill Modifier": "技能修正",
-            "+10 Observe": "观察 +10",
-            "Passive": "被动",
-            "Reduce failure penalty": "降低失败惩罚",
-            "Conditional": "条件",
-            "Night + Stealth": "夜间 + 潜行",
+            "+10 to Observe": "观察 +10",
+            "Passive Effect": "被动效果",
+            "Reduced penalty on failure": "减轻失败惩罚",
+            "Conditional Bonus": "条件加成",
+            "Stealth bonus at night": "夜间潜行加成",
             "Relationship System": "关系系统",
-            "Each companion character has a trust value ranging from zero to one hundred.": "每位同伴角色拥有 0 到 100 的信任值。",
-            "Trust directly affects gameplay. High trust makes skill checks easier. Low trust makes them harder.": "信任值会直接影响玩法：高信任降低检定难度，低信任提高检定难度。",
-            "Trust also affects narrative access. High trust can unlock new dialogue, additional information, and alternative paths. Low trust can limit information and reduce available options.": "信任值同样影响叙事内容的开放程度。高信任可解锁新对话、额外信息与替代路径；低信任则会限制信息并减少可选行动。",
-            "This system connects narrative decisions to mechanical outcomes.": "该系统将叙事决策与机制结果直接连接。",
-            "Trust Range Table": "信任区间表",
-            "Trust Range": "信任区间",
+            "Each companion has a trust score ranging from 0 to 100.": "每名同伴的信任值范围为 0 至 100。",
+            "Trust directly affects the difficulty of skill checks. High trust makes checks easier to pass, while low trust makes them harder.": "信任值直接影响技能检定的难度。信任值高时，检定更容易通过。信任值低时，检定难度上升。",
+            "Trust also determines which parts of the story the player can access. High trust can unlock new dialogue, additional information, and alternate routes. Low trust can restrict what the player learns and leave fewer choices available.": "信任值还影响玩家能接触到哪些剧情内容。信任值高时，玩家有机会解锁新的对话、获得额外信息或开启其他路线。信任值低时，玩家能获得的信息和可选的行动都可能减少。",
+            "The trust system gives story choices a direct effect on the mechanics of play.": "信任值将剧情选择的影响延伸到了技能检定等具体机制中。",
+            "Skill Modifiers by Trust Range": "各信任值区间对应的技能修正",
+            "Trust Range": "信任值区间",
             "Effect": "效果",
             "80-100": "80-100",
-            "+20 skill": "技能 +20",
+            "+20 to skill rating": "技能值 +20",
             "60-79": "60-79",
             "+10": "+10",
             "40-59": "40-59",
@@ -2000,58 +1994,58 @@
             "0-19": "0-19",
             "-20": "-20",
             "Journal System": "日志系统",
-            "In the planned digital version, the journal is intended as an automatic recording system that would store events, clues, and outcomes. In the paper prototype, the facilitator or the player writes those notes by hand.": "在计划中的数字版里，日志打算做成自动记录系统，用来保存事件、线索和结果。在纸面原型里，这些笔记由主持人或玩家手写。",
-            "The journal records information based on what the character experiences, not the objective truth.": "日志记录基于“角色所经历的信息”，而非客观真相本身。",
-            "If a player fails a skill check, the journal records the failed perception. For example, failing a listening check results in an entry stating that nothing was heard.": "若玩家检定失败，日志会如实记录这次失败的感知。例如聆听检定失败时，日志会写下“什么也没听到”。",
-            "The journal can be reviewed at any time. It supports investigation and helps the player track information across the chapter.": "日志可随时查阅，既能辅助调查，也能帮助玩家梳理整章的信息。",
-            "Missing key information can lead to incorrect conclusions later in the game.": "遗漏关键信息可能导致后续得出错误结论。",
+            "In the planned digital version, the journal will automatically record events, clues, and outcomes. In the paper prototype, the facilitator or a player makes these entries by hand.": "按数字版的设计，日志将自动记录事件、线索和行动结果。纸面原型中，这些内容由主持人或玩家手写记录。",
+            "Journal entries reflect the investigator’s experience, which may differ from what actually happened.": "日志记录的是调查者的亲身见闻，可能与事情的真相有出入。",
+            "When a skill check fails, the journal still records the investigator’s impression of events. For example, after a failed Listen check, the journal states that the investigator heard nothing.": "即使技能检定失败，日志也会如实记录调查者当时的感知。例如，聆听检定失败时，日志会写下“什么也没听到”。",
+            "The player can consult the journal at any time to pursue the investigation and keep track of information gathered throughout the chapter.": "玩家随时可以查阅日志，梳理本章收集到的信息，继续调查。",
+            "Overlooking a key detail can lead the player to draw the wrong conclusion later.": "如果漏掉了关键信息，玩家之后就可能得出错误的结论。",
             "Journal Structure Diagram": "日志结构图",
             "Journal": "日志",
-            "Confirmed Info": "已确认信息",
-            "Failed Info": "失败信息",
+            "Confirmed Information": "已确认的信息",
+            "Failed Checks": "检定失败记录",
             "Suspicion": "疑点",
             "Confirmed: The ritual needs blood": "确认：该仪式需要血液",
             "Failed: I heard nothing": "失败记录：我什么也没听见",
             "Suspicion: Something feels wrong": "疑点：某些地方不对劲",
             "Deduction System": "推理系统",
-            "At the end of each chapter, the player enters a deduction phase.": "每章末尾，玩家会进入推理阶段。",
-            "The player reviews journal entries and selects key information to form a conclusion.": "玩家回顾日志条目并选取关键情报形成结论。",
-            "If the player has enough correct information, they reach a successful outcome. If important information is missing or misinterpreted, the player reaches a negative outcome.": "若掌握足够的正确信息，玩家将达成成功结局；若关键信息缺失或被误读，则会走向负面结局。",
-            "This system gives weight to earlier decisions and reinforces the importance of careful observation.": "该系统让前期决策更有分量，也强化了仔细观察的重要性。",
+            "Each chapter ends with a deduction phase.": "每章结束前，玩家都会进入推理阶段。",
+            "The player reviews the journal, selects the most important clues, and draws a conclusion.": "玩家回顾日志条目，选出关键线索，据此得出结论。",
+            "The investigation succeeds if the player has enough accurate information. Missing or misinterpreting a crucial detail leads to an unfavorable ending.": "玩家掌握了足够的正确信息，就能达成成功结局。遗漏或误读关键信息，则会走向负面结局。",
+            "The deduction phase gives weight to earlier decisions and rewards careful observation throughout the investigation.": "章末推理让玩家先前的决定更有分量，也提醒玩家在调查过程中仔细观察。",
             "Deduction Flow Diagram": "推理流程图",
-            "Collect Info": "收集信息",
-            "Review Journal": "回顾日志",
-            "Select Key Clues": "选择关键线索",
-            "Form Conclusion": "形成结论",
-            "Check Result": "判定结果",
-            "Enough key information leads to a successful outcome. Missing key information leads to a negative outcome.": "关键信息充足则达成成功结局；关键信息缺失则导向负面结局。",
+            "Gather Information": "收集信息",
+            "Review the Journal": "查阅日志",
+            "Select Key Clues": "选取关键线索",
+            "Draw a Conclusion": "得出结论",
+            "Determine the Outcome": "判定结果",
+            "With enough key information, the investigation succeeds. Missing key information leads to an unfavorable ending.": "掌握足够的关键信息即可达成成功结局。遗漏关键信息则会走向负面结局。",
             "Narrative Design": "叙事设计",
-            "The narrative is built around gradual revelation. Information is not given all at once. The player must connect fragments over time.": "叙事围绕“渐进揭示”构建。信息不会一次性给出，玩家需要在推进中连接碎片。",
-            "Horror is created through interpretation, not sudden shock. The more the player understands, the more threatening the world becomes.": "恐惧通过解读生成，而非瞬时惊吓。玩家理解越深，世界越具威胁。",
-            "Choices are meaningful. Each decision affects relationships, information access, and progression.": "选择具有真实意义。每次决策都会影响关系、信息获取与推进路径。",
-            "The story is structured to support replay. Different skills, card setups, and relationship levels lead to different outcomes.": "故事结构支持重玩。不同技能、卡组配置与关系等级将导向不同结果。",
+            "The story reveals information in stages. The player must connect the fragments that emerge over the course of the investigation.": "剧情分阶段揭示信息。玩家需要在调查过程中把陆续发现的零散线索串联起来。",
+            "The horror comes from interpreting the evidence. The more players understand, the more threatening the world feels, even in the absence of sudden scares.": "恐怖感来自玩家对线索的解读，无需靠突如其来的惊吓。玩家理解得越深，越能感受到这个世界的威胁。",
+            "Each decision has consequences for the player’s relationships, the information they can obtain, and the course of the investigation.": "玩家做出的每个决定都会影响角色关系、能获得的信息以及调查的走向。",
+            "The narrative structure supports repeat playthroughs. Different skills, card loadouts, and levels of trust can lead to different outcomes.": "叙事结构支持多次游玩。选择不同的技能、搭配不同的卡牌、与同伴建立不同程度的信任，都会影响剧情结果。",
             "Visual Direction": "视觉方向",
-            "The game uses color contrast as a storytelling tool.": "游戏以色彩对比作为叙事工具。",
-            "The outsider world is presented with more natural and stable colors. The supernatural world is represented with high contrast and controlled color accents.": "外来者世界以更自然稳定的色彩呈现；超自然世界则以高对比与受控强调色表达。",
-            "As the player progresses, elements of the supernatural world begin to appear more frequently. This visual shift reflects the player’s deeper involvement with the setting.": "随着推进，超自然元素出现频率提高。该视觉位移反映了玩家对设定更深层的卷入。",
-            "The visual design supports the transition from observation to immersion.": "视觉设计服务于从“观察”到“沉浸”的过渡。",
-            "Visual Direction Color Logic": "视觉方向色彩逻辑",
-            "Outsider World": "外来者世界",
-            "Neutral and stable colors": "中性且稳定的色彩",
+            "The game uses contrasting colors to tell the story.": "游戏通过色彩对比来讲述故事。",
+            "The world familiar to the investigators uses a consistent palette of natural colors. The supernatural world features strong contrasts and a carefully controlled use of accent colors.": "调查者熟悉的世界采用自然、稳定的色调。超自然世界则强调强烈的色彩对比，并有节制地使用点缀色。",
+            "As the investigation progresses, supernatural elements appear more frequently. Their growing presence on screen reflects the player’s increasing involvement in events.": "随着调查深入，超自然元素在画面中出现得越来越频繁，表现出玩家正一步步卷入事件之中。",
+            "The changing palette helps players feel part of a world they initially observe from a distance.": "这种色彩变化让玩家从最初的旁观逐渐沉浸到游戏世界中。",
+            "Color Palettes by World": "两个世界的配色思路",
+            "The Investigator’s World": "外来调查者的世界",
+            "A consistent palette of neutral colors": "稳定的中性色调",
             "Supernatural World": "超自然世界",
-            "High contrast and controlled accents": "高对比与受控强调色",
+            "High contrast with selective color accents": "强烈的色彩对比与适度的点缀色",
             "Technical Requirements": "技术需求",
-            "A future digital version would need to support branching narrative structures. Player choices and outcomes would need to be recorded and affect future events. This is a proposed requirement, not an implemented system.": "未来的数字版需要支持分支叙事。玩家的选择和结果需要被记录，并影响后续事件。这是提出的需求，不是已经实现的系统。",
-            "The system must track skill values, modifiers, and dice results. Card effects must be applied dynamically.": "系统需追踪技能值、修正值与骰点结果，并动态应用卡牌效果。",
-            "The journal system must record and display entries based on player actions.": "日志系统需按玩家行为记录并展示条目。",
-            "The relationship system must update in real time and influence gameplay outcomes.": "关系系统需实时更新并影响玩法结果。",
-            "The system must support multiple endings based on player performance in the deduction phase.": "系统需支持基于推理阶段表现的多结局。",
-            "MVP Scope": "MVP 范围",
-            "The proposed minimum digital version would include one complete chapter.": "提议中的最小数字版本会包含一个完整章节。",
-            "That proposed chapter would include one companion character, a limited set of skills, a card system, a journal, and a deduction phase. None of this digital scope is implemented.": "这个提议中的章节会包含一名同伴、一组有限技能、卡牌、日志和推理阶段。这些数字范围都还没有实现。",
-            "The goal of the MVP is to test whether the core loop, skill system, and narrative structure can work together without external explanation.": "MVP 的目标是验证：在没有外部讲解的情况下，核心循环、技能系统与叙事结构能否协同运作。",
-            "MVP Scope Strip": "MVP 范围一览",
-            "One Chapter": "单章",
+            "The digital version must support a branching narrative. It must record player choices and their outcomes and use both to determine how later events unfold. This requirement is still at the design stage and has yet to be implemented.": "数字版需支持分支叙事。系统需记录玩家的选择及其结果，并据此决定后续事件如何发展。这项需求仍处于设计阶段，尚未实现。",
+            "The system must track skill ratings, modifiers, and dice rolls, and apply card effects dynamically.": "系统需追踪技能值、修正值和掷骰点数，并动态应用卡牌效果。",
+            "The journal must create and display entries based on the player’s actions.": "日志系统需根据玩家的行动生成并显示相应条目。",
+            "The relationship system must update in real time and affect gameplay outcomes.": "关系系统需实时更新，角色关系的变化需影响玩家的行动结果。",
+            "The game must support multiple endings determined by the player’s performance in the deduction phase.": "游戏需支持多种结局，具体触发哪一种取决于玩家在推理阶段的表现。",
+            "MVP Scope": "最小可行产品（MVP）的范围",
+            "The proposed minimum viable product (MVP) for the digital version covers one complete chapter.": "数字版的最小可行产品计划包含一个完整章节。",
+            "The chapter would include one companion, a limited selection of skills, a card system, a journal, and a deduction phase. None of these features have been implemented digitally yet.": "该章节计划包含一名同伴、部分技能、卡牌系统、日志和推理阶段。上述内容均未在数字版中实现。",
+            "The MVP will test whether the core loop, skill system, and narrative structure work together well enough for players to progress without outside explanations.": "MVP 用来检验核心玩法循环、技能系统和叙事结构能否相互配合，让玩家在没有他人讲解的情况下也能推进游戏。",
+            "MVP Components": "MVP 内容一览",
+            "One Chapter": "一个章节",
             "Deduction": "推理",
             "© 2026 Wonder Tales GDD": "© 2026 鬼神奇谭 GDD",
             "Design & Documentation: Celine": "设计与文档：Celine"
@@ -2095,6 +2089,7 @@
         function applyLang(isZh) {
             document.body.classList.toggle("zh-mode", isZh);
             document.documentElement.lang = isZh ? "zh" : "en";
+            document.querySelector('.case-nav__back').href = 'atelier/index.html?lang=' + document.documentElement.lang + '#title-wonder';
             document.title = isZh ? "鬼神奇谭 | Celine" : "Wonder Tales | Celine";
             replaceTextNodes(document.body, isZh);
         }

@@ -1,7 +1,8 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en" data-edition="zhuguang">
 <head>
     <meta charset="UTF-8">
+    <style>@media(prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}</style>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Zhuguang | Celine</title>
     <script>
@@ -29,883 +30,256 @@
             if (currentFile() !== target) location.replace(target + "?lang=" + code + (location.hash || ""));
         })();
     </script>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@300;400;500;600&family=Ma+Shan+Zheng&family=ZCOOL+QingKe+HuangYou&family=ZCOOL+XiaoWei&display=swap" rel="stylesheet">
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        'porcelain': '#fafafa',
-                        'mist': '#e8f1f0',
-                        'willow': '#a8c3b0',
-                        'ink': '#2c3e50',
-                        'shadow': '#d1d9e6',
-                        'paper': '#f5f2e9',
-                        'bamboo': '#8a9a5b',
-                        'lotus': '#e6a8a8',
-                    },
-                    fontFamily: {
-                        serif: ["Noto Serif SC", "serif"],
-                        script: ["Ma Shan Zheng", "cursive"],
-                        light: ["ZCOOL QingKe HuangYou", "sans-serif"],
-                        elegant: ["ZCOOL XiaoWei", "serif"]
-                    },
-                    animation: {
-                        'fade-in': 'fadeIn 0.8s ease-out',
-                        'slide-up': 'slideUp 0.6s ease-out',
-                    },
-                    keyframes: {
-                        fadeIn: {
-                            '0%': { opacity: '0' },
-                            '100%': { opacity: '1' }
-                        },
-                        slideUp: {
-                            '0%': { transform: 'translateY(20px)', opacity: '0' },
-                            '100%': { transform: 'translateY(0)', opacity: '1' }
-                        }
-                    }
-                }
-            }
-        };
-    </script>
-    <style>
-        body {
-            background:
-                linear-gradient(135deg, #f0f7f4 0%, #e8f1f0 25%, #e0ebe9 50%, #d8e5e2 75%, #d0dfdc 100%),
-                radial-gradient(circle at 20% 80%, rgba(168, 195, 176, 0.15) 0%, transparent 50%),
-                radial-gradient(circle at 80% 20%, rgba(138, 154, 91, 0.1) 0%, transparent 50%),
-                linear-gradient(45deg, rgba(255, 255, 255, 0.8) 0%, rgba(255, 255, 255, 0.4) 100%);
-            background-blend-mode: normal, normal, normal, overlay;
-            color: #2c3e50;
-            font-family: "Noto Serif SC", serif;
-            position: relative;
-            overflow-x: hidden;
-            min-height: 100vh;
-        }
-        body::before {
-            content: '';
-            position: fixed;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background-image:
-                radial-gradient(circle at 1px 1px, rgba(168, 195, 176, 0.05) 1px, transparent 0),
-                radial-gradient(circle at 1px 1px, rgba(138, 154, 91, 0.03) 1px, transparent 0);
-            background-size: 40px 40px, 60px 60px;
-            background-position: 0 0, 20px 20px;
-            pointer-events: none;
-            z-index: -1;
-            opacity: 0.6;
-        }
-        .minimal-nav {
-            backdrop-filter: blur(15px);
-            background: linear-gradient(135deg, rgba(255, 255, 255, 0.85) 0%, rgba(255, 255, 255, 0.92) 100%);
-            border-bottom: 1px solid rgba(168, 195, 176, 0.15);
-            box-shadow: 0 1px 20px rgba(168, 195, 176, 0.05);
-        }
-        .nav-link {
-            position: relative;
-            padding: 0.5rem 1rem;
-            color: #2c3e50;
-            transition: all 0.3s ease;
-            font-family: "ZCOOL XiaoWei", serif;
-            font-size: 0.9rem;
-        }
-        .nav-link::after {
-            content: '';
-            position: absolute;
-            bottom: 0;
-            left: 50%;
-            width: 0;
-            height: 1px;
-            background: #a8c3b0;
-            transition: all 0.3s ease;
-            transform: translateX(-50%);
-        }
-        .nav-link:hover::after {
-            width: 80%;
-        }
-        /* 视频容器，与中文页保持一致 */
-        .clean-video {
-            border-radius: 12px;
-            overflow: hidden;
-            background: linear-gradient(135deg, rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0.98) 100%);
-            backdrop-filter: blur(10px);
-            border: 1px solid rgba(168, 195, 176, 0.25);
-            box-shadow:
-                0 8px 32px rgba(0, 0, 0, 0.08),
-                0 4px 16px rgba(168, 195, 176, 0.1),
-                inset 0 1px 0 rgba(255, 255, 255, 0.8);
-            transition: all 0.3s ease;
-            position: relative;
-        }
-        .clean-video::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            height: 1px;
-            background: linear-gradient(90deg, transparent, rgba(168, 195, 176, 0.3), transparent);
-            z-index: 1;
-        }
-        .clean-video:hover {
-            transform: translateY(-2px);
-            box-shadow:
-                0 12px 40px rgba(0, 0, 0, 0.12),
-                0 6px 20px rgba(168, 195, 176, 0.15),
-                inset 0 1px 0 rgba(255, 255, 255, 0.9);
-            border-color: rgba(168, 195, 176, 0.4);
-        }
-        .clean-video video {
-            display: block;
-            border-radius: 8px;
-        }
-        .media-video-embed {
-            position: relative;
-            width: 100%;
-            border-radius: 14px;
-            overflow: hidden;
-            box-shadow: 0 8px 20px rgba(0,0,0,0.14);
-            background: #0b1220;
-        }
-        .media-video-embed::before {
-            content: "";
-            display: block;
-            padding-top: 56.25%; /* 16:9 */
-        }
-        .media-video-embed iframe {
-            position: absolute;
-            inset: 0;
-            width: 100%;
-            height: 100%;
-            border: 0;
-        }
-        /* Ensure EN video matches zhuguang full-size presentation */
-        #video .clean-video {
-            width: 100%;
-            max-width: 100%;
-        }
-        #video .media-video-embed {
-            width: 100%;
-        }
-        #video .media-video-embed iframe {
-            display: block;
-            width: 100%;
-            height: 100%;
-        }
-        .elegant-panel {
-            background: linear-gradient(135deg, rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0.98) 100%);
-            backdrop-filter: blur(10px);
-            border-radius: 12px;
-            padding: 1.5rem;
-            margin-bottom: 1.5rem;
-            box-shadow:
-                0 4px 20px rgba(0, 0, 0, 0.04),
-                0 1px 3px rgba(168, 195, 176, 0.1),
-                inset 0 1px 0 rgba(255, 255, 255, 0.8);
-            border: 1px solid rgba(255, 255, 255, 0.3);
-            transition: all 0.3s ease;
-            animation: slideUp 0.6s ease-out;
-            position: relative;
-            overflow: hidden;
-        }
-        .elegant-panel::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            height: 1px;
-            background: linear-gradient(90deg, transparent, rgba(168, 195, 176, 0.3), transparent);
-        }
-        .elegant-panel:hover {
-            transform: translateY(-2px);
-            box-shadow:
-                0 8px 30px rgba(0, 0, 0, 0.08),
-                0 2px 6px rgba(168, 195, 176, 0.15),
-                inset 0 1px 0 rgba(255, 255, 255, 0.9);
-            border-color: rgba(168, 195, 176, 0.4);
-            background: linear-gradient(135deg, rgba(255, 255, 255, 0.98) 0%, rgba(255, 255, 255, 1) 100%);
-        }
-        .section-title {
-            font-family: "ZCOOL XiaoWei", serif;
-            font-size: 1.5rem;
-            color: #2c3e50;
-            margin-bottom: 1rem;
-            padding-bottom: 0.5rem;
-            position: relative;
-            font-weight: 500;
-        }
-        .section-title::after {
-            content: '';
-            position: absolute;
-            bottom: 0;
-            left: 0;
-            width: 40px;
-            height: 2px;
-            background: linear-gradient(90deg, #a8c3b0, transparent);
-        }
-        .mini-tag {
-            display: inline-block;
-            padding: 0.25rem 0.75rem;
-            background: linear-gradient(135deg, rgba(168, 195, 176, 0.15) 0%, rgba(168, 195, 176, 0.1) 100%);
-            backdrop-filter: blur(5px);
-            border-radius: 16px;
-            font-size: 0.75rem;
-            margin-right: 0.5rem;
-            margin-bottom: 0.5rem;
-            border: 1px solid rgba(168, 195, 176, 0.25);
-            transition: all 0.3s ease;
-            box-shadow: 0 2px 4px rgba(168, 195, 176, 0.1);
-        }
-        .mini-tag:hover {
-            background: linear-gradient(135deg, rgba(168, 195, 176, 0.25) 0%, rgba(168, 195, 176, 0.2) 100%);
-            transform: translateY(-1px);
-            box-shadow: 0 4px 8px rgba(168, 195, 176, 0.15);
-            border-color: rgba(168, 195, 176, 0.4);
-        }
-        .clean-list { list-style: none; padding-left: 0; }
-        .clean-list li { margin-bottom: 0.75rem; padding-left: 1.2rem; position: relative; line-height: 1.5; }
-        .clean-list li::before { content: "·"; position: absolute; left: 0; color: #a8c3b0; font-size: 1.2rem; }
-        .hero-section {
-            background: linear-gradient(135deg, rgba(255, 255, 255, 0.9) 0%, rgba(255, 255, 255, 0.95) 100%);
-            backdrop-filter: blur(10px);
-            border-radius: 16px;
-            padding: 2rem;
-            margin-bottom: 2rem;
-            border: 1px solid rgba(255, 255, 255, 0.4);
-            box-shadow:
-                0 8px 32px rgba(0, 0, 0, 0.06),
-                0 2px 8px rgba(168, 195, 176, 0.1),
-                inset 0 1px 0 rgba(255, 255, 255, 0.8);
-            position: relative;
-            overflow: hidden;
-        }
-        .hero-section::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background: linear-gradient(45deg, transparent 0%, rgba(168, 195, 176, 0.03) 100%);
-            pointer-events: none;
-        }
-        .game-title {
-            font-family: "Ma Shan Zheng", cursive;
-            font-size: 3.5rem;
-            line-height: 1;
-        }
-        .grid-small {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 1.5rem;
-        }
-        .minimal-footer {
-            background: linear-gradient(135deg, rgba(255, 255, 255, 0.9) 0%, rgba(255, 255, 255, 0.95) 100%);
-            backdrop-filter: blur(10px);
-            border-top: 1px solid rgba(168, 195, 176, 0.15);
-            padding: 2rem 0;
-            margin-top: 4rem;
-            box-shadow: 0 -1px 20px rgba(168, 195, 176, 0.05);
-        }
-        .light-divider {
-            height: 1px;
-            background: linear-gradient(90deg, transparent, rgba(168, 195, 176, 0.3), transparent);
-            margin: 1.5rem 0;
-        }
-        .elegant-quote {
-            font-family: "ZCOOL QingKe HuangYou", sans-serif;
-            font-size: 1rem;
-            color: #4a5568;
-            padding: 1rem;
-            background: linear-gradient(135deg, rgba(168, 195, 176, 0.08), rgba(255, 255, 255, 0.4));
-            backdrop-filter: blur(5px);
-            border-left: 3px solid #a8c3b0;
-            border-radius: 0 8px 8px 0;
-            margin: 1rem 0;
-            line-height: 1.6;
-            border: 1px solid rgba(168, 195, 176, 0.1);
-            box-shadow: 0 2px 8px rgba(168, 195, 176, 0.05);
-        }
-        .decoration-dot {
-            width: 4px;
-            height: 4px;
-            background: #a8c3b0;
-            border-radius: 50%;
-            opacity: 0.3;
-        }
-        @media (max-width: 768px) {
-            .game-title {
-                font-size: 2.5rem;
-            }
-            .elegant-panel {
-                padding: 1.25rem;
-            }
-            .grid-small {
-                grid-template-columns: 1fr;
-            }
-        }
-        @media (max-width: 480px) {
-            .game-title {
-                font-size: 2rem;
-            }
-            .elegant-panel {
-                padding: 1rem;
-            }
-            .section-title {
-                font-size: 1.25rem;
-            }
-        }
-    </style>
+    <link rel="stylesheet" href="site-chrome.css">
+    <link rel="stylesheet" href="atelier/edition.css?v=27">
+    <link rel="stylesheet" href="atelier/binding.css?v=34">
+    <link rel="stylesheet" href="atelier/light-record.css?v=33">
+    <script defer src="site-nav.js"></script>
+    <script defer src="atelier/light.js?v=33"></script>
+    <script defer src="atelier/edition.js?v=27"></script>
+    <script defer src="atelier/light-record.js"></script>
 </head>
-<body class="antialiased">
-    <nav class="minimal-nav fixed top-0 w-full z-50">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 min-h-[4rem] py-2 flex flex-col sm:flex-row items-center justify-between gap-2 sm:gap-0">
-            <a href="projects.html" class="nav-link flex items-center gap-2 w-full sm:w-auto justify-center sm:justify-start">
-                <span class="text-willow">←</span>
-                <span>Back</span>
-            </a>
-            <div class="flex flex-wrap justify-center gap-3 sm:gap-6 items-center">
-                <a href="#overview" class="nav-link text-sm sm:text-base">Overview</a>
-                <a href="#design" class="nav-link text-sm sm:text-base">Systems</a>
-                <a href="#story" class="nav-link text-sm sm:text-base">Challenges</a>
-                <a href="#video" class="nav-link text-sm sm:text-base">Demo</a>
-                <button onclick="try{localStorage.setItem('siteLang','zh')}catch(e){} window.location.href='zhuguang.html?lang=zh'+(location.hash||'');" class="nav-link border border-willow/30 rounded-lg px-2 py-1 text-xs sm:text-sm">中文</button>
-            </div>
+<body>
+<nav class="case-nav" aria-label="Design notes">
+    <a class="case-nav__back" href="atelier/index.html?lang=en#title-zhuguang"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>Back</a>
+    <div class="case-nav__items">
+        <div class="case-nav__links"><a class="case-nav__link" href="#overview">Overview</a><a class="case-nav__link" href="#design">Systems</a><a class="case-nav__link" href="#story">Challenges</a><a class="case-nav__link" href="#video">Demo</a><a class="case-nav__link" href="#plans">Future systems</a></div>
+        <button class="case-nav__menu-button" type="button" data-menu-toggle aria-expanded="false" aria-controls="mobile-menu">Contents</button>
+        <a class="lang-switch" hreflang="zh" href="zhuguang.html?lang=zh">中文</a>
+        <div class="case-menu" id="mobile-menu"><a href="#overview">Overview</a><a href="#design">Systems</a><a href="#story">Challenges</a><a href="#video">Demo</a><a href="#plans">Future systems</a></div>
+    </div>
+</nav>
+<main>
+<header class="ed-book" data-print="zhuguang">
+    <div class="ed-front">
+        <div class="ed-paint" aria-hidden="true"><canvas id="light-cover" width="1920" height="1080" aria-hidden="true"></canvas></div>
+        <div class="ed-lettering">
+            <h1 aria-label="Zhuguang"><img class="ed-mark" src="atelier/paint6/zhuguang-logo.svg" width="460" height="236" alt="逐光"><span lang="en">Zhuguang</span></h1>
+            <div class="ed-sub">Third-Person Stealth Action Prototype</div>
+            <div class="ed-note">12-Day Prototype Sprint</div>
         </div>
-    </nav>
-
-    <main class="pt-20 pb-12">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-            <section id="overview" class="hero-section animate-fade-in">
-                <div class="text-center mb-6">
-                    <div class="text-xs text-willow uppercase tracking-widest mb-2 font-elegant">Third-Person Action Stealth Prototype</div>
-                    <div class="text-xs text-willow uppercase tracking-widest mb-4 font-elegant">12-Day Production Sprint</div>
-                    <h1 class="game-title mb-4">逐光</h1>
-                    <div class="flex flex-wrap justify-center gap-2 mb-6">
-                        <span class="mini-tag">Scale Shift</span>
-                        <span class="mini-tag">Museum Stealth</span>
-                        <span class="mini-tag">Mental Attack</span>
-                        <span class="mini-tag">Keycards</span>
-                        <span class="mini-tag">Laser Jumps</span>
-                    </div>
-                </div>
-            </section>
-
-            <section class="mt-6">
-                <div class="grid md:grid-cols-2 gap-6">
-                    <div class="elegant-panel">
-                        <h2 class="section-title">Design Constraint</h2>
-                        <p class="text-ink/80 leading-relaxed">
-                            This project was developed under a constrained design condition, similar to a game jam or an exam.
-                        </p>
-                        <p class="text-ink/80 leading-relaxed mt-3">
-                            Two keywords were given at the start:<br>
+    </div>
+    <div class="ed-lead" id="overview"><div class="meta-chips"><span>Scale Shifting</span><span>Museum Stealth</span><span>Mental Attack</span><span>Keycard Progression</span><span>Jumping Over Lasers</span></div></div>
+</header>
+<section class="record-intro">
+<div class="leaf">
+<div class="leaf-title"><h2>Design Constraints</h2></div>
+<div class="leaf-body">
+<p>The project began with a set brief, much like a game jam or a course assessment.</p>
+<p>The brief gave us two keywords.<br>
                             Museum<br>
                             Scale shifting
                         </p>
-                        <p class="text-ink/80 leading-relaxed mt-3">
-                            These constraints defined both the environment and the core mechanic direction.
+<p>One established the setting and the other pointed to the core mechanic.</p>
+<p>Every design decision had to satisfy both constraints.</p>
+</div>
+</div>
+<div class="leaf">
+<div class="leaf-title"><h2>Design Rationale</h2></div>
+<div class="leaf-body">
+<p>Stealth was my first thought when I saw the two keywords.</p>
+<p>A museum is a natural fit for stealth. It has guards, patrol routes and areas with restricted access.</p>
+<p>It was also an obvious choice. I expected plenty of people to have the same idea.</p>
+<p>I wanted to give the project a distinct identity.</p>
+<p>I kept the stealth gameplay and reconsidered who the player would be.</p>
+<p>That led me to a different question.<br>
+                            What if the player was already inside the museum and never had to break in?
                         </p>
-                        <p class="text-ink/80 leading-relaxed mt-3">
-                            All design decisions had to follow these two requirements.
-                        </p>
-                    </div>
-                    <div class="elegant-panel">
-                        <h2 class="section-title">Design Thinking</h2>
-                        <p class="text-ink/80 leading-relaxed">
-                            When I first saw the keywords, my initial idea was a stealth game.
-                        </p>
-                        <p class="text-ink/80 leading-relaxed mt-3">
-                            A museum naturally supports stealth. It has guards, patrol routes, and controlled space.
-                        </p>
-                        <p class="text-ink/80 leading-relaxed mt-3">
-                            However, stealth is a very common direction. Many people would arrive at the same idea.
-                        </p>
-                        <p class="text-ink/80 leading-relaxed mt-3">
-                            I needed a way to make the project stand out.
-                        </p>
-                        <p class="text-ink/80 leading-relaxed mt-3">
-                            Instead of changing the gameplay type, I changed the player identity.
-                        </p>
-                        <p class="text-ink/80 leading-relaxed mt-3">
-                            I asked a different question:<br>
-                            What if the player is not entering the museum, but already inside it?
-                        </p>
-                        <p class="text-ink/80 leading-relaxed mt-3">
-                            This idea led to a clear direction.
-                        </p>
-                        <p class="text-ink/80 leading-relaxed mt-3">
-                            The player becomes an artifact inside the museum.
-                        </p>
-                    </div>
-                    <div class="elegant-panel">
-                        <h2 class="section-title">Core Concept</h2>
-                        <p class="text-ink/80 leading-relaxed">
-                            The player is a museum artifact that can switch between two forms.
-                        </p>
-                        <p class="text-ink/80 leading-relaxed mt-3">
-                            Teapot Form is small and safe. It is used for stealth and movement.
-                        </p>
-                        <p class="text-ink/80 leading-relaxed mt-3">
-                            Human Form is larger and exposed. It is used for interaction and attack.
-                        </p>
-                        <p class="text-ink/80 leading-relaxed mt-3">
-                            Each form follows a different set of rules.
-                        </p>
-                        <p class="text-ink/80 leading-relaxed mt-3">
-                            The player must switch between these two forms to progress.
-                        </p>
-                        <p class="text-ink/80 leading-relaxed mt-3">
-                            This creates a dual-system structure inside the same level.
-                        </p>
-                    </div>
-                    <div class="elegant-panel">
-                        <h2 class="section-title">World Setup</h2>
-                        <p class="text-ink/80 leading-relaxed">
-                            The story takes place in a museum where artifacts have developed consciousness.
-                        </p>
-                        <p class="text-ink/80 leading-relaxed mt-3">
-                            This consciousness comes from human attention.
-                        </p>
-                        <p class="text-ink/80 leading-relaxed mt-3">
-                            The more an object is seen and appreciated, the stronger it becomes.
-                        </p>
-                        <p class="text-ink/80 leading-relaxed mt-3">
-                            These artifacts can create a human-like projection.
-                        </p>
-                        <p class="text-ink/80 leading-relaxed mt-3">
-                            This form appears as a vague figure. It can be seen by people, but not detected by surveillance systems.
-                        </p>
-                        <p class="text-ink/80 leading-relaxed mt-3">
-                            They only move at night, when the museum is empty.
-                        </p>
-                        <p class="text-ink/80 leading-relaxed mt-3">
-                            During this time, they gather, interact, and pass time together.
-                        </p>
-                        <p class="text-ink/80 leading-relaxed mt-3">
-                            The player is a teapot that was once displayed in the exhibition hall.
-                        </p>
-                        <p class="text-ink/80 leading-relaxed mt-3">
-                            It was loved by visitors and gained consciousness.
-                        </p>
-                        <p class="text-ink/80 leading-relaxed mt-3">
-                            Over time, it was forgotten and moved into a storage room.
-                        </p>
-                        <p class="text-ink/80 leading-relaxed mt-3">
-                            As attention faded, its consciousness weakened.
-                        </p>
-                        <p class="text-ink/80 leading-relaxed mt-3">
-                            At the start of the game, the player can no longer leave the teapot's position in Human Form.
-                        </p>
-                        <p class="text-ink/80 leading-relaxed mt-3">
-                            It is close to losing consciousness completely.
-                        </p>
-                        <p class="text-ink/80 leading-relaxed mt-3">
-                            One day, another teapot finds the player.
-                        </p>
-                        <p class="text-ink/80 leading-relaxed mt-3">
-                            This teapot is still on display and wants to escape the museum.
-                        </p>
-                        <p class="text-ink/80 leading-relaxed mt-3">
-                            It proposes a deal.
-                        </p>
-                        <p class="text-ink/80 leading-relaxed mt-3">
-                            A projection will be left in the display case for four hours to avoid detection.
-                        </p>
-                        <p class="text-ink/80 leading-relaxed mt-3">
-                            During this time, the player must escape the storage room, move through the museum, avoid guards, find keys to unlock doors, and reach the exhibition hall.
-                        </p>
-                        <p class="text-ink/80 leading-relaxed mt-3">
-                            The goal is to return to the light and restore its existence.
-                        </p>
-                    </div>
-                    <div class="elegant-panel md:col-span-2">
-                        <h2 class="section-title">Production Scope</h2>
-                        <h3 class="text-ink font-elegant text-lg mb-2">Development Time</h3>
-                        <ul class="clean-list text-ink/80 leading-relaxed mb-4">
-                            <li>12 days</li>
-                        </ul>
-                        <h3 class="text-ink font-elegant text-lg mb-2">Development Tools</h3>
-                        <ul class="clean-list text-ink/80 leading-relaxed mb-4">
-                            <li>Unity</li>
-                            <li>Cinemachine</li>
-                            <li>Basic enemy AI scripting</li>
-                            <li>UI and trigger systems</li>
-                        </ul>
-                        <h3 class="text-ink font-elegant text-lg mb-2">Prototype Content</h3>
-                        <ul class="clean-list text-ink/80 leading-relaxed">
-                            <li>One complete playable level from start to finish</li>
-                            <li>One working transformation system</li>
-                            <li>One enemy response system</li>
-                            <li>One full progression route from storeroom to final platform</li>
-                        </ul>
-                    </div>
-                </div>
-            </section>
-
-            <section id="design" class="mt-12">
-                <h2 class="text-2xl font-elegant text-ink mb-6 text-center">Systems</h2>
-                <p class="text-ink/80 leading-relaxed mb-6 text-center">
-                    The prototype is built around a small number of core systems.
-                </p>
-                <p class="text-ink/80 leading-relaxed mb-6 text-center">
-                    Each system supports the transformation mechanic and stealth gameplay.
-                </p>
-                <div class="grid-small">
-                    <div class="elegant-panel">
-                        <h3 class="section-title">Level Structure</h3>
-                        <p class="text-ink/80 leading-relaxed">
-                            The level uses a linear progression structure.
-                        </p>
-                        <p class="text-ink/80 leading-relaxed mt-3">
-                            The player starts in the storeroom and moves forward step by step. Progression is controlled by key items placed in a fixed order.
-                        </p>
-                        <p class="text-ink/80 leading-relaxed mt-3">
-                            This structure was chosen to control pacing, teaching order, and player attention.
-                        </p>
-                        <p class="text-ink/80 leading-relaxed mt-3">
-                            It ensures the player can experience the full loop within a short demo.
-                        </p>
-                    </div>
-                    <div class="elegant-panel">
-                        <h3 class="section-title">Progression System</h3>
-                        <p class="text-ink/80 leading-relaxed">
-                            Progression is driven by three key items:
-                        </p>
-                        <ul class="clean-list text-ink/80 leading-relaxed mt-3">
-                            <li>Storeroom key</li>
-                            <li>Corridor key</li>
-                            <li>Exhibition hall ID card</li>
-                        </ul>
-                        <p class="text-ink/80 leading-relaxed mt-3">
-                            Each item unlocks the next area. The player cannot skip steps.
-                        </p>
-                        <p class="text-ink/80 leading-relaxed mt-3">
-                            The main question is not where to go, but how to safely obtain these items under pressure.
-                        </p>
-                    </div>
-                    <div class="elegant-panel">
-                        <h3 class="section-title">Transformation System</h3>
-                        <p class="text-ink/80 leading-relaxed">
-                            The player switches between Teapot Form and Human Form.
-                        </p>
-                        <p class="text-ink/80 leading-relaxed mt-3">
-                            Teapot Form:
-                        </p>
-                        <ul class="clean-list text-ink/80 leading-relaxed mt-2">
-                            <li>small size</li>
-                            <li>cannot be hit by bullets</li>
-                            <li>cannot attack</li>
-                            <li>used for observation and movement</li>
-                        </ul>
-                        <p class="text-ink/80 leading-relaxed mt-3">
-                            Human Form:
-                        </p>
-                        <ul class="clean-list text-ink/80 leading-relaxed mt-2">
-                            <li>larger size</li>
-                            <li>can perform mental attack</li>
-                            <li>exposed to enemy fire</li>
-                            <li>used to solve problems and obtain items</li>
-                        </ul>
-                        <p class="text-ink/80 leading-relaxed mt-3">
-                            The system forces the player to choose between safety and action.
-                        </p>
-                    </div>
-                    <div class="elegant-panel">
-                        <h3 class="section-title">Enemy Response System</h3>
-                        <p class="text-ink/80 leading-relaxed">
-                            Enemies do not die. They are disabled.
-                        </p>
-                        <p class="text-ink/80 leading-relaxed mt-3">
-                            Mental attack reduces enemy mental stability. When it reaches zero, the enemy enters a 30-second stunned state.
-                        </p>
-                        <p class="text-ink/80 leading-relaxed mt-3">
-                            During this window:
-                        </p>
-                        <ul class="clean-list text-ink/80 leading-relaxed mt-2">
-                            <li>the enemy stops moving</li>
-                            <li>the enemy cannot attack</li>
-                            <li>the player can approach and take items</li>
-                        </ul>
-                        <p class="text-ink/80 leading-relaxed mt-3">
-                            The first time the player attacks, a second guard joins the patrol.
-                        </p>
-                        <p class="text-ink/80 leading-relaxed mt-3">
-                            This increases pressure and changes the safe routes in the level.
-                        </p>
-                    </div>
-                    <div class="elegant-panel">
-                        <h3 class="section-title">Health and Failure Rules</h3>
-                        <p class="text-ink/80 leading-relaxed">
-                            Teapot Form and Human Form use separate health values.
-                        </p>
-                        <p class="text-ink/80 leading-relaxed mt-3">
-                            If Human Form health reaches zero:
-                        </p>
-                        <ul class="clean-list text-ink/80 leading-relaxed mt-2">
-                            <li>the player is forced back to Teapot Form</li>
-                            <li>Human Form is permanently lost</li>
-                        </ul>
-                        <p class="text-ink/80 leading-relaxed mt-3">
-                            If Teapot Form health reaches zero:
-                        </p>
-                        <ul class="clean-list text-ink/80 leading-relaxed mt-2">
-                            <li>the game ends</li>
-                        </ul>
-                        <p class="text-ink/80 leading-relaxed mt-3">
-                            Human Form is designed as high risk and high value.
-                        </p>
-                        <p class="text-ink/80 leading-relaxed mt-3">
-                            It is required to progress, but cannot be used carelessly.
-                        </p>
-                    </div>
-                    <div class="elegant-panel">
-                        <h3 class="section-title">Stealth Pressure Design</h3>
-                        <p class="text-ink/80 leading-relaxed">
-                            The level combines several pressure sources:
-                        </p>
-                        <ul class="clean-list text-ink/80 leading-relaxed mt-3">
-                            <li>enemy patrol routes</li>
-                            <li>timing windows for safe movement</li>
-                            <li>laser traversal in the later section</li>
-                        </ul>
-                        <p class="text-ink/80 leading-relaxed mt-3">
-                            The player must:
-                        </p>
-                        <ul class="clean-list text-ink/80 leading-relaxed mt-2">
-                            <li>observe before acting</li>
-                            <li>choose when to attack</li>
-                            <li>plan the next move before triggering higher difficulty</li>
-                        </ul>
-                        <p class="text-ink/80 leading-relaxed mt-3">
-                            The goal is to create tension without removing player control.
-                        </p>
-                    </div>
-                </div>
-
-                <div class="elegant-panel mt-6">
-                    <h3 class="section-title">Loop</h3>
-                    <div class="bg-white/60 p-4 rounded-lg backdrop-blur-sm border border-mist/40 overflow-x-auto">
-                        <pre class="font-mono text-sm leading-relaxed text-ink/80 whitespace-pre">observe space
-        ↓
-switch form
-        ↓
-create an opening
-        ↓
-collect progress item
-        ↓
-return to stealth
-        ↓
-advance to the next area</pre>
-                    </div>
-                    <p class="text-ink/80 leading-relaxed mt-4">
-                        The goal was to make each step clear and repeatable.
+<p>The question gave me a clear direction.</p>
+<p>The player would be one of the museum’s artifacts.</p>
+</div>
+</div>
+<div class="leaf">
+<div class="leaf-title"><h2>Core Concept</h2></div>
+<div class="leaf-body">
+<p>The player controls a museum artifact that can switch between two forms.</p>
+<p>In Teapot Form, the player is small and safe, making it ideal for moving around undetected.</p>
+<p>Human Form gives the player a larger, more exposed body and the ability to interact with objects and attack.</p>
+<p>Each form has its own rules.</p>
+<p>Players must switch between forms to progress.</p>
+<p>Both sets of rules are at work in the same level.</p>
+</div>
+</div>
+<div class="leaf">
+<div class="leaf-title"><h2>Setting</h2>
+<img src="atelier/light-record-display.svg" width="960" height="600" alt="" loading="lazy" decoding="async"></div>
+<div class="leaf-body"><p>The story takes place in a museum where the artifacts have become conscious.</p>
+<p>Human attention gives them that awareness.</p>
+<p>The more people see and appreciate an artifact, the stronger it grows.</p>
+<p>The artifacts can project a human likeness.</p>
+<p>The projection appears as a faint figure, visible to the naked eye but undetectable by surveillance systems.</p>
+<p>The artifacts move only at night, when the museum is empty.</p>
+<p>They gather then to talk and pass the time together.</p>
+<p>The player is a teapot that once sat on display in the exhibition hall.</p>
+<p>The attention it received from admiring visitors gave it consciousness.</p>
+<p>In time, people forgot about the teapot and it was moved into a storeroom.</p>
+<p>As attention dwindled, so did its awareness.</p>
+<p>When the game begins, the teapot can no longer move its human projection away from its body.</p>
+<p>It is about to lose consciousness altogether.</p>
+<p>One day, another teapot finds it.</p>
+<p>This teapot is still on display but wants to escape the museum.</p>
+<p>It offers the player a deal.</p>
+<p>To keep anyone from noticing its absence, it will leave a projection in the display case for four hours.</p>
+<p>In that time, the player must get out of the storeroom, cross the museum, evade the guards and find the keys to unlock the doors along the way to the exhibition hall.</p>
+<p>The teapot must return to the light to regain its sense of being.</p></div>
+</div>
+<div class="leaf">
+<div class="leaf-title"><h2>Scope of the Prototype</h2></div>
+<div class="leaf-body spec">
+<h3>Development Time</h3>
+<ul><li>12 days</li></ul>
+<h3>Development Tools</h3>
+<ul><li>Unity</li><li>Cinemachine</li><li>Basic enemy AI scripts</li><li>UI and trigger systems</li></ul>
+<h3>What the Prototype Includes</h3>
+<ul><li>One level playable from start to finish</li><li>A working system for switching forms</li><li>A system governing how enemies respond</li><li>A complete route from the storeroom to the final platform</li></ul></div>
+</div>
+</section>
+<section id="design">
+    <div class="leaf">
+        <div class="leaf-title">
+            <h2>Systems Design</h2>
+<p>The prototype centers on a small set of core systems.</p>
+<p>Each supports both stealth and switching forms.</p>
+            <img src="atelier/light-record-keys.svg" width="960" height="600" alt="" loading="lazy" decoding="async">
+        </div>
+        <div class="leaf-body"><section class="item">
+<h3>Level Structure</h3>
+<p>The level follows a linear route.</p>
+<p>Players start in the storeroom and progress by collecting key items in a fixed order.</p>
+<p>This structure let me set the pace, introduce mechanics in sequence and guide the player’s attention.</p>
+<p>It also lets players experience the full gameplay loop in a short demo.</p>
+</section><section class="item">
+<h3>Level Progression</h3>
+<p>Three items control access to successive areas.</p>
+<ul><li>Storeroom key</li><li>Corridor key</li><li>Exhibition hall keycard</li></ul>
+<p>Each item unlocks the next area, so players must collect all three in sequence.</p>
+<p>With the route already clear, the challenge is to get each item safely under pressure.</p>
+</section></div>
+    </div>
+    <div class="leaf">
+        <div class="leaf-title">
+            <h3>Core Gameplay Loop</h3>
+            <ol class="loop"><li>Survey the area</li><li>Switch forms</li><li>Create an opening</li><li>Collect a key item</li><li>Return to stealth</li><li>Enter the next area</li></ol>
+            <p>I wanted each step to be clear and repeatable.</p>
+<p>Timing, positioning and risk management are central to the loop.</p>
+        </div>
+        <div class="leaf-body"><section class="item">
+<h3>Switching Forms</h3>
+<p>Players switch between Teapot Form and Human Form.</p>
+<p>Teapot Form</p>
+<ul><li>Small body</li><li>Cannot be hit by bullets</li><li>Cannot attack</li><li>Suited to observation and movement</li></ul>
+<p>Human Form</p>
+<ul><li>Larger body</li><li>Can use mental attacks</li><li>Vulnerable to enemy fire</li><li>Used to overcome obstacles and collect items</li></ul>
+<p>Each switch asks players to weigh the safety of staying hidden against the opportunity to act.</p>
+</section><section class="item">
+<h3>Enemy Responses</h3>
+<p>Players can temporarily disable enemies but cannot kill them.</p>
+<p>Mental attacks lower an enemy’s mental stability. When it reaches zero, the enemy is stunned for 30 seconds.</p>
+<p>The stun gives the player a brief opening.</p>
+<ul><li>The enemy stops moving.</li><li>The enemy cannot attack.</li><li>The player can approach and take items.</li></ul>
+<p>A second guard joins the patrol the first time the player attacks.</p>
+<p>This adds pressure and changes which routes are safe.</p>
+</section><section class="item">
+<h3>Health and Failure Conditions</h3>
+<p>Teapot Form and Human Form have separate health pools.</p>
+<p>Human Form at zero health</p>
+<ul><li>The player is forced back into Teapot Form.</li><li>The player loses access to Human Form permanently.</li></ul>
+<p>Teapot Form at zero health</p>
+<ul><li>The game ends.</li></ul>
+<p>I designed Human Form to be powerful but risky.</p>
+<p>Players need it to progress, so they have to choose carefully when to use it.</p>
+</section><section class="item">
+<h3>Building Tension Through Stealth</h3>
+<p>Three sources of pressure shape the level.</p>
+<ul><li>Enemy patrol routes</li><li>Brief windows for moving safely</li><li>Lasers to navigate in the later part of the level</li></ul>
+<p>To get through, players need to do three things.</p>
+<ul><li>Observe their surroundings before acting.</li><li>Choose when to attack.</li><li>Plan their next move before triggering an increase in difficulty.</li></ul>
+<p>I wanted to build tension while keeping players in control.</p>
+</section></div>
+    </div>
+</section>
+<section id="story"><div class="leaf">
+<div class="leaf-title"><h2>Design Challenges and Solutions</h2><img src="atelier/light-record-patrol.svg" width="960" height="600" alt="" loading="lazy" decoding="async"></div>
+<div class="leaf-body">
+<p>The main challenge was to make the two forms feel distinct while giving each a purpose in the same level.</p>
+<p>Too little difference would make switching pointless. Too much would make the two styles of play feel disconnected.</p>
+<div class="pause" aria-hidden="true"></div>
+<p>I gave each form a clear role.</p>
+<p>Teapot Form offers safety but limits what players can do.<br>
+                        Human Form gives players more power at greater risk.
                     </p>
-                    <p class="text-ink/80 leading-relaxed mt-3">
-                        The loop focuses on timing, positioning, and risk control.
+<p>Each has its own rules for how players can interact with the world and what it takes to survive.</p>
+<p>These differences make the trade-off clear when players choose a form.</p>
+<div class="pause" aria-hidden="true"></div>
+<p>The other challenge was keeping the scope manageable.</p>
+<p>There was too little time to develop and polish several systems in 12 days.</p>
+<p>I focused on a single mechanic, one level and one complete gameplay loop.</p>
+<p>I tested other ideas but set them aside so the prototype would be stable and playable from start to finish.</p>
+</div>
+</div></section>
+<section id="video">
+    <div class="sequence">
+        <div class="sequence-top">
+            <h2>Gameplay Demo</h2>
+            <p>Gameplay illustrations</p>
+            <div class="turn" hidden>
+                <button type="button" data-step="-1" aria-label="Previous illustration">←</button>
+                <span class="count" aria-hidden="true">1 / 3</span>
+                <button type="button" data-step="1" aria-label="Next illustration">→</button>
+            </div>
+        </div>
+        <div class="frames" aria-live="polite" aria-atomic="true">
+            <figure id="step-1"><img src="atelier/light-record-display.svg" width="960" height="600" alt="The gallery and storeroom after hours" loading="lazy" decoding="async"><figcaption>Leave the storeroom after closing time</figcaption></figure><figure id="step-2"><img src="atelier/light-record-patrol.svg" width="960" height="600" alt="A key caught between two patrol beams" loading="lazy" decoding="async"><figcaption>Time your approach around the patrols</figcaption></figure><figure id="step-3"><img src="atelier/light-record-keys.svg" width="960" height="600" alt="The storeroom key, corridor key and gallery keycard" loading="lazy" decoding="async"><figcaption>Collect both keys and the keycard in order</figcaption></figure>
+        </div>
+        <div class="archive">
+            <a href="https://www.bilibili.com/video/BV11dczz3Ef1/" target="_blank" rel="noopener noreferrer">Original video unavailable · Bilibili ↗</a>
+            <div><p>The video follows a complete playthrough of the prototype.</p>
+<p>It shows how players switch forms, interact with enemies and progress through the level.</p></div>
+        </div>
+    </div>
+</section>
+<section id="plans"><div class="leaf">
+<div class="leaf-title"><h2>Systems Outside the Prototype’s Scope</h2></div>
+<div class="leaf-body">
+<p>Time constraints kept several systems out of the final build, despite the design work being complete.</p>
+<p>These systems would give players more feedback and let their actions influence the ending.</p>
+<div class="pause" aria-hidden="true"></div>
+<h3>1. Scoring System</h3>
+<p>Players would start with 100 points.</p>
+<p>Taking a key would cost points.</p>
+<p>Once all the necessary doors were open, players could put each key back where they found it.</p>
+<p>Returning a key would restore the points lost for taking it.</p>
+<p>The aim was to encourage players to act carefully and take responsibility for their choices.</p>
+<p>Their final score would determine which ending they saw.</p>
+<p>The next day’s newspaper illustrates how this would work.<br>
+                        If players failed to return all the keys, the paper would report that keys had gone missing from the museum.<br>
+                        If they played well, it would report an uneventful night.
                     </p>
-                </div>
-            </section>
-
-            <section id="story" class="mt-12">
-                <h2 class="text-2xl font-elegant text-ink mb-6 text-center">Challenge and Solution</h2>
-                <div class="elegant-panel">
-                    <p class="text-ink/80 leading-relaxed">
-                        The main challenge was designing two player forms that feel different but still work in the same level.
-                    </p>
-                    <p class="text-ink/80 leading-relaxed mt-3">
-                        If the difference is too small, the system becomes meaningless.
-                        If the difference is too large, the gameplay breaks.
-                    </p>
-                    <div class="light-divider"></div>
-                    <p class="text-ink/80 leading-relaxed">
-                        The solution was to assign each form a clear role.
-                    </p>
-                    <p class="text-ink/80 leading-relaxed mt-3">
-                        Teapot Form is safe but limited.<br>
-                        Human Form is powerful but risky.
-                    </p>
-                    <p class="text-ink/80 leading-relaxed mt-3">
-                        Each form has different rules, interaction options, and survival conditions.
-                    </p>
-                    <p class="text-ink/80 leading-relaxed mt-3">
-                        This creates a clear decision space for the player.
-                    </p>
-                    <div class="light-divider"></div>
-                    <p class="text-ink/80 leading-relaxed">
-                        Another challenge was production scope.
-                    </p>
-                    <p class="text-ink/80 leading-relaxed mt-3">
-                        In 12 days, it was not possible to build multiple systems at high quality.
-                    </p>
-                    <p class="text-ink/80 leading-relaxed mt-3">
-                        The solution was to focus on one mechanic, one level, and one complete loop.
-                    </p>
-                    <p class="text-ink/80 leading-relaxed mt-3">
-                        Other ideas were tested but removed to protect stability and completion.
-                    </p>
-                </div>
-            </section>
-
-            <section id="video" class="mt-12">
-                <h2 class="text-2xl font-elegant text-ink mb-6 text-center">Gameplay Demo</h2>
-                <div class="elegant-panel">
-                    <p class="text-ink/80 leading-relaxed mb-4">
-                        This video shows the full playable prototype from start to finish.
-                    </p>
-                    <p class="text-ink/80 leading-relaxed mb-4">
-                        It demonstrates the transformation system, enemy interaction, and level progression.
-                    </p>
-                    <div class="clean-video w-full mx-auto">
-                        <div class="media-video-embed">
-                            <iframe src="https://player.bilibili.com/player.html?isOutside=true&aid=116215104143749&bvid=BV11dczz3Ef1&cid=36643602438&p=1"
-                                    scrolling="no"
-                                    border="0"
-                                    frameborder="no"
-                                    framespacing="0"
-                                    allowfullscreen="true"></iframe>
-                        </div>
-                    </div>
-                </div>
-                <div class="elegant-panel mt-6">
-                    <h2 class="section-title">Unimplemented Systems (Scope Limitation)</h2>
-                    <p class="text-ink/80 leading-relaxed">
-                        Some systems were designed but not included in the final build due to time constraints.
-                    </p>
-                    <p class="text-ink/80 leading-relaxed mt-3">
-                        These systems were planned to expand player feedback and narrative outcome.
-                    </p>
-
-                    <div class="light-divider"></div>
-                    <h3 class="section-title">1. Score System</h3>
-                    <p class="text-ink/80 leading-relaxed">
-                        The player starts with a score of 100.
-                    </p>
-                    <p class="text-ink/80 leading-relaxed mt-3">
-                        When the player takes a key, the score decreases.
-                    </p>
-                    <p class="text-ink/80 leading-relaxed mt-3">
-                        After opening all required doors, the player can return the key to its original position.
-                    </p>
-                    <p class="text-ink/80 leading-relaxed mt-3">
-                        If the key is returned, the score is restored.
-                    </p>
-                    <p class="text-ink/80 leading-relaxed mt-3">
-                        This system was designed to encourage careful play and responsibility.
-                    </p>
-                    <p class="text-ink/80 leading-relaxed mt-3">
-                        The ending would change based on the final score.
-                    </p>
-                    <p class="text-ink/80 leading-relaxed mt-3">
-                        For example:<br>
-                        If the player does not return all keys, the next day’s newspaper would report that museum keys have disappeared.<br>
-                        If the player performs well, the result would appear as a normal night with no incident.
-                    </p>
-
-                    <div class="light-divider"></div>
-                    <h3 class="section-title">2. Surveillance System</h3>
-                    <p class="text-ink/80 leading-relaxed">
-                        In Teapot Form, the player must avoid security cameras.
-                    </p>
-                    <p class="text-ink/80 leading-relaxed mt-3">
-                        If detected by cameras, the player loses score.
-                    </p>
-                    <p class="text-ink/80 leading-relaxed mt-3">
-                        This system adds another layer of stealth pressure beyond guards.
-                    </p>
-                    <p class="text-ink/80 leading-relaxed mt-3">
-                        It forces the player to consider positioning and movement more carefully.
-                    </p>
-
-                    <div class="light-divider"></div>
-                    <h3 class="section-title">3. Narrative Feedback (Newspaper Ending)</h3>
-                    <p class="text-ink/80 leading-relaxed">
-                        After completing the level, the player would see a newspaper the next day.
-                    </p>
-                    <p class="text-ink/80 leading-relaxed mt-3">
-                        The content changes based on player performance.
-                    </p>
-                    <p class="text-ink/80 leading-relaxed mt-3">
-                        Possible variations include:<br>
-                        A normal report with no unusual activity<br>
+<div class="pause" aria-hidden="true"></div>
+<h3>2. Surveillance System</h3>
+<p>In Teapot Form, players would have to stay out of view of the security cameras.</p>
+<p>Getting spotted would cost points.</p>
+<p>Cameras would add another source of pressure alongside the guards on patrol.</p>
+<p>Players would have to think more carefully about where to stand and which route to take.</p>
+<div class="pause" aria-hidden="true"></div>
+<h3>3. Narrative Feedback (Newspaper Ending)</h3>
+<p>After finishing the level, players would see the next day’s newspaper.</p>
+<p>Its coverage would reflect how they played.</p>
+<p>I designed several possible variations.<br>
+                        A routine report of an uneventful night<br>
                         A report about missing keys<br>
-                        A report suggesting supernatural events in the museum
+                        A story hinting at supernatural activity in the museum
                     </p>
-                    <p class="text-ink/80 leading-relaxed mt-3">
-                        This system connects player behavior to narrative outcome.
-                    </p>
-
-                    <div class="light-divider"></div>
-                    <p class="text-ink/80 leading-relaxed">
-                        These systems were not implemented in the prototype in order to ensure a complete and stable playable experience within the 12-day timeframe.
-                    </p>
-                    <p class="text-ink/80 leading-relaxed mt-3">
-                        However, they are fully designed and can be integrated into future iterations. The goal was to connect player behavior with narrative outcome, not just success or failure.
-                    </p>
-                </div>
-            </section>
-        </div>
-    </main>
-
-    <footer class="minimal-footer">
-        <div class="max-w-6xl mx-auto px-4 text-center">
-            <p class="text-ink/50 text-sm">© 2026 Zhuguang Demo</p>
-            <p class="text-ink/30 text-xs mt-2">Design & Documentation: Celine</p>
-        </div>
-    </footer>
-
-    <script>
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function (e) {
-                e.preventDefault();
-                const targetId = this.getAttribute('href');
-                if (targetId === '#') return;
-                const targetElement = document.querySelector(targetId);
-                if (targetElement) {
-                    window.scrollTo({
-                        top: targetElement.offsetTop - 100,
-                        behavior: 'smooth'
-                    });
-                }
-            });
-        });
-
-        window.addEventListener('scroll', function() {
-            const nav = document.querySelector('nav');
-            if (window.scrollY > 20) {
-                nav.classList.add('shadow-sm');
-            } else {
-                nav.classList.remove('shadow-sm');
-            }
-        });
-
-        const observerOptions = {
-            threshold: 0.1,
-            rootMargin: '0px 0px -50px 0px'
-        };
-
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.style.opacity = '1';
-                    entry.target.style.transform = 'translateY(0)';
-                }
-            });
-        }, observerOptions);
-
-        document.querySelectorAll('.elegant-panel').forEach(panel => {
-            panel.style.opacity = '0';
-            panel.style.transform = 'translateY(20px)';
-            panel.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
-            observer.observe(panel);
-        });
-    </script>
+<p>Players could see how their actions had shaped the story.</p>
+<div class="pause" aria-hidden="true"></div>
+<p>I left these systems out so I could deliver a complete, stable prototype within the 12-day development period.</p>
+<p>The designs are complete and could be incorporated in a later version. I wanted the outcome to reflect how players acted, beyond simply telling them whether they succeeded or failed.</p>
+</div>
+</div></section>
+</main>
+<footer>
+<p>© 2026 Zhuguang Demo</p>
+<p>Design &amp; Documentation: Celine</p>
+</footer>
 </body>
 </html>

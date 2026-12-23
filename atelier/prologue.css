@@ -1,0 +1,47 @@
+/* The projector sits below the live lettering, in the gallery's own stack. */
+#title-stage.landed #game-type,#title-stage.landed #game-menu button{animation:none!important}
+#prologue ~ #title-stage,#prologue ~ #title-stage #opening{pointer-events:none}
+#prologue ~ #title-stage.unlocked #game-menu button{pointer-events:auto}
+#prologue{--mat:#070b11;position:fixed;inset:0;margin:0;padding:0;border:0;max-width:none;max-height:none;width:100%;height:100dvh;overflow:hidden;isolation:isolate;background:transparent;color:ivory;user-select:none;touch-action:none}
+#prologue .film{transform-origin:center;will-change:transform,opacity;}
+
+#prologue .ambient,#prologue .film,#prologue .grain{position:absolute;pointer-events:none}
+#prologue .ambient{inset:-8%;height:116%;width:116%;object-fit:cover;filter:blur(30px) brightness(.54)}
+#prologue .film{width:max(100vw,min(177.778dvh,115vw));height:auto;left:50%;top:50%;translate:-50% -50%;aspect-ratio:16 / 9;max-width:none}
+#prologue .grain{inset:0;opacity:.19;mix-blend-mode:overlay}
+#prologue .voice{position:absolute;inset:0;display:flex;justify-content:center;align-items:flex-end;padding:0 max(12vw,112px) 8.7dvh;
+ background:linear-gradient(transparent 71%,#030814a6 93%,#04081388);
+ font:500 clamp(16px,min(1.83vw,3.22dvh),50px)/1.48 var(--serif);text-shadow:0 2px 9px #030910,0 0 24px #040918cc;text-align:center;letter-spacing:.12em;text-wrap:balance}
+#prologue .voice:lang(en){letter-spacing:.025em;font-size:clamp(16px,min(2.04vw,3.3dvh),51px)}
+#prologue:is([data-id=moderator],[data-id=evacuation],[data-id=vere]) .voice{font-family:Inter,'Microsoft YaHei',sans-serif;letter-spacing:.065em;font-size:clamp(15px,min(1.67vw,2.75dvh),45px)}
+#prologue:is([data-id=sushi],[data-id=milk],[data-id=magnets]) .voice:lang(zh){font-family:var(--inkhand);font-size:clamp(18px,min(2.45vw,3.85dvh),52px);letter-spacing:.05em}
+#prologue button{position:absolute;display:flex;align-items:center;right:max(2.6vw,env(safe-area-inset-right));bottom:max(3dvh,env(safe-area-inset-bottom));letter-spacing:.11em;gap:.48em;
+ background:transparent;color:#fffdf2;border:0;padding:10px 12px;min-height:44px;font:500 clamp(14px,1.14vw,24px) var(--serif);text-shadow:0 1px 4px #000,0 0 18px #000;cursor:pointer}
+#prologue button svg{width:1.04em;height:1.04em;fill:none;stroke:currentColor;stroke-width:1.6;filter:drop-shadow(0 0 3px #000)}
+#prologue button:focus{outline:0}
+#prologue button:focus-visible{text-decoration:underline;text-underline-offset:.28em}
+#prologue button:hover{color:#fff2bb}
+@media(min-aspect-ratio:2/1){
+ #prologue .film{width:199dvh;mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+}
+@media(max-aspect-ratio: 3/2){
+ #prologue .film{mask-image:linear-gradient(transparent,#000 9%,#000 91%,transparent)}
+ #prologue .voice{padding-inline:9vw;padding-bottom:8dvh}
+}
+@media(max-aspect-ratio: 1/1){
+ #prologue .film{width:116vw;top:44%;mask-image:linear-gradient(transparent,black 15%,black 85%,transparent)}
+ #prologue:is([data-id=court],[data-id=evacuation],[data-id=magnets]) .film{width:104vw}
+ #prologue .voice,#prologue .voice:lang(en),#prologue[data-id] .voice:lang(zh){align-items:flex-start;padding:0 8vw;top:min(71dvh,calc(44dvh + 36vw));background:none;font-size:clamp(16px,min(4.9vw,2.65dvh),29px)}
+ #prologue button{right:5vw}
+}
+
+
+
+
+/* Keep the same sound control available during the projection and the title. */
+body[data-page=title] #top{position:fixed;inset:max(12px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) auto auto;display:block;padding:0;height:auto;width:auto;z-index:33}
+body[data-page=title] #top>:not(.tools),body[data-page=title] #top .tools>:not(#audio),body[data-page=title] #top .tools:before{display:none}
+body[data-page=title] #top>.tools:not(#back){padding:0;display:block}
+body[data-page=title] #top #audio{display:grid;place-items:center;width:44px;height:44px;color:#fff9ec;opacity:.8;filter:drop-shadow(0 1px 2px #171322) drop-shadow(0 0 5px #08092078)}
+body[data-page=title] #top #audio:is(:hover,:focus-visible){opacity:1;filter:drop-shadow(0 0 2px #111)}
+body[data-page=title] #audio .ic{width:20px;height:20px}

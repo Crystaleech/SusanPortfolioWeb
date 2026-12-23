@@ -1,0 +1,38 @@
+[data-world=zhuguang].title-open{
+  --crop:68% 50%;--mobile:80%;--black:#080e20;
+  --x:10.4%;--y:51%;--logo:min(25vw,44svh);--foil:#ffe2a9;--cursor:#ffdb8b;
+  --sel:#ffdf9a;--wash:linear-gradient(90deg,#070e2199,transparent 53%);
+}
+[data-world=zhuguang] #game-type small{
+  font:500 clamp(14px,min(1.5vw,2.64svh),38px)/1.2 var(--caps);
+  text-transform:uppercase;letter-spacing:.45em;padding-left:.45em;margin-top:.55svh
+}
+[data-world=zhuguang] #game-menu{margin-top:5.9svh;gap:.55svh}
+[data-world=zhuguang] #game-menu button:before,[data-world=zhuguang] #game-menu button:after{
+  width:.53em;height:.8em;clip-path:polygon(50% 0,62% 37%,100% 50%,62% 59%,50% 100%,38% 59%,0 50%,38% 37%)
+}
+[data-world=zhuguang] #game-menu button.selected{text-shadow:0 0 14px #fcaf5577}
+.project-story.journal-zhuguang{
+  --sheet:#101c35;--ink:#e5edf0;--accent:#f8cc87;--sky:#ffdda4;--blackout:#0b1429;
+  --logo:url(paint6/zhuguang-logo.svg);--aspect:460/236;--em:min(25vw,44svh);
+  --portrait:48vw;--left:23%;--focus-font:"STKaiti",KaiTi,"Songti SC",SimSun,serif;
+  --veil:linear-gradient(85deg,#08112999,transparent 56%);
+}
+.journal-zhuguang .ed-lettering h1:lang(zh){position:absolute;clip-path:inset(50%);white-space:nowrap}
+.journal-zhuguang .ed-lettering h1:lang(en){text-transform:uppercase;font-family:var(--caps)!important;font-size:clamp(14px,1.3vw,30px)!important;letter-spacing:.43em!important}
+body[data-world=zhuguang].reading-scene:has(.project-story:not(.on-cover)) #back{color:#fff0cf}
+.journal-zhuguang .talk-report .talk-frames img{width:100%;display:block}
+.journal-zhuguang .talk-report .talk-frames button{width:100%}
+@media(max-aspect-ratio:11/10){
+  [data-world=zhuguang].title-open .scenery{height:69%;mask-image:linear-gradient(#000 67%,transparent 99%)}
+  [data-world=zhuguang].title-open.reading-scene .scenery{height:54%;mask-image:linear-gradient(#000 66%,transparent 99%)}
+  [data-world=zhuguang].title-open .shade{background:linear-gradient(transparent 41%,#080e20 68%)}
+  [data-world=zhuguang].title-open #title-stage #game-type{width:min(49vw,25dvh)}
+  [data-world=zhuguang].title-open #title-stage #game-menu{margin-top:2.15dvh;gap:0}
+  [data-world=zhuguang].title-open #title-stage #opening{bottom:max(3dvh,env(safe-area-inset-bottom))}
+  [data-world=zhuguang].title-open #title-stage #game-menu button{min-height:clamp(36px,5.55dvh,72px)}
+  [data-world=zhuguang].title-open #title-stage #game-type small{font-size:max(12px,1.7dvh)}
+}
+@media(max-aspect-ratio:11/10) and (max-height:660px){
+  [data-world=zhuguang].title-open #title-stage #game-type{width:18dvh}
+}

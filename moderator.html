@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html data-edition="moderator" lang="en" class="scroll-smooth">
 <head>
     <script>
         (function() {
@@ -22,37 +22,19 @@
         })();
     </script>
     <meta charset="UTF-8">
+<style>@media(prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}</style>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Moderator | Celine</title>
     <link rel="stylesheet" href="site-chrome.css">
     <meta name="author" content="Celine">
     <meta name="description" content="Moderator is a solo Unity prototype by Celine about trading community happiness against information safety.">
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=Fira+Code:wght@400;500&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    
+    
 
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        navy: '#0b0f19', // Slightly bluer/lighter than pure black
-                        'deep-space': '#111827',
-                        accent: '#ef4444', // Brighter red
-                        'accent-light': '#fca5a5',
-                        slate: '#94a3b8',
-                    },
-                    fontFamily: {
-                        sans: ['Inter', 'system-ui', 'sans-serif'],
-                        mono: ['Fira Code', 'monospace'],
-                        display: ['Chakra Petch', 'sans-serif'],
-                    }
-                }
-            }
-        }
-    </script>
+    <link rel="stylesheet" href="atelier/plates/moderator-layout.css?v=26">
+    
 
     <style>
         :root {
@@ -222,6 +204,14 @@
         body.zh-mode .lang-zh { display: inline; }
         body.zh-mode { font-family: "PingFang SC", "Microsoft YaHei", "Inter", sans-serif; }
     </style>
+    <link rel="stylesheet" href="atelier/edition.css?v=27">
+    <link rel="stylesheet" href="atelier/binding.css?v=34">
+    <link rel="preload" href="atelier/paint6/moderator-logo.svg" as="image">
+    <script defer src="atelier/planes/horizons.js?v=27"></script>
+    <script defer src="atelier/planes/print.js?v=27"></script>
+    <script defer src="atelier/planes/camera.js?v=27"></script>
+    <script defer src="atelier/sketches.js?v=27"></script>
+    <script defer src="atelier/edition.js?v=27"></script>
 </head>
 <body class="antialiased font-sans min-h-screen text-base selection:bg-accent/30 selection:text-white">
     <script>
@@ -271,23 +261,24 @@
             <div class="relative z-10 max-w-7xl mx-auto px-6 grid lg:grid-cols-[1.5fr_1fr] gap-16 items-center w-full">
                 
                 <!-- Left: Typography -->
-                <div class="space-y-8 animate-fade-in delay-100">
-                    <div>
-                        <div class="inline-flex items-center gap-2 px-3 py-1 border border-accent/30 rounded-full bg-accent/5 text-accent text-[10px] font-mono tracking-widest uppercase mb-4">
+                <div class="ed-book" data-print="moderator">
+    <div class="ed-front">
+        <div class="ed-paint" aria-hidden="true"><div class="ed-scene"></div><canvas></canvas></div>
+        <div class="ed-lettering">
+            <div class="ed-mark" aria-hidden="true"></div>
+            <div class="ed-note"><div class="inline-flex items-center gap-2 px-3 py-1 border border-accent/30 rounded-full bg-accent/5 text-accent text-[10px] font-mono tracking-widest uppercase mb-4">
                             <span class="w-1.5 h-1.5 rounded-full bg-accent animate-pulse"></span>
                             <span class="lang-en">System Online</span><span class="lang-zh">系统运行中</span>
-                        </div>
-                        
-                        <h1 class="text-6xl md:text-8xl font-display font-bold tracking-tighter text-transparent bg-clip-text bg-gradient-to-br from-white via-slate-200 to-slate-500 leading-[0.9] drop-shadow-lg mb-4">
+                        </div></div>
+            <h1>
                             <span class="lang-en">MODERATOR</span><span class="lang-zh">审核员模拟器</span>
                         </h1>
-                        
-                        <p class="text-xl md:text-2xl text-slate-400 font-light tracking-wide border-l-2 border-accent/50 pl-4">
+            <div class="ed-sub"><p class="text-xl md:text-2xl text-slate-400 font-light tracking-wide border-l-2 border-accent/50 pl-4">
                             <span class="lang-en">Content Moderation Simulation</span><span class="lang-zh">网络内容审核模拟</span>
-                        </p>
-                    </div>
-
-                    <div class="flex flex-wrap gap-3">
+                        </p></div>
+        </div>
+    </div>
+    <div class="ed-lead ed-ribbon"><div class="flex flex-wrap gap-3">
                         <span class="meta-chip"><span class="lang-en">Solo Dev</span><span class="lang-zh">独立开发</span></span>
                         <span class="meta-chip"><span class="lang-en">Unity</span><span class="lang-zh">Unity 引擎</span></span>
                         <span class="meta-chip"><span class="lang-en">Data-Driven</span><span class="lang-zh">数据驱动</span></span>
@@ -301,10 +292,9 @@
                                 <svg class="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" /></svg>
                             </span>
                         </a>
-                    </div>
-                </div>
-
-                <!-- Right: Glass Panel Briefing -->
+                    </div></div>
+</div>
+<!-- Right: Glass Panel Briefing -->
                 <div class="animate-fade-in delay-200">
                     <div class="content-panel p-8 rounded-lg relative overflow-hidden">
 <!-- Decorative glow inside panel -->
@@ -319,8 +309,8 @@
                         </h2>
                         
                         <p class="text-slate-300 text-sm leading-7 mb-6">
-                            <span class="lang-en">You are the first line of defense. As a newly hired moderator, you must filter a relentless stream of user content. Your choices determine the platform's fate: <strong>Order</strong> or <strong>Chaos</strong>?</span>
-                            <span class="lang-zh">你是平台的第一道防线。作为新入职的审核员，你必须筛查源源不断涌来的用户内容。你的选择将决定平台的命运：是<strong>秩序</strong>，还是<strong>混乱</strong>？</span>
+                            <span class="lang-en">You’re a newly hired moderator and the platform’s first line of defense. You have to review a relentless stream of user posts. Will your decisions lead the platform toward <strong>Order</strong> or <strong>Chaos</strong>?</span>
+                            <span class="lang-zh">作为刚入职的内容审核员，你是平台的第一道防线。用户发布的内容源源不断地涌来，等着你逐一审核。你的决定会让平台维持<strong>秩序</strong>，还是陷入<strong>混乱</strong>？</span>
                         </p>
                         
                         <div class="grid grid-cols-2 gap-6 pt-6 border-t border-white/10">
@@ -347,15 +337,15 @@
         <section id="ai-sources" class="py-16 border-b border-white/5">
             <div class="max-w-3xl mx-auto px-6">
                 <h2 class="text-2xl md:text-3xl font-display font-bold text-white mb-5">
-                    <span class="lang-en">AI and Data Sources</span><span class="lang-zh">AI 与数据来源</span>
+                    <span class="lang-en">AI Use and Data Sources</span><span class="lang-zh">AI 使用与数据来源</span>
                 </h2>
                 <p class="text-slate-100 text-base md:text-lg leading-8">
-                    <span class="lang-en">Some prototype content was generated using AI. Other content includes selected comments originally posted on YouTube, Douyin, and X. Open-source repository resources were used to obtain the comment material, which was selected and filtered to exclude personal identifiers.</span>
-                    <span class="lang-zh">本原型的部分内容数据使用 AI 生成，另一部分选自 YouTube、抖音和 X 平台上的评论。评论素材的获取使用了开源仓库资源，并经过排除个人识别信息的筛选。</span>
+                    <span class="lang-en">I used AI to generate some of the prototype’s content. Other material came from comments originally posted on YouTube, Douyin, and X. I used resources from open-source repositories to collect the comments and screened them to exclude information that could identify individual users.</span>
+                    <span class="lang-zh">原型中的部分内容由 AI 生成，另一部分选自 YouTube、抖音和 X 上的用户评论。我借助开源仓库中的资源收集评论，并在筛选素材时剔除了可识别用户身份的信息。</span>
                 </p>
                 <p class="text-slate-300 text-base leading-8 mt-4">
-                    <span class="lang-en">I designed and built this moderation prototype, including the four actions and the happiness and safety trade-off, and I chose which material to include. The post text is not all my original writing.</span>
-                    <span class="lang-zh">这个审核原型的四种操作、满意度与安全性的取舍，以及收入哪些材料，是我完成的。帖子文字并不都是我的原创。</span>
+                    <span class="lang-en">I designed and built the prototype, including the four moderation actions and the trade-off between Community Happiness and Information Safety. I chose which posts to include, though I did not write all of them myself.</span>
+                    <span class="lang-zh">我独立设计并实现了这个审核原型。我为四种审核操作设置了不同的后果，让玩家在社区满意度和信息安全性之间做出取舍。游戏中的帖子由我筛选，文字并非全部由我原创。</span>
                 </p>
             </div>
         </section>
@@ -376,9 +366,9 @@
                             <source src="Moderator/moderator-demo.mp4" type="video/mp4">
                             Your browser does not support the video tag.
                         </video>
-                        <p class="p-3 text-xs text-slate-300"><span class="lang-en">Solo prototype: the queue and the four actions. If the video does not load, the screenshots beside it show the title, training, queue, and feedback screens.</span><span class="lang-zh">独立原型：队列和四种操作。如果视频无法加载，旁边的截图分别是标题、培训、队列和反馈界面。</span></p>
+                        <p class="p-3 text-xs text-slate-300"><span class="lang-en">This recording shows the review queue and all four actions in the prototype I built on my own. If the video fails to load, the accompanying screenshots show the title screen, training, review queue, and feedback.</span><span class="lang-zh">录像展示了我独立开发的审核原型，重点是审核队列和四种操作。如果视频无法加载，旁边的截图依次展示了标题界面、入职培训、审核队列和系统反馈。</span></p>
                         <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-4 pointer-events-none">
-                            <span class="text-xs font-mono text-accent uppercase tracking-wider"><span class="lang-en">Solo prototype: queue and four actions</span><span class="lang-zh">独立原型：队列与四种操作</span></span>
+                            <span class="text-xs font-mono text-accent uppercase tracking-wider"><span class="lang-en">Solo prototype · Review queue and four actions</span><span class="lang-zh">独立开发的原型 · 审核队列与四种操作</span></span>
                         </div>
                     </div>
 
@@ -434,8 +424,8 @@
                         </div>
                         
                         <p class="text-slate-400 text-base leading-7">
-                            <span class="lang-en">Posts flow into your terminal. You have seconds to categorize them. Every click is final. Every click shifts the platform's stability.</span>
-                            <span class="lang-zh">帖子不断涌入终端。你只有几秒钟的时间进行归类。每一次点击都是不可撤销的，每一次点击都会改变平台的稳定性。</span>
+                            <span class="lang-en">Posts keep arriving at your terminal. You have just a few seconds to classify each one. Every click is final and affects the stability of the platform.</span>
+                            <span class="lang-zh">帖子不断涌入审核终端。你只有几秒钟来判断每条帖子属于哪一类。每次点击都会影响平台的稳定性，一旦做出决定就无法撤销。</span>
                         </p>
                         
                         <!-- Timeline steps -->
@@ -443,17 +433,17 @@
                             <div class="relative">
                                 <span class="absolute -left-[29px] top-1.5 w-3 h-3 rounded-full bg-slate-700 border-2 border-[#0f172a]"></span>
                                 <h4 class="text-sm font-bold text-white uppercase tracking-wider mb-1"><span class="lang-en">Analyze</span><span class="lang-zh">分析</span></h4>
-                                <p class="text-xs text-slate-500"><span class="lang-en">Read content & context</span><span class="lang-zh">阅读内容与语境</span></p>
+                                <p class="text-xs text-slate-500"><span class="lang-en">Read the post & consider its context</span><span class="lang-zh">阅读帖子，结合语境判断</span></p>
                             </div>
                             <div class="relative">
                                 <span class="absolute -left-[29px] top-1.5 w-3 h-3 rounded-full bg-accent animate-pulse border-2 border-[#0f172a]"></span>
-                                <h4 class="text-sm font-bold text-white uppercase tracking-wider mb-1"><span class="lang-en">Execute Action</span><span class="lang-zh">执行操作</span></h4>
+                                <h4 class="text-sm font-bold text-white uppercase tracking-wider mb-1"><span class="lang-en">Take Action</span><span class="lang-zh">执行操作</span></h4>
                                 <p class="text-xs text-slate-500"><span class="lang-en">Choose 1 of 4 actions</span><span class="lang-zh">从 4 种操作中选择 1 种</span></p>
                             </div>
                             <div class="relative">
                                 <span class="absolute -left-[29px] top-1.5 w-3 h-3 rounded-full bg-slate-700 border-2 border-[#0f172a]"></span>
-                                <h4 class="text-sm font-bold text-white uppercase tracking-wider mb-1"><span class="lang-en">Update</span><span class="lang-zh">更新</span></h4>
-                                <p class="text-xs text-slate-500"><span class="lang-en">Real-time metric shift</span><span class="lang-zh">实时指标变动</span></p>
+                                <h4 class="text-sm font-bold text-white uppercase tracking-wider mb-1"><span class="lang-en">Check the Results</span><span class="lang-zh">查看结果</span></h4>
+                                <p class="text-xs text-slate-500"><span class="lang-en">Both metrics update in real time</span><span class="lang-zh">两项指标实时更新</span></p>
                             </div>
                         </div>
                     </div>
@@ -467,8 +457,8 @@
                                 <span class="text-[10px] font-mono text-green-400 bg-green-400/10 px-2 py-1 rounded">++EXP</span>
                             </div>
                             <p class="text-sm text-slate-400">
-                                <span class="lang-en">Boost visibility for high-quality content. Increases community happiness significantly.</span>
-                                <span class="lang-zh">提升优质内容的曝光度。显著提升社区满意度。</span>
+                                <span class="lang-en">Show high-quality posts to more users. This substantially increases Community Happiness.</span>
+                                <span class="lang-zh">增加优质帖子的曝光量，大幅提升社区满意度。</span>
                             </p>
                         </div>
 
@@ -479,8 +469,8 @@
                                 <span class="text-[10px] font-mono text-slate-400 bg-slate-400/10 px-2 py-1 rounded">STANDARD</span>
                             </div>
                             <p class="text-sm text-slate-400">
-                                <span class="lang-en">Allow standard content. Minor impact on metrics. The baseline operation.</span>
-                                <span class="lang-zh">允许普通内容通过。对指标影响较小，是最基础的操作。</span>
+                                <span class="lang-en">Let ordinary posts through. This is the standard action and has little effect on either metric.</span>
+                                <span class="lang-zh">让普通帖子通过审核。这是最基本的操作，对两项指标的影响都很小。</span>
                             </p>
                         </div>
 
@@ -491,8 +481,8 @@
                                 <span class="text-[10px] font-mono text-yellow-400 bg-yellow-400/10 px-2 py-1 rounded">RESTRICT</span>
                             </div>
                             <p class="text-sm text-slate-400">
-                                <span class="lang-en">Suppress suspicious content without removal. Safety up, Happiness down.</span>
-                                <span class="lang-zh">在不删除的前提下压制可疑内容的传播。安全性上升，满意度下降。</span>
+                                <span class="lang-en">Keep a suspicious post online but limit its reach. Information Safety rises and Community Happiness falls.</span>
+                                <span class="lang-zh">保留可疑帖子，限制其传播范围。信息安全性上升，社区满意度下降。</span>
                             </p>
                         </div>
 
@@ -503,8 +493,8 @@
                                 <span class="text-[10px] font-mono text-red-400 bg-red-400/10 px-2 py-1 rounded">DELETE</span>
                             </div>
                             <p class="text-sm text-slate-400">
-                                <span class="lang-en">Remove harmful content. Max Safety boost, major Happiness penalty.</span>
-                                <span class="lang-zh">移除有害内容。最大程度提升安全性，但大幅降低满意度。</span>
+                                <span class="lang-en">Remove a harmful post. This gives the largest increase in Information Safety at a steep cost to Community Happiness.</span>
+                                <span class="lang-zh">删除有害帖子。四种操作中，封禁对信息安全性的提升幅度最大，代价是社区满意度大幅下降。</span>
                             </p>
                         </div>
                     </div>
@@ -541,7 +531,7 @@
                                     <div class="h-3 bg-slate-800/50 rounded-full overflow-hidden border border-white/5">
                                         <div class="h-full w-3/4 bg-gradient-to-r from-blue-600 to-blue-400 rounded-full shadow-[0_0_10px_rgba(59,130,246,0.5)]"></div>
                                     </div>
-                                    <p class="text-xs text-slate-500"><span class="lang-en">Represents user satisfaction. Low values trigger user exodus.</span><span class="lang-zh">代表用户满意度。数值过低会导致用户流失。</span></p>
+                                    <p class="text-xs text-slate-500"><span class="lang-en">Measures user satisfaction. If it falls too low, users leave the platform in large numbers.</span><span class="lang-zh">反映用户对社区的满意程度。数值过低会导致用户流失。</span></p>
                                 </div>
 
                                 <div class="space-y-3">
@@ -552,7 +542,7 @@
                                     <div class="h-3 bg-slate-800/50 rounded-full overflow-hidden border border-white/5">
                                         <div class="h-full w-1/2 bg-gradient-to-r from-red-600 to-red-400 rounded-full shadow-[0_0_10px_rgba(239,68,68,0.5)]"></div>
                                     </div>
-                                    <p class="text-xs text-slate-500"><span class="lang-en">Represents platform integrity. Low values trigger legal action.</span><span class="lang-zh">代表平台的内容安全水平。数值过低会招致法律诉讼。</span></p>
+                                    <p class="text-xs text-slate-500"><span class="lang-en">Measures the platform’s integrity. If it falls too low, the platform faces legal action.</span><span class="lang-zh">反映平台的内容安全水平。数值过低，平台将面临诉讼。</span></p>
                                 </div>
                             </div>
 
@@ -562,8 +552,8 @@
                                   <span class="relative inline-flex rounded-full h-3 w-3 bg-red-500"></span>
                                 </span>
                                 <p class="text-xs text-red-200 font-mono tracking-wide">
-                                    <span class="lang-en">FAILURE CONDITION: METRIC < 50</span>
-                                    <span class="lang-zh">失败判定：任意指标 < 50</span>
+                                    <span class="lang-en">FAILURE IF EITHER METRIC < 50</span>
+                                    <span class="lang-zh">失败条件　任一指标 < 50</span>
                                 </p>
                             </div>
                         </div>
@@ -601,13 +591,13 @@
                         </div>
 
                         <div class="text-sm text-slate-300 leading-relaxed border border-white/10 p-4 mb-4">
-                            <p class="text-white font-display uppercase tracking-wider mb-2"><span class="lang-en">One post from this schema</span><span class="lang-zh">这条数据结构里的一个帖子</span></p>
-                            <p><span class="lang-en">The player sees “Suspicious link detected...” and can Promote or Limit it. Promote changes happiness by 10 and safety by -20. Limit changes happiness by -5 and safety by 15. Promoting a suspicious link helps the community score and hurts safety, which is the hesitation.</span><span class="lang-zh">玩家看到“Suspicious link detected...”，可以选择推广或限流。推广让满意度变化 10、安全性变化 -20。限流让满意度变化 -5、安全性变化 15。推广一条可疑链接会抬高社区分数，同时伤害安全性，这就是犹豫的地方。</span></p>
-                            <p class="mt-2 text-slate-400"><span class="lang-en">Content data is shown in the UI. The chosen action updates the two metrics, and the bars show the result. Send and Ban are in the prototype, but this example does not invent numbers for them.</span><span class="lang-zh">内容数据出现在界面上。选定的操作更新两项指标，进度条显示结果。放行和封禁也在原型里，但这个例子不为它们编造数值。</span></p>
+                            <p class="text-white font-display uppercase tracking-wider mb-2"><span class="lang-en">How One Post Affects Both Metrics</span><span class="lang-zh">单条帖子的数据示例</span></p>
+                            <p><span class="lang-en">When players see “Suspicious link detected...” on screen, they can choose Promote or Limit. Promote gives +10 Happiness and -20 Safety. Limit gives -5 Happiness and +15 Safety. The dilemma is that promoting a suspicious link raises Community Happiness even as it reduces Information Safety.</span><span class="lang-zh">玩家看到“Suspicious link detected...”这条帖子时，可以选择推广或限流。选择推广，满意度 +10，安全性 -20。选择限流，满意度 -5，安全性 +15。推广一条可疑链接能提高社区满意度，却会降低平台的安全性。这正是让玩家犹豫的地方。</span></p>
+                            <p class="mt-2 text-slate-400"><span class="lang-en">The interface displays the post. As soon as the player chooses an action, the game updates both metrics and the two bars show the result. The prototype also includes Send and Ban, but the example supplies no values for those actions.</span><span class="lang-zh">界面会显示待审核的帖子。玩家选定操作后，系统更新两项指标，界面上的进度条随之变化。原型也支持放行和封禁，这个示例没有列出这两种操作对应的数值。</span></p>
                         </div>
                         <p class="text-sm text-slate-400 leading-relaxed border-l-2 border-slate-700 pl-4">
-                            <span class="lang-en">The gameplay is driven by external JSON files, enabling rapid iteration of game balance and content without recompiling. The chain is content data, UI, player action, metric update, then feedback.</span>
-                            <span class="lang-zh">游戏玩法由外部 JSON 文件驱动，无需重新编译即可调整内容和数值。链路是：内容数据、界面、玩家操作、指标更新，然后是反馈。</span>
+                            <span class="lang-en">External JSON files drive the gameplay, so I can quickly revise posts and tune game balance without recompiling. The UI displays the content from each file. The player chooses an action, the game updates both metrics, and the interface shows the result.</span>
+                            <span class="lang-zh">游戏由外部 JSON 文件驱动，我可以直接修改帖子内容、调整数值平衡，无需重新编译。界面先显示从文件中读取的帖子。玩家做出选择后，系统更新两项指标，再通过界面反馈结果。</span>
                         </p>
                     </div>
                 </div>
@@ -621,23 +611,23 @@
                     <!-- Design Focus -->
                     <div class="content-panel p-10 rounded-lg">
                         <h3 class="font-display font-bold text-lg text-white mb-6 uppercase tracking-wider border-b border-white/10 pb-4">
-                            <span class="lang-en">Design Philosophy</span><span class="lang-zh">设计哲学</span>
+                            <span class="lang-en">Design Philosophy</span><span class="lang-zh">设计理念</span>
                         </h3>
                         <ul class="space-y-6 text-sm text-slate-300">
                             <li class="flex gap-4">
                                 <span class="text-accent font-display font-bold text-lg opacity-50">01</span>
                                 <div>
-                                    <strong class="block text-white mb-1"><span class="lang-en">Non-binary Morality</span><span class="lang-zh">非二元道德观</span></strong>
-                                    <span class="lang-en opacity-80">There are rarely "correct" answers, only trade-offs between competing values.</span>
-                                    <span class="lang-zh opacity-80">游戏中鲜有绝对的“正确”答案，只有不同维度价值观之间的取舍。</span>
+                                    <strong class="block text-white mb-1"><span class="lang-en">Moral Ambiguity</span><span class="lang-zh">道德判断的灰色地带</span></strong>
+                                    <span class="lang-en opacity-80">Few decisions have a single right answer. Players have to weigh competing values with each choice.</span>
+                                    <span class="lang-zh opacity-80">审核时很少有绝对正确的答案。面对相互冲突的价值取向，玩家每次都得做出取舍。</span>
                                 </div>
                             </li>
                             <li class="flex gap-4">
                                 <span class="text-accent font-display font-bold text-lg opacity-50">02</span>
                                 <div>
-                                    <strong class="block text-white mb-1"><span class="lang-en">Systemic Pressure</span><span class="lang-zh">系统性压力</span></strong>
-                                    <span class="lang-en opacity-80">Difficulty comes from the accumulation of small decisions, not mechanical skill.</span>
-                                    <span class="lang-zh opacity-80">难度来源于微小决策的累积效应，而非机械操作的熟练度。</span>
+                                    <strong class="block text-white mb-1"><span class="lang-en">Systemic Pressure</span><span class="lang-zh">系统带来的决策压力</span></strong>
+                                    <span class="lang-en opacity-80">The controls require little dexterity. The challenge comes from dealing with the cumulative effects of many small decisions.</span>
+                                    <span class="lang-zh opacity-80">游戏对操作技巧的要求不高。难度来自一连串小决定，每个决定的影响都会累积起来。</span>
                                 </div>
                             </li>
                         </ul>
@@ -658,13 +648,13 @@
                                 </ul>
                             </div>
                             <div>
-                                <h4 class="text-slate-500 uppercase text-[10px] font-bold mb-3 tracking-widest"><span class="lang-en">Future Roadmap, not in this build</span><span class="lang-zh">后续规划，不在当前版本中</span></h4>
+                                <h4 class="text-slate-500 uppercase text-[10px] font-bold mb-3 tracking-widest"><span class="lang-en">Planned Features (Not Yet Implemented)</span><span class="lang-zh">后续规划（当前版本尚未实现）</span></h4>
                                 <ul class="space-y-2 text-slate-300">
-                                    <li class="flex items-center gap-2"><span class="w-1 h-1 bg-slate-500 rounded-full"></span> <span class="lang-en">Viral Events</span><span class="lang-zh">热点爆发事件</span></li>
+                                    <li class="flex items-center gap-2"><span class="w-1 h-1 bg-slate-500 rounded-full"></span> <span class="lang-en">Viral Events</span><span class="lang-zh">突发热点事件</span></li>
                                     <li class="flex items-center gap-2"><span class="w-1 h-1 bg-slate-500 rounded-full"></span> <span class="lang-en">Trust Metric</span><span class="lang-zh">信任指标</span></li>
                                     <li class="flex items-center gap-2"><span class="w-1 h-1 bg-slate-500 rounded-full"></span> <span class="lang-en">Daily Quotas</span><span class="lang-zh">每日审核配额</span></li>
                                 </ul>
-                                <p class="mt-4 text-slate-400"><span class="lang-en">This page has no recorded playtest revision. A useful next question is whether a player can explain the happiness and safety trade-off after one post.</span><span class="lang-zh">本页没有记录过的试玩修改。下一步值得问的是：处理一条帖子之后，玩家能否说清满意度和安全性的取舍。</span></p>
+                                <p class="mt-4 text-slate-400"><span class="lang-en">No playtest revisions are documented here. A useful next step would be to test whether players can explain the trade-off between Community Happiness and Information Safety after reviewing a single post.</span><span class="lang-zh">这里没有记录基于试玩反馈的改动。下一步，我想验证玩家在审核完一条帖子后，能否说清社区满意度和信息安全性之间的取舍。</span></p>
                             </div>
                         </div>
                     </div>

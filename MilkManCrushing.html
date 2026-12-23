@@ -1,7 +1,8 @@
 <!DOCTYPE html>
-<html lang="en">
+<html data-edition="milk" lang="en">
 <head>
     <meta charset="UTF-8">
+<style>@media(prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}</style>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Milk Man Crushing | Celine</title>
     <link rel="stylesheet" href="site-chrome.css">
@@ -33,9 +34,9 @@
     </script>
 
     <!-- Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet">
+    
+    
+    
 
     <style>
         :root {
@@ -647,6 +648,15 @@ order: -1;
             }
         }
     </style>
+    <link rel="stylesheet" href="atelier/edition.css?v=27">
+    <link rel="stylesheet" href="atelier/binding.css?v=34">
+    <link rel="preload" href="atelier/paint6/milk-logo.svg" as="image">
+    <script defer src="atelier/planes/valley.js?v=27"></script>
+    <script defer src="atelier/planes/milk.js?v=27"></script>
+    <script defer src="atelier/planes/print.js?v=27"></script>
+    <script defer src="atelier/planes/camera.js?v=27"></script>
+    <script defer src="atelier/sketches.js?v=27"></script>
+    <script defer src="atelier/edition.js?v=27"></script>
 </head>
 <body>
     <div class="bg-grid"></div>
@@ -657,8 +667,8 @@ order: -1;
             <div class="case-nav__links">
                 <a class="case-nav__link" href="#overview">Overview</a>
                 <a class="case-nav__link" href="#prototype">Prototype</a>
-                <a class="case-nav__link" href="#iteration-1">Iteration</a>
-                <a class="case-nav__link" href="#result">Result</a>
+                <a class="case-nav__link" href="#iteration-1">Iterations</a>
+                <a class="case-nav__link" href="#result">Results</a>
             </div>
             <button class="case-nav__menu-button" type="button" data-menu-toggle aria-expanded="false">Contents</button>
             <button class="lang-switch" type="button" onclick="toggleLang()">中文</button>
@@ -669,38 +679,33 @@ order: -1;
                 <a href="#iteration-1">Iteration 1</a>
                 <a href="#iteration-2">Iteration 2</a>
                 <a href="#iteration-3">Iteration 3</a>
-                <a href="#result">Result</a>
+                <a href="#result">Results</a>
             </div>
         </div>
     </nav>
 
-    <section id="overview" class="hero">
-        <div class="hud-line-h hud-1"></div>
-        <div class="hud-line-h hud-2"></div>
-        <div class="hud-line-v hud-3"></div>
-        <div class="hud-line-v hud-4"></div>
-
-        <div class="hero-content">
-            <div class="hero-text">
-                <div class="hero-label">Game Design Case Study</div>
-                <h1 class="hero-title">Milk Man<br>Crushing</h1>
-                <p class="hero-subtitle">Problem Solving and Innovation</p>
-
-                <div class="meta-chips">
+    <div id="overview" class="ed-book" data-print="milk">
+    <div class="ed-front">
+        <div class="ed-paint" aria-hidden="true"><div class="ed-scene"></div><canvas></canvas></div>
+        <div class="ed-lettering">
+            <div class="ed-mark" aria-hidden="true"></div>
+            <div class="ed-note"><div class="hero-label">Game Design Case Study</div></div>
+            <h1>Milk Man<br>Crushing</h1>
+            <div class="ed-sub"><p class="hero-subtitle">Problem Solving and Innovation</p></div>
+        </div>
+    </div>
+    <div class="ed-lead ed-chips"><div class="meta-chips">
                     <span class="meta-chip">Party Game</span>
                     <span class="meta-chip">Top-Down Arena</span>
-                    <span class="meta-chip">Chaotic Multiplayer</span>
+                    <span class="meta-chip">Multiplayer Free-for-All</span>
                     <span class="meta-chip">Slippery Movement</span>
                     <span class="meta-chip">Cow Chase</span>
                     <span class="meta-chip">Design Case Study</span>
                 </div>
 
                 <div class="hero-quote">
-                    <p>Milk Man Crushing is a multiplayer party game built around chaotic movement, shared objectives, and player disruption. The project evolved through several rounds of testing, with each iteration focused on solving a different player experience problem.</p>
-                </div>
-            </div>
-
-            <div class="hero-deco">
+                    <p>Milk Man Crushing is a multiplayer party game. Players slide across the arena in a chaotic race to collect milk from the same cow while getting in each other’s way. I ran several rounds of playtesting and focused each iteration on a different problem players encountered.</p>
+                </div><div class="hero-deco">
                 <svg class="milk-bottle" viewBox="0 0 120 160" fill="none">
                     <!-- Bottle Cap -->
                     <rect x="40" y="5" width="40" height="15" rx="3" fill="#5BB1E8"/>
@@ -729,15 +734,15 @@ order: -1;
                     <circle cx="68" cy="90" r="2" fill="#7ecfff" opacity="0.2"/>
                     <circle cx="75" cy="100" r="2.5" fill="#7ecfff" opacity="0.25"/>
                 </svg>
-            </div>
-        </div>
-    </section>
+            </div></div>
+</div>
+
 
     <main>
         <section id="ai-use" class="section">
             <h2 class="section-title">AI Use</h2>
             <div class="content-panel p-6">
-                <p>Some visual assets in this project were generated using AI.</p>
+                <p>Some of the game’s visual assets were generated with AI.</p>
             </div>
         </section>
         <section id="prototype" class="section">
@@ -746,122 +751,122 @@ order: -1;
                 Initial Prototype
             </h2>
             <div class="content-panel p-6">
-                <p>The first playable version simplified the original concept into a functional prototype.</p>
-                <p>Players collected milk as a progress value. The win condition was reaching one hundred percent milk. Shooting was separated into another system with its own cooldown. Players used one trigger to collect milk and another trigger to shoot.</p>
-                <p>The game was presented as a top-down 2D arena. Players were represented as simple colored shapes moving on a very slippery surface. Movement was intentionally unstable to create chaotic control and unpredictable interactions.</p>
-                <p>The cow moved autonomously and could push players away. There was no health system, no elimination, and no ghost mechanic. The game focused entirely on reaching the milk goal before others.</p>
+                <p>I simplified the original concept to build the first playable prototype.</p>
+                <p>Collecting milk filled a progress gauge. The first player to reach 100% won. Shooting worked independently of milk collection and had its own cooldown. Players used one trigger to collect milk and the other to shoot.</p>
+                <p>Each player controlled a simple colored shape in a top-down 2D arena. I made the floor extremely slippery so players would struggle to steer. This added to the chaos and made encounters between players unpredictable.</p>
+                <p>The cow moved on its own and could knock players aside. The prototype had no health, elimination, or ghost mechanics. The entire match came down to who could collect enough milk first.</p>
             </div>
         </section>
 
         <section id="iteration-1" class="section">
             <h2 class="section-title">
                 <span class="section-badge">2</span>
-                Iteration One
+                First Iteration
             </h2>
             <div class="card-grid">
                 <article class="card">
-                    <h3>Problem Discovery</h3>
-                    <p>During the first round of playtesting, players consistently avoided using the shooting mechanic. Players focused only on collecting milk and ignored shooting even when it was available.</p>
+                    <h3>Playtest Observations</h3>
+                    <p>In the first playtest, players focused entirely on collecting milk. They ignored shooting even when it was off cooldown.</p>
                 </article>
                 <article class="card">
-                    <h3>Cause Analysis</h3>
-                    <p>The shooting system did not provide enough value compared to its cost. Players needed to manage cooldowns and use an additional button, but the impact was not strong enough to justify the effort.</p>
+                    <h3>Why It Happened</h3>
+                    <p>Shooting meant keeping track of a cooldown and pressing an extra button. Even a successful hit had too little impact to justify the effort.</p>
                 </article>
                 <article class="card">
                     <h3>Design Decision</h3>
-                    <p>The design direction shifted toward increasing interaction and reducing friction. The shooting mechanic was redesigned to become a core interaction instead of an optional tool.</p>
+                    <p>I decided to make shooting easier to use and give players a reason to engage each other. I wanted firing at opponents to become a central part of play.</p>
                 </article>
                 <article class="card">
                     <h3>Implementation</h3>
-                    <p>A stun system was introduced. Players now accumulate stun when hit, and reaching a threshold temporarily disables movement. The shooting mechanic was changed to unlimited use.</p>
+                    <p>I introduced a stun mechanic. With each hit, stun built up on the target. Once it reached a threshold, the target briefly lost the ability to move. I also removed the firing restriction so players could shoot at will.</p>
                 </article>
             </div>
             <div class="highlight-box">
-                <p>Key outcome: players started using the interaction system instead of ignoring it.</p>
+                <p>After the change, players began actively shooting at each other to disrupt milk collection.</p>
             </div>
         </section>
 
         <section id="iteration-2" class="section">
             <h2 class="section-title">
                 <span class="section-badge">3</span>
-                Iteration Two
+                Second Iteration
             </h2>
             <div class="card-grid">
                 <article class="card">
-                    <h3>Problem Discovery</h3>
-                    <p>Some players found the movement system too difficult to control. The slippery movement created a skill gap between players, which reduced accessibility for casual players.</p>
+                    <h3>Playtest Observations</h3>
+                    <p>Some players struggled to control their movement. The slippery floor widened the gap between skill levels and made it particularly hard for casual players to keep up.</p>
                 </article>
                 <article class="card">
-                    <h3>Cause Analysis</h3>
-                    <p>The game provided only one difficulty level and one dominant play pattern. Players with less control struggled to participate effectively.</p>
+                    <h3>Why It Happened</h3>
+                    <p>The game had a single difficulty setting and one dominant way to play. Players who struggled to steer had little chance to compete.</p>
                 </article>
                 <article class="card">
                     <h3>Design Decision</h3>
-                    <p>The design direction shifted toward flexibility and player choice. The system needed to support different skill levels.</p>
+                    <p>I decided to let players choose a difficulty setting that suited their skill level.</p>
                 </article>
                 <article class="card">
                     <h3>Implementation</h3>
-                    <p>A mode selection system was introduced. Three difficulty modes: Easy (reduced speed), Normal (original), Hard (click-to-collect, milk as ammo). Supports 2-6 players.</p>
+                    <p>I added a choice of three difficulty modes. Easy reduced movement speed. Normal kept the original rules. Hard required players to click to collect milk and use that milk as ammunition. The game supported 2–6 players.</p>
                 </article>
             </div>
             <div class="highlight-box">
-                <p>Key outcome: the project moved from one fixed play pattern to multiple player-friendly modes.</p>
+                <p>With several modes to choose from, players could find a more approachable way to play.</p>
             </div>
         </section>
 
         <section id="iteration-3" class="section">
             <h2 class="section-title">
                 <span class="section-badge">4</span>
-                Iteration Three
+                Third Iteration
             </h2>
             <div class="card-grid">
                 <article class="card">
-                    <h3>Problem Discovery</h3>
-                    <p>Players experienced long periods without control due to repeated stun effects. The game became less playable in larger groups.</p>
+                    <h3>Playtest Observations</h3>
+                    <p>Repeated stuns left players unable to control their characters for long stretches. The game became much harder to play in larger groups.</p>
                 </article>
                 <article class="card">
-                    <h3>Cause Analysis</h3>
-                    <p>The stun system did not limit stacking effects and was not balanced for higher player counts.</p>
+                    <h3>Why It Happened</h3>
+                    <p>Stuns could stack without limit, and I hadn’t accounted for larger groups when balancing the mechanic.</p>
                 </article>
                 <article class="card">
                     <h3>Design Decision</h3>
-                    <p>The system needed to maintain chaos while preserving player control.</p>
+                    <p>I wanted to keep the chaos of a party game while making sure players could still control their characters.</p>
                 </article>
                 <article class="card">
                     <h3>Implementation</h3>
-                    <p>Stun accumulation was disabled during stun states. Stun duration reduced from five seconds to one second. Audio and music feedback were added.</p>
+                    <p>Hits no longer contributed to stun buildup while a player was stunned. I cut the stun duration from 5 seconds to 1 second and added sound effects and music to give players feedback.</p>
                 </article>
             </div>
             <div class="highlight-box">
-                <p>Key outcome: the game kept its chaotic energy without locking players out of play.</p>
+                <p>Matches stayed lively and chaotic, and stunned players could quickly rejoin the action.</p>
             </div>
         </section>
 
         <section id="result" class="section">
             <h2 class="section-title">
                 <span class="section-badge">5</span>
-                Final Validation
+                Final Playtest Results
             </h2>
             <div class="content-panel p-6">
-                <p>After the stun change, the write-up records that players stayed active, interaction stayed frequent, and control was preserved.</p>
-                <p>It does not list remaining complaints. Questions still worth testing are whether the one-second stun and the three difficulty modes hold across the stated 2–6 players.</p>
-                <p>This page has no gameplay screenshot or video. The bottle drawing is decoration.</p>
+                <p>The playtest notes show that after the stun changes, players stayed active, interacted frequently, and felt in control of their characters.</p>
+                <p>The notes do not list any outstanding complaints. I still need to test whether the one-second stun and all three difficulty modes work well across the full range of 2–6 players.</p>
+                <p>This page contains no gameplay screenshots or footage. The milk bottle illustration is decorative.</p>
             </div>
             <div class="quote-box">
-                <p>The final version preserved the party game energy while making the system clearer, fairer, and more responsive across different player counts.</p>
+                <p>The final version kept the energy of a party game. Across different group sizes, the rules were easier to understand, competition felt fairer, and the controls felt more responsive.</p>
             </div>
         </section>
 
         <section class="section">
             <h2 class="section-title">
                 <span class="section-badge">6</span>
-                Reflection
+                Design Reflection
             </h2>
             <div class="content-panel p-6">
-                <p>This project demonstrates how player behavior reveals problems that are not visible in design intentions.</p>
-                <p>The first iteration showed that unused mechanics indicate a mismatch between effort and reward. The second iteration showed that accessibility and depth must be balanced to support different players. The third iteration showed that systems must scale with player count.</p>
-                <p>Each design change was guided by direct observation of player experience rather than assumptions.</p>
-                <p>In future projects, systems will be tested earlier with a focus on player behavior, and mechanics will be evaluated based on how often and how naturally players choose to use them.</p>
+                <p>Watching people play revealed problems I had overlooked when designing the game.</p>
+                <p>The first iteration taught me that when players ignore a mechanic, the payoff may be too small for the effort involved. The second showed me how important it is to balance accessibility and depth for players of different skill levels. The third taught me to account for how a mechanic behaves as the player count changes.</p>
+                <p>I based each change on what I observed during playtests and checked my assumptions against how people actually played.</p>
+                <p>In future projects, I’ll test systems earlier and pay close attention to player behavior. To evaluate a mechanic, I’ll look at how often players choose to use it and how naturally it fits into the way they play.</p>
             </div>
         </section>
     </main>

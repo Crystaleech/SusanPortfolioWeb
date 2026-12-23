@@ -1,0 +1,93 @@
+/* Title compositions, all in the same moving print stack as the original nine. */
+.title-open[data-world=five]{--crop:58% 49%;--mobile:30%;--black:#f1e5c8;--foil:#f0cb8d;--sel:#9b1d13;--cursor:#a52114}
+.title-open[data-world=milk]{--crop:52% 42%;--mobile:26%;--black:#111632;--sel:#ffdb4c;--cursor:#ffee83}
+.title-open[data-world=moderator]{--crop:50% 35%;--mobile:50%;--black:#05070c;--foil:#eff6e6;--sel:#fff7ca;--cursor:#f64532}
+body.title-open:is([data-world=moderator],[data-world=milk],[data-world=five]) .shade{background:none}
+.title-open:is([data-world=moderator],[data-world=milk],[data-world=five]) .shade:after{mix-blend-mode:soft-light;opacity:.64}
+.title-open:is([data-world=moderator],[data-world=milk],[data-world=five]) #title-stage #opening{display:block;position:absolute;inset:0;transform:none;width:100%;max-width:none}
+.title-open:is([data-world=moderator],[data-world=milk],[data-world=five]) #game-type{position:absolute;filter:none;pointer-events:none;isolation:isolate}
+.title-open:is([data-world=moderator],[data-world=milk],[data-world=five]) #game-menu{margin:0;position:absolute}
+body.title-open[data-world=five] #game-type{top:8%;left:79%;width:min(16vw,28dvh);height:53%;translate:-50% 0;color:#191e1d}
+.wuxing-ink{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;filter:url(#rough)}
+.wuxing-ink b{font:normal min(12vw,15.5dvh)/.84 var(--brush);display:block;letter-spacing:0;-webkit-text-stroke:.012em currentColor;transform:rotate(-7deg);margin-left:.05em}
+.wuxing-ink b:nth-child(2){transform:rotate(4deg);margin-left:-.18em}
+.wuxing-ink b:nth-child(3){transform:rotate(-11deg) scale(.78);margin-left:.19em;line-height:.7;color:#a52c14}
+.wuxing-ink b:nth-child(4){transform:rotate(-4deg);margin-left:-.07em}
+.wuxing-name{position:absolute;writing-mode:vertical-rl;left:91%;top:9%;font:600 min(1.32vw,1.94dvh) var(--caps);letter-spacing:.16em;color:#33251b;white-space:nowrap}
+body.title-open[data-world=five] #game-menu{left:79%;top:65.4%;translate:-50% 0;color:#282328}
+body.title-open[data-world=five] #game-menu button{font:500 clamp(17px,min(1.7vw,2.88dvh),42px)/1.16 var(--serif);letter-spacing:.24em;text-shadow:none;min-height:min(6.5dvh,85px)}
+body.title-open[data-world=five] #game-menu button:lang(en){letter-spacing:.06em;font-size:min(2.3vw,3.46dvh);font-weight:600}
+body.title-open[data-world=five] #game-menu button.selected{font-weight:700}
+body.title-open[data-world=five] #game-menu button:before,body.title-open[data-world=five] #game-menu button:after{width:.83em;height:.53em}
+body.title-open[data-world=milk] #game-type{width:min(44vw,83dvh);left:73%;top:33%;translate:-50% -50%;rotate:-8deg}
+.dairy-stamp{display:grid;justify-items:center;filter:drop-shadow(0 .43vw #0c172d)}
+.dairy-stamp span{color:#fff6da;font:900 italic min(3vw,5dvh)/1.2 "Microsoft YaHei",sans-serif;letter-spacing:.15em;-webkit-text-stroke:.26em #10162f;paint-order:stroke fill;rotate:-1deg}
+body.title-open[data-world=milk] #game-menu{bottom:7.7%;right:4.8%;gap:1.22vw;flex-direction:row;justify-content:space-between;color:#fff6e5}
+body.title-open[data-world=milk] #game-menu button{font:900 italic clamp(16px,min(1.52vw,2.8dvh),40px)/1.18 'Microsoft YaHei',sans-serif;letter-spacing:.07em;padding:0 .7em;min-height:2.15em;z-index:0;transition:scale .18s,rotate .18s;text-shadow:0 2px 2px #191324}
+body.title-open[data-world=milk] #game-menu button:lang(en){font:400 min(2.1vw,3.25dvh)/1 Remedy;letter-spacing:0;text-transform:uppercase}
+body.title-open[data-world=milk] #game-menu button:after{content:none}
+body.title-open[data-world=milk] #game-menu button:before{z-index:-1;inset:0;clip-path:polygon(6% 14%,99% 3%,95% 21%,100% 20%,91% 90%,76% 89%,78% 96%,0 97%,6% 67%,0 71%);width:100%;height:100%;transform:none;background:#ffdb37}
+body.title-open[data-world=milk] #game-menu button.selected{rotate:-4deg;color:#13182f;text-shadow:none;scale:1.13;filter:drop-shadow(.26em .22em 0 #fa3f3a)}
+body.title-open[data-world=moderator] #game-type{position:absolute;left:50%;top:52%;translate:-50% -50%;color:#f5f0dd;width:min(52vw,91dvh);text-align:center}
+.mdr-print{filter:url(#rough) drop-shadow(0 .42vw .13vw #01010af0)}
+.title-open[data-world=moderator] #game-type svg.mdr-title{height:auto;filter:drop-shadow(3px 2px #d52718) drop-shadow(-3px -1px #007b87) drop-shadow(0 .2vw .23vw #01010a)}
+.censor-name{display:block;color:#f5e9d6;margin-left:.85em;font:bold min(1.55vw,2.64dvh)/1 Georgia;letter-spacing:.75em;text-shadow:0 2px 7px #000;margin-top:.6em}
+body.title-open[data-world=moderator] #game-menu{color:#eeeae0;top:66%;left:50%;translate:-50% 0}
+body.title-open[data-world=moderator] #game-menu button{font:600 clamp(15px,min(1.4vw,2.58dvh),32px)/1.4 "Microsoft YaHei",sans-serif;min-height:6.35dvh;letter-spacing:.32em;padding:.28em .65em .28em .97em;transition:color .2s,scale .2s}
+body.title-open[data-world=moderator] #game-menu button:lang(en){font:700 min(1.6vw,2.86dvh)/1 Inter,sans-serif;letter-spacing:.1em}
+body.title-open[data-world=moderator] #game-menu button:before,body.title-open[data-world=moderator] #game-menu button:after{width:.95em;height:.65em;clip-path:polygon(0 0,100% 50%,0 100%,25% 50%);background:#fc3522;filter:drop-shadow(0 0 4px #e4231c)}
+
+/* At TV aspect ratios keep the top arc and the bottom of the crest in frame. */
+@media(min-aspect-ratio:19/10) {
+ body.title-open[data-world=five] .scenery{width:calc(182dvh + 3vw);mask-image:linear-gradient(90deg,#000 88%,transparent)}
+ body.title-open[data-world=moderator] .scenery .vista{object-position:50% 23%}
+}
+@media(min-aspect-ratio:11/10) and (max-aspect-ratio:3/2){
+ body.title-open[data-world=five]{--crop:46% 50%}
+ body.title-open[data-world=five] #game-type,body.title-open[data-world=five] #game-menu{left:85%}
+ body.title-open[data-world=milk]{--crop:41% 45%}
+ body.title-open[data-world=milk] #game-type{left:75%;top:32%;width:43vw}
+ body.title-open[data-world=milk] #game-menu{right:4vw;gap:1.6vw}
+ body.title-open[data-world=moderator] #game-type{width:min(76vw,94dvh)}
+}
+@media(max-aspect-ratio:11/10) {
+ body.title-open:is([data-world=five],[data-world=moderator],[data-world=milk]) #title-stage #game-menu{position:absolute;margin:0}
+ body.title-open[data-world=five]{--mobile:0%;--black:#ede6d3}
+ body.title-open[data-world=five] .scenery{width:min(160vw,82dvh);height:min(88vw,46dvh);left:50%;translate:-33%;mask-image:linear-gradient(#000 92%,transparent),linear-gradient(90deg,transparent,#000 4%,#000 65%,transparent 73%);mask-composite:intersect}
+ body.title-open[data-world=five] #title-stage #game-type{left:50%;width:94%;height:15dvh;top:46%}
+ .wuxing-ink{flex-direction:row;bottom:2.9dvh}
+ .wuxing-ink b{font-size:min(17.7vw,10dvh);margin:0 .03em}
+ .wuxing-ink b:nth-child(2){margin-left:.03em}
+ .wuxing-ink b:nth-child(3){margin-left:-.13em}
+ .wuxing-name{writing-mode:horizontal-tb;left:50%;translate:-50%;top:auto;bottom:0;font-size:min(3.1vw,1.76dvh)}
+ body.title-open[data-world=five] #title-stage #game-menu{top:65%;left:50%;translate:-50% 0}
+ body.title-open[data-world=milk]{--mobile:22%;--black:#101329}
+ body.title-open[data-world=milk] .scenery{height:64%;mask-image:linear-gradient(#000 68%,transparent 98%)}
+ body.title-open[data-world=milk] #title-stage #game-type{left:50%;top:54%;width:min(89vw,50dvh);max-width:100vw;rotate:-9deg}
+ .dairy-stamp span{font-size:min(6.4vw,3.3dvh)}
+ body.title-open[data-world=milk] #title-stage #game-menu{display:grid;grid-template-columns:1fr 1fr;left:50%;right:auto;bottom:8%;gap:2.5dvh 4vw;translate:-50% 0}
+ body.title-open[data-world=milk] #title-stage #game-menu button{font-size:clamp(16px,min(4.7vw,2.5dvh),30px);min-height:5.65dvh}
+ body.title-open[data-world=moderator] .scenery{height:83%;mask-image:linear-gradient(#000 69%,transparent 100%)}
+ body.title-open[data-world=moderator] #title-stage #game-type{top:44%;width:min(90vw,65dvh);max-width:none}
+ .censor-name{font-size:min(3.4vw,1.8dvh);letter-spacing:.61em;margin-left:.61em;margin-top:1em}
+ body.title-open[data-world=moderator] #title-stage #game-menu{top:57.5%;left:50%;translate:-50% 0}
+ body.title-open:is([data-world=five],[data-world=moderator]) #title-stage #game-menu button{font-size:clamp(16px,min(5vw,2.6dvh),31px);min-height:7.25dvh}
+ body.title-open:is([data-world=milk],[data-world=five],[data-world=moderator]) #title-stage #game-menu button:lang(en){font-size:clamp(17px,min(5.5vw,2.96dvh),34px)}
+}
+@media(max-height:540px) and (min-aspect-ratio:11/10) {
+ body.title-open:is([data-world=five],[data-world=moderator]) #title-stage #game-menu{top:63%}
+ body.title-open:is([data-world=five],[data-world=moderator]) #title-stage #game-menu button{min-height:8.3dvh;font-size:clamp(13px,3.6dvh,18px);padding-block:0}
+ body.title-open[data-world=milk] #title-stage #game-menu button{font-size:clamp(13px,3.65dvh,18px)}
+}
+.edge-print{display:none}
+@media(max-aspect-ratio:11/10) {
+ .edge-print{display:block;position:absolute;width:min(30vw,19dvh);pointer-events:none}
+ .edge-0{left:0;top:61%;animation:pass-feed 7s ease-in-out infinite}
+ .edge-1{right:0;top:67%;animation:pass-feed 8.7s -4s ease-in-out infinite reverse}
+ @keyframes pass-feed{0%,100%{translate:-6% 2%}52%{translate:5% -2%}}
+
+}
+@media(min-aspect-ratio: 62/100) and (max-aspect-ratio:11/10){
+ body.title-open[data-world=milk]{--mobile:12%}
+}
+

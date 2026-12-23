@@ -1,0 +1,17 @@
+.vere-run{position:absolute;inset:0;isolation:isolate;overflow:hidden;background:#191923;color:#fff6db;touch-action:none;user-select:none;-webkit-user-select:none;font:600 clamp(13px,1.14vw,20px)/1.4 "Courier New","Microsoft YaHei",monospace}
+.vere-run canvas{position:absolute;inset:0;width:100%;height:100%}
+.vere-run button{font:inherit;color:inherit;display:grid;place-items:center;cursor:pointer;touch-action:none;appearance:none;background:#1c1b29bd;border:2px solid currentColor;box-shadow:3px 4px #11132799;border-radius:3px;padding:.6em 1em}
+.vere-run button:is(:focus-visible,:hover,.vr-hot){background:#ffeacb;color:#1f2433}
+.vere-run [hidden]{display:none}
+.vere-run .vr-foot{position:absolute;left:50%;bottom:max(4vh,16px);transform:translateX(-50%);display:flex;align-items:center;gap:2em;white-space:nowrap;letter-spacing:.08em;text-shadow:1px 1px #111}
+.vere-run .vr-goal{color:#ffdfa1}
+.vere-run kbd{font:inherit;border:1px solid;padding:.18em .4em;box-shadow:0 2px;border-radius:3px}
+.vere-run .vr-pad{display:none;position:absolute;bottom:max(4vh,env(safe-area-inset-bottom));inset-inline:5%;gap:12px}
+.vere-run .vr-pad button{width:clamp(52px,14vmin,84px);aspect-ratio:1;font:23px monospace;padding:0}
+.vere-run .vr-pad button:last-child{margin-left:auto}
+.vere-run .vr-end{position:absolute;inset:0;background:#0f1020c9;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:28px}
+.vere-run .vr-end strong{font-size:clamp(28px,5vw,74px);text-shadow:3px 0 #c32b55,-3px 1px #138ea6;letter-spacing:.07em}
+@media(pointer:coarse),(max-width:780px){.vere-run .vr-pad{display:flex}.vere-run .vr-foot{bottom:calc(max(4vh,env(safe-area-inset-bottom)) + clamp(52px,14vmin,84px) + 12px)}.vere-run .vr-keys{display:none}.vere-run .vr-goal{background:#16141ccc;padding:.3em .7em}}
+@media(max-width:380px){.vere-run .vr-goal{font-size:3.24vw;letter-spacing:.02em}}
+@media(max-height:450px) and (orientation:landscape){.vere-run .vr-foot{bottom:6vh}.vere-run .vr-goal{font-size:clamp(10px,1.5vw,13px);letter-spacing:.01em}}
+

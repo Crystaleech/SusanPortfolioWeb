@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 438 341">
+  <defs>
+    <linearGradient id="gold" x1=".45" y1="0" x2=".43" y2="1">
+      <stop stop-color="#e6b060"/><stop offset=".21" stop-color="#fff3c4"/><stop offset=".55" stop-color="#fff0b8"/><stop offset=".9" stop-color="#dfa857"/><stop offset="1" stop-color="#b77b42"/>
+    </linearGradient>
+    <path id="T" d="M-5 -7Q0 0 12 0H45Q50 0 57 -7L53 23Q49 5 44 5L34 4V95L40 102 29 129 22 102V4L10 5Q4 5 0 23Z"/>
+    <path id="Y" d="M-4 0H22L15 5 31 51 44 7 37 0H58L49 8 33 57V100L42 105H13L22 100V59L3 7Z"/>
+    <path id="R" fill-rule="evenodd" d="M0 0H28C58 0 59 47 32 52Q42 56 45 76Q51 107 63 110C29 111 41 56 20 54V100L28 105H1L9 100V5ZM20 5V49Q40 51 40 26Q40 3 20 5Z"/>
+    <path id="A" fill-rule="evenodd" d="M27 -5L49 98 57 105 29 105 37 99 32 74H15L10 99 18 105H-3L5 98ZM17 68H31L24 31Z"/>
+    <path id="N" d="M-2 0H15L46 75 45 6 37 0 60 0 51 6 51 112 13 18 14 98 21 105 -1 105 8 99 8 6Z"/>
+    <path id="S" d="M44 -2L43 26C37 1 22 -2 15 10C1 34 56 55 46 88C42 103 28 112 11 104L4 109V76C11 102 23 109 33 97C49 73 -1 51 4 22C6 7 16 -6 38 2Z"/>
+    <path id="C" d="M55 -4L54 31C49 6 34 -4 23 9C10 26 10 77 21 93C31 110 48 96 55 74Q57 100 37 106Q25 110 15 102C-5 87 -5 27 16 6Q27 -6 48 2Z"/>
+    <path id="O" fill-rule="evenodd" d="M30 -3C68 8 71 92 30 109C-8 96 -10 12 30 -3M30 105C53 93 51 15 30 1C8 14 10 92 30 105Z"/>
+    <path id="U" d="M-2 0H26L19 6V79Q19 105 33 101Q46 99 46 75V6L39 0H61L51 6V76Q52 108 30 108Q7 108 7 77V6Z"/>
+  </defs>
+  <g fill="#e8ad59">
+    <path d="M5 28L166 27 176 28 171 30 8 30ZM260 28L273 27 433 28 428 30 266 30Z"/>
+    <path d="M178 16Q195 29 199 16L205 29 219 8 232 29 238 16Q243 29 260 16L246 39Q219 34 192 39ZM193 42Q219 37 245 42L242 45Q219 41 196 45Z" fill-rule="evenodd"/>
+    <path fill="#bf3c21" d="M218 17L225 26 219 35 212 27Z"/><path d="M219 0L222 5 219 10 216 5Z"/>
+  </g>
+  <g fill="url(#gold)" transform="translate(8 64)">
+    <use href="#T" transform="scale(1.08)"/><use href="#Y" x="61"/>
+    <use href="#R" x="123"/><use href="#A" x="177"/>
+    <use href="#N" x="235"/><use href="#T" x="302"/><use href="#S" x="374"/>
+    <path d="M368 0l6 7-12 20 3-17-4-4z"/>
+  </g>
+  <g fill="url(#gold)" transform="translate(49 188) scale(1.17 1.19)">
+    <use href="#C"/><use href="#O" x="57"/>
+    <use href="#U" x="117"/><use href="#R" x="179"/><use href="#T" x="237"/>
+    <path d="M87 30L90 48 97 52 90 56 87 79 84 56 77 52 84 48Z"/>
+  </g>
+  <g fill="#daa453">
+    <path d="M91 329L198 327 207 329 200 331ZM229 329L237 327 331 330 236 331ZM212 329L219 323 226 329 219 336Z"/>
+    <path d="M34 192L36 234 42 244 36 250 34 293 33 250 27 244 33 234ZM404 192L406 234 412 244 406 250 404 293 403 250 397 244 403 234Z"/>
+  </g>
+</svg>

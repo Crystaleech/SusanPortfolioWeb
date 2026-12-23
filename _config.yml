@@ -1,0 +1,16 @@
+# Only the site and its public downloads are served by GitHub Pages.
+exclude:
+  - .cowork-temp
+  - .minimax
+  - .gitattributes
+  - _tests
+  - _scores.cjs
+  - _serve.js
+  - _export_portfolio_pdf.ps1
+  - README.md
+  - atelier/sound-src
+  - atelier/reels/cuts.csv
+  - pasted-text-2026-03-30T21-20-43.txt
+  - five-elemental-clash.html.bak
+  - wonder-tales.html.bak
+

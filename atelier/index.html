@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<style>@media(prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}</style>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#090e10">
+<meta name="robots" content="noindex">
+<title>Celine · 游戏设计作品集</title>
+<link rel="icon" type="image/svg+xml" href="mark.svg">
+<link rel="preload" href="fonts/mashanzheng.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/caveat.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/console-hand.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="stage.css?v=27">
+<link rel="stylesheet" href="stories.css?v=27">
+<link rel="stylesheet" href="court.css?v=27">
+<link rel="stylesheet" href="moderator.css?v=27">
+<link rel="stylesheet" href="magnets.css?v=27">
+<script defer src="prints.js?v=27"></script>
+<script defer src="court.js?v=27"></script>
+<script defer src="moderator.js?v=27"></script>
+<script defer src="magnets.js?v=27"></script>
+<script defer src="stories.js?v=27"></script>
+<link rel="stylesheet" href="vere-play.css?v=27">
+<script defer src="vere-play.js?v=27"></script>
+<script defer src="planes/cinnabar.js?v=27"></script>
+<script defer src="planes/solstice.js?v=27"></script>
+<script defer src="planes/milk.js?v=27"></script>
+<script defer src="planes/sushi.js?v=27"></script>
+<script defer src="planes/bitter.js?v=27"></script>
+<script defer src="planes/garden.js?v=27"></script>
+<script defer src="planes/horizons.js?v=27"></script>
+<script defer src="planes/print.js?v=27"></script>
+<script defer src="planes/camera.js?v=32"></script>
+<link rel="stylesheet" href="pocket.css?v=27">
+
+<link rel="stylesheet" href="reels.css?v=27">
+<script defer src="sketches.js?v=32"></script>
+<script defer src="hardware.js?v=27"></script>
+<script defer src="pocket.js?v=32"></script>
+<script defer src="premieres.js?v=27"></script>
+<script defer src="planes/valley.js?v=27"></script>
+<link rel="stylesheet" href="record.css?v=27">
+<script defer src="record.js?v=27"></script>
+<script defer src="journey.js?v=27"></script>
+<link rel="stylesheet" href="journey.css?v=27">
+<link rel="stylesheet" href="showcase.css?v=28">
+<script defer src="journals.js?v=32"></script>
+<script defer src="showcase.js?v=28"></script>
+<link rel="stylesheet" href="sidequests.css?v=27">
+<script defer src="sidequests.js?v=27"></script>
+<link rel="stylesheet" href="cinema.css?v=27">
+<link rel="stylesheet" href="binding.css?v=34">
+<script defer src="folio.js?v=32"></script>
+<link rel="stylesheet" href="prologue.css?v=27">
+<script defer src="planes/atmosphere.js?v=27"></script>
+<script defer src="sound/score.js?v=32"></script>
+<script defer src="reel-audio.js?v=27"></script>
+<script defer src="radio-art.js?v=27"></script>
+<script defer src="prologue.js?v=33"></script>
+<script defer src="arrival-summer.js?v=27"></script>
+<script defer src="arrival-tales.js?v=27"></script>
+<script defer src="arrival-city.js?v=27"></script>
+<script defer src="arrival-night.js?v=27"></script>
+<link rel="stylesheet" href="play/arcade.css?v=27">
+<script defer src="play/arcade.js?v=34"></script>
+<link rel="stylesheet" href="light.css?v=33">
+<script defer src="light.js?v=33"></script>
+<link rel="stylesheet" href="fit.css?v=34">
+<script defer src="stage.js?v=34"></script>
+</head>
+<body data-world="wonder">
+<svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<defs>
+  <filter id="pencil" x="-3%" width="106%" y="-3%" height="106%">
+    <feTurbulence type="fractalNoise" baseFrequency=".077" numOctaves="3" result="noise" seed="4"/>
+    <feDisplacementMap in="SourceGraphic" in2="noise" scale="1.9" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+  <filter id="fibres" x="-8%" width="116%" y="-25%" height="150%">
+    <feTurbulence type="fractalNoise" baseFrequency=".018 .24" numOctaves="4" result="ink" seed="4"/>
+    <feDisplacementMap in="SourceGraphic" in2="ink" scale="12" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+  <filter id="rough" x="-10%" y="-12%" width="120%" height="130%">
+    <feTurbulence type="fractalNoise" baseFrequency=".45" numOctaves="3" result="noise" seed="9"/>
+    <feDisplacementMap in="SourceGraphic" in2="noise" scale="2.4" />
+  </filter>
+  <symbol id="star" viewBox="0 0 32 32"><path fill="currentColor" stroke="none" d="M16 0C17.2 12 19.4 14.5 31 16 19 17 17.2 20 16 32 14.5 20 12.6 17 1 16 12 14.5 14.5 12 16 0"/></symbol>
+  <symbol id="sound" viewBox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9zm13-1c2 2 2 6 0 8m3-11c4 4 4 10 0 14"/></symbol>
+  <symbol id="mute" viewBox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9zm13 1 5 5m0-5-5 5"/></symbol>
+  <symbol id="fan" viewBox="0 0 24 24"><path d="M12 2v13a6 6 0 0 0 6-6c0-4-6-7-6-7ZM2 16l11-6.5a6 6 0 0 0-8-2c-3.5 2-3 8.5-3 8.5Zm20 0-11-6.5a6 6 0 0 0 2 8.2c3 2.2 9-1.7 9-1.7Z"/></symbol>
+  <symbol id="grid" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></symbol>
+  <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+  <symbol id="arrow" viewBox="0 0 44 18"><path d="M1 9h41m-13-6c4 3 9 5 13 6-4 1-9 3-13 6M7 6l4 3-4 3"/></symbol>
+  <symbol id="chev" viewBox="0 0 40 60"><path d="M11 7 30 30 11 53M3 20l8 10-8 10" stroke-width="1.3"/><path fill="currentColor" stroke="none" d="M12 15 25 30 12 45 18 30Z"/></symbol>
+  <symbol id="enter" viewBox="0 0 24 24"><path d="M21 5v10H4m5-5-5 5 5 5"/></symbol>
+  <symbol id="launch" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+  <symbol id="pause" viewBox="0 0 24 24"><path stroke-width="3" d="M8 5v14m8-14v14"/></symbol>
+  <symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M6 4v16l14-8z"/></symbol>
+  <symbol id="expand" viewBox="0 0 24 24"><path d="M9 3H3v6m0 6v6h6m6 0h6v-6M15 3h6v6"/></symbol>
+</defs>
+</svg>
+<main id="desk" hidden></main>
+<div class="gallery" id="gallery" hidden>
+  <div class="scenery" id="scenery" aria-hidden="true"></div>
+  <canvas id="weather" aria-hidden="true"></canvas>
+  <div class="shade" aria-hidden="true"></div>
+  <main id="welcome" hidden></main>
+  <main id="title-stage">
+    <section id="opening">
+      <h1 id="game-type" aria-live="polite"></h1>
+      <nav id="game-menu">
+        <button id="explore-title"></button>
+        <button id="notes-title"></button>
+        <button id="credits-title"></button>
+        <button id="eject"></button>
+      </nav>
+    </section>
+    <section id="folio" hidden></section>
+  </main>
+</div>
+<main id="arcade" hidden></main>
+<button id="demo21" hidden><svg class="ic"><use href="#play"/></svg><span></span></button>
+<section id="overlay" hidden><div id="view"></div></section>
+<header id="top">
+ <button id="home" class="logo"><img width="48" height="48" src="mark.svg" alt=""><span>Celine<small>GAME DESIGN</small></span></button>
+ <button id="back" hidden><svg class="ic"><use href="#arrow"/></svg><span></span></button>
+ <nav id="nav"><button id="selection"></button><button id="library"></button><button id="bio"></button><button id="contact"></button></nav>
+ <div class="tools">
+ <button id="lang"></button><button id="audio"></button><button id="motion"></button><button id="full"><svg class="ic"><use href="#expand"/></svg></button>
+ </div>
+</header>
+<noscript><a href="../projects.html">Browse projects · 查看作品</a></noscript>
+</body></html>

@@ -1,0 +1,78 @@
+/* The two illustrations occupy the unused side of the spread. Neither
+   participates in navigation or covers a line of copy. */
+html[data-edition=vere] main .vere-plate {
+  display:none;
+  pointer-events:none;
+  user-select:none;
+}
+html[data-edition=vere] .vere-plate img {
+  display:block;
+  width:100%;
+  height:auto;
+  max-height:69svh;
+  object-fit:contain;
+}
+@media (min-width:880px) {
+  html[data-edition=vere] main #experience {
+    display:grid;
+    grid-template-columns:minmax(0,1fr) minmax(0,29%);
+    gap:clamp(40px,5vw,84px);
+    view-timeline-name:--vere-interval;
+  }
+  html[data-edition=vere] #experience>.max-w-5xl {
+    padding:0;
+    margin:0;
+  }
+  html[data-edition=vere] #experience .vere-plate {
+    display:block;
+    align-self:start;
+    position:sticky;
+    top:max(calc(var(--bar) + 1em),calc(53svh - min(22vw,33svh,300px)));
+  }
+}
+@media (min-width:1024px) {
+  /* This column is as tall as the entire production log alongside it. */
+  html[data-edition=vere] #role { overflow:visible }
+  html[data-edition=vere] #role>.absolute { display:none }
+  html[data-edition=vere] #role .grid>.content-panel:first-child {
+    display:flex;
+    flex-direction:column;
+  }
+  html[data-edition=vere] #role .vere-plate {
+    display:block;
+    flex:1 0 auto;
+    margin-top:2em;
+    view-timeline-name:--vere-label;
+  }
+  html[data-edition=vere] #role .vere-plate>div {
+    width:min(94%,480px);
+    position:sticky;
+    top:max(calc(var(--bar) + 1em),calc(53svh - min(20vw,33svh,270px)));
+    margin-inline:auto;
+  }
+}
+@supports (animation-timeline:view()) {
+  @media (prefers-reduced-motion:no-preference) {
+    #experience .vere-plate img {
+      animation:vere-descent 1s linear both;
+      animation-timeline:--vere-interval;
+      animation-range:cover 15% cover 85%;
+    }
+    #role .vere-plate img {
+      animation:vere-read 1s ease-in-out both;
+      animation-timeline:--vere-label;
+      animation-range:entry 8% exit 95%;
+    }
+  }
+}
+@keyframes vere-descent {
+  from { transform:translateY(-6%) rotate(-3deg) }
+  to   { transform:translateY(5%) rotate(2deg) }
+}
+@keyframes vere-read {
+  from { transform:translate(-2%,3%) rotate(-4deg) }
+  to   { transform:translate(2%,-2%) rotate(4deg) }
+}
+@media print {
+  html[data-edition=vere] main .vere-plate {display:none!important}
+}

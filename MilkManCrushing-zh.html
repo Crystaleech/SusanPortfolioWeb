@@ -1,7 +1,8 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html data-edition="milk" lang="zh-CN">
 <head>
     <meta charset="UTF-8">
+<style>@media(prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}</style>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>牛奶人乱斗 | Celine</title>
     <link rel="stylesheet" href="site-chrome.css">
@@ -32,9 +33,9 @@
         })();
     </script>
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet">
+    
+    
+    
 
     <style>
         :root {
@@ -285,6 +286,15 @@
             .hud-line-h, .hud-line-v { display: none; }
         }
     </style>
+    <link rel="stylesheet" href="atelier/edition.css?v=27">
+    <link rel="stylesheet" href="atelier/binding.css?v=34">
+    <link rel="preload" href="atelier/paint6/milk-logo.svg" as="image">
+    <script defer src="atelier/planes/valley.js?v=27"></script>
+    <script defer src="atelier/planes/milk.js?v=27"></script>
+    <script defer src="atelier/planes/print.js?v=27"></script>
+    <script defer src="atelier/planes/camera.js?v=27"></script>
+    <script defer src="atelier/sketches.js?v=27"></script>
+    <script defer src="atelier/edition.js?v=27"></script>
 </head>
 <body>
     <div class="bg-grid"></div>
@@ -312,33 +322,28 @@
         </div>
     </nav>
 
-    <section id="overview" class="hero">
-        <div class="hud-line-h hud-1"></div>
-        <div class="hud-line-h hud-2"></div>
-        <div class="hud-line-v hud-3"></div>
-        <div class="hud-line-v hud-4"></div>
-
-        <div class="hero-content">
-            <div class="hero-text">
-                <div class="hero-label">游戏设计案例</div>
-                <h1 class="hero-title">牛奶人<br>乱斗</h1>
-                <p class="hero-subtitle">问题解决与创新</p>
-
-                <div class="meta-chips">
+    <div id="overview" class="ed-book" data-print="milk">
+    <div class="ed-front">
+        <div class="ed-paint" aria-hidden="true"><div class="ed-scene"></div><canvas></canvas></div>
+        <div class="ed-lettering">
+            <div class="ed-mark" aria-hidden="true"></div>
+            <div class="ed-note"><div class="hero-label">游戏设计案例</div></div>
+            <h1>牛奶人<br>乱斗</h1>
+            <div class="ed-sub"><p class="hero-subtitle">设计问题与创新</p></div>
+        </div>
+    </div>
+    <div class="ed-lead ed-chips"><div class="meta-chips">
                     <span class="meta-chip">派对游戏</span>
                     <span class="meta-chip">俯视角竞技场</span>
                     <span class="meta-chip">多人混战</span>
-                    <span class="meta-chip">湿滑移动</span>
+                    <span class="meta-chip">滑行操控</span>
                     <span class="meta-chip">追牛夺奶</span>
                     <span class="meta-chip">设计案例</span>
                 </div>
 
                 <div class="hero-quote">
-                    <p>《牛奶人乱斗》（Milk Man Crushing）是一款围绕混乱移动、共同目标与玩家干扰打造的多人派对游戏。项目经历了多轮测试，每一轮迭代都聚焦解决一个不同的玩家体验问题。</p>
-                </div>
-            </div>
-
-            <div class="hero-deco">
+                    <p>《牛奶人乱斗》（Milk Man Crushing）是一款多人派对游戏。玩家在湿滑的场地上追赶同一头奶牛，在混战中争抢牛奶、互相干扰。我组织了多轮试玩，每轮迭代都针对玩家在对局中遇到的一个具体问题。</p>
+                </div><div class="hero-deco">
                 <svg class="milk-bottle" viewBox="0 0 120 160" fill="none">
                     <rect x="40" y="5" width="40" height="15" rx="3" fill="#5BB1E8"/>
                     <rect x="42" y="8" width="36" height="3" fill="#7ecfff"/>
@@ -354,79 +359,79 @@
                     <circle cx="68" cy="90" r="2" fill="#7ecfff" opacity="0.2"/>
                     <circle cx="75" cy="100" r="2.5" fill="#7ecfff" opacity="0.25"/>
                 </svg>
-            </div>
-        </div>
-    </section>
+            </div></div>
+</div>
+
 
     <main>
         <section id="ai-use" class="section">
             <h2 class="section-title">AI 使用说明</h2>
             <div class="content-panel p-6">
-                <p>本项目的部分图像素材使用 AI 生成。</p>
+                <p>本项目的部分图像素材由 AI 生成。</p>
             </div>
         </section>
         <section id="prototype" class="section">
             <h2 class="section-title"><span class="section-badge">1</span>初始原型</h2>
             <div class="content-panel p-6">
-                <p>第一个可玩版本把最初的概念简化成了一个能运行的原型。</p>
-                <p>玩家以收集牛奶作为进度，率先集满 100% 牛奶即获胜。射击是另一套独立系统，有单独的冷却时间。玩家用一个扳机键收集牛奶，用另一个扳机键射击。</p>
-                <p>游戏呈现为俯视角 2D 竞技场，玩家是在极其湿滑的地面上移动的简单彩色图形。移动的不稳定是刻意为之，用来制造混乱的操控和难以预料的互动。</p>
-                <p>奶牛会自主移动，并能把玩家撞开。这个版本没有生命值、没有淘汰，也没有幽灵机制，玩法完全集中在抢先达成集奶目标上。</p>
+                <p>我将最初的玩法构想简化，做出了第一个可玩原型。</p>
+                <p>集奶进度按百分比计算，最先达到 100% 的玩家获胜。射击与集奶相互独立，有单独的冷却时间。玩家用一个扳机键集奶，用另一个扳机键射击。</p>
+                <p>游戏采用俯视角。玩家各自操控一个简单的彩色图形，在 2D 竞技场中移动。我刻意把地面设得很滑，让玩家很难精准控制移动。这样一来，场面更混乱，玩家之间的互动也更难预料。</p>
+                <p>奶牛会自行移动，还能把玩家撞开。这个版本没有生命值、淘汰或幽灵机制，整场比赛只看谁先集满牛奶。</p>
             </div>
         </section>
 
         <section id="iteration-1" class="section">
-            <h2 class="section-title"><span class="section-badge">2</span>迭代一</h2>
+            <h2 class="section-title"><span class="section-badge">2</span>第一轮迭代</h2>
             <div class="card-grid">
-                <article class="card"><h3>问题发现</h3><p>第一轮测试中，玩家普遍回避射击机制：他们只专注于收集牛奶，即使射击可用也置之不理。</p></article>
-                <article class="card"><h3>原因分析</h3><p>射击带来的价值抵不上它的成本。玩家需要管理冷却、多按一个键，但效果不够明显，不值得为此费力。</p></article>
-                <article class="card"><h3>设计决策</h3><p>设计方向转向增强互动、减少操作摩擦。射击机制被重新设计，从可有可无的工具变为核心互动。</p></article>
-                <article class="card"><h3>落地实现</h3><p>引入眩晕系统：玩家被击中会累积眩晕值，达到阈值后会暂时无法移动。射击改为可无限使用。</p></article>
+                <article class="card"><h3>试玩观察</h3><p>第一轮试玩时，玩家普遍只顾着集奶。即使射击已经冷却完毕，他们也很少开枪。</p></article>
+                <article class="card"><h3>原因分析</h3><p>开枪要多按一个键，还得留意冷却时间。即使打中对手，效果也不明显，不值得玩家为此分心。</p></article>
+                <article class="card"><h3>设计决策</h3><p>我决定简化射击操作，鼓励玩家主动干扰对手，让原本可有可无的射击成为玩家互动的主要方式。</p></article>
+                <article class="card"><h3>具体改动</h3><p>我加入了眩晕机制。玩家每次被击中都会累积眩晕值，达到阈值后会暂时无法移动。我也取消了射击限制，玩家可以随时开火。</p></article>
             </div>
-            <div class="highlight-box"><p>关键结果：玩家开始主动使用互动系统，而不再忽视它。</p></div>
+            <div class="highlight-box"><p>调整后，玩家开始主动开枪干扰对手。</p></div>
         </section>
 
         <section id="iteration-2" class="section">
-            <h2 class="section-title"><span class="section-badge">3</span>迭代二</h2>
+            <h2 class="section-title"><span class="section-badge">3</span>第二轮迭代</h2>
             <div class="card-grid">
-                <article class="card"><h3>问题发现</h3><p>一些玩家觉得移动系统太难控制。湿滑的移动拉大了玩家之间的操作差距，降低了休闲玩家的可参与度。</p></article>
-                <article class="card"><h3>原因分析</h3><p>游戏只有一种难度和一种主导玩法，操控能力较弱的玩家很难有效参与。</p></article>
-                <article class="card"><h3>设计决策</h3><p>设计方向转向灵活性与玩家选择，系统需要能适配不同水平的玩家。</p></article>
-                <article class="card"><h3>落地实现</h3><p>引入模式选择系统，提供三种难度：简单（降低速度）、普通（原始体验）、困难（点击收集，牛奶即弹药）。支持 2-6 名玩家。</p></article>
+                <article class="card"><h3>试玩观察</h3><p>部分玩家觉得角色太难操控。湿滑的地面放大了玩家之间的操作水平差距，休闲玩家尤其难以跟上。</p></article>
+                <article class="card"><h3>原因分析</h3><p>游戏只有一种难度，玩家的主要玩法也很单一。还没掌握滑行操作的玩家很难参与争夺。</p></article>
+                <article class="card"><h3>设计决策</h3><p>我决定把难度选择交给玩家，让不同水平的玩家都能找到适合自己的玩法。</p></article>
+                <article class="card"><h3>具体改动</h3><p>我加入了模式选择功能，提供三档难度。简单模式降低移动速度，普通模式保留原有玩法。困难模式下，玩家需要点击集奶，收集到的牛奶还要用作射击的弹药。游戏支持 2–6 人游玩。</p></article>
             </div>
-            <div class="highlight-box"><p>关键结果：项目从单一固定的玩法，转向多种对玩家更友好的模式。</p></div>
+            <div class="highlight-box"><p>调整后，玩家可以从多种模式中选择适合自己的一种，游戏也更容易上手。</p></div>
         </section>
 
         <section id="iteration-3" class="section">
-            <h2 class="section-title"><span class="section-badge">4</span>迭代三</h2>
+            <h2 class="section-title"><span class="section-badge">4</span>第三轮迭代</h2>
             <div class="card-grid">
-                <article class="card"><h3>问题发现</h3><p>反复叠加的眩晕让玩家长时间失去控制，人数较多时游戏的可玩性明显下降。</p></article>
-                <article class="card"><h3>原因分析</h3><p>眩晕系统没有限制效果叠加，也没有针对更多的玩家人数做平衡。</p></article>
-                <article class="card"><h3>设计决策</h3><p>系统需要在保留混乱感的同时，保住玩家的操控权——“乱”不能等于“失控”。</p></article>
-                <article class="card"><h3>落地实现</h3><p>眩晕状态下不再累积眩晕值；眩晕时长从 5 秒缩短为 1 秒；并加入了音效与音乐反馈。</p></article>
+                <article class="card"><h3>试玩观察</h3><p>连续叠加的眩晕效果让玩家长时间无法操控角色。参与人数越多，对局就越难进行。</p></article>
+                <article class="card"><h3>原因分析</h3><p>眩晕效果可以无限叠加。设计这套机制时，我没有考虑到对局人数增加会怎样影响平衡。</p></article>
+                <article class="card"><h3>设计决策</h3><p>我想保留多人混战的乐趣，同时让玩家始终有机会操控角色、参与争夺。场面可以混乱，玩家却不能长时间失去控制。</p></article>
+                <article class="card"><h3>具体改动</h3><p>玩家处于眩晕状态时，再次被击中也不会继续累积眩晕值。我还把眩晕时长从 5 秒缩短到 1 秒，并加入音效和音乐来提供反馈。</p></article>
             </div>
-            <div class="highlight-box"><p>关键结果：游戏保留了混乱的派对能量，同时不会让玩家被长时间挡在游戏之外。</p></div>
+            <div class="highlight-box"><p>调整后，混战依然热闹，玩家被击晕后也能很快重新加入争夺。</p></div>
         </section>
 
         <section id="result" class="section">
             <h2 class="section-title"><span class="section-badge">5</span>最终验证</h2>
             <div class="content-panel p-6">
-                <p>眩晕修改之后，记录下来的是：玩家在大部分时间里保持活跃，互动仍然频繁，操控感也还在。</p>
-                <p>文字没有列出还剩下的抱怨。仍然值得测试的是：1 秒眩晕和三种难度，在写明的 2–6 人里是否还站得住。</p>
-                <p>本页没有实机截图或视频。牛奶瓶图形只是装饰。</p>
+                <p>试玩记录显示，调整眩晕机制后，玩家在对局的大部分时间里都能积极参与，彼此互动频繁，对角色的操控感也保留了下来。</p>
+                <p>试玩记录中没有列出玩家还有哪些不满。游戏支持 2–6 人，我还需要测试不同人数的对局，确认 1 秒的眩晕时长和三档难度是否都合适。</p>
+                <p>本页未收录实机截图或视频，牛奶瓶插图仅作装饰。</p>
             </div>
             <div class="quote-box">
-                <p>最终版本保留了派对游戏的活力，同时让系统在不同人数下都更清晰、更公平、反馈更及时。</p>
+                <p>最终版本保留了派对游戏的热闹气氛。在不同人数的对局中，规则都更容易理解，对抗更公平，操作反馈也更及时。</p>
             </div>
         </section>
 
         <section class="section">
-            <h2 class="section-title"><span class="section-badge">6</span>反思</h2>
+            <h2 class="section-title"><span class="section-badge">6</span>设计反思</h2>
             <div class="content-panel p-6">
-                <p>这个项目说明，玩家行为能揭示出在设计意图中看不到的问题。</p>
-                <p>第一轮迭代说明，被闲置的机制意味着投入与回报不匹配；第二轮说明，必须在易上手与深度之间取得平衡，才能照顾到不同的玩家；第三轮说明，系统必须能随玩家人数扩展。</p>
-                <p>每一次设计调整都基于对玩家体验的直接观察，而非主观假设。</p>
-                <p>在今后的项目中，系统会更早进入测试并聚焦玩家行为；评估一个机制时，会看玩家选择使用它的频率与自然程度。</p>
+                <p>观察玩家实际怎么玩，让我发现了一些在构思玩法时很难预见的问题。</p>
+                <p>第一轮迭代让我意识到，玩家很少使用某个机制，往往是因为付出的精力和得到的回报不成比例。第二轮让我看到，要照顾不同水平的玩家，就得兼顾上手难度和玩法深度。第三轮则提醒我，设计机制时还要考虑玩家人数的变化。</p>
+                <p>每一次设计调整都来自我在试玩中的直接观察。我会对照玩家的实际表现，检验自己的设想。</p>
+                <p>在今后的项目中，我会更早开始测试各个系统，重点观察玩家的行为。评估一个机制时，我会留意玩家主动使用它的频率，以及它能否自然地融入玩家的操作。</p>
             </div>
         </section>
     </main>

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="310" height="310">
+ <filter id="paper" color-interpolation-filters="sRGB" x="0" y="0" width="100%" height="100%">
+  <feTurbulence type="fractalNoise" baseFrequency=".54 .68" numOctaves="3" seed="6" stitchTiles="stitch" result="grain"/>
+  <feTurbulence type="fractalNoise" baseFrequency=".029 .129" numOctaves="4" stitchTiles="stitch" result="warp"/>
+  <feComposite in="warp" in2="grain" operator="arithmetic" k1="0" k2=".68" k3="1.87" k4="-.78"/>
+  <feColorMatrix values=".3 .5 .2 0 0 .3 .5 .2 0 0 .3 .5 .2 0 0 0 0 0 0 1"/>
+ </filter>
+ <path filter="url(#paper)" d="M0 0h310v310H0z"/>
+</svg>

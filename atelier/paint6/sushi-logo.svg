@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-7 -5 844 224" stroke-linejoin="round" stroke-linecap="round">
+ <defs>
+  <path id="kaito-shou" fill-rule="evenodd" d="M29 14Q55 12 66 12L68 3Q69 0 75 0L95 2L93 12L127 13Q131 14 131 18L130 26L90 26L87 34L124 34L123 47L82 47L78 56L145 55Q150 55 151 61L150 72L70 72Q52 110 8 131Q3 126 2 114Q20 98 38 73L4 74Q2 64 6 56L48 56L52 48L20 48L22 34L58 34L61 27L23 28Q22 20 25 15Z
+M92 79L120 79L120 86L145 85L143 104L118 104L117 132Q117 151 100 151Q88 153 74 146L76 131L91 132L92 106L57 106L71 87L92 87Z
+M56 113Q65 118 68 130L51 139L42 124Z"/>
+  <path id="kaito-si" fill-rule="evenodd" d="M11 8Q68 3 134 8Q146 9 146 23L143 121Q142 146 124 146Q105 149 88 143L89 130L113 126Q119 126 119 119L119 29Q60 26 11 32Q8 23 11 8Z
+M5 41Q54 37 103 39L102 59Q59 57 6 62Z
+M11 72Q47 67 91 69Q102 69 102 78L101 114Q101 120 92 120Q45 119 12 123Q8 111 11 72Z M35 88L34 105L78 104L78 87Z"/>
+  <path id="kaito-chong" fill-rule="evenodd" d="M3 31L15 10Q33 14 45 27L34 47Z
+M1 112Q16 102 36 81L46 100Q34 126 14 138Q6 129 1 112Z
+M87 2Q98 -1 115 0L115 26L144 27Q155 27 154 36L153 104L115 105Q116 128 115 149L88 153Q85 137 86 106L51 107L52 29Q64 27 87 27Z M73 49L72 84L88 84L88 49Z M114 48L114 83L131 83L132 48Z"/>
+  <g id="kaito-shop">
+   <use href="#kaito-shou" transform="translate(31 27) rotate(-3 75 75) skewX(-5) scale(1.06 1.06)"/>
+   <use href="#kaito-si" transform="translate(199 39) rotate(-2 75 75) skewX(-7) scale(.94 .94)"/>
+   <use href="#kaito-chong" transform="translate(360 57) rotate(-6 75 75) skewX(-6) scale(.78 .78)"/>
+   <use href="#kaito-chong" transform="translate(496 42) rotate(-2 75 75) skewX(-6) scale(.91 .91)"/>
+   <use href="#kaito-chong" transform="translate(649 23) rotate(-7 75 75) skewX(-6) scale(1.07 1.07)"/>
+  </g>
+  <g id="kaito-slices">
+  <path fill="#ff7349" d="M4 32L15 10Q34 14 45 27L33 48Z"/>
+  <path fill="#ffedc1" d="M11 18Q18 31 15 40L18 41Q25 29 13 15ZM23 12Q32 29 26 46L30 47Q36 27 29 14Z"/>
+  </g>
+ </defs>
+ <use href="#kaito-shop" transform="translate(-2 8)" fill="#361631" stroke="#361631" stroke-width="25"/>
+ <use href="#kaito-shop" transform="translate(-2 6)" fill="#ff623c" stroke="#ff623c" stroke-width="21"/>
+ <use href="#kaito-shop" fill="#341833" stroke="#341833" stroke-width="18"/>
+ <use href="#kaito-shop" transform="translate(0 3)" fill="#fd8e60" stroke="#fd8e60" stroke-width="1.5"/>
+ <use href="#kaito-shop" fill="#fff1ce" stroke="#fff1ce" stroke-width="1.5"/>
+ <use href="#kaito-slices" transform="translate(360 57) rotate(-6 75 75) skewX(-6) scale(.78 .78)"/>
+ <use href="#kaito-slices" transform="translate(496 42) rotate(-2 75 75) skewX(-6) scale(.91 .91)"/>
+ <use href="#kaito-slices" transform="translate(649 23) rotate(-7 75 75) skewX(-6) scale(1.07 1.07)"/>
+ <path fill="#ffefb6" stroke="#35142c" stroke-width="5" d="M333 52Q327 39 316 35Q329 33 335 17Q337 30 351 35Q338 38 333 52Z M18 58Q14 47 3 44Q17 39 20 25Q22 39 35 44Q22 48 18 58Z M794 31Q790 20 779 18Q790 16 796 2Q797 14 812 17Q799 21 794 31Z"/>
+ <path d="M369 52Q406 37 488 30Q481 39 463 40Z M419 34L450 22L480 21Z M566 32L635 14Q629 23 626 25Z M580 19L605 8L619 9Z" fill="#ff7944" stroke="#381633" stroke-width="5" paint-order="stroke fill"/>
+</svg>

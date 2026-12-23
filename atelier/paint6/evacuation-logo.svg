@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 781 165">
+  <defs>
+    <linearGradient id="ivory" x2=".14" y2="1"><stop stop-color="#fff9d8"/><stop offset=".5" stop-color="#fcefc8"/><stop offset="1" stop-color="#d7d0ac"/></linearGradient>
+    <path id="a" fill-rule="evenodd" d="M0 116L17 0H55L72 116H48L46 95H26L24 116ZM28 75H33V96H39V75H44L36 20Z"/>
+    <g id="exit">
+      <path d="M0 0H58V21H25V47H51V67H25V95H59V116H0Z"/>
+      <path d="M62 0H87L96 93L106 0H130L114 116H79Z"/>
+      <use href="#a" x="127"/>
+      <path d="M235 0V20H229L226 23V93L229 96H235V116H214L201 103V13L214 0ZM241 0H256L270 14V42H245V23L242 20H241ZM245 75H270V103L257 116H241V96H242L245 93Z"/>
+      <path d="M279 0H304V93L307 96H312V116H293L279 102ZM318 116V96H321L324 93V0H349V102L335 116Z"/>
+      <use href="#a" x="351"/>
+      <path d="M416 0H483V22H462V116H437V22H416Z M490 0H515V116H490Z"/>
+      <path d="M525 14L539 0H557V21H553L550 24V92L553 95H557V116H539L525 102ZM564 0H582L596 14V102L582 116H564V95H568L571 92V24L568 21H564Z"/>
+      <path d="M606 116V0H634L652 68V0H674V116H646L628 49V116Z"/>
+    </g>
+    <g id="chevron"><path d="M0 0H21L50 58L21 116H0L29 58Z"/></g>
+  </defs>
+  <g transform="translate(21 21) skewX(-7)">
+    <use href="#exit" fill="#0b221f" stroke="#102521" stroke-width="6" stroke-linejoin="bevel" x="2" y="5"/>
+    <use href="#exit" fill="url(#ivory)"/>
+    <path fill="#142b28" d="M0 41L13 42L0 44ZM71 22L84 21L73 23ZM217 66L267 64L246 66ZM412 45L384 47L412 48ZM553 49L575 47L581 48L566 49ZM637 15H671L646 16ZM616 95L608 94L610 96Z"/>
+    <use href="#chevron" x="689" y="4" stroke="#112723" stroke-width="3" fill="#91271e"/>
+    <use href="#chevron" x="689" fill="#ff513b"/>
+    <path fill="#ff5e41" d="M719 0H725L755 58L725 116H719L748 58Z"/>
+    <path fill="#ff583c" d="M0 -12H62L57 -7H0ZM67 -12H77L72 -7H62ZM82 -12H92L87 -7H77ZM555 124H600L595 129H549ZM604 124H615L610 129H599ZM619 124H674V129H614Z"/>
+    <path fill="#e2ddaf" d="M100 -11H514L509 -9H97ZM539 -11H578V-8H535ZM582 -11H593V-8H580ZM0 126H531L527 128H0ZM628 -13H674V-8H628Z"/>
+  </g>
+</svg>

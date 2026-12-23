@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html data-edition="five" lang="en" class="scroll-smooth">
 <head>
     <script>
         (function () {
@@ -27,33 +27,15 @@
         })();
     </script>
     <meta charset="UTF-8">
+<style>@media(prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}</style>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Five Elemental Clash | Celine</title>
     <link rel="stylesheet" href="site-chrome.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;500;600;700&family=Cinzel:wght@500;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        night: "#f6f0e6",
-                        ember: "#9f3e2f",
-                        jade: "#4f645d",
-                        mist: "#3f3128",
-                        stone: "#fffaf2"
-                    },
-                    fontFamily: {
-                        body: ["Noto Serif SC", "serif"],
-                        display: ["Cinzel", "serif"],
-                        mono: ["Fira Code", "monospace"]
-                    }
-                }
-            }
-        };
-    </script>
+    
+    
+    
+    <link rel="stylesheet" href="atelier/plates/five-layout.css?v=26">
+    
     <style>
         body {
             background:
@@ -186,6 +168,14 @@
             }
         }
     </style>
+    <link rel="stylesheet" href="atelier/edition.css?v=27">
+    <link rel="stylesheet" href="atelier/binding.css?v=34">
+    <link rel="preload" href="atelier/paint6/five-logo.svg" as="image">
+    <script defer src="atelier/planes/garden.js?v=27"></script>
+    <script defer src="atelier/planes/print.js?v=27"></script>
+    <script defer src="atelier/planes/camera.js?v=27"></script>
+    <script defer src="atelier/sketches.js?v=27"></script>
+    <script defer src="atelier/edition.js?v=27"></script>
 </head>
 <body class="antialiased font-body">
     <nav class="case-nav case-nav--light" style="--case-nav:#fff8ed">
@@ -210,49 +200,54 @@
     </nav>
     <main class="pt-8 pb-16">
         <section id="overview" class="max-w-7xl mx-auto px-4 py-8 space-y-8">
-            <div class="panel p-6 md:p-8">
-                <div class="text-xs font-mono tracking-[0.3em] text-ember uppercase mb-3">Game Design Document</div>
-                <h1 class="font-display text-4xl md:text-6xl text-mist mb-3">Five Elemental Clash</h1>
-                <p class="text-mist/85 mb-4">Title: Five Elemental Clash | Author: Celine</p>
-                <p class="text-mist/85 mb-4">Individual tabletop prototype. Role: Solo Designer. Date: 2024.09–2024.12. Rules and design documentation are below.</p>
+            <div class="ed-book" data-print="five">
+    <div class="ed-front">
+        <div class="ed-paint" aria-hidden="true"><div class="ed-scene"></div><canvas></canvas></div>
+        <div class="ed-lettering">
+            <div class="ed-mark" aria-hidden="true"></div>
+            <div class="ed-sub"><div class="text-xs font-mono tracking-[0.3em] text-ember uppercase mb-3">Game Design Document</div></div>
+            <h1>Five Elemental Clash</h1>
+        </div>
+    </div>
+    <div class="ed-lead ed-rules"><p class="text-mist/85 mb-4">Five Elemental Clash by Celine</p>
+                <p class="text-mist/85 mb-4">I designed this tabletop prototype independently between September and December 2024. The full rules and design notes follow.</p>
                 <div class="grid md:grid-cols-3 gap-4 text-sm">
-                    <div class="panel p-4"><strong>Player Format</strong><br>2-4 Players (PvPvPvP)</div>
-                    <div class="panel p-4"><strong>Estimated Play Time</strong><br>60-90 minutes</div>
-                    <div class="panel p-4"><strong>Genre</strong><br>Multiplayer tactical competitive board game</div>
-                </div>
-            </div>
-
-            <div class="panel p-6">
-                <h2 class="section-title text-xl mb-3">Overview</h2>
-                <p class="text-mist/90 leading-relaxed mb-3">Five Elemental Clash is a tactical tabletop game inspired by the Chinese Five Elements (Metal, Wood, Water, Fire, Earth) philosophy.</p>
-                <p class="text-mist/90 leading-relaxed mb-3">Players explore a modular hex map, battle bosses, gather resources, and compete to defeat other elemental avatars.</p>
-                <p class="text-mist/90 leading-relaxed">The game combines dice-based uncertainty with strategic resource management, creating a balance between luck and tactical planning.</p>
-                <p class="text-mist/90 leading-relaxed mt-4">One movement decision: in a Wood forest, Wood above 60 costs 1 AP and moves freely. Wood from 30 to 60 costs 2 AP and needs a D100 roll at or under Agility. Wood under 30 costs 3 AP, then a D20 check for the Wood spirit; failure stops the move. One combat decision: a basic attack costs 2 AP, while an elemental attack costs 5 AP and adds an element check. Water above 80 attacking with Wood adds 2 damage. Full tables stay in the rules below.</p>
+                    <div class="panel p-4"><strong>Format</strong><br>2–4 players, free-for-all (PvPvPvP)</div>
+                    <div class="panel p-4"><strong>Estimated Play Time</strong><br>60–90 minutes</div>
+                    <div class="panel p-4"><strong>Genre</strong><br>Competitive multiplayer board game with tactical combat</div>
+                </div></div>
+</div>
+<div class="panel p-6">
+                <h2 class="section-title text-xl mb-3">Game Overview</h2>
+                <p class="text-mist/90 leading-relaxed mb-3">Five Elemental Clash is a tactical board game inspired by the Chinese philosophy of the Five Elements (Metal, Wood, Water, Fire, and Earth).</p>
+                <p class="text-mist/90 leading-relaxed mb-3">Players explore a modular hex map, fight bosses, and gather resources as they compete to defeat each other’s elemental avatars.</p>
+                <p class="text-mist/90 leading-relaxed">Dice rolls introduce an element of chance. Players can plan around that uncertainty by managing their resources and choosing their tactics.</p>
+                <p class="text-mist/90 leading-relaxed mt-4">Consider a move through a forest (Wood). An avatar with a Wood score above 60 spends 1 action point (AP) to cross without a check. With a score of 30–60, the player spends 2 AP and must roll at or below their Agility on a D100. Below 30, the player spends 3 AP and rolls a D20 to see how the Wood Spirit reacts. A failed check stops the move. In combat, a basic attack costs 2 AP. An elemental attack costs 5 AP and requires an additional elemental attribute check. If the avatar’s Water score is above 80, a Wood attack deals 2 extra damage. The rules below include the full tables.</p>
             </div>
 
             <div class="grid lg:grid-cols-2 gap-6">
                 <div class="panel p-6">
-                    <h2 class="section-title text-2xl mb-4">Setting / Goal / Hook</h2>
+                    <h2 class="section-title text-2xl mb-4">Setting, Objective, and Core Appeal</h2>
                     <ul class="space-y-3 leading-relaxed text-mist/90">
-                        <li><strong>Setting:</strong> A mythical world based on the Chinese Five Elements (Metal, Wood, Water, Fire, Earth). Players become elemental avatars exploring dangerous magical lands, battling bosses, gathering resources, and competing for supremacy.</li>
-                        <li><strong>Goal:</strong> Defeat the opposing avatar(s). When either Willpower or HP reaches zero, the avatar dies.</li>
-                        <li><strong>Play Value:</strong> Tactical depth through resource management, elemental interactions, and high-pressure boss decisions.</li>
-                        <li><strong>Hook:</strong> Five-element synergy/countering + randomized maps + AP economy and dice checks make every match different.</li>
+                        <li><strong>The setting</strong> draws on the Chinese philosophy of the Five Elements (Metal, Wood, Water, Fire, and Earth). Players take on the roles of elemental avatars in a mythical world. They explore dangerous magical lands, battle bosses, and gather resources as they compete for supremacy.</li>
+                        <li><strong>The objective</strong> is to defeat all opposing avatars. An avatar dies when either its Willpower or its hit points (HP) reach zero.</li>
+                        <li><strong>Tactical depth</strong> comes from managing resources, exploiting elemental interactions, and making decisions under pressure when facing a boss.</li>
+                        <li><strong>The core appeal</strong> lies in how the Five Elements strengthen and counter one another. Combined with randomized maps, AP management, and dice checks, these relationships give players a different set of choices every game.</li>
                     </ul>
                 </div>
                 <div class="panel p-6">
-                    <h2 class="section-title text-2xl mb-4">Target Player / Pillars</h2>
+                    <h2 class="section-title text-2xl mb-4">Target Audience and Design Pillars</h2>
                     <ul class="space-y-3 leading-relaxed text-mist/90">
-                        <li>Board game players who prefer strategic depth and tactical decisions.</li>
-                        <li>Players who enjoy mythic themes, elemental fantasy, and role-playing flavor.</li>
-                        <li>Players who accept randomness (dice) plus planning (resources/routes).</li>
-                        <li>Players who enjoy high-risk, high-reward boss decision tension.</li>
+                        <li>Board game players who enjoy strategic depth and tactical decisions.</li>
+                        <li>Players drawn to mythology, elemental magic, and a touch of role-playing.</li>
+                        <li>Players who enjoy planning routes and managing resources while allowing for the uncertainty of dice rolls.</li>
+                        <li>Players who relish the tension of weighing a boss fight’s high risks against its potential rewards.</li>
                     </ul>
                     <h3 class="text-ember font-medium mt-5 mb-2">Core Design Pillars</h3>
                     <ul class="space-y-2 text-mist/90 text-sm leading-relaxed">
-                        <li><strong>Elemental Strategy:</strong> Players must manage elemental attributes that influence combat effectiveness and terrain movement.</li>
-                        <li><strong>Risk vs Reward:</strong> Boss battles and hazardous terrain create constant strategic decisions.</li>
-                        <li><strong>Procedural Map:</strong> Terrain tiles are randomly generated each game, ensuring high replayability.</li>
+                        <li><strong>Elemental strategy</strong> requires players to manage their elemental attributes. These scores affect both combat performance and movement across different types of terrain.</li>
+                        <li><strong>Risk and reward</strong> shape the decisions players make throughout a game, from challenging a boss to crossing dangerous terrain.</li>
+                        <li><strong>Procedural map generation</strong> gives the terrain tiles a new layout each game, encouraging repeat play.</li>
                     </ul>
                 </div>
             </div>
@@ -261,39 +256,39 @@
                 <h2 class="section-title text-2xl mb-4">Key Systems</h2>
                 <div class="grid md:grid-cols-3 gap-4 text-mist/90">
                     <div class="panel p-4">
-                        <h3 class="text-ember mb-2">Action Point System</h3>
-                        <p class="text-sm leading-relaxed">Players use Action Points derived from Willpower to perform actions such as movement, attacks, or skill usage.</p>
+                        <h3 class="text-ember mb-2">Action Points</h3>
+                        <p class="text-sm leading-relaxed">Willpower determines how many action points a player can spend on movement, attacks, skills, and other actions.</p>
                     </div>
                     <div class="panel p-4">
-                        <h3 class="text-ember mb-2">Elemental Interaction</h3>
-                        <p class="text-sm leading-relaxed">The Five Elements create a synergy and counter system that modifies combat damage and movement efficiency.</p>
+                        <h3 class="text-ember mb-2">Elemental Interactions</h3>
+                        <p class="text-sm leading-relaxed">The Five Elements strengthen or counter one another. These interactions affect combat damage and how efficiently players can move.</p>
                     </div>
                     <div class="panel p-4">
-                        <h3 class="text-ember mb-2">Dice-based Resolution</h3>
-                        <p class="text-sm leading-relaxed">Combat, terrain challenges, and random events are resolved through multiple dice systems (D6, D10, D20, D100).</p>
+                        <h3 class="text-ember mb-2">Dice Rolls and Checks</h3>
+                        <p class="text-sm leading-relaxed">Players roll a D6, D10, D20, or D100 to resolve combat, terrain challenges, and random events.</p>
                     </div>
                 </div>
             </div>
 
             <div class="panel p-6">
                 <h2 class="section-title text-2xl mb-4">Design Challenge</h2>
-                <p class="text-mist/90 leading-relaxed mb-2">Balancing randomness and strategy was a key challenge.</p>
-                <p class="text-mist/90 leading-relaxed">The system was designed so that dice influence outcomes, but player decisions—such as resource management and elemental specialization—remain the primary factor in success.</p>
+                <p class="text-mist/90 leading-relaxed mb-2">One of the main challenges was finding the right balance between chance and strategy.</p>
+                <p class="text-mist/90 leading-relaxed">I wanted dice to influence the outcome of individual actions. Over a full game, the decisive factors should be how players manage resources and which elements they specialize in.</p>
             </div>
 
             <div class="panel p-6">
                 <h2 class="section-title text-2xl mb-4">Revision History (First Iteration)</h2>
                 <ul class="list-disc pl-5 space-y-2 text-mist/90">
-                    <li>Initial implementation of movement, combat, AP, and the Five Elements system.</li>
-                    <li>Developed Boss Cards with unique mechanics and meaningful risk decisions.</li>
-                    <li>Added Fate Dice (Lucky/Unlucky) and dice-driven map generation.</li>
+                    <li>Designed the first versions of the movement, combat, AP, and Five Elements systems.</li>
+                    <li>Created boss cards with distinct mechanics that put pressure on players deciding whether to engage.</li>
+                    <li>Added Fate Dice to determine whether players draw Lucky or Unlucky cards. Introduced rules for generating the map with dice.</li>
                 </ul>
             </div>
         </section>
 
         <section id="setup" class="max-w-7xl mx-auto px-4 py-6 space-y-8">
             <div class="panel p-6 md:p-8">
-                <h2 class="section-title text-3xl mb-5">Components</h2>
+                <h2 class="section-title text-3xl mb-5">Game Components</h2>
                 <div class="components-grid text-mist/90">
                     <div class="comp-map">
                         <h3 class="text-ember text-xl mb-3">Game Map</h3>
@@ -310,11 +305,11 @@
                     </div>
 
                     <div class="comp-character">
-                        <h3 class="text-ember text-xl mb-3">Character Cards (Blank Character Card Example)</h3>
+                        <h3 class="text-ember text-xl mb-3">Character Cards (Blank Sample)</h3>
                         <div class="table-wrap mb-4">
                             <table>
                                 <thead>
-                                    <tr><th colspan="2">Character Basic Info</th></tr>
+                                    <tr><th colspan="2">Character Information</th></tr>
                                 </thead>
                                 <tbody>
                                     <tr><td>Character Name</td><td></td></tr>
@@ -347,24 +342,24 @@
                             <table>
                                 <thead>
                                     <tr>
-                                        <th>Stat</th>
+                                        <th>Derived Stat</th>
                                         <th>Base Value</th>
                                         <th>Current Value</th>
-                                        <th>Calculation</th>
+                                        <th>Formula</th>
                                     </tr>
                                 </thead>
                                 <tbody>
-                                    <tr><td>AP</td><td></td><td></td><td>AP = Willpower / 10</td></tr>
-                                    <tr><td>HP</td><td></td><td></td><td>HP = Constitution</td></tr>
-                                    <tr><td>Defense (Strength)</td><td></td><td></td><td>Defense Value = Strength / 2</td></tr>
-                                    <tr><td>Dodge (Agility)</td><td></td><td></td><td>Dodge Value = Agility / 2</td></tr>
+                                    <tr><td>Action Points (AP)</td><td></td><td></td><td>AP = Willpower ÷ 10</td></tr>
+                                    <tr><td>Hit Points (HP)</td><td></td><td></td><td>HP = Constitution</td></tr>
+                                    <tr><td>Defense (Strength)</td><td></td><td></td><td>Defense = Strength ÷ 2</td></tr>
+                                    <tr><td>Dodge (Agility)</td><td></td><td></td><td>Dodge = Agility ÷ 2</td></tr>
                                 </tbody>
                             </table>
                         </div>
                         <div class="table-wrap">
                             <table>
                                 <thead>
-                                    <tr><th>Element Value</th><th>Value (Change each turn)</th></tr>
+                                    <tr><th>Element</th><th>Score (Changes Each Turn)</th></tr>
                                 </thead>
                                 <tbody>
                                     <tr><td>Metal</td><td></td></tr>
@@ -389,15 +384,15 @@
                                     <tr><td>Skill 1</td><td>Mind Control</td></tr>
                                     <tr>
                                         <td>Effect</td>
-                                        <td>When the Shadow Sorcerer's HP drops below 50%, it attempts mind control. Players must pass a Willpower check. Failure results in forced actions, attacking teammates in the next turn.</td>
+                                        <td>When the Shadow Sorcerer’s HP drops below 50%, it attempts to use Mind Control. Players must make a Willpower check. Anyone who fails falls under the sorcerer’s control and must attack their teammates on their next turn.</td>
                                     </tr>
                                     <tr>
                                         <td>Description</td>
-                                        <td>The Shadow Sorcerer manipulates the minds of enemies, turning them into its puppets.</td>
+                                        <td>The Shadow Sorcerer bends its enemies’ minds to its will, turning them into puppets.</td>
                                     </tr>
                                     <tr>
-                                        <td>Temptation</td>
-                                        <td>Defeating the Shadow Sorcerer rewards a Thunder Ore, increasing ranged attack damage by +5. Players must decide if they have enough Willpower to resist mind control or track its movements.</td>
+                                        <td>Reward and Decision</td>
+                                        <td>Defeating the Shadow Sorcerer grants Thunder Ore, which adds 5 damage to ranged attacks. Players must judge whether their Willpower is high enough to resist Mind Control or whether to track the sorcerer’s movements instead.</td>
                                     </tr>
                                 </tbody>
                             </table>
@@ -408,7 +403,7 @@
                                 <img src="images/FiveElementalClah/fig6-dice.png" alt="Dice Set" class="border border-ember/30 bg-white/5 rounded-lg">
                             </div>
                             <div>
-                                <h4 class="text-ember text-sm font-medium mb-1">2. Tokens/Markers</h4>
+                                <h4 class="text-ember text-sm font-medium mb-1">2. Tokens and Markers</h4>
                                 <img src="images/FiveElementalClah/fig8-tokens.png" alt="Tokens and Markers" class="border border-ember/30 bg-white/5 rounded-lg">
                             </div>
                         </div>
@@ -439,7 +434,7 @@
 
                     <div class="comp-fate">
                         <h3 class="text-ember text-xl mb-3">Fate Deck</h3>
-                        <p class="mb-3">Players draw from the Lucky/Unlucky Card Deck depending on their Fate Dice rolls at the start of each round.</p>
+                        <p class="mb-3">At the start of each round, players roll the Fate Dice to determine whether to draw from the Lucky or Unlucky deck.</p>
                         <div class="table-wrap">
                             <table>
                                 <thead>
@@ -451,15 +446,15 @@
                                 <tbody>
                                     <tr>
                                         <td>Twist of Fate</td>
-                                        <td>The player skips their current turn and draws 1 Unlucky card and 1 Lucky card, both effects apply.</td>
+                                        <td>Skip your current turn and draw 1 Unlucky card and 1 Lucky card. Apply both effects.</td>
                                     </tr>
                                     <tr>
                                         <td>Endless Possibilities</td>
-                                        <td>The player draws 1 additional Lucky card from the pile and uses it for free.</td>
+                                        <td>Draw 1 extra card from the Lucky deck and play it for free.</td>
                                     </tr>
                                     <tr>
                                         <td>Wheel of Destiny</td>
-                                        <td>The player rerolls their Fate dice, changing the outcome for this turn (can switch between Lucky and Unlucky cards).</td>
+                                        <td>Reroll the Fate Dice and use the new result for this turn. A Lucky draw can become an Unlucky draw or vice versa.</td>
                                     </tr>
                                 </tbody>
                             </table>
@@ -482,12 +477,12 @@
                                         <td>Cursed Potion</td>
                                     </tr>
                                     <tr>
-                                        <td>AP Cost: 2 AP</td>
-                                        <td>AP Cost: 1 AP</td>
+                                        <td>Costs 2 AP</td>
+                                        <td>Costs 1 AP</td>
                                     </tr>
                                     <tr>
-                                        <td>Effect: Increases attack power by 3 points for the next 2 turns.</td>
-                                        <td>Effect: Increases Strength by 2 points but reduces HP by 4 points next turn.</td>
+                                        <td>Gain 3 attack power for the next 2 turns.</td>
+                                        <td>Gain 2 Strength. On your next turn, lose 4 HP.</td>
                                     </tr>
                                 </tbody>
                             </table>
@@ -498,86 +493,86 @@
 
             <div class="panel p-6 md:p-8">
                 <h2 class="section-title text-3xl mb-5">Game Setup</h2>
-                <h3 class="text-ember text-xl mb-3">1) Board Creation</h3>
-                <p class="text-mist/90 mb-3">Players take turns rolling D20 to place terrain; outcomes are as follows:</p>
+                <h3 class="text-ember text-xl mb-3">1. Build the Map</h3>
+                <p class="text-mist/90 mb-3">Players take turns rolling a D20 and placing the terrain tile indicated by the table.</p>
                 <div class="table-wrap">
                     <table>
                         <thead>
                             <tr>
-                                <th>D20 Result</th>
+                                <th>D20 Roll</th>
                                 <th>Terrain</th>
                                 <th>Description</th>
                             </tr>
                         </thead>
                         <tbody>
-                            <tr><td>1-4</td><td>Plains</td><td>Basic terrain with no extra obstacles or bonuses. Each move costs 1 AP.</td></tr>
-                            <tr><td>5-8</td><td>Forest (Wood)</td><td>High Wood attribute moves more easily; low Wood may be blocked.</td></tr>
-                            <tr><td>9-12</td><td>Mountain (Earth)</td><td>High Earth climbs more easily; low Earth may require extra AP or fail checks.</td></tr>
-                            <tr><td>13-15</td><td>Lava Zone (Fire)</td><td>Low Fire moves slower and takes fire damage.</td></tr>
-                            <tr><td>16-18</td><td>Water Body (Water)</td><td>High Water crosses faster; low Water may be blocked or penalized.</td></tr>
-                            <tr><td>19-20</td><td>Metallic Mines (Metal)</td><td>High Metal mines more effectively; low Metal risks cave-ins.</td></tr>
+                            <tr><td>1–4</td><td>Plains</td><td>Plains have no extra obstacles or bonuses. Movement costs 1 AP per hex.</td></tr>
+                            <tr><td>5–8</td><td>Forest (Wood)</td><td>Avatars with high Wood scores move through forests more easily. Those with low scores may be unable to pass.</td></tr>
+                            <tr><td>9–12</td><td>Mountain (Earth)</td><td>A high Earth score makes climbing easier. Avatars with low scores may have to spend extra AP or risk failing a check.</td></tr>
+                            <tr><td>13–15</td><td>Lava Zone (Fire)</td><td>Avatars with low Fire scores move more slowly and take fire damage.</td></tr>
+                            <tr><td>16–18</td><td>Bodies of Water (Water)</td><td>A high Water score speeds up crossings. Avatars with low scores may be unable to cross or may incur a penalty.</td></tr>
+                            <tr><td>19–20</td><td>Metal Mines (Metal)</td><td>A high Metal score makes mining easier. Avatars with low scores risk a cave-in.</td></tr>
                         </tbody>
                     </table>
                 </div>
                 <ul class="list-disc pl-5 mt-4 text-mist/90 space-y-1">
-                    <li>Strategic locations (rare resources, boss spawns) are assigned by an additional D20 roll after terrain placement.</li>
-                    <li>After map generation, players choose starting hexes from the map edge.</li>
+                    <li>After placing the terrain, roll a D20 again to locate strategic sites, including rare resources and boss spawn points.</li>
+                    <li>Once the map is complete, each player chooses a starting hex along its edge.</li>
                 </ul>
 
-                <h3 class="text-ember text-xl mt-6 mb-3">2) Character Creation</h3>
+                <h3 class="text-ember text-xl mt-6 mb-3">2. Create a Character</h3>
                 <div class="space-y-3 text-mist/90 leading-relaxed">
-                    <p><strong>Fate Mode:</strong> Roll 1D100 or 1D20×5 to determine five basic attributes (STR/AGI/CON/APP/WIL) and five elemental attributes (Metal/Wood/Water/Fire/Earth). Values are percentages with no individual upper cap.</p>
-                    <p><strong>Point-Buy Mode:</strong> Allocate 250 points across basic attributes and 180 points across elements; maximum 80 in any single attribute/element.</p>
-                    <p><strong>Luck:</strong> Roll 3D16 during character creation to determine Luck, which influences Fate Dice outcomes each round.</p>
-                    <p><strong>Starting Items:</strong> Draw 3 random cards from the good item deck as starting equipment.</p>
-                    <p><strong>AP/HP Formula:</strong> AP = Willpower / 10; HP is based on Constitution (every 10 CON corresponds to 10 HP).</p>
+                    <p><strong>In Fate Mode,</strong> roll 1D100 or 1D20×5 for each of the five basic attributes (STR, AGI, CON, APP, WIL) and the five elemental attributes (Metal, Wood, Water, Fire, Earth). Record the results as percentages. There is no cap on individual attributes.</p>
+                    <p><strong>In Point-Buy Mode,</strong> distribute 250 points among the basic attributes and 180 among the elemental attributes. No single attribute can exceed 80.</p>
+                    <p><strong>Luck</strong> is determined by rolling 3D16 during character creation. It affects the outcome of the Fate Dice roll each round.</p>
+                    <p><strong>Starting items</strong> come from the Good Item deck. Draw 3 cards at random for your starting equipment.</p>
+                    <p><strong>To calculate AP and HP,</strong> use AP = Willpower ÷ 10 and HP = Constitution. Every 10 points of CON give you 10 HP.</p>
                 </div>
             </div>
         </section>
 
         <section id="rules" class="max-w-7xl mx-auto px-4 py-6 space-y-8">
             <div class="panel p-6 md:p-8">
-                <h2 class="section-title text-3xl mb-5">Progression Procedures</h2>
+                <h2 class="section-title text-3xl mb-5">How to Play</h2>
                 <h3 class="text-ember text-xl mb-3">Turn Sequence</h3>
                 <ul class="list-disc pl-5 space-y-2 text-mist/90">
-                    <li><strong>Move:</strong> Spend AP; movement cost depends on terrain.</li>
-                    <li><strong>Attack / Defend:</strong> Engage bosses or other players in combat.</li>
-                    <li><strong>Skill / Item Use:</strong> Use abilities or items (usually with AP cost).</li>
+                    <li><strong>Movement</strong> costs AP. The amount depends on the terrain.</li>
+                    <li><strong>Attack or defend</strong> when fighting a boss or another player.</li>
+                    <li><strong>Using a skill or item</strong> usually costs AP.</li>
                 </ul>
-                <h3 class="text-ember text-xl mt-5 mb-3">Rolling for Actions</h3>
+                <h3 class="text-ember text-xl mt-5 mb-3">Action Checks</h3>
                 <ul class="list-disc pl-5 space-y-2 text-mist/90">
-                    <li>Combat, difficult-terrain movement, and boss encounters all require dice checks.</li>
-                    <li>D10/D20 are mainly used for Attack, Dodge, and Escape rolls.</li>
+                    <li>Combat, movement through difficult terrain, and boss encounters all require dice rolls.</li>
+                    <li>Players mainly use a D10 or D20 for attack, dodge, and escape rolls.</li>
                 </ul>
-                <h3 class="text-ember text-xl mt-5 mb-3">Challenges and Hazards</h3>
+                <h3 class="text-ember text-xl mt-5 mb-3">Terrain Challenges and Hazards</h3>
                 <ul class="list-disc pl-5 space-y-2 text-mist/90">
-                    <li><strong>Earth &lt; 30:</strong> Climbing requires Strength or Agility checks; failure causes AP penalties.</li>
-                    <li><strong>Water &lt; 30:</strong> Crossing requires an Agility check, or the player is swept away and takes 5 damage.</li>
-                    <li><strong>Fire &lt; 40:</strong> Take 10 damage per turn unless passing a Constitution check.</li>
+                    <li><strong>With Earth &lt; 30,</strong> make a Strength or Agility check to climb. A failed check incurs an AP penalty.</li>
+                    <li><strong>With Water &lt; 30,</strong> make an Agility check to cross a river. If you fail, the current sweeps you away and you take 5 damage.</li>
+                    <li><strong>With Fire &lt; 40,</strong> take 10 damage each turn unless you pass a Constitution check.</li>
                 </ul>
             </div>
 
             <div class="panel p-6 md:p-8">
-                <h2 class="section-title text-3xl mb-5">Special Procedures (Fate Dice)</h2>
+                <h2 class="section-title text-3xl mb-5">Special Rules for Fate Dice</h2>
                 <ul class="list-disc pl-5 space-y-2 text-mist/90">
-                    <li>At the start of each round, roll D100 (or D20×5) as Fate Dice.</li>
-                    <li>If result ≤ Luck: draw a Lucky Card (positive effect).</li>
-                    <li>If result &gt; Luck: draw an Unlucky Card (negative effect).</li>
-                    <li><strong>Critical Success (1-3):</strong> AP doubles this round and the player automatically draws a Lucky Card.</li>
-                    <li><strong>Critical Failure (98-100):</strong> AP halves this round and the player automatically draws an Unlucky Card, possibly with extra penalties.</li>
+                    <li>At the start of each round, make a Fate Dice roll (D100 or D20×5).</li>
+                    <li>If the result is at or below your Luck, draw a Lucky card for a positive effect.</li>
+                    <li>If the result exceeds your Luck, draw an Unlucky card for a negative effect.</li>
+                    <li><strong>On a critical success (1–3),</strong> double your AP for the round and automatically draw a Lucky card.</li>
+                    <li><strong>On a critical failure (98–100),</strong> halve your AP for the round and automatically draw an Unlucky card. You may also incur an additional penalty.</li>
                 </ul>
             </div>
 
             <div class="panel p-6 md:p-8">
-                <h2 class="section-title text-3xl mb-5">Endgame Procedures</h2>
-                <p class="text-mist/90">The game ends when a victory condition is met: <strong>Combat Victory</strong> (one player eliminates all opponents through combat).</p>
+                <h2 class="section-title text-3xl mb-5">End of the Game</h2>
+                <p class="text-mist/90">The game ends in a <strong>combat victory</strong> when one player eliminates all opponents in combat.</p>
             </div>
         </section>
 
         <section id="systems" class="max-w-7xl mx-auto px-4 py-6 space-y-8">
             <div class="panel p-6 md:p-8">
-                <h2 class="section-title text-3xl mb-5">System 1: Movement System</h2>
-                <p class="text-mist/90 mb-4">The movement system centers on terrain-element compatibility and AP management. High elemental values reduce penalties, while low values require checks.</p>
+                <h2 class="section-title text-3xl mb-5">1. Movement</h2>
+                <p class="text-mist/90 mb-4">Players plan their routes around the AP they have left and how well their elemental attributes match the terrain. High scores reduce movement penalties. Low scores require players to pass a check to proceed.</p>
                 <div class="table-wrap">
                     <table>
                         <thead>
@@ -589,140 +584,140 @@
                             </tr>
                         </thead>
                         <tbody>
-                            <tr><td>Plains</td><td>None</td><td>1</td><td>Free movement, no extra checks.</td></tr>
-                            <tr><td>Forest (Wood)</td><td>&gt;60</td><td>1</td><td>Free movement through forest.</td></tr>
-                            <tr><td>Forest (Wood)</td><td>30-60</td><td>2</td><td>Roll D100; movement succeeds if result ≤ Agility.</td></tr>
-                            <tr><td>Forest (Wood)</td><td>&lt;30</td><td>3</td><td>Roll D20 for Wood Spirit attitude; failure halts movement, critical failure causes -5 Willpower.</td></tr>
+                            <tr><td>Plains</td><td>None</td><td>1</td><td>Move without an additional check.</td></tr>
+                            <tr><td>Forest (Wood)</td><td>&gt; 60</td><td>1</td><td>Cross the forest without a check.</td></tr>
+                            <tr><td>Forest (Wood)</td><td>30–60</td><td>2</td><td>Roll a D100. Move if the result is at or below your Agility.</td></tr>
+                            <tr><td>Forest (Wood)</td><td>&lt; 30</td><td>3</td><td>Roll a D20 to see how the Wood Spirit reacts. On a failure, stop moving. On a critical failure, also lose 5 Willpower.</td></tr>
 
-                            <tr><td>Mountain (Earth)</td><td>&gt;60</td><td>2</td><td>Free climbing movement.</td></tr>
-                            <tr><td>Mountain (Earth)</td><td>30-60</td><td>3</td><td>Roll D100; movement succeeds if result ≤ Agility.</td></tr>
-                            <tr><td>Mountain (Earth)</td><td>&lt;30</td><td>4</td><td>Roll D20 for Earth Spirit attitude; critical success doubles AP, failure causes -2 HP.</td></tr>
+                            <tr><td>Mountain (Earth)</td><td>&gt; 60</td><td>2</td><td>Climb without a check.</td></tr>
+                            <tr><td>Mountain (Earth)</td><td>30–60</td><td>3</td><td>Roll a D100. Move if the result is at or below your Agility.</td></tr>
+                            <tr><td>Mountain (Earth)</td><td>&lt; 30</td><td>4</td><td>Roll a D20 to see how the Earth Spirit reacts. Double your AP on a critical success. Lose 2 HP on a failure.</td></tr>
 
-                            <tr><td>Water Bodies (Water)</td><td>&gt;60</td><td>2</td><td>Free movement through water.</td></tr>
-                            <tr><td>Water Bodies (Water)</td><td>30-60</td><td>3</td><td>Roll D100; crossing succeeds if result ≤ Agility.</td></tr>
-                            <tr><td>Water Bodies (Water)</td><td>&lt;30</td><td>4</td><td>Roll D20 for Water Spirit attitude; success restores 2 HP, failure causes -3 HP drowning damage.</td></tr>
+                            <tr><td>Bodies of Water (Water)</td><td>&gt; 60</td><td>2</td><td>Cross the water without a check.</td></tr>
+                            <tr><td>Bodies of Water (Water)</td><td>30–60</td><td>3</td><td>Roll a D100. Cross the river if the result is at or below your Agility.</td></tr>
+                            <tr><td>Bodies of Water (Water)</td><td>&lt; 30</td><td>4</td><td>Roll a D20 to see how the Water Spirit reacts. Recover 2 HP on a success. On a failure, lose 3 HP to drowning.</td></tr>
 
-                            <tr><td>Lava Zones (Fire)</td><td>&gt;60</td><td>2</td><td>Free movement and no damage.</td></tr>
-                            <tr><td>Lava Zones (Fire)</td><td>30-60</td><td>3</td><td>Roll D100; failure takes 3 fire damage.</td></tr>
-                            <tr><td>Lava Zones (Fire)</td><td>&lt;30</td><td>4</td><td>Roll D20 for Fire Spirit attitude; critical success gives +5 attack, failure causes 5 fire damage.</td></tr>
+                            <tr><td>Lava Zone (Fire)</td><td>&gt; 60</td><td>2</td><td>Cross without a check and take no damage.</td></tr>
+                            <tr><td>Lava Zone (Fire)</td><td>30–60</td><td>3</td><td>Roll a D100. On a failure, take 3 fire damage.</td></tr>
+                            <tr><td>Lava Zone (Fire)</td><td>&lt; 30</td><td>4</td><td>Roll a D20 to see how the Fire Spirit reacts. Gain 5 attack power on a critical success. Take 5 fire damage on a failure.</td></tr>
 
-                            <tr><td>Metallic Mines (Metal)</td><td>&gt;60</td><td>1</td><td>Free mining access.</td></tr>
-                            <tr><td>Metallic Mines (Metal)</td><td>30-60</td><td>2</td><td>Roll D100 to mine; failure adds +1 AP to the next action.</td></tr>
-                            <tr><td>Metallic Mines (Metal)</td><td>&lt;30</td><td>3</td><td>Roll D20 for Metal Spirit attitude; critical success gains rare ore, failure causes cave-in (4 damage and action halt).</td></tr>
+                            <tr><td>Metal Mines (Metal)</td><td>&gt; 60</td><td>1</td><td>Mine without a check.</td></tr>
+                            <tr><td>Metal Mines (Metal)</td><td>30–60</td><td>2</td><td>Roll a D100 to mine. On a failure, your next action costs 1 extra AP.</td></tr>
+                            <tr><td>Metal Mines (Metal)</td><td>&lt; 30</td><td>3</td><td>Roll a D20 to see how the Metal Spirit reacts. On a critical success, gain rare ore. On a failure, a cave-in deals 4 damage and interrupts your action.</td></tr>
                         </tbody>
                     </table>
                 </div>
                 <ul class="list-disc pl-5 mt-4 text-mist/90 space-y-1">
-                    <li>Successful movement enables exploration, gathering, or escape; failure may increase AP cost, reduce HP, or halt movement.</li>
-                    <li>High attributes (&gt;60) usually lower costs; low attributes (&lt;30) usually require D20 checks with penalty risk.</li>
+                    <li>A successful move lets you continue exploring, gather resources, or escape combat. Failure can increase AP costs, cause HP loss, or halt movement.</li>
+                    <li>A high score (&gt; 60) usually lowers the AP cost. A low score (&lt; 30) often requires a D20 check and carries the risk of a penalty.</li>
                 </ul>
             </div>
 
             <div class="panel p-6 md:p-8">
-                <h2 class="section-title text-3xl mb-5">System 2: Combat System</h2>
+                <h2 class="section-title text-3xl mb-5">2. Combat</h2>
                 <ul class="list-disc pl-5 space-y-2 text-mist/90">
-                    <li>Players can perform basic attacks (melee/ranged) or elemental-infused attacks.</li>
-                    <li><strong>Basic Attack:</strong> 2 AP (Strength for melee, Agility for ranged).</li>
-                    <li><strong>Elemental Attack:</strong> 5 AP with an additional elemental attribute check.</li>
-                    <li>Hit Check: roll D20×5 and compare against Strength / Agility.</li>
-                    <li>Damage: melee = Strength/10, ranged = Agility/10, elemental bonus = Element/10.</li>
-                    <li>Element interaction: synergy +2 damage; countered attacks -2 damage.</li>
+                    <li>Players can make a basic melee or ranged attack or imbue an attack with an element.</li>
+                    <li><strong>A basic attack</strong> costs 2 AP. Melee attacks use Strength, and ranged attacks use Agility.</li>
+                    <li><strong>An elemental attack</strong> costs 5 AP and requires an additional elemental attribute check.</li>
+                    <li>To check for a hit, roll D20×5 and compare the result with your Strength or Agility.</li>
+                    <li>Melee damage = Strength ÷ 10. Ranged damage = Agility ÷ 10. Bonus elemental damage = the relevant elemental score ÷ 10.</li>
+                    <li>An elemental synergy adds 2 damage to an attack. An elemental counter reduces the damage by 2.</li>
                 </ul>
             </div>
 
             <div class="panel p-6 md:p-8">
-                <h2 class="section-title text-3xl mb-5">System 3: Elemental Interaction System</h2>
-                <p class="text-mist/90 mb-4">The Five Elements system affects both combat and movement: synergy/countering in combat and terrain cost/penalty reduction in movement.</p>
+                <h2 class="section-title text-3xl mb-5">3. Elemental Interactions</h2>
+                <p class="text-mist/90 mb-4">The Five Elements affect combat and movement. In combat, elemental synergies increase damage dealt and counters reduce damage taken. During movement, elemental scores affect the AP cost of crossing terrain and can reduce penalties.</p>
                 <div class="grid md:grid-cols-2 gap-4">
                     <div class="panel p-4">
-                        <h3 class="text-ember mb-2">Elemental Synergy (+2)</h3>
+                        <h3 class="text-ember mb-2">Elemental Synergy (+2 Damage)</h3>
                         <ul class="space-y-1 text-mist/90">
-                            <li>Metal &gt;80, perform Water attack: +2</li>
-                            <li>Water &gt;80, perform Wood attack: +2</li>
-                            <li>Wood &gt;80, perform Fire attack: +2</li>
-                            <li>Fire &gt;80, perform Earth attack: +2</li>
-                            <li>Earth &gt;80, perform Metal attack: +2</li>
+                            <li>With Metal &gt; 80, Water attacks deal 2 extra damage.</li>
+                            <li>With Water &gt; 80, Wood attacks deal 2 extra damage.</li>
+                            <li>With Wood &gt; 80, Fire attacks deal 2 extra damage.</li>
+                            <li>With Fire &gt; 80, Earth attacks deal 2 extra damage.</li>
+                            <li>With Earth &gt; 80, Metal attacks deal 2 extra damage.</li>
                         </ul>
                     </div>
                     <div class="panel p-4">
-                        <h3 class="text-ember mb-2">Elemental Countering (-2)</h3>
+                        <h3 class="text-ember mb-2">Elemental Counters (−2 Incoming Damage)</h3>
                         <ul class="space-y-1 text-mist/90">
-                            <li>Metal &gt;80, reduces incoming Wood damage: -2</li>
-                            <li>Wood &gt;80, reduces incoming Earth damage: -2</li>
-                            <li>Earth &gt;80, reduces incoming Water damage: -2</li>
-                            <li>Water &gt;80, reduces incoming Fire damage: -2</li>
-                            <li>Fire &gt;80, reduces incoming Metal damage: -2</li>
+                            <li>With Metal &gt; 80, take 2 less damage from Wood attacks.</li>
+                            <li>With Wood &gt; 80, take 2 less damage from Earth attacks.</li>
+                            <li>With Earth &gt; 80, take 2 less damage from Water attacks.</li>
+                            <li>With Water &gt; 80, take 2 less damage from Fire attacks.</li>
+                            <li>With Fire &gt; 80, take 2 less damage from Metal attacks.</li>
                         </ul>
                     </div>
                 </div>
             </div>
 
             <section id="design-reflection" class="max-w-7xl mx-auto px-4 py-8 space-y-6">
-                <h2 class="section-title text-2xl mb-6">Design Analysis &amp; Reflection</h2>
+                <h2 class="section-title text-2xl mb-6">Design Analysis and Reflection</h2>
 
                 <div class="panel p-6">
-                    <h3 class="text-ember text-xl mb-3">Design Inspiration – Why the Five Elements?</h3>
-                    <p class="text-mist/90 leading-relaxed mb-4">The core inspiration for this project came from the traditional Chinese philosophy of the Five Elements (Metal, Wood, Water, Fire, Earth).</p>
-                    <p class="text-mist/90 leading-relaxed mb-4">Unlike many fantasy elemental systems that rely on simple oppositions (e.g., fire vs water), the Five Elements form a cyclical system of generation and countering. This structure provides a more complex and interesting strategic framework for gameplay.</p>
-                    <p class="text-mist/90 mb-2">In this design, the elemental system serves two main purposes:</p>
+                    <h3 class="text-ember text-xl mb-3">Why the Five Elements?</h3>
+                    <p class="text-mist/90 leading-relaxed mb-4">I drew the central idea for the game from the traditional Chinese philosophy of the Five Elements (Metal, Wood, Water, Fire, and Earth).</p>
+                    <p class="text-mist/90 leading-relaxed mb-4">Fantasy games often treat elements as opposing pairs, such as fire and water. The Five Elements form two cycles of interaction, one in which elements strengthen each other and another in which they counter each other. Combining the two gave me a richer set of strategic relationships to work with.</p>
+                    <p class="text-mist/90 mb-2">I used the Five Elements in two parts of the game.</p>
                     <div class="grid md:grid-cols-2 gap-4 mt-3">
                         <div class="panel p-4 bg-stone/50">
                             <h4 class="text-ember font-medium mb-2">Combat Strategy</h4>
-                            <p class="text-mist/90 text-sm leading-relaxed">Elemental attributes can enhance or counter attacks, encouraging players to consider their opponent’s elemental specialization before engaging in combat.</p>
+                            <p class="text-mist/90 text-sm leading-relaxed">Elemental attributes can strengthen an attack or counter an opponent’s attack. That gives players a reason to consider which elements their opponent specializes in before committing to a fight.</p>
                         </div>
                         <div class="panel p-4 bg-stone/50">
-                            <h4 class="text-ember font-medium mb-2">Environmental Interaction</h4>
-                            <p class="text-mist/90 text-sm leading-relaxed">Terrain types correspond to different elements. Players with higher elemental affinity can traverse related terrain more efficiently.</p>
+                            <h4 class="text-ember font-medium mb-2">Environmental Interactions</h4>
+                            <p class="text-mist/90 text-sm leading-relaxed">Different types of terrain correspond to different elements. The stronger an avatar’s affinity for an element, the more efficiently it can cross the corresponding terrain.</p>
                         </div>
                     </div>
-                    <p class="text-mist/90 leading-relaxed mt-4">This allows the Five Element system to influence both combat and exploration, making it a central mechanic rather than a purely thematic layer.</p>
+                    <p class="text-mist/90 leading-relaxed mt-4">By shaping both combat and exploration, the Five Elements became central to how the game plays as well as to its theme.</p>
                 </div>
 
                 <div class="panel p-6">
-                    <h3 class="text-ember text-xl mb-3">Balancing Challenge – Randomness vs Strategy</h3>
-                    <p class="text-mist/90 leading-relaxed mb-4">A key design challenge in this project was balancing dice-based randomness with meaningful player decision-making.</p>
-                    <p class="text-mist/90 leading-relaxed mb-4">Because the game includes multiple dice systems (D6, D10, D20, D100), there was a risk that outcomes could feel overly random. To mitigate this, the design introduces several stabilizing factors:</p>
+                    <h3 class="text-ember text-xl mb-3">Balancing Chance and Strategy</h3>
+                    <p class="text-mist/90 leading-relaxed mb-4">One of my main design challenges was to keep the uncertainty of a dice roll while making sure players’ decisions still mattered.</p>
+                    <p class="text-mist/90 leading-relaxed mb-4">With a D6, D10, D20, and D100 in play, players might feel that too much depended on luck. I designed three features to help them plan around that uncertainty.</p>
                     <ul class="space-y-2 text-mist/90 list-disc pl-5">
-                        <li>Attribute thresholds that reduce randomness for specialized players</li>
-                        <li>Action Point management, which limits the number of actions per turn and forces strategic prioritization</li>
-                        <li>Elemental advantages, which provide predictable bonuses when players plan effectively</li>
+                        <li>Attribute thresholds make outcomes more predictable for players who specialize in an element.</li>
+                        <li>A limited pool of AP restricts how many actions players can take each turn, forcing them to prioritize.</li>
+                        <li>Elemental advantages give players predictable bonuses when they plan ahead.</li>
                     </ul>
-                    <p class="text-mist/90 leading-relaxed mt-4">The goal was to ensure that dice introduce tension and unpredictability, while long-term success still depends on strategic decisions.</p>
+                    <p class="text-mist/90 leading-relaxed mt-4">I wanted each roll to bring tension and surprise while letting strategic decisions determine who wins over the course of a game.</p>
                 </div>
 
                 <div class="panel p-6">
-                    <h3 class="text-ember text-xl mb-4">Playtesting Insights</h3>
-                    <p class="text-mist/90 leading-relaxed mb-4">Early playtests revealed several issues with pacing and player decision pressure.</p>
+                    <h3 class="text-ember text-xl mb-4">Playtest Findings</h3>
+                    <p class="text-mist/90 leading-relaxed mb-4">Early playtests revealed problems with pacing and the pressure players faced when making decisions.</p>
                     <div class="space-y-5">
                         <div class="panel p-4 border-l-4 border-ember/40">
-                            <h4 class="text-ember font-medium mb-1">Issue 1 – Movement felt too slow</h4>
-                            <p class="text-mist/90 text-sm mb-2">In the initial design, difficult terrain required frequent dice checks and high AP costs. Players reported that this made exploration feel slow and sometimes frustrating.</p>
-                            <p class="text-mist/80 text-sm"><strong>Adjustment:</strong> Movement penalties were reduced for players with higher elemental attributes, allowing specialized characters to move more freely in certain terrains.</p>
+                            <h4 class="text-ember font-medium mb-1">Issue 1 – Movement Felt Too Slow</h4>
+                            <p class="text-mist/90 text-sm mb-2">In the first version, crossing difficult terrain cost a lot of AP and required frequent checks. Players told me exploration felt slow and sometimes frustrating.</p>
+                            <p class="text-mist/80 text-sm"><strong>I reduced movement penalties</strong> for avatars with a high score in the matching element. This gave specialists more freedom to move through certain terrain.</p>
                         </div>
                         <div class="panel p-4 border-l-4 border-ember/40">
-                            <h4 class="text-ember font-medium mb-1">Issue 2 – Boss encounters were too risky</h4>
-                            <p class="text-mist/90 text-sm mb-2">During early tests, players often avoided boss encounters entirely because the potential penalties outweighed the rewards.</p>
-                            <p class="text-mist/80 text-sm"><strong>Adjustment:</strong> Boss encounters were redesigned to include more attractive rewards (such as rare resources and equipment upgrades), creating a clearer risk–reward trade-off.</p>
+                            <h4 class="text-ember font-medium mb-1">Issue 2 – Boss Fights Were Too Risky</h4>
+                            <p class="text-mist/90 text-sm mb-2">In early tests, players often avoided bosses altogether. The potential cost of losing outweighed the reward for winning.</p>
+                            <p class="text-mist/80 text-sm"><strong>I redesigned boss encounters</strong> to offer more enticing rewards, including rare resources and equipment upgrades. Players could more readily weigh those rewards against the risks of a fight.</p>
                         </div>
                         <div class="panel p-4 border-l-4 border-ember/40">
-                            <h4 class="text-ember font-medium mb-1">Issue 3 – Attribute distribution imbalance</h4>
-                            <p class="text-mist/90 text-sm mb-2">Random character generation sometimes produced extremely unbalanced characters. Some players began the game with very high combat stats, while others were significantly weaker.</p>
-                            <p class="text-mist/80 text-sm"><strong>Adjustment:</strong> A Point-Buy Mode was introduced as an alternative to random character generation, allowing players to build more balanced characters.</p>
+                            <h4 class="text-ember font-medium mb-1">Issue 3 – Uneven Starting Attributes</h4>
+                            <p class="text-mist/90 text-sm mb-2">Rolling for attributes sometimes produced a wide gap in starting power. Some players began with exceptionally high combat stats, leaving others at a substantial disadvantage.</p>
+                            <p class="text-mist/80 text-sm"><strong>I added Point-Buy Mode</strong> as an alternative to random character generation. Players could allocate their own points to create more balanced characters.</p>
                         </div>
                     </div>
                 </div>
 
                 <div class="panel p-6">
-                    <h3 class="text-ember text-xl mb-3">Iteration &amp; Improvements</h3>
-                    <p class="text-mist/90 leading-relaxed mb-4">Based on playtesting feedback, several iterations were implemented to improve game flow and strategic depth.</p>
-                    <p class="text-mist/90 font-medium mb-2">Key improvements included:</p>
+                    <h3 class="text-ember text-xl mb-3">Iterations and Improvements</h3>
+                    <p class="text-mist/90 leading-relaxed mb-4">I used playtest feedback over several iterations to improve the flow of play and give players more room to develop their strategies.</p>
+                    <p class="text-mist/90 font-medium mb-2">The main changes affected four areas of play.</p>
                     <ul class="grid md:grid-cols-2 gap-2 text-mist/90 list-disc pl-5">
-                        <li>Adding multiple character creation modes (Random vs Point-Buy)</li>
-                        <li>Adjusting terrain AP costs to reduce pacing issues</li>
-                        <li>Improving boss rewards to encourage player engagement</li>
-                        <li>Refining the elemental interaction system to make advantages more meaningful</li>
+                        <li>I gave players a choice between rolling for attributes and using a point-buy system.</li>
+                        <li>I adjusted the AP cost of crossing different types of terrain to improve pacing.</li>
+                        <li>I improved boss rewards to encourage players to take on those fights.</li>
+                        <li>I refined the elemental interactions so players could make better use of their advantages.</li>
                     </ul>
-                    <p class="text-mist/90 leading-relaxed mt-4">These changes helped create a more balanced experience where players could experiment with different elemental strategies while maintaining meaningful decision-making throughout the game.</p>
+                    <p class="text-mist/90 leading-relaxed mt-4">These changes helped balance the game. Players could experiment with different elemental strategies and still face meaningful decisions from the first turn to the last.</p>
                 </div>
             </section>
         </section>

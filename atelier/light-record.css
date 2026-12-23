@@ -1,0 +1,153 @@
+/* A museum after closing time. Reuse the cartridge painting, type and reader. */
+html[data-edition="zhuguang"] {
+  color-scheme:dark;
+  --sheet:#101c35; --ink:#e5edf0; --accent:#f8cc87; --sky:#ffdda4;
+  --nav-ink:#fff7e4; --blackout:#0b1429; --left:24%; --baseline:53%;
+  --em:min(24vw,44svh); --portrait:52vw; --mobile:69%;
+  --veil:linear-gradient(89deg,#08112999,transparent 56%);
+  --rule:#7d9cbc40; --celadon:#acd8d9;
+  --focus-font:"STKaiti",KaiTi,"Songti SC",SimSun,serif;
+  --head:Edition,Georgia,var(--song);
+}
+[data-edition=zhuguang] a { text-decoration:none; color:inherit }
+[data-edition=zhuguang] :focus-visible { outline:2px solid var(--accent); outline-offset:5px }
+html[data-edition=zhuguang] :is(section[id], .ed-lead) { scroll-margin-top:0 }
+html[data-edition=zhuguang] body .case-nav.reading {
+  border-bottom:1px solid var(--rule); box-shadow:0 4px 22px #08132530;
+}
+html[data-edition=zhuguang] .case-nav .case-menu { color:var(--ink);padding:12px 24px }
+html[data-edition=zhuguang] .case-nav .case-menu a { color:var(--ink)!important }
+[data-edition=zhuguang] #light-cover { object-fit:cover;object-position:68% center }
+[data-edition=zhuguang] .ed-paint { background:radial-gradient(ellipse at 70% 61%,#507073,#102b49 40%,#0a162d 75%) }
+html[data-edition=zhuguang] .ed-front .ed-lettering h1 {
+  margin:0;
+  font:600 clamp(16px,1.5vw,28px)/1.26 Roman,Georgia,serif;
+  letter-spacing:.36em; text-indent:.36em;
+}
+html[data-edition=zhuguang] .ed-front .ed-lettering .ed-mark {
+  display:block; height:auto; margin:0 auto .65em;
+}
+html[data-edition=zhuguang] .ed-front .ed-sub { margin-top:1em }
+html[data-edition=zhuguang] .ed-front .ed-note { margin-top:.48em }
+html[data-edition=zhuguang] .ed-lead { display:block; border-bottom:1px solid var(--rule); padding-block:clamp(22px,2.4vw,44px) }
+html[data-edition=zhuguang] .ed-lead .meta-chips {
+  justify-content:center; color:var(--celadon);
+  gap:.4em 0; font:500 clamp(15px,1.2vw,22px)/1.5 var(--sans);
+}
+.ed-lead .meta-chips span:not(:last-child)::after {
+  content:""; display:inline-block; width:.24em; height:.24em; background:var(--accent);
+  vertical-align:.24em; transform:rotate(45deg); margin:0 clamp(16px,2vw,34px);
+}
+
+/* Separate narrative, systems and scope through the text hierarchy, without panels. */
+html[data-edition=zhuguang] main>section:is(#design, #story, #video, #plans, .record-intro) { padding-block:0; scroll-margin-top:0 }
+.leaf {
+  display:grid; grid-template-columns:minmax(0, .8fr) minmax(0,1.2fr);
+  gap:clamp(35px,6.2vw,110px); align-items:start; padding-block:var(--gap);
+}
+.leaf+.leaf { border-top:1px solid var(--rule) }
+html[data-edition=zhuguang] .leaf-title { color:var(--celadon) }
+html[data-edition=zhuguang] .leaf-title :is(h2,h3) { margin:0; color:#fff0cc }
+html[data-edition=zhuguang] .leaf-title h3 { font:600 clamp(30px,3.1vw,58px)/1.24 var(--head) }
+html[data-edition=zhuguang]:lang(zh) .leaf-title h3 { font:400 clamp(30px,2.75vw,52px)/1.36 var(--focus-font);letter-spacing:.066em }
+.leaf-title img { width:100%; height:auto; display:block; margin-top:1.6em }
+@media (min-width:861px) and (min-height:695px) {
+  .leaf-title { position:sticky; top:calc(var(--bar) + var(--gap)*.7) }
+}
+html[data-edition=zhuguang] .leaf-body p { margin:0 }
+html[data-edition=zhuguang] .leaf-body p+p { margin-top:.7em }
+html[data-edition=zhuguang]:lang(en) .leaf-body p+p { margin-top:.4em }
+html[data-edition=zhuguang] .leaf-body ul { margin: .56em 0 1.12em; padding-left:1.14em }
+.leaf-body ul li { margin-bottom:.27em; padding-left:.1em }
+.leaf-body li::marker { color:var(--celadon) }
+.leaf-body :last-child { margin-bottom:0 }
+.item+.item { margin-top:2em }
+.leaf-body .pause { margin:2em 0 0 }
+.leaf-body .pause+h3 { margin-top:0 }
+.record-intro .leaf:nth-child(2) .leaf-body p:nth-last-of-type(2):lang(zh),
+.record-intro .leaf:nth-child(2) .leaf-body p:nth-last-of-type(3):lang(en),
+.record-intro .leaf:nth-child(4) .leaf-body p:last-child {
+  color:var(--accent);
+}
+.loop { margin:1.4em 0; list-style:none; padding:0; color:var(--ink); counter-reset:step }
+.loop li { counter-increment:step; position:relative; padding-left:2.3em; padding-bottom:.58em }
+.loop li:last-child { padding-bottom:0 }
+.loop li::before {
+  content:counter(step,decimal-leading-zero); position:absolute; left:0; top:.05em;
+  color:var(--accent); font:600 1.12em/1.5 var(--book);
+}
+.loop li:not(:last-child)::after {
+  content:""; position:absolute; left:.55em; top:1.78em;
+  width:1px; height:.57em; background:#f9cb8873;
+}
+
+/* The three plates illustrate the original route. The unavailable recording is linked separately. */
+.sequence { padding-block:var(--gap) }
+.sequence-top { display:flex; align-items:center; flex-wrap:wrap; gap:.4em 1.3em; margin:0 0 1.2em }
+html[data-edition=zhuguang] .sequence-top h2 { margin:0; color:#fff0cc }
+html[data-edition=zhuguang] .sequence-top p { margin:0; color:var(--celadon) }
+.sequence-top .turn:not([hidden]) {
+  margin-left:auto; display:flex; align-items:center; gap:.7em; color:var(--accent);
+}
+.sequence-top .turn .count { min-width:3.2em; text-align:center; font:600 1.2em/1.4 var(--book); font-variant-numeric:tabular-nums }
+.turn button {
+  appearance:none; background:none; border:none; color:inherit; padding:0 .28em .13em;
+  font:400 1.75em/1.2 Georgia,serif; min-width:44px; min-height:44px; cursor:pointer;
+}
+.turn button:hover { color:var(--ink) }
+.frames { text-align:center }
+.frames figure { margin:0 }
+.frames figure[hidden] { display:none }
+.frames img { display:block; width:auto; max-width:100%; max-height:57svh; height:auto; margin-inline:auto; object-fit:contain }
+.frames figcaption { color:var(--celadon); font:500 1.32em/1.45 var(--book); margin:1em 0 }
+.frames figcaption:lang(zh) { font:400 1.2em/1.5 var(--focus-font) }
+.archive {
+  display:grid; grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr); gap:clamp(35px,6.2vw,110px);
+  margin-top:2.5em; color:var(--faint); font-size:.91em;
+}
+.archive a { justify-self:start; align-self:start; color:var(--accent) }
+.archive a:hover { text-decoration:underline; text-underline-offset:.24em }
+html[data-edition=zhuguang] .archive p { margin:0 }
+html[data-edition=zhuguang] footer p { margin:.2em 0 }
+
+@media (prefers-reduced-motion:no-preference) {
+  html[data-edition=zhuguang] { scroll-behavior:smooth }
+  .frames figure:not([hidden]) { animation:develop .45s ease-out both }
+  @keyframes develop { from {opacity:.56; transform:translateY(6px)} to {opacity:1;transform:none} }
+  @supports (animation-timeline:view()) {
+    .leaf-body, .leaf-title img {
+      animation:approach linear both; animation-timeline:view();
+      animation-range:entry 0% entry 30%;
+    }
+    @keyframes approach { from {opacity:.65; transform:translateY(10px)} to {opacity:1; transform:none} }
+  }
+}
+@media(max-aspect-ratio:11/10),(max-width:760px) {
+  html[data-edition=zhuguang] .ed-front .ed-lettering h1 { font-size:15px;letter-spacing:.22em }
+  html[data-edition=zhuguang] .ed-front .ed-lettering .ed-mark { width:min(39vw,19svh); margin-bottom:.35em }
+  html[data-edition=zhuguang] .ed-paint { height:72% }
+  [data-edition=zhuguang] #light-cover { object-position:80% center }
+  html[data-edition=zhuguang] .ed-front .ed-sub { margin-top:.65em; font-size:17px }
+}
+@media(max-width:860px) {
+  .leaf, .archive { grid-template-columns:minmax(0,1fr); gap:1.25em }
+  html[data-edition=zhuguang] .leaf-title h2 { font-size:clamp(29px,6vw,37px) }
+  .leaf-title img { width:min(100%,480px); margin-top:1em }
+  html[data-edition=zhuguang] .ed-lead .meta-chips { font-size:14px; gap:.7em 1.15em }
+  .ed-lead .meta-chips span:not(:last-child)::after { display:none }
+  html[data-edition=zhuguang] .sequence-top p { order:3; flex-basis:100% }
+  .sequence-top .turn:not([hidden]) { gap:.1em }
+  .sequence-top .turn .count { font-size:1em }
+  .sequence-top h2 { font-size:29px }
+}
+@media print {
+  .case-nav,.turn,.ed-page-turn { display:none!important }
+  html[data-edition=zhuguang] { --sheet:white; --ink:#10213c; --celadon:#315676; --accent:#24485b }
+  .leaf-title { position:static }
+  .frames figure[hidden] { display:block }
+  .leaf *, .archive *, .sequence-top *, figcaption { color:#10213c!important }
+  .leaf-body, .leaf-title img { animation:none!important; transform:none!important }
+  .frames figure, .item { break-inside:avoid }
+  .leaf { display:block }
+  .leaf-title img { width:50% }
+}

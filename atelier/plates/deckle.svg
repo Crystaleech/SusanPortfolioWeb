@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 75" preserveAspectRatio="none">
+ <defs>
+  <filter id="tooth" x="-8%" y="-50%" width="116%" height="210%" color-interpolation-filters="sRGB">
+   <feTurbulence type="fractalNoise" baseFrequency=".012 .11" numOctaves="4" seed="25" result="a"/>
+   <feDisplacementMap in="SourceGraphic" in2="a" scale="19" xChannelSelector="R" yChannelSelector="B" result="b"/>
+   <feTurbulence type="fractalNoise" baseFrequency=".13 .27" numOctaves="2" seed="7" result="c"/>
+   <feDisplacementMap in="b" in2="c" scale="8" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+ </defs>
+ <g filter="url(#tooth)" fill="#fff">
+  <path d="M-32 21 Q116 32 303 34L234 35Q469 47 633 45L617 48Q735 51 884 44L864 48Q1040 45 1220 33L1153 40Q1322 30 1389 34Q1474 34 1645 14V100H-32Z"/>
+  <path opacity=".74" d="M-10 15L175 28L132 27Q343 31 436 39L330 38L351 46L-10 36ZM157 25L298 31L211 30ZM422 39L646 42L589 44ZM976 40L1170 32L1051 39ZM1271 32L1640 10V36Q1429 34 1271 32Z"/>
+  <path opacity=".38" d="M-31 11L160 24L-31 19M388 36L775 45L430 42M638 42L940 46L705 49M1062 39L1411 24L1260 33M1410 26L1635 8V15L1446 27"/>
+ </g>
+</svg>

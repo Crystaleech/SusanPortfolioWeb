@@ -1,0 +1,92 @@
+/* Shared routes. Leave the game lettering and the cartridge art in their own type. */
+body:is(.outdoors,[data-page=bio],[data-page=goals]) #top .logo span{font:700 clamp(30px,2.7vw,48px)/.85 Caveat;letter-spacing:0;text-transform:none;rotate:-5deg}
+body:is(.outdoors,[data-page=bio],[data-page=goals]) #top .logo small{color:inherit;font:700 clamp(7px,.56vw,12px)/1 Inter;letter-spacing:.21em}
+.outdoors #top{color:#fff4cf;height:clamp(66px,10svh,112px);text-shadow:0 2px 4px #0b2548ab}
+.outdoors #top .logo img{width:clamp(36px,3.5vw,67px)}
+.outdoors #nav button{font:400 clamp(17px,1.4vw,28px)/1.3 var(--inkhand)}
+:lang(en) .outdoors #nav button{font-weight:700;font-size:clamp(19px,1.7vw,30px)}
+.outdoors{--crop:58% 45%;--mobile:77%;--ink:#fff3d7;--deep:#112e46}
+.outdoors .gallery{min-height:540px;background:var(--deep)}
+.outdoors .shade{opacity:1;background:linear-gradient(#0b18367a,transparent 20%),linear-gradient(90deg,#071c368a,transparent 59%),radial-gradient(ellipse 50% 67% at 17% 65%,#0b2847db,transparent 90%)}
+.outdoors .shade:after{content:'';position:absolute;inset:0;background:var(--grain);opacity:.56;mix-blend-mode:overlay}
+#top #nav button{display:block}
+#welcome{position:absolute;inset:0;color:var(--ink);display:flex;align-items:center;padding-left:9.5vw}
+.greeting{width:min(39vw,74svh);margin-top:2.4svh;animation:rise .74s both}
+.greeting h1{margin:0 0 2svh;width:100%;line-height:1.02}
+.signature{width:min(96%,66svh);margin-left:-.6em;filter:drop-shadow(0 4px 0 #0a395642);overflow:visible}
+.discipline{font:600 clamp(13px,1.19vw,22px)/1.5 Inter,SimSun,serif;letter-spacing:.24em;color:#ffe3a4}
+.greeting p{font:500 clamp(15px,1.27vw,24px)/1.95 SimSun,serif;letter-spacing:.075em;max-width:18.8em;margin:2.6svh 0 4.3svh;text-wrap:pretty;color:#fff9e6;text-shadow:0 2px 3px #0f314c91}
+:lang(en) .greeting p{font:400 clamp(15px,1.21vw,22px)/1.62 Inter,sans-serif;max-width:28em;letter-spacing:.005em}
+.journey-action{isolation:isolate;position:relative;font:400 clamp(20px,1.9vw,36px)/1 var(--inkhand);letter-spacing:.08em;color:#fff4cb;display:inline-flex;align-items:center;justify-content:center;gap:.67em;min-height:2.6em;padding:.38em 1.1em .45em;transition:.28s}
+.journey-action:before,.journey-action:after{content:"";position:absolute;z-index:-2;inset:0;clip-path:polygon(2% 4%,37% 2%,38% 0,99% 3%,98% 14%,100% 10%,96% 94%,76% 99%,65% 96%,3% 100%,4% 87%,0 91%);background:#792e2c;translate:0 6px;rotate:-1.5deg}
+.journey-action:after{z-index:-1;background:var(--grain),linear-gradient(174deg,#ff633a,#d54126);translate:0 0}
+.journey-action svg{width:1.45em;rotate:-7deg}
+.journey-action svg.ic{rotate:0deg;width:1.75em}
+.journey-action:hover{transform:translate(3px,-3px) rotate(-1.5deg);filter:brightness(1.15)}
+:lang(en) .journey-action{font-weight:700;letter-spacing:.01em}
+.trail-foot{position:absolute;bottom:4.1svh;left:9.5vw;color:#fff2cf;font:700 clamp(15px,1.44vw,24px)/1.5 Caveat,KaiTi,serif;letter-spacing:.02em;display:flex;align-items:center;gap:.75em}
+.trail-foot span{color:#ffbc53;font-size:.77em}
+[data-world=post]{--deep:#30203c;--mobile:80%}
+[data-world=post] .shade{background:linear-gradient(#1c0b3780,transparent 18%),radial-gradient(ellipse 64% 93% at 14% 59%,#251e3aef 4%,#371d36ab 47%,transparent 88%)}
+.postmark h1{font:400 clamp(52px,7.1vw,132px)/1.2 var(--brush);margin-block:2svh;letter-spacing:.06em}
+:lang(en) .postmark h1{font:700 clamp(45px,5.7vw,140px)/1.1 Caveat;letter-spacing:-.01em}
+.postmark h1 svg{width:.81em;margin-left:.23em;color:#873332;rotate:-8deg}
+.greeting.postmark p{margin:1.2svh 0 3.5svh;font-size:clamp(14px,1.1vw,20px);max-width:none}
+.post-address,.post-phone{display:block;width:fit-content;font:500 clamp(17px,1.7vw,34px)/1.65 Inter;letter-spacing:.015em}
+.post-phone{font-size:clamp(15px,1.35vw,26px)}
+.post-address:hover,.post-phone:hover{color:#ffbb78}
+.post-tools{display:flex;gap:1.7vw;align-items:center;margin-top:5svh}
+#copy-address{font:500 clamp(14px,1vw,22px)/1.75 Inter,'Microsoft YaHei',sans-serif;border-bottom:1px solid}
+#address-result{position:absolute;top:calc(100% + 1.3em);font-size:14px}
+.case-book>section{min-height:calc(100svh - var(--bar))}
+@media(max-aspect-ratio:11/10) and (orientation:portrait){
+  .outdoors .scenery{height:70%}
+  .outdoors .shade,[data-world=post] .shade{background:linear-gradient(#0b1a388e,transparent 15%,transparent 38%,var(--deep) 67%)}
+  #welcome{padding:0 8vw 10svh;align-items:flex-end}
+  .greeting{width:100%}
+  .signature{width:min(66vw,31svh)}
+  .greeting h1,.postmark h1{margin:.7svh 0 1svh}
+  .greeting p,:lang(en) .greeting p{max-width:28em;font-size:clamp(13px,1.84svh,20px);line-height:1.55;margin:1.6svh 0 2.6svh}
+  .discipline{font-size:clamp(11px,1.53svh,16px)}
+  .trail-foot{bottom:2.2svh;left:8vw;font-size:16px}
+  .post-tools{gap:6vw;margin-top:2.4svh}
+  .postmark{padding-bottom:1.2svh}
+  .postmark h1,:lang(en) .postmark h1{font-size:min(11vw,7svh)}
+  .postmark.greeting p{margin:.7svh 0 1svh}
+  #address-result{top:100%;font-size:12px}
+  [data-page=post] .trail-foot{left:auto;right:8vw}
+  .journey-action{font-size:clamp(17px,2.3svh,28px)}
+}
+@media(max-width:850px){
+  body #top{padding-inline:3.2vw;gap:2vw}
+  body #top #nav{gap:2.5vw}
+  body #top #nav button,body #top #back{font-size:14px;letter-spacing:.025em}
+  body:lang(en) #top #nav button,body:lang(en) #top #back{font-size:15px;letter-spacing:0}
+  body #top .tools{gap:.4vw;padding-left:0}
+  #top .tools:before{display:none}
+}
+@media(max-width:565px){
+  body #top .logo img{display:block;width:31px!important}
+  body #top .logo span{display:none!important}
+  body #top .tools button{min-width:22px;font-size:13px}
+  body #top #back .ic{display:none}
+  body:lang(en) #top #nav button,body:lang(en) #top #back{font:600 12px/1.2 Inter}
+  body #top #nav button,body #top #back{font:500 13px/1.3 KaiTi,serif}
+}
+@media(max-width:370px){
+  body #top #nav{gap:1.9vw}
+  body:lang(en) #top #nav button,body:lang(en) #top #back{font-size:11px}
+  body #top .tools button{min-width:19px}
+  body #top .logo img{width:24px!important}
+}
+@media(max-height:610px) and (orientation:landscape){
+  .outdoors .gallery{min-height:310px}
+  .outdoors #top{height:48px}
+  .signature{width:48svh}
+  .greeting{width:44vw;margin:0}
+  .greeting p,:lang(en) .greeting p{font-size:13px;line-height:1.45;margin:1.4svh 0 2.5svh}
+  .discipline{font-size:11px}
+  .journey-action,.post-address{font-size:15px}
+  .postmark h1,:lang(en) .postmark h1{font-size:32px}
+  .trail-foot{font-size:13px;bottom:1svh}
+}

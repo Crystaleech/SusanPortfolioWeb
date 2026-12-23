@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-CN" class="scroll-smooth">
+<html data-edition="five" lang="zh-CN" class="scroll-smooth">
 <head>
     <script>
         (function() {
@@ -27,33 +27,15 @@
         })();
     </script>
     <meta charset="UTF-8">
+<style>@media(prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}</style>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>五行之争 | Celine</title>
     <link rel="stylesheet" href="site-chrome.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;500;600;700&family=Cinzel:wght@500;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        night: "#f6f0e6",
-                        ember: "#9f3e2f",
-                        jade: "#4f645d",
-                        mist: "#3f3128",
-                        stone: "#fffaf2"
-                    },
-                    fontFamily: {
-                        body: ["Noto Serif SC", "serif"],
-                        display: ["Cinzel", "serif"],
-                        mono: ["Fira Code", "monospace"]
-                    }
-                }
-            }
-        };
-    </script>
+    
+    
+    
+    <link rel="stylesheet" href="atelier/plates/five-layout.css?v=26">
+    
     <style>
         body {
             background:
@@ -186,6 +168,14 @@
             }
         }
     </style>
+    <link rel="stylesheet" href="atelier/edition.css?v=27">
+    <link rel="stylesheet" href="atelier/binding.css?v=34">
+    <link rel="preload" href="atelier/paint6/five-logo.svg" as="image">
+    <script defer src="atelier/planes/garden.js?v=27"></script>
+    <script defer src="atelier/planes/print.js?v=27"></script>
+    <script defer src="atelier/planes/camera.js?v=27"></script>
+    <script defer src="atelier/sketches.js?v=27"></script>
+    <script defer src="atelier/edition.js?v=27"></script>
 </head>
 <body class="antialiased font-body">
     <nav class="case-nav case-nav--light" style="--case-nav:#fff8ed">
@@ -210,93 +200,98 @@
     </nav>
     <main class="pt-8 pb-16">
         <section id="overview" class="max-w-7xl mx-auto px-4 py-8 space-y-8">
-            <div class="panel p-6 md:p-8">
-                <div class="text-xs font-mono tracking-[0.3em] text-ember uppercase mb-3">Game Design Document</div>
-                <h1 class="font-display text-4xl md:text-6xl text-mist mb-3">Five Elemental Clash</h1>
-                <p class="text-mist/85 mb-4">Title: Five Elemental Clash | Author: Celine</p>
-                <p class="text-mist/85 mb-4">Individual tabletop prototype. Role: Solo Designer. Date: 2024.09–2024.12. Rules and design documentation are below.</p>
+            <div class="ed-book" data-print="five">
+    <div class="ed-front">
+        <div class="ed-paint" aria-hidden="true"><div class="ed-scene"></div><canvas></canvas></div>
+        <div class="ed-lettering">
+            <div class="ed-mark" aria-hidden="true"></div>
+            <div class="ed-sub"><div class="text-xs font-mono tracking-[0.3em] text-ember uppercase mb-3">游戏设计文档</div></div>
+            <h1>五行之争</h1>
+        </div>
+    </div>
+    <div class="ed-lead ed-rules"><p class="text-mist/85 mb-4">《五行之争》｜作者 Celine</p>
+                <p class="text-mist/85 mb-4">这款桌游原型由我独立设计，项目周期为 2024 年 9 月至 2024 年 12 月。下文收录完整规则与设计记录。</p>
                 <div class="grid md:grid-cols-3 gap-4 text-sm">
-                    <div class="panel p-4"><strong>Player Format</strong><br>2-4 Players (PvPvPvP)</div>
-                    <div class="panel p-4"><strong>预计时长</strong><br>60-90 分钟</div>
-                    <div class="panel p-4"><strong>类型</strong><br>多人策略对抗桌游</div>
-                </div>
-            </div>
-
-            <div class="panel p-6">
-                <h2 class="section-title text-xl mb-3">Overview</h2>
-                <p class="text-mist/90 leading-relaxed mb-3">Five Elemental Clash is a tactical tabletop game inspired by the Chinese Five Elements (Metal, Wood, Water, Fire, Earth) philosophy.</p>
-                <p class="text-mist/90 leading-relaxed mb-3">Players explore a modular hex map, battle bosses, gather resources, and compete to defeat other elemental avatars.</p>
-                <p class="text-mist/90 leading-relaxed">The game combines dice-based uncertainty with strategic resource management, creating a balance between luck and tactical planning.</p>
-                <p class="text-mist/90 leading-relaxed mt-4">One movement decision: in a Wood forest, Wood above 60 costs 1 AP and moves freely. Wood from 30 to 60 costs 2 AP and needs a D100 roll at or under Agility. Wood under 30 costs 3 AP, then a D20 check for the Wood spirit; failure stops the move. One combat decision: a basic attack costs 2 AP, while an elemental attack costs 5 AP and adds an element check. Water above 80 attacking with Wood adds 2 damage. Full tables stay in the rules below.</p>
+                    <div class="panel p-4"><strong>对战方式</strong><br>2–4 人，各自为战（PvPvPvP）</div>
+                    <div class="panel p-4"><strong>预计时长</strong><br>60–90 分钟</div>
+                    <div class="panel p-4"><strong>类型</strong><br>多人策略对战桌游</div>
+                </div></div>
+</div>
+<div class="panel p-6">
+                <h2 class="section-title text-xl mb-3">游戏概览</h2>
+                <p class="text-mist/90 leading-relaxed mb-3">《五行之争》是一款战术桌游，灵感来自中国传统的五行学说（金、木、水、火、土）。</p>
+                <p class="text-mist/90 leading-relaxed mb-3">玩家在由六边形板块拼成的地图上探索，挑战首领、收集资源，设法击败其他玩家操控的元素化身。</p>
+                <p class="text-mist/90 leading-relaxed">掷骰给行动结果带来变数，玩家则可以通过合理分配资源和规划战术来应对。游戏由此在运气与策略之间取得平衡。</p>
+                <p class="text-mist/90 leading-relaxed mt-4">以穿越森林为例，木属性高于 60 时，消耗 1 个行动点（AP）即可通行。木属性在 30–60 之间时，需消耗 2 AP 并掷 D100，点数不高于敏捷值才能通过。木属性低于 30 时，需消耗 3 AP 并掷 D20 判定木灵的态度，检定失败则停止移动。战斗中，基础攻击消耗 2 AP，元素攻击消耗 5 AP，还要额外进行一次元素属性检定。若水属性高于 80，木属性攻击便能额外造成 2 点伤害。完整的规则表见下文。</p>
             </div>
 
             <div class="grid lg:grid-cols-2 gap-6">
                 <div class="panel p-6">
-                    <h2 class="section-title text-2xl mb-4">Setting / Goal / Hook</h2>
+                    <h2 class="section-title text-2xl mb-4">世界设定、游戏目标与玩法特色</h2>
                     <ul class="space-y-3 leading-relaxed text-mist/90">
-                        <li><strong>Setting:</strong> A mythical world based on the Chinese Five Elements. Players become elemental avatars exploring dangerous magical lands, battling bosses, gathering resources, and competing for supremacy.</li>
-                        <li><strong>Goal:</strong> Defeat the opposing avatar(s). When either Willpower or HP reaches zero, the avatar dies.</li>
-                        <li><strong>Play Value:</strong> Tactical depth through resource management, elemental interactions, and high-pressure boss decisions.</li>
-                        <li><strong>Hook:</strong> Five-element synergy/countering + randomized maps + AP economy and dice checks make every match different.</li>
+                        <li><strong>世界设定</strong>取材于中国五行学说。玩家在这个神话世界中扮演元素化身，探索危机四伏的魔法地域，挑战首领、收集资源，争夺霸主之位。</li>
+                        <li><strong>游戏目标</strong>是击败所有对手的元素化身。化身的意志或生命值降至零时，该化身死亡。</li>
+                        <li><strong>战术深度</strong>来自资源分配、五行之间的相互作用，以及面对首领时必须在压力下做出的选择。</li>
+                        <li><strong>五行相生相克</strong>是游戏的主要特色。地图每局随机生成，玩家还要分配行动点、应对掷骰检定带来的变数，因此每一局都有不同的玩法。</li>
                     </ul>
                 </div>
                 <div class="panel p-6">
-                    <h2 class="section-title text-2xl mb-4">Target Player / Pillars</h2>
+                    <h2 class="section-title text-2xl mb-4">目标玩家与设计支柱</h2>
                     <ul class="space-y-3 leading-relaxed text-mist/90">
-                        <li>Board game players who prefer strategic depth and tactical decisions.</li>
-                        <li>Players who enjoy mythic themes, elemental fantasy, and role-playing flavor.</li>
-                        <li>Players who accept randomness (dice) plus planning (resources/routes).</li>
-                        <li>Players who enjoy high-risk, high-reward boss decision tension.</li>
+                        <li>喜欢深入规划策略、临场调整战术的桌游玩家。</li>
+                        <li>喜欢神话题材、元素魔法和角色扮演氛围的玩家。</li>
+                        <li>愿意在掷骰带来的不确定性下规划资源和路线的玩家。</li>
+                        <li>享受首领战的紧张感，愿意为丰厚的奖励承担高风险的玩家。</li>
                     </ul>
-                    <h3 class="text-ember font-medium mt-5 mb-2">Core Design Pillars</h3>
+                    <h3 class="text-ember font-medium mt-5 mb-2">核心设计支柱</h3>
                     <ul class="space-y-2 text-mist/90 text-sm leading-relaxed">
-                        <li><strong>Elemental Strategy:</strong> Players must manage elemental attributes that influence combat effectiveness and terrain movement.</li>
-                        <li><strong>Risk vs Reward:</strong> Boss battles and hazardous terrain create constant strategic decisions.</li>
-                        <li><strong>Procedural Map:</strong> Terrain tiles are randomly generated each game, ensuring high replayability.</li>
+                        <li><strong>五行策略</strong>要求玩家合理分配和管理五行属性。属性高低既影响战斗表现，也决定通过不同地形的难易程度。</li>
+                        <li><strong>风险与回报</strong>贯穿整场对局。无论是挑战首领还是穿越危险地形，玩家都得权衡收益是否值得冒险。</li>
+                        <li><strong>随机生成的地图</strong>每局都有不同的地形布局，增加了游戏的重玩价值。</li>
                     </ul>
                 </div>
             </div>
 
             <div class="panel p-6">
-                <h2 class="section-title text-2xl mb-4">Key Systems</h2>
+                <h2 class="section-title text-2xl mb-4">核心系统</h2>
                 <div class="grid md:grid-cols-3 gap-4 text-mist/90">
                     <div class="panel p-4">
-                        <h3 class="text-ember mb-2">Action Point System</h3>
-                        <p class="text-sm leading-relaxed">Players use Action Points derived from Willpower to perform actions such as movement, attacks, or skill usage.</p>
+                        <h3 class="text-ember mb-2">行动点系统</h3>
+                        <p class="text-sm leading-relaxed">角色的意志值决定可用的行动点。移动、攻击、施放技能等行动都要消耗行动点。</p>
                     </div>
                     <div class="panel p-4">
-                        <h3 class="text-ember mb-2">Elemental Interaction</h3>
-                        <p class="text-sm leading-relaxed">The Five Elements create a synergy and counter system that modifies combat damage and movement efficiency.</p>
+                        <h3 class="text-ember mb-2">五行互动</h3>
+                        <p class="text-sm leading-relaxed">五行之间相生相克，影响战斗中造成和受到的伤害，也影响移动效率。</p>
                     </div>
                     <div class="panel p-4">
-                        <h3 class="text-ember mb-2">Dice-based Resolution</h3>
-                        <p class="text-sm leading-relaxed">Combat, terrain challenges, and random events are resolved through multiple dice systems (D6, D10, D20, D100).</p>
+                        <h3 class="text-ember mb-2">掷骰检定</h3>
+                        <p class="text-sm leading-relaxed">玩家在战斗、穿越困难地形或遭遇随机事件时，根据规则掷 D6、D10、D20 或 D100 决定结果。</p>
                     </div>
                 </div>
             </div>
 
             <div class="panel p-6">
-                <h2 class="section-title text-2xl mb-4">Design Challenge</h2>
-                <p class="text-mist/90 leading-relaxed mb-2">Balancing randomness and strategy was a key challenge.</p>
-                <p class="text-mist/90 leading-relaxed">The system was designed so that dice influence outcomes, but player decisions—such as resource management and elemental specialization—remain the primary factor in success.</p>
+                <h2 class="section-title text-2xl mb-4">设计难点</h2>
+                <p class="text-mist/90 leading-relaxed mb-2">设计中最难把握的是运气与策略各自对胜负的影响。</p>
+                <p class="text-mist/90 leading-relaxed">我希望掷骰能给单次行动带来变数。至于整场对局的胜负，起决定作用的仍应是玩家如何分配资源、选择专精哪种元素。</p>
             </div>
 
             <div class="panel p-6">
-                <h2 class="section-title text-2xl mb-4">Revision History（First Iteration）</h2>
+                <h2 class="section-title text-2xl mb-4">修订记录（第一轮迭代）</h2>
                 <ul class="list-disc pl-5 space-y-2 text-mist/90">
-                    <li>完成核心系统初版：移动、战斗、行动点、五行机制。</li>
-                    <li>制作 Boss 卡（独立机制与决策压力）。</li>
-                    <li>加入命运骰（幸运/厄运）与掷骰生成地图流程。</li>
+                    <li>完成移动、战斗、行动点和五行系统的初版设计。</li>
+                    <li>制作首领卡，为每位首领设计独特的机制，让玩家在决定是否迎战时感受到压力。</li>
+                    <li>加入命运骰，用于决定玩家抽取幸运牌还是厄运牌。同时设计了掷骰生成地图的流程。</li>
                 </ul>
             </div>
         </section>
 
         <section id="setup" class="max-w-7xl mx-auto px-4 py-6 space-y-8">
             <div class="panel p-6 md:p-8">
-                <h2 class="section-title text-3xl mb-5">组件</h2>
+                <h2 class="section-title text-3xl mb-5">游戏组件</h2>
                 <div class="components-grid text-mist/90">
                     <div class="comp-map">
-                        <h3 class="text-ember text-xl mb-3">Game Map</h3>
+                        <h3 class="text-ember text-xl mb-3">游戏地图</h3>
                         <img src="images/FiveElementalClah/fig1-gameboard.png" alt="Five Elemental Clash Game Map" class="w-full max-w-4xl border border-ember/30 bg-white/5">
                     </div>
 
@@ -310,17 +305,17 @@
                     </div>
 
                     <div class="comp-character">
-                        <h3 class="text-ember text-xl mb-3">Character Cards（Blank Character Card Example）</h3>
+                        <h3 class="text-ember text-xl mb-3">角色卡（空白示例）</h3>
                         <div class="table-wrap mb-4">
                             <table>
                                 <thead>
-                                    <tr><th colspan="2">Character Basic Info</th></tr>
+                                    <tr><th colspan="2">角色基本信息</th></tr>
                                 </thead>
                                 <tbody>
-                                    <tr><td>Character Name</td><td></td></tr>
-                                    <tr><td>Gender</td><td></td></tr>
-                                    <tr><td>Age</td><td></td></tr>
-                                    <tr><td>Player Name</td><td></td></tr>
+                                    <tr><td>角色名</td><td></td></tr>
+                                    <tr><td>性别</td><td></td></tr>
+                                    <tr><td>年龄</td><td></td></tr>
+                                    <tr><td>玩家名</td><td></td></tr>
                                 </tbody>
                             </table>
                         </div>
@@ -328,18 +323,18 @@
                             <table>
                                 <thead>
                                     <tr>
-                                        <th>Attribute</th>
-                                        <th>Value</th>
-                                        <th>Notes</th>
+                                        <th>属性</th>
+                                        <th>数值</th>
+                                        <th>备注</th>
                                     </tr>
                                 </thead>
                                 <tbody>
-                                    <tr><td>Strength</td><td></td><td></td></tr>
-                                    <tr><td>Agility</td><td></td><td></td></tr>
+                                    <tr><td>力量</td><td></td><td></td></tr>
+                                    <tr><td>敏捷</td><td></td><td></td></tr>
                                     <tr><td>体质</td><td></td><td></td></tr>
                                     <tr><td>意志</td><td></td><td></td></tr>
-                                    <tr><td>Appearance</td><td></td><td></td></tr>
-                                    <tr><td>Luck</td><td></td><td></td></tr>
+                                    <tr><td>外貌</td><td></td><td></td></tr>
+                                    <tr><td>幸运值</td><td></td><td></td></tr>
                                 </tbody>
                             </table>
                         </div>
@@ -347,38 +342,38 @@
                             <table>
                                 <thead>
                                     <tr>
-                                        <th>Stat</th>
-                                        <th>Base Value</th>
-                                        <th>Current Value</th>
-                                        <th>Calculation</th>
+                                        <th>衍生属性</th>
+                                        <th>基础值</th>
+                                        <th>当前值</th>
+                                        <th>计算公式</th>
                                     </tr>
                                 </thead>
                                 <tbody>
-                                    <tr><td>行动点</td><td></td><td></td><td>行动点 = 意志 / 10</td></tr>
-                                    <tr><td>生命值</td><td></td><td></td><td>生命值 = 体质</td></tr>
-                                    <tr><td>Defense (Strength)</td><td></td><td></td><td>Defense Value = Strength / 2</td></tr>
-                                    <tr><td>Dodge (Agility)</td><td></td><td></td><td>Dodge Value = Agility / 2</td></tr>
+                                    <tr><td>行动点（AP）</td><td></td><td></td><td>行动点 = 意志 ÷ 10</td></tr>
+                                    <tr><td>生命值（HP）</td><td></td><td></td><td>生命值 = 体质</td></tr>
+                                    <tr><td>防御（力量）</td><td></td><td></td><td>防御值 = 力量 ÷ 2</td></tr>
+                                    <tr><td>闪避（敏捷）</td><td></td><td></td><td>闪避值 = 敏捷 ÷ 2</td></tr>
                                 </tbody>
                             </table>
                         </div>
                         <div class="table-wrap">
                             <table>
                                 <thead>
-                                    <tr><th>Element Value</th><th>Value (Change each turn)</th></tr>
+                                    <tr><th>五行属性</th><th>属性值（每回合变化）</th></tr>
                                 </thead>
                                 <tbody>
-                                    <tr><td>Metal</td><td></td></tr>
-                                    <tr><td>Wood</td><td></td></tr>
-                                    <tr><td>Water</td><td></td></tr>
-                                    <tr><td>Fire</td><td></td></tr>
-                                    <tr><td>Earth</td><td></td></tr>
+                                    <tr><td>金</td><td></td></tr>
+                                    <tr><td>木</td><td></td></tr>
+                                    <tr><td>水</td><td></td></tr>
+                                    <tr><td>火</td><td></td></tr>
+                                    <tr><td>土</td><td></td></tr>
                                 </tbody>
                             </table>
                         </div>
                     </div>
 
                     <div class="comp-boss">
-                        <h3 class="text-ember text-xl mb-3 w-full">Boss 卡</h3>
+                        <h3 class="text-ember text-xl mb-3 w-full">首领卡</h3>
                         <div class="boss-table table-wrap">
                             <table>
                                 <thead>
@@ -389,15 +384,15 @@
                                     <tr><td>技能 1</td><td>精神控制</td></tr>
                                     <tr>
                                         <td>效果</td>
-                                        <td>当暗影术士生命值低于 50% 时，会尝试发动精神控制。玩家必须通过意志检定；若失败，则下回合会被强制行动并攻击队友。</td>
+                                        <td>暗影术士的生命值降至 50% 以下时，会尝试施放精神控制。玩家须进行意志检定。检定失败的玩家下回合将受其控制，被迫攻击队友。</td>
                                     </tr>
                                     <tr>
                                         <td>描述</td>
-                                        <td>暗影术士能操纵敌人的心智，将其化为自己的傀儡。</td>
+                                        <td>暗影术士能操控敌人的心智，让敌人成为自己的傀儡。</td>
                                     </tr>
                                     <tr>
-                                        <td>诱因奖励</td>
-                                        <td>击败暗影术士可获得雷霆矿石，使远程攻击伤害 +5。玩家需要判断自己是否有足够意志抵抗精神控制，或选择追踪其行动轨迹。</td>
+                                        <td>奖励与抉择</td>
+                                        <td>击败暗影术士可获得雷霆矿石，使远程攻击额外造成 5 点伤害。玩家要判断自己的意志是否足以抵抗精神控制，也可以选择跟踪暗影术士，观察它的动向。</td>
                                     </tr>
                                 </tbody>
                             </table>
@@ -420,18 +415,18 @@
                             <table>
                                 <thead>
                                     <tr>
-                                        <th>Attribute</th>
-                                        <th>Value</th>
-                                        <th>Notes</th>
+                                        <th>属性</th>
+                                        <th>数值</th>
+                                        <th>备注</th>
                                     </tr>
                                 </thead>
                                 <tbody>
-                                    <tr><td>Strength</td><td></td><td></td></tr>
-                                    <tr><td>Agility</td><td></td><td></td></tr>
+                                    <tr><td>力量</td><td></td><td></td></tr>
+                                    <tr><td>敏捷</td><td></td><td></td></tr>
                                     <tr><td>体质</td><td></td><td></td></tr>
                                     <tr><td>意志</td><td></td><td></td></tr>
-                                    <tr><td>Appearance</td><td></td><td></td></tr>
-                                    <tr><td>Luck</td><td></td><td></td></tr>
+                                    <tr><td>外貌</td><td></td><td></td></tr>
+                                    <tr><td>幸运值</td><td></td><td></td></tr>
                                 </tbody>
                             </table>
                         </div>
@@ -439,27 +434,27 @@
 
                     <div class="comp-fate">
                         <h3 class="text-ember text-xl mb-3">命运牌组</h3>
-                        <p class="mb-3">玩家在每回合开始时根据命运骰结果，从幸运/厄运牌组中抽牌。</p>
+                        <p class="mb-3">每回合开始时，玩家根据命运骰的结果，从幸运牌堆或厄运牌堆抽牌。</p>
                         <div class="table-wrap">
                             <table>
                                 <thead>
                                     <tr>
-                                        <th>Card Name</th>
-                                        <th>Effect</th>
+                                        <th>牌名</th>
+                                        <th>效果</th>
                                     </tr>
                                 </thead>
                                 <tbody>
                                     <tr>
-                                        <td>Twist of Fate</td>
-                                        <td>The player skips their current turn and draws 1 Unlucky card and 1 Lucky card, both effects apply.</td>
+                                        <td>命运扭转</td>
+                                        <td>跳过当前回合，抽取 1 张厄运牌和 1 张幸运牌。两张牌的效果同时生效。</td>
                                     </tr>
                                     <tr>
-                                        <td>Endless Possibilities</td>
-                                        <td>The player draws 1 additional Lucky card from the pile and uses it for free.</td>
+                                        <td>无尽可能</td>
+                                        <td>从幸运牌堆额外抽取 1 张牌，免费使用这张牌。</td>
                                     </tr>
                                     <tr>
-                                        <td>Wheel of Destiny</td>
-                                        <td>The player rerolls their Fate dice, changing the outcome for this turn (can switch between Lucky and Unlucky cards).</td>
+                                        <td>命运之轮</td>
+                                        <td>重掷命运骰，以新结果决定本回合抽哪种牌。原本要抽的幸运牌可能变为厄运牌，反之亦然。</td>
                                     </tr>
                                 </tbody>
                             </table>
@@ -467,27 +462,27 @@
                     </div>
 
                     <div class="comp-item">
-                        <h3 class="text-ember text-xl mb-3">Item Cards</h3>
+                        <h3 class="text-ember text-xl mb-3">道具卡</h3>
                         <div class="table-wrap">
                             <table>
                                 <thead>
                                     <tr>
-                                        <th>Good Item Cards</th>
-                                        <th>Bad Item Cards</th>
+                                        <th>正向道具卡</th>
+                                        <th>负向道具卡</th>
                                     </tr>
                                 </thead>
                                 <tbody>
                                     <tr>
-                                        <td>Attack Enhancement Gem</td>
-                                        <td>Cursed Potion</td>
+                                        <td>攻击强化宝石</td>
+                                        <td>诅咒药剂</td>
                                     </tr>
                                     <tr>
-                                        <td>行动点消耗：2</td>
-                                        <td>行动点消耗：1</td>
+                                        <td>消耗 2 AP</td>
+                                        <td>消耗 1 AP</td>
                                     </tr>
                                     <tr>
-                                        <td>Effect: Increases attack power by 3 points for the next 2 turns.</td>
-                                        <td>效果：力量 +2，但下一回合生命值 -4。</td>
+                                        <td>接下来 2 个回合内，攻击力提高 3 点。</td>
+                                        <td>力量提高 2 点，下回合失去 4 点生命值。</td>
                                     </tr>
                                 </tbody>
                             </table>
@@ -497,87 +492,87 @@
             </div>
 
             <div class="panel p-6 md:p-8">
-                <h2 class="section-title text-3xl mb-5">Game Setup</h2>
-                <h3 class="text-ember text-xl mb-3">1) Board Creation</h3>
-                <p class="text-mist/90 mb-3">玩家轮流掷 D20 放置地形，结果对应如下：</p>
+                <h2 class="section-title text-3xl mb-5">游戏准备</h2>
+                <h3 class="text-ember text-xl mb-3">1）生成地图</h3>
+                <p class="text-mist/90 mb-3">玩家轮流掷 D20，对照下表放置相应的地形板块。</p>
                 <div class="table-wrap">
                     <table>
                         <thead>
                             <tr>
-                                <th>D20 结果</th>
+                                <th>D20 点数</th>
                                 <th>地形</th>
                                 <th>描述</th>
                             </tr>
                         </thead>
                         <tbody>
-                            <tr><td>1-4</td><td>平原</td><td>基础地形，无额外障碍或增益，每步消耗 1 行动点。</td></tr>
-                            <tr><td>5-8</td><td>森林（木）</td><td>木属性高者更易通行，低者易受阻。</td></tr>
-                            <tr><td>9-12</td><td>山地（土）</td><td>土属性高者更易攀爬，低者需要额外行动点，或可能检定失败。</td></tr>
-                            <tr><td>13-15</td><td>熔岩区（火）</td><td>火属性低者行动慢并承受火伤。</td></tr>
-                            <tr><td>16-18</td><td>水域（水）</td><td>水属性高者通过更快，低者可能受阻或受罚。</td></tr>
-                            <tr><td>19-20</td><td>金属矿区（金）</td><td>金属性高者更易采矿，低者可能塌方受伤。</td></tr>
+                            <tr><td>1–4</td><td>平原</td><td>平原是基础地形，没有额外的障碍或增益。每移动一格消耗 1 AP。</td></tr>
+                            <tr><td>5–8</td><td>森林（木）</td><td>木属性越高，穿越森林越容易。木属性较低时，移动可能受阻。</td></tr>
+                            <tr><td>9–12</td><td>山地（土）</td><td>土属性越高，攀爬越容易。土属性较低时，攀爬可能要额外消耗行动点，也可能检定失败。</td></tr>
+                            <tr><td>13–15</td><td>熔岩区（火）</td><td>火属性较低的角色移动较慢，还会受到火焰伤害。</td></tr>
+                            <tr><td>16–18</td><td>水域（水）</td><td>水属性越高，渡河越快。水属性较低时，渡河可能受阻，也可能受到惩罚。</td></tr>
+                            <tr><td>19–20</td><td>金属矿区（金）</td><td>金属性越高，采矿越容易。金属性较低时，角色可能因塌方受伤。</td></tr>
                         </tbody>
                     </table>
                 </div>
                 <ul class="list-disc pl-5 mt-4 text-mist/90 space-y-1">
-                    <li>战略点（稀有资源、Boss 点）在初次铺图后再掷 D20 分配。</li>
-                    <li>地图生成后，玩家从地图边缘的六边形格中选择起始位置。</li>
+                    <li>铺完地形板块后，再掷 D20 确定战略点的位置，包括稀有资源点和首领出现地点。</li>
+                    <li>地图生成后，每位玩家在地图边缘选一个六边形格作为起点。</li>
                 </ul>
 
-                <h3 class="text-ember text-xl mt-6 mb-3">2) Character Creation</h3>
+                <h3 class="text-ember text-xl mt-6 mb-3">2）创建角色</h3>
                 <div class="space-y-3 text-mist/90 leading-relaxed">
-                    <p><strong>命运模式：</strong>掷 1D100 或 1D20×5，决定五项基础属性（力量/敏捷/体质/外貌/意志）与五项元素属性（金木水火土），结果为百分比，无单项上限。</p>
-                    <p><strong>点数分配模式：</strong>基础属性总计 250 点，元素总计 180 点；任一单项上限 80。</p>
-                    <p><strong>幸运值：</strong>角色创建时掷 3D16 决定幸运值，影响每回合命运骰结果。</p>
-                    <p><strong>初始道具：</strong>从正向道具堆随机抽 3 张作为初始装备。</p>
-                    <p><strong>行动点/生命值公式：</strong>行动点 = 意志 / 10；生命值 = 体质（每 10 点体质对应 10 点生命）。</p>
+                    <p><strong>命运模式</strong>下，玩家掷 1D100 或 1D20×5，分别确定五项基础属性（力量、敏捷、体质、外貌、意志）与五种元素的属性值（金、木、水、火、土）。各项数值以百分比表示，不设单项上限。</p>
+                    <p><strong>点数分配模式</strong>下，玩家将 250 点分配给基础属性，另将 180 点分配给五行属性。每项属性最高为 80 点。</p>
+                    <p><strong>幸运值</strong>在创建角色时通过掷 3D16 确定，影响每回合命运骰的结果。</p>
+                    <p><strong>初始道具</strong>由玩家从正向道具牌堆中随机抽取。每人抽 3 张，作为自己的初始装备。</p>
+                    <p><strong>行动点与生命值</strong>按以下公式计算。行动点 = 意志 ÷ 10，生命值 = 体质。每 10 点体质对应 10 点生命值。</p>
                 </div>
             </div>
         </section>
 
         <section id="rules" class="max-w-7xl mx-auto px-4 py-6 space-y-8">
             <div class="panel p-6 md:p-8">
-                <h2 class="section-title text-3xl mb-5">流程</h2>
-                <h3 class="text-ember text-xl mb-3">Turn Sequence</h3>
+                <h2 class="section-title text-3xl mb-5">游戏流程</h2>
+                <h3 class="text-ember text-xl mb-3">回合流程</h3>
                 <ul class="list-disc pl-5 space-y-2 text-mist/90">
-                    <li><strong>Move：</strong>消耗行动点，成本依地形而变。</li>
-                    <li><strong>Attack / Defend：</strong>与 Boss 或其他玩家交战。</li>
-                    <li><strong>Skill / Item Use：</strong>使用技能或道具（通常有行动点成本）。</li>
+                    <li><strong>移动</strong>消耗行动点，具体消耗取决于地形。</li>
+                    <li><strong>攻击和防御</strong>都可用于与首领或其他玩家的战斗。</li>
+                    <li><strong>使用技能或道具</strong>通常需要消耗行动点。</li>
                 </ul>
-                <h3 class="text-ember text-xl mt-5 mb-3">行动判定掷骰</h3>
+                <h3 class="text-ember text-xl mt-5 mb-3">行动检定</h3>
                 <ul class="list-disc pl-5 space-y-2 text-mist/90">
-                    <li>战斗、困难地形移动、Boss 遭遇都需要骰子判定。</li>
-                    <li>D10/D20 主要用于：攻击判定、闪避判定、脱离判定。</li>
+                    <li>战斗、穿越困难地形和遭遇首领时都需要进行掷骰检定。</li>
+                    <li>攻击、闪避和脱战检定主要使用 D10 或 D20。</li>
                 </ul>
-                <h3 class="text-ember text-xl mt-5 mb-3">Challenges and Hazards</h3>
+                <h3 class="text-ember text-xl mt-5 mb-3">地形挑战与危险</h3>
                 <ul class="list-disc pl-5 space-y-2 text-mist/90">
-                    <li><strong>Earth &lt; 30：</strong>登山需力量或敏捷检定，失败有行动点惩罚。</li>
-                    <li><strong>Water &lt; 30：</strong>过河需敏捷检定，否则被冲走并受 5 点伤害。</li>
-                    <li><strong>Fire &lt; 40：</strong>每回合受 10 点伤害，除非通过体质检定。</li>
+                    <li><strong>土属性 &lt; 30</strong>时，攀爬山地需要进行力量或敏捷检定。检定失败会受到行动点惩罚。</li>
+                    <li><strong>水属性 &lt; 30</strong>时，渡河需要进行敏捷检定。检定失败会被水冲走，受到 5 点伤害。</li>
+                    <li><strong>火属性 &lt; 40</strong>时，每回合受到 10 点伤害。通过体质检定可以免受这次伤害。</li>
                 </ul>
             </div>
 
             <div class="panel p-6 md:p-8">
                 <h2 class="section-title text-3xl mb-5">特殊流程（命运骰）</h2>
                 <ul class="list-disc pl-5 space-y-2 text-mist/90">
-                    <li>每回合开始掷 D100（或 D20×5）作为命运骰。</li>
-                    <li>若结果 ≤ 幸运值：抽取幸运牌（正面效果）。</li>
-                    <li>若结果 &gt; 幸运值：抽取厄运牌（负面效果）。</li>
-                    <li><strong>大成功（1-3）：</strong>本回合行动点翻倍并自动抽取幸运牌。</li>
-                    <li><strong>大失败（98-100）：</strong>本回合行动点减半并自动抽取厄运牌，可能附加负面状态。</li>
+                    <li>每回合开始时掷命运骰，使用 D100 或 D20×5。</li>
+                    <li>点数 ≤ 幸运值时，抽取一张幸运牌，获得正面效果。</li>
+                    <li>点数 &gt; 幸运值时，抽取一张厄运牌，受到负面效果。</li>
+                    <li><strong>大成功（1–3）</strong>时，本回合的行动点翻倍，并自动抽取一张幸运牌。</li>
+                    <li><strong>大失败（98–100）</strong>时，本回合的行动点减半，并自动抽取一张厄运牌。角色还可能受到额外的负面状态影响。</li>
                 </ul>
             </div>
 
             <div class="panel p-6 md:p-8">
-                <h2 class="section-title text-3xl mb-5">Endgame Procedures</h2>
-                <p class="text-mist/90">当满足胜利条件时游戏结束：<strong>战斗胜利</strong>（一名玩家通过战斗淘汰其余全部玩家）。</p>
+                <h2 class="section-title text-3xl mb-5">游戏结束与胜利条件</h2>
+                <p class="text-mist/90">当一名玩家通过战斗淘汰其余所有玩家时，该玩家取得<strong>战斗胜利</strong>，游戏结束。</p>
             </div>
         </section>
 
         <section id="systems" class="max-w-7xl mx-auto px-4 py-6 space-y-8">
             <div class="panel p-6 md:p-8">
-                <h2 class="section-title text-3xl mb-5">System 1: Movement System</h2>
-                <p class="text-mist/90 mb-4">移动系统围绕“地形元素适配 + 行动点管理”展开。高元素值玩家可减少惩罚，低元素值玩家需要通过检定才能通行。</p>
+                <h2 class="section-title text-3xl mb-5">系统 1 · 移动</h2>
+                <p class="text-mist/90 mb-4">玩家规划路线时，要同时考虑地形对应的五行属性和剩余行动点。对应属性较高时，角色受到的移动惩罚较轻。属性较低时，则需要通过检定才能通行。</p>
                 <div class="table-wrap">
                     <table>
                         <thead>
@@ -589,140 +584,140 @@
                             </tr>
                         </thead>
                         <tbody>
-                            <tr><td>平原</td><td>无</td><td>1</td><td>自由移动，无额外检定。</td></tr>
-                            <tr><td>森林（木）</td><td>&gt;60</td><td>1</td><td>自由通过森林。</td></tr>
-                            <tr><td>森林（木）</td><td>30-60</td><td>2</td><td>掷 D100，结果 ≤ 敏捷 才能移动。</td></tr>
-                            <tr><td>森林（木）</td><td>&lt;30</td><td>3</td><td>掷 D20 判木灵态度；失败停滞，大失败额外 -5 意志。</td></tr>
+                            <tr><td>平原</td><td>无</td><td>1</td><td>可自由移动，无需额外检定。</td></tr>
+                            <tr><td>森林（木）</td><td>&gt; 60</td><td>1</td><td>无需检定即可穿越森林。</td></tr>
+                            <tr><td>森林（木）</td><td>30–60</td><td>2</td><td>掷 D100，点数不高于敏捷值即可移动。</td></tr>
+                            <tr><td>森林（木）</td><td>&lt; 30</td><td>3</td><td>掷 D20 判定木灵的态度。失败则停止移动，大失败还会失去 5 点意志。</td></tr>
 
-                            <tr><td>山地（土）</td><td>&gt;60</td><td>2</td><td>自由攀爬通过。</td></tr>
-                            <tr><td>山地（土）</td><td>30-60</td><td>3</td><td>掷 D100，结果 ≤ 敏捷 才能移动。</td></tr>
-                            <tr><td>山地（土）</td><td>&lt;30</td><td>4</td><td>掷 D20 判土灵态度；大成功行动点翻倍，失败 -2 生命。</td></tr>
+                            <tr><td>山地（土）</td><td>&gt; 60</td><td>2</td><td>无需检定即可攀爬。</td></tr>
+                            <tr><td>山地（土）</td><td>30–60</td><td>3</td><td>掷 D100，点数不高于敏捷值即可移动。</td></tr>
+                            <tr><td>山地（土）</td><td>&lt; 30</td><td>4</td><td>掷 D20 判定土灵的态度。大成功则行动点翻倍，失败则失去 2 点生命值。</td></tr>
 
-                            <tr><td>水域（水）</td><td>&gt;60</td><td>2</td><td>自由通过水域。</td></tr>
-                            <tr><td>水域（水）</td><td>30-60</td><td>3</td><td>掷 D100，结果 ≤ 敏捷 才能过河。</td></tr>
-                            <tr><td>水域（水）</td><td>&lt;30</td><td>4</td><td>掷 D20 判水灵态度；成功回复 2 点生命，失败溺水 -3 点生命。</td></tr>
+                            <tr><td>水域（水）</td><td>&gt; 60</td><td>2</td><td>无需检定即可通过水域。</td></tr>
+                            <tr><td>水域（水）</td><td>30–60</td><td>3</td><td>掷 D100，点数不高于敏捷值即可渡河。</td></tr>
+                            <tr><td>水域（水）</td><td>&lt; 30</td><td>4</td><td>掷 D20 判定水灵的态度。成功则恢复 2 点生命值，失败则因溺水失去 3 点生命值。</td></tr>
 
-                            <tr><td>熔岩区（火）</td><td>&gt;60</td><td>2</td><td>自由通过且免伤。</td></tr>
-                            <tr><td>熔岩区（火）</td><td>30-60</td><td>3</td><td>掷 D100，失败承受 3 点火伤。</td></tr>
-                            <tr><td>熔岩区（火）</td><td>&lt;30</td><td>4</td><td>掷 D20 判火灵态度；大成功 +5 攻击，失败受 5 点火伤。</td></tr>
+                            <tr><td>熔岩区（火）</td><td>&gt; 60</td><td>2</td><td>无需检定即可通过，且免受伤害。</td></tr>
+                            <tr><td>熔岩区（火）</td><td>30–60</td><td>3</td><td>掷 D100。检定失败时受到 3 点火焰伤害。</td></tr>
+                            <tr><td>熔岩区（火）</td><td>&lt; 30</td><td>4</td><td>掷 D20 判定火灵的态度。大成功则攻击力提高 5 点，失败则受到 5 点火焰伤害。</td></tr>
 
-                            <tr><td>金属矿区（金）</td><td>&gt;60</td><td>1</td><td>可自由采矿。</td></tr>
-                            <tr><td>金属矿区（金）</td><td>30-60</td><td>2</td><td>掷 D100 采矿；失败使下次行动 +1 行动点。</td></tr>
-                            <tr><td>金属矿区（金）</td><td>&lt;30</td><td>3</td><td>掷 D20 判金灵态度；大成功得稀矿，失败塌方受 4 点伤害并中断行动。</td></tr>
+                            <tr><td>金属矿区（金）</td><td>&gt; 60</td><td>1</td><td>无需检定即可采矿。</td></tr>
+                            <tr><td>金属矿区（金）</td><td>30–60</td><td>2</td><td>掷 D100 进行采矿检定。检定失败时，下次行动额外消耗 1 AP。</td></tr>
+                            <tr><td>金属矿区（金）</td><td>&lt; 30</td><td>3</td><td>掷 D20 判定金灵的态度。大成功则获得稀有矿石。失败则触发塌方，角色受到 4 点伤害，行动中断。</td></tr>
                         </tbody>
                     </table>
                 </div>
                 <ul class="list-disc pl-5 mt-4 text-mist/90 space-y-1">
-                    <li>移动成功可继续探索、采集、脱战；失败会造成行动点增加、生命值损失或本回合无法继续移动。</li>
-                    <li>高属性（&gt;60）通常降低成本，低属性（&lt;30）常需 D20 检定并承担惩罚风险。</li>
+                    <li>移动成功后，可以继续探索、采集资源或脱离战斗。移动失败可能会增加行动点消耗、损失生命值，或使角色在本回合内无法继续移动。</li>
+                    <li>对应属性较高（&gt; 60）时，移动通常消耗更少的行动点。对应属性较低（&lt; 30）时，往往需要掷 D20 进行检定，失败后可能受到惩罚。</li>
                 </ul>
             </div>
 
             <div class="panel p-6 md:p-8">
-                <h2 class="section-title text-3xl mb-5">System 2: Combat System</h2>
+                <h2 class="section-title text-3xl mb-5">系统 2 · 战斗</h2>
                 <ul class="list-disc pl-5 space-y-2 text-mist/90">
-                    <li>玩家可执行基础攻击（近战/远程）或元素附魔攻击。</li>
-                    <li><strong>基础攻击：</strong>消耗 2 行动点（近战看力量，远程看敏捷）。</li>
-                    <li><strong>元素攻击：</strong>消耗 5 行动点，额外进行元素属性判定。</li>
-                    <li>命中判定：掷 D20×5，与力量 / 敏捷 对照。</li>
-                    <li>伤害计算：近战 = 力量/10；远程 = 敏捷/10；元素附伤 = 元素值/10。</li>
-                    <li>元素联动：相生 +2 伤害；被克则 -2 伤害。</li>
+                    <li>玩家可以选择基础攻击（近战或远程），也可以为攻击附魔，发动元素攻击。</li>
+                    <li><strong>基础攻击</strong>消耗 2 AP。近战攻击使用力量，远程攻击使用敏捷。</li>
+                    <li><strong>元素攻击</strong>消耗 5 AP，还需额外进行一次元素属性检定。</li>
+                    <li>进行命中检定时，掷 D20×5，将结果与力量值或敏捷值比较。</li>
+                    <li>近战伤害 = 力量 ÷ 10，远程伤害 = 敏捷 ÷ 10，元素附加伤害 = 对应元素属性值 ÷ 10。</li>
+                    <li>五行相生时，攻击额外造成 2 点伤害。攻击受到克制时，伤害减少 2 点。</li>
                 </ul>
             </div>
 
             <div class="panel p-6 md:p-8">
-                <h2 class="section-title text-3xl mb-5">System 3: Elemental Interaction System</h2>
-                <p class="text-mist/90 mb-4">五行系统同时作用于战斗与移动：战斗中体现为相生增伤/相克减伤，移动中体现为地形通过成本与惩罚减免。</p>
+                <h2 class="section-title text-3xl mb-5">系统 3 · 五行互动</h2>
+                <p class="text-mist/90 mb-4">五行属性同时影响战斗和移动。战斗中，相生能提高攻击伤害，相克能减少受到的伤害。移动时，角色的五行属性决定通过不同地形所需的行动点，以及能减免哪些惩罚。</p>
                 <div class="grid md:grid-cols-2 gap-4">
                     <div class="panel p-4">
-                        <h3 class="text-ember mb-2">元素相生（+2）</h3>
+                        <h3 class="text-ember mb-2">五行相生（伤害 +2）</h3>
                         <ul class="space-y-1 text-mist/90">
-                            <li>金 &gt;80，进行水属性攻击：+2</li>
-                            <li>水 &gt;80，进行木属性攻击：+2</li>
-                            <li>木 &gt;80，进行火属性攻击：+2</li>
-                            <li>火 &gt;80，进行土属性攻击：+2</li>
-                            <li>土 &gt;80，进行金属性攻击：+2</li>
+                            <li>金属性 &gt; 80 时，水属性攻击伤害 +2。</li>
+                            <li>水属性 &gt; 80 时，木属性攻击伤害 +2。</li>
+                            <li>木属性 &gt; 80 时，火属性攻击伤害 +2。</li>
+                            <li>火属性 &gt; 80 时，土属性攻击伤害 +2。</li>
+                            <li>土属性 &gt; 80 时，金属性攻击伤害 +2。</li>
                         </ul>
                     </div>
                     <div class="panel p-4">
-                        <h3 class="text-ember mb-2">元素相克（-2）</h3>
+                        <h3 class="text-ember mb-2">五行相克（受到的伤害 −2）</h3>
                         <ul class="space-y-1 text-mist/90">
-                            <li>金 &gt;80，减免木属性来伤：-2</li>
-                            <li>木 &gt;80，减免土属性来伤：-2</li>
-                            <li>土 &gt;80，减免水属性来伤：-2</li>
-                            <li>水 &gt;80，减免火属性来伤：-2</li>
-                            <li>火 &gt;80，减免金属性来伤：-2</li>
+                            <li>金属性 &gt; 80 时，受到的木属性伤害 −2。</li>
+                            <li>木属性 &gt; 80 时，受到的土属性伤害 −2。</li>
+                            <li>土属性 &gt; 80 时，受到的水属性伤害 −2。</li>
+                            <li>水属性 &gt; 80 时，受到的火属性伤害 −2。</li>
+                            <li>火属性 &gt; 80 时，受到的金属性伤害 −2。</li>
                         </ul>
                     </div>
                 </div>
             </div>
 
             <section id="design-reflection" class="max-w-7xl mx-auto px-4 py-8 space-y-6">
-                <h2 class="section-title text-2xl mb-6">Design Analysis &amp; Reflection</h2>
+                <h2 class="section-title text-2xl mb-6">设计分析与反思</h2>
 
                 <div class="panel p-6">
-                    <h3 class="text-ember text-xl mb-3">Design Inspiration – Why the Five Elements?</h3>
-                    <p class="text-mist/90 leading-relaxed mb-4">The core inspiration for this project came from the traditional Chinese philosophy of the Five Elements (Metal, Wood, Water, Fire, Earth).</p>
-                    <p class="text-mist/90 leading-relaxed mb-4">Unlike many fantasy elemental systems that rely on simple oppositions (e.g., fire vs water), the Five Elements form a cyclical system of generation and countering. This structure provides a more complex and interesting strategic framework for gameplay.</p>
-                    <p class="text-mist/90 mb-2">In this design, the elemental system serves two main purposes:</p>
+                    <h3 class="text-ember text-xl mb-3">为什么选择五行？</h3>
+                    <p class="text-mist/90 leading-relaxed mb-4">这个项目的灵感来自中国传统的五行学说（金、木、水、火、土）。</p>
+                    <p class="text-mist/90 leading-relaxed mb-4">许多奇幻游戏把元素设计成两两对立的关系，水与火就是常见的例子。五行则有相生和相克两个循环。这两种关系相互交织，让玩家在制定策略时有了更多值得推敲的选择。</p>
+                    <p class="text-mist/90 mb-2">我把五行的关系用在了战斗和探索两个方面。</p>
                     <div class="grid md:grid-cols-2 gap-4 mt-3">
                         <div class="panel p-4 bg-stone/50">
-                            <h4 class="text-ember font-medium mb-2">Combat Strategy</h4>
-                            <p class="text-mist/90 text-sm leading-relaxed">Elemental attributes can enhance or counter attacks, encouraging players to consider their opponent’s elemental specialization before engaging in combat.</p>
+                            <h4 class="text-ember font-medium mb-2">战斗策略</h4>
+                            <p class="text-mist/90 text-sm leading-relaxed">五行属性既能强化攻击，也能克制对手的攻击。玩家在决定是否交战前，需要先考虑对手专精哪种元素。</p>
                         </div>
                         <div class="panel p-4 bg-stone/50">
-                            <h4 class="text-ember font-medium mb-2">Environmental Interaction</h4>
-                            <p class="text-mist/90 text-sm leading-relaxed">Terrain types correspond to different elements. Players with higher elemental affinity can traverse related terrain more efficiently.</p>
+                            <h4 class="text-ember font-medium mb-2">与环境互动</h4>
+                            <p class="text-mist/90 text-sm leading-relaxed">不同地形对应不同的元素。角色对某种元素的亲和力越高，穿越相应地形时就越省力。</p>
                         </div>
                     </div>
-                    <p class="text-mist/90 leading-relaxed mt-4">This allows the Five Element system to influence both combat and exploration, making it a central mechanic rather than a purely thematic layer.</p>
+                    <p class="text-mist/90 leading-relaxed mt-4">这样一来，五行既是游戏的主题，也是贯穿战斗和探索的核心机制。</p>
                 </div>
 
                 <div class="panel p-6">
-                    <h3 class="text-ember text-xl mb-3">Balancing Challenge – Randomness vs Strategy</h3>
-                    <p class="text-mist/90 leading-relaxed mb-4">A key design challenge in this project was balancing dice-based randomness with meaningful player decision-making.</p>
-                    <p class="text-mist/90 leading-relaxed mb-4">Because the game includes multiple dice systems (D6, D10, D20, D100), there was a risk that outcomes could feel overly random. To mitigate this, the design introduces several stabilizing factors:</p>
+                    <h3 class="text-ember text-xl mb-3">如何平衡运气与策略？</h3>
+                    <p class="text-mist/90 leading-relaxed mb-4">怎样才能既保留掷骰带来的不确定性，又让玩家的选择切实影响结果？这是我设计这款游戏时面临的主要难题之一。</p>
+                    <p class="text-mist/90 leading-relaxed mb-4">游戏会用到 D6、D10、D20 和 D100。需要掷骰的地方多了，玩家很容易觉得输赢全凭运气。为了让玩家能预先判断一部分行动的结果，我从三个方面做了调整。</p>
                     <ul class="space-y-2 text-mist/90 list-disc pl-5">
-                        <li>Attribute thresholds that reduce randomness for specialized players</li>
-                        <li>Action Point management, which limits the number of actions per turn and forces strategic prioritization</li>
-                        <li>Elemental advantages, which provide predictable bonuses when players plan effectively</li>
+                        <li>设置属性阈值。专精某种元素的角色达到相应阈值后，行动结果受运气的影响就会减小。</li>
+                        <li>限制每回合可用的行动点。能做的事有限，玩家必须安排好行动的优先顺序。</li>
+                        <li>利用五行之间的优势关系。玩家提前做好规划，就能预见自己会获得哪些加成。</li>
                     </ul>
-                    <p class="text-mist/90 leading-relaxed mt-4">The goal was to ensure that dice introduce tension and unpredictability, while long-term success still depends on strategic decisions.</p>
+                    <p class="text-mist/90 leading-relaxed mt-4">我希望每次掷骰都能带来紧张感和意外，而整场对局的胜负仍然取决于玩家的策略。</p>
                 </div>
 
                 <div class="panel p-6">
-                    <h3 class="text-ember text-xl mb-4">Playtesting Insights</h3>
-                    <p class="text-mist/90 leading-relaxed mb-4">Early playtests revealed several issues with pacing and player decision pressure.</p>
+                    <h3 class="text-ember text-xl mb-4">试玩发现</h3>
+                    <p class="text-mist/90 leading-relaxed mb-4">早期试玩暴露出几个问题，主要涉及对局节奏和玩家做决策时承受的压力。</p>
                     <div class="space-y-5">
                         <div class="panel p-4 border-l-4 border-ember/40">
-                            <h4 class="text-ember font-medium mb-1">Issue 1 – Movement felt too slow</h4>
-                            <p class="text-mist/90 text-sm mb-2">In the initial design, difficult terrain required frequent dice checks and high AP costs. Players reported that this made exploration feel slow and sometimes frustrating.</p>
-                            <p class="text-mist/80 text-sm"><strong>Adjustment:</strong> Movement penalties were reduced for players with higher elemental attributes, allowing specialized characters to move more freely in certain terrains.</p>
+                            <h4 class="text-ember font-medium mb-1">问题 1 · 移动节奏过慢</h4>
+                            <p class="text-mist/90 text-sm mb-2">初版中，玩家穿越困难地形时既要频繁掷骰检定，又要消耗大量行动点。玩家反映，这让探索变得很慢，有时甚至让人感到挫败。</p>
+                            <p class="text-mist/80 text-sm"><strong>我调整了地形的移动惩罚。</strong>角色在穿越与自身专精元素相符的地形时，只要对应属性够高，受到的惩罚就更轻，移动也更自由。</p>
                         </div>
                         <div class="panel p-4 border-l-4 border-ember/40">
-                            <h4 class="text-ember font-medium mb-1">Issue 2 – Boss encounters were too risky</h4>
-                            <p class="text-mist/90 text-sm mb-2">During early tests, players often avoided boss encounters entirely because the potential penalties outweighed the rewards.</p>
-                            <p class="text-mist/80 text-sm"><strong>Adjustment:</strong> Boss encounters were redesigned to include more attractive rewards (such as rare resources and equipment upgrades), creating a clearer risk–reward tradeoff.</p>
+                            <h4 class="text-ember font-medium mb-1">问题 2 · 挑战首领的风险过高</h4>
+                            <p class="text-mist/90 text-sm mb-2">早期试玩时，玩家遇到首领往往直接绕开。战败可能付出的代价太大，打赢能拿到的奖励又太少。</p>
+                            <p class="text-mist/80 text-sm"><strong>我重新设计了首领战的奖励。</strong>加入稀有资源和装备升级后，击败首领更有吸引力了，玩家也更容易权衡是否值得冒险。</p>
                         </div>
                         <div class="panel p-4 border-l-4 border-ember/40">
-                            <h4 class="text-ember font-medium mb-1">Issue 3 – Attribute distribution imbalance</h4>
-                            <p class="text-mist/90 text-sm mb-2">Random character generation sometimes produced extremely unbalanced characters. Some players began the game with very high combat stats, while others were significantly weaker.</p>
-                            <p class="text-mist/80 text-sm"><strong>Adjustment:</strong> A Point-Buy Mode was introduced as an alternative to random character generation, allowing players to build more balanced characters.</p>
+                            <h4 class="text-ember font-medium mb-1">问题 3 · 初始属性分配失衡</h4>
+                            <p class="text-mist/90 text-sm mb-2">随机生成的角色有时实力相差悬殊。有些玩家开局就拥有很高的战斗属性，另一些玩家的角色却明显偏弱。</p>
+                            <p class="text-mist/80 text-sm"><strong>我加入了点数分配模式。</strong>除了随机生成，玩家也可以自行分配属性点，创建各项属性更均衡的角色。</p>
                         </div>
                     </div>
                 </div>
 
                 <div class="panel p-6">
-                    <h3 class="text-ember text-xl mb-3">Iteration &amp; Improvements</h3>
-                    <p class="text-mist/90 leading-relaxed mb-4">Based on playtesting feedback, several iterations were implemented to improve game flow and strategic depth.</p>
-                    <p class="text-mist/90 font-medium mb-2">Key improvements included:</p>
+                    <h3 class="text-ember text-xl mb-3">迭代与改进</h3>
+                    <p class="text-mist/90 leading-relaxed mb-4">根据试玩反馈，我做了几轮调整，希望让对局更流畅，给玩家更多制定策略的空间。</p>
+                    <p class="text-mist/90 font-medium mb-2">主要改动有以下几项。</p>
                     <ul class="grid md:grid-cols-2 gap-2 text-mist/90 list-disc pl-5">
-                        <li>Adding multiple character creation modes (Random vs Point-Buy)</li>
-                        <li>Adjusting terrain AP costs to reduce pacing issues</li>
-                        <li>Improving boss rewards to encourage player engagement</li>
-                        <li>Refining the elemental interaction system to make advantages more meaningful</li>
+                        <li>提供随机生成和点数分配两种角色创建方式。</li>
+                        <li>调整穿越不同地形时的行动点消耗，改善探索节奏。</li>
+                        <li>提高首领战奖励，鼓励玩家主动挑战首领。</li>
+                        <li>细化五行之间的互动规则，让玩家更能发挥元素优势。</li>
                     </ul>
-                    <p class="text-mist/90 leading-relaxed mt-4">These changes helped create a more balanced experience where players could experiment with different elemental strategies while maintaining meaningful decision-making throughout the game.</p>
+                    <p class="text-mist/90 leading-relaxed mt-4">这些改动改善了对局平衡。玩家可以尝试不同的五行策略，从开局到终局，始终都有值得权衡的选择。</p>
                 </div>
             </section>
         </section>
