@@ -16,25 +16,26 @@
   };
   // Center X, Y and physical size in landscape / portrait, then resting angle.
   const layout=[
-    [47.8,14,13.2,38,18,22,-7],
-    [22.2,22.7,13.9,13,21,22,-13],
-    [10.2,45.7,13.8,13.1,40,21,8],
-    [72.7,21.1,12.5,63,18.8,21,11],
-    [74,47.4,12.4,86,39.6,21,8],
-    [26.6,50.1,11.6,13,59,21,-9],
-    [25.6,77.9,13.8,13,79,22,7],
-    [80.4,76.2,14,87,79,22,6],
-    [10.5,73,13.5,50,82,23,-9],
-    [89.3,20.1,12.4,87.6,21,21,-7],
-    [90.1,48.8,13,87,59,21,-11]
+    // The four lead slots read left to right above the console on both layouts.
+    [22.2,22.2,15,13,21,22,-11],
+    [47.8,13.6,13.2,38,18.2,22,-7],
+    [72.3,22.1,13.7,62.6,18.8,22,10],
+    [89.3,22,13.6,87,21.4,22,-7],
+    [10.2,46,13.4,13.1,40,21,8],
+    [26.1,50.1,12.2,86.9,40,21,-9],
+    [74,47.9,12.4,13,59,21,8],
+    [90.1,49.6,12.8,87,59,21,-11],
+    [10,73,12.6,13,79,21,-9],
+    [25.6,77.9,13.3,50,81,22,7],
+    [80.4,76.2,13.1,87,79,21,6]
   ];
   const drawings=`<svg class="desk-ink" viewBox="0 0 1600 920" preserveAspectRatio="none" aria-hidden="true" fill="none" stroke="#fcf5dd" stroke-linecap="round">
     <path d="M566 232 Q532 161 600 158 C642 156 624 207 604 174 Q592 153 654 122" stroke-width="2.8" stroke-dasharray="10 12"/>
     <path d="M637 122L659 118 646 139 M976 166 Q1030 219 938 253 L951 234 M936 254L965 256" stroke-width="4"/>
-    <path d="M330 554l-10 12m25 -3l-7 34m-27 -23l-8 3 M1328 298l34 -15m-23 28l25 -1m-37 -28l15 -17" stroke-width="4.4"/>
-    <path d="M491 823 Q436 883 412 849 Q396 825 425 826 Q448 825 484 836" stroke-width="2.6"/>
+    <path d="M316 563l-10 12m25 -3l-7 34m-27 -23l-8 3 M1302 339l34 -15m-23 28l25 -1m-37 -28l15 -17" stroke-width="4.4"/>
+    <path d="M443 837 Q388 897 364 863 Q348 839 377 840 Q400 839 436 850" stroke-width="2.6"/>
     <path d="M124 171q18 -67 69 -38q29 14 1 29q-14 7 -9 -13q9 -25 34 -18" stroke-width="2.4" stroke-dasharray="16 9"/>
-    <g stroke-width="3"><path d="M1291 771l11 -21 13 19 23 1 -17 17 6 24 -22 -13 -21 12 7 -22 -18 -14 27 -3 M1302 750l-21 58"/>
+    <g stroke-width="3"><path d="M1470 745l11 -21 13 19 23 1 -17 17 6 24 -22 -13 -21 12 7 -22 -18 -14 27 -3 M1481 724l-21 58"/>
     <path d="M478 317Q491 354 507 359Q484 361 477 388Q474 363 444 357Q470 354 478 333L476 343 M1410 562L1418 580L1434 587L1417 591L1411 611L1404 592L1381 586L1402 581Z"/></g>
     <path d="M82 270L97 280 119 277 109 294 113 312 94 304 74 310 82 289 72 275Z M1073 770L1081 789L1100 794L1080 799L1072 817L1067 800L1050 794L1068 788Z" fill="#ffdb87" stroke-width="1"/>
     <path d="M272 389l-23 -2 M266 371l-15 -11 M1204 483l9 2 M146 274l7 -11 M520 668l22 7 M533 685l-5 13" stroke-width="4"/>
@@ -43,7 +44,7 @@
     const t=(en,cn)=>zh?cn:en, local=pair=>pair[+zh];
     const items=games.map((game,i)=>{
       const [x,y,w,a,b,c,r]=layout[i];
-      return `<button type="button" class="cart" style="--x:${x}%;--y:${y}%;--w:${w}%;--mx:${a}%;--my:${b}%;--mw:${c}%;--r:${r}deg" data-cart="${i}" aria-label="${local(game.name)}">
+      return `<button type="button" class="cart" style="--x:${x}%;--y:${y}%;--w:${w}%;--mx:${a}%;--my:${b}%;--mw:${c}%;--r:${r}deg" data-cart="${i}" data-game="${game.id}" aria-label="${local(game.name)}">
       <div class="case-solid">${shell(game,i,local(game.name))}</div></button>`;
     }).join('');
     root.innerHTML=`<div class="mat">
@@ -71,6 +72,8 @@
     const still=()=>document.body.classList.contains('still')||matchMedia('(prefers-reduced-motion:reduce)').matches;
     let selected=-1, held, busy=false, effect, ghost, job=0;
     function unpick(){
+      // A hidden hover must not become the starting point for the next key or button.
+      selected=-1;
       popup.hidden=true;
       cards.forEach(c=>{c.classList.remove('picked');c.removeAttribute('aria-describedby')});
     }
@@ -181,9 +184,9 @@
     }
     cards.forEach((card,i)=>{
       on(card,'pointerenter',e=>{if(e.pointerType==='mouse')pick(i)});
-      on(card,'pointerleave',()=>{if(!held&&!busy)unpick()});
+      on(card,'pointerleave',()=>{if(!held&&!busy&&selected===i&&!card.matches(':focus-visible'))unpick()});
       on(card,'focus',()=>{if(card.matches(':focus-visible')&&!card.classList.contains('picked'))pick(i)});
-      on(card,'blur',()=>{if(!held&&!busy)unpick()});
+      on(card,'blur',()=>{if(!held&&!busy&&selected===i)unpick()});
       on(card,'pointerdown',e=>{
         if(busy||held||e.button!==0||!e.isPrimary)return;
         e.preventDefault();card.setPointerCapture(e.pointerId);

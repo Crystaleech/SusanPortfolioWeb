@@ -30,6 +30,10 @@ const games=featured.concat(extra.map(([id,en,cn,genre,genreZh,...files])=>({
    role:['Game design · 12-day Unity prototype','游戏设计 · 12 天 Unity 原型'],files:['zhuguang-en','zhuguang'],
    line:["You’re a forgotten teapot in a museum storeroom. The projection in the display case will last just four hours. Switch between teapot and human form to slip past the guards, find two keys and a keycard, and return to the spotlight.", "你是一把被遗忘在杂物间的茶壶。闭馆后，展柜里的替身投影只能维持四个小时。你得在茶壶和人形之间切换，避开保安，找齐钥匙和门禁卡，回到展厅的灯光下。"]}
 ]);
+// One sequence for cartridge labels, hardware controls and title-to-title navigation.
+const projectOrder=['magnets','vere','evacuation','sushi','court','moderator','bitter','zhuguang','milk','wonder','five'];
+const rank=new Map(projectOrder.map((id,i)=>[id,i]));
+games.sort((a,b)=>(rank.get(a.id)??rank.size)-(rank.get(b.id)??rank.size));
 const desk=$('desk');
 const ic = id => '<svg class="ic" aria-hidden="true"><use href="#'+id+'"/></svg>';
 const num = i => String(i+1).padStart(2,'0');
@@ -396,12 +400,15 @@ document.addEventListener('keydown',e=>{
   if((e.target===$('audio')||e.target===$('demo21'))&&(e.key==='Enter'||e.key===' '))return;
   if(e.key==='Enter'||e.key===' '){e.preventDefault();if(!e.repeat)options[choice].click()}
 });
-// Each scene gives a short, distinct feedback sound when enabled.
+// The existing feedback belongs to the scene, independent of its position on the desk.
+const feedback={wonder:587.33,court:196,moderator:329.63,magnets:659.25,vere:466.16,
+  milk:369.99,five:311.13,sushi:440,zhuguang:523.25};
 view.addEventListener('click',e=>{
   if(games[current].caseStudy||!mix.enabled()||!e.target.closest('button'))return;
-  const n=[587.33,196,329.63,659.25,466.16,369.99,311.13,440,293.66,261.63,523.25][current];
+  const id=games[current].id, n=feedback[id];
+  if(!n)return;
   note(n,.42,.05);
-  setTimeout(()=>note(n*(current===2?.75:1.5),.32,.035),60);
+  setTimeout(()=>note(n*(id==='moderator'?.75:1.5),.32,.035),60);
 });
 let start;
 main.addEventListener('touchstart',e=>{start=e.touches.length===1?e.touches[0]:null},{passive:true});

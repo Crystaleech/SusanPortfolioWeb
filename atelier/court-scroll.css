@@ -7,7 +7,7 @@ html[data-edition=court] {
   --gap:clamp(52px,7.5vw,138px); --bar:clamp(58px,5vw,82px);
   --em:min(23vw,36svh); --left:18.5%; --baseline:53%;
   --focus-font:var(--song); --rule:#f8c38435;
-  scroll-behavior:smooth; scroll-padding-top:calc(var(--bar) + 16px);
+  scroll-padding-top:calc(var(--bar) + 16px);
 }
 html[data-edition=court]:lang(zh){--leading:1.96}
 html[data-edition=court] body {
@@ -21,7 +21,10 @@ html[data-edition=court] body .case-nav.reading{
 .case-nav button {cursor:pointer}
 .case-nav .case-nav__link[aria-current]{color:var(--accent)}
 :focus-visible{outline:2px solid var(--accent);outline-offset:4px}
-.court-silk{position:fixed;inset:0;pointer-events:none;width:100%;height:100%;z-index:0}
+.court-silk{
+  position:absolute;inset:0;pointer-events:none;width:100%;height:100%;z-index:-1;
+  background:radial-gradient(ellipse 64% 77% at 22% 51%,#861b2e42,#64072200);
+}
 .page,footer{position:relative;z-index:1}
 /* The full-bleed ending can extend under the scrollbar. Clip the painting at
    the page edge without creating a scroll container for the sticky cards. */
@@ -53,7 +56,6 @@ html[data-edition=court] main.page .ed-front {
   mask-image:linear-gradient(black 76%,transparent 100%);
 }
 html[data-edition=court] main.page .ed-front::after{content:none}
-.ed-front .ed-paint {transform-origin:69% 39%}
 @media(min-aspect-ratio:11/10) and (min-width:761px){
   .ed-front .ed-lettering{width:35%}
 }
@@ -104,8 +106,7 @@ html[data-edition=court] main.page #current figure{
 html[data-edition=court] .video-card .video-info{padding:1.6em 0 0}
 html[data-edition=court] main.page :is(#gameplay,#iterations,#result)>h2{text-align:center;margin-bottom:1.18em}
 
-/* The hand stays on the table. Scroll position, including reverse scrolling,
-   controls which cards are turned and which ones are discarded. */
+/* A turn belongs to a passage, never to individual wheel ticks. */
 .court-acts{width:var(--width);margin:0 auto;display:grid;grid-template-columns:40% 1fr;gap:7%;align-items:start}
 .court-deal{position:sticky;top:calc(50svh + var(--bar)/2 - var(--deal-height)/2);
   --deal-height:min(35vw,56svh,560px);height:var(--deal-height);
@@ -122,11 +123,15 @@ html[data-edition=court] main.page :is(#gameplay,#iterations,#result)>h2{text-al
 }
 .court-card::before,.court-card::after {
   content:"";position:absolute;inset:0;backface-visibility:hidden;
-  filter:brightness(var(--shine,1));
   background:url(court-scroll.svg) var(--face) center/400% 100% no-repeat;
   box-shadow:0 0 0 1px #9f6029,2px 4px 0 #6b3121,5px 10px 34px #08030ca6;
 }
 .court-card::after {transform:rotateY(180deg);background-position:0 50%}
+@media (min-width:761px) and (prefers-reduced-motion:no-preference){
+  .court-deal.turning .court-card{transition:transform .57s cubic-bezier(.32,.08,.2,1)}
+  .court-deal.turning .court-card::before,.court-deal.turning .court-card::after{transition:opacity .4s ease}
+  .court-deal.discarded .weapon::before,.court-deal.discarded .weapon::after{opacity:0}
+}
 .weapon{--face:100%; --x:-58%;--y:11%;--spin:-23deg;--turn:180deg}
 .watch{--face:66.6667%;--x:53%;--y:4%;--spin:21deg;--turn:0deg}
 .letter{--face:33.3333%;--x:-19%;--y:0%;--spin:-10deg;--turn:0deg}
@@ -138,7 +143,7 @@ html[data-edition=court] main .timeline-note{
 }
 html[data-edition=court] main.page .step-card h3::before{
   content:"";position:absolute;display:block;top:.52em;left:-1.05em;width:.38em;height:.38em;
-  background:#f6b05e;transform:rotate(45deg) scale(var(--gem,1));
+  background:#f6b05e;transform:rotate(45deg);
   box-shadow:0 0 .35em #d75720aa;
 }
 html[data-edition=court] main .step-card h3{position:relative}
@@ -161,7 +166,6 @@ html[data-edition=court] main.page #reflection{
 .court-end::before{
   content:"";position:absolute;inset:-9% -3%;
   background:var(--scene) 57% center/cover no-repeat;
-  transform:translateY(var(--drift,0%));
   mask-image:linear-gradient(90deg,transparent 26%,#0001 50%,#000b 67%,black 91%);
 }
 html[data-edition=court] main.page #reflection :is(p,.insight-block){max-width:54%;text-shadow:0 1px 5px #1c0d13}
@@ -211,12 +215,10 @@ html[data-edition=court] footer.minimal-footer{margin:0;border:none;position:rel
   html[data-edition=court] main.page #reflection{padding-top:0}
 }
 @media(prefers-reduced-motion:reduce),print{
-  html[data-edition=court]{scroll-behavior:auto}
-  .court-silk{display:none}
   html[data-edition=court] main.page #current figure{position:relative;top:0}
 }
 @media print{
-  .case-nav,.ed-page-turn,.court-deal,.court-end{display:none}
+  .case-nav,.ed-page-turn,.court-deal,.court-end,.court-silk{display:none}
   .court-acts{display:block}
   html[data-edition=court] main.page #reflection :is(p,.insight-block){max-width:none}
 }

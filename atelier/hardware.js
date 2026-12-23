@@ -106,22 +106,21 @@
     <path d="M28 215L34 181L26 195M57 391l32 -4L63 392 M258 21L340 20 M141 539L247 543 M431 286L428 331" fill="#fff9dc"/>
   </svg>`;
 
-  const shells=[
-    ['#ece6d9','#a3a3ae','#fff7df','#cf5042'],
-    ['#6a6a7a','#363b56','#9b9bab','#bf583c'],
-    ['#b2c9bf','#728b90','#dee9cc','#288773'],
-    ['#d2c8bc','#8b8493','#fff3d1','#dc7460'],
-    ['#aaa3c6','#635c82','#ddd3e5','#935c93'],
-    ['#d1d8de','#718399','#f6f5f1','#5386b2'],
-    ['#babbab','#737883','#e9dfbb','#b6974e'],
-    ['#cabbb6','#857688','#fbe1cc','#d37154'],
-    ['#af6774','#5b3a5d','#ffb692','#bf3031'],
-    ['#527478','#2a3a51','#aac4b8','#248479'],
-    ['#daa374','#7b5161','#ffde98','#b45544']
-  ];
+  const shells={
+    wonder:    ['#ece6d9','#a3a3ae','#fff7df','#cf5042',-1],
+    court:     ['#6a6a7a','#363b56','#9b9bab','#bf583c',1],
+    moderator: ['#b2c9bf','#728b90','#dee9cc','#288773',.5],
+    magnets:   ['#d2c8bc','#8b8493','#fff3d1','#dc7460',-2],
+    vere:      ['#aaa3c6','#635c82','#ddd3e5','#935c93',2],
+    milk:      ['#d1d8de','#718399','#f6f5f1','#5386b2',-1.2],
+    five:      ['#babbab','#737883','#e9dfbb','#b6974e',1],
+    sushi:     ['#cabbb6','#857688','#fbe1cc','#d37154',-2],
+    bitter:    ['#af6774','#5b3a5d','#ffb692','#bf3031',.7],
+    evacuation:['#527478','#2a3a51','#aac4b8','#248479',1.4],
+    zhuguang:  ['#daa374','#7b5161','#ffde98','#b45544',-.9]
+  };
   const shell=(game,i,title)=>{
-    const [paint,side,lit,dot]=shells[i];
-    const angle=[-1,1,.5,-2,2,-1.2,1,-2,.7,1.4,-.9,-1.6][i];
+    const [paint,side,lit,dot,angle]=shells[game.id];
     const face=`<svg class="case-mould" aria-hidden="true" viewBox="0 0 240 204" stroke-linejoin="round">
     <path d="M5 14L11 5H204L232 30L237 49V182L228 198L220 201L14 202L4 194Z" fill="${side}" stroke="#242f50" stroke-width="4"/>
     <path d="M5 181L235 176V186L226 197L11 199Z" fill="#28365e" opacity=".5"/>
