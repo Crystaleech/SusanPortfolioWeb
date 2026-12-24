@@ -85,7 +85,7 @@ window.createDiorama = (scenery, air) => {
       const retired=pool.pop(); retired.remove(); retired.width=retired.height=1;
     }
     fitPatches();animatePatches(0);
-    particles=Array.from({length:id==='wonder'?32:19},()=>({
+    particles=Array.from({length:id==='wonder'?11:('moderator'===id||id==='bitter'?5:10)},()=>({
       a:rand(), b:rand(), radius:rand(), drift:rand(), phase:rand()*Math.PI*2
     }));
     scenery.dataset.scene=id;
@@ -222,8 +222,3 @@ window.createDiorama = (scenery, air) => {
     sync();
   }};
 };
-
-
-
-
-

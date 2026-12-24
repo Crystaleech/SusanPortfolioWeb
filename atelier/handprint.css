@@ -1,0 +1,160 @@
+/* Pigment, feathered edges, and the narrow ink stroke used on the title art.
+   The paper lives above the paint. It has no hit area, animation or scroll state. */
+:root {
+  --print-tooth:url("plates/tooth.svg");
+  --brush-flick:url("plates/flick.svg");
+  --hand-edge:polygon(.1% .4%,8% .15%,11% .32%,13% .08%,25% .35%,49% .13%,50% 0,70% .31%,86% .2%,99.5% 0,99.9% 4%,99.71% 26%,100% 49%,99.67% 55%,99.92% 60%,99.64% 69%,100% 83%,99.7% 99.66%,89% 99.8%,86% 99.49%,44% 99.96%,41% 99.65%,28% 100%,15% 99.64%,.41% 99.9%,0 84%,.35% 60%,.18% 38%,.44% 19%);
+  --cut-brush:polygon(2% 11%,17% 8%,13% 5%,75% 3%,67% 5%,100% 1%,97% 12%,99% 10%,98% 48%,100% 52%,98% 86%,100% 85%,96% 96%,66% 94%,71% 98%,32% 97%,9% 100%,14% 94%,0 97%,2% 74%,0 78%,1% 41%,0 24%,3% 20%);
+}
+/* Quiet enough to keep small menu labels and fine diagrams sharp. */
+:root::after{
+  content:"";position:fixed;inset:0;z-index:9999;pointer-events:none;
+  background:var(--print-tooth) repeat;mix-blend-mode:soft-light;opacity:.105
+}
+html[data-edition=wonder]::after,html:has(.moonfolio)::after{opacity:.15}
+@media print, (forced-colors:active) { :root::after{display:none} }
+:is(.ed-book,.ed-front, .moonfolio) :is(figure, .media-frame, .level-card,.game-image,.ink-prop,.aligned-item,.card-slot,.deck) img,
+html[data-edition] main :is(.level-grid,.image-container,.media-card,.card:not(.hero)) img{
+  clip-path:var(--hand-edge)
+}
+html[data-edition] :is(.ed-lead,.ed-book,.ed-front,.ms-book,.case-nav) :is(button,a):focus-visible,
+body #game-menu button:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+html[data-edition] .case-nav .case-nav__link::after{filter:drop-shadow(1px 2px 0 #6783832e)}
+html[data-edition] .case-nav__back svg,html[data-edition] .ed-page-turn svg{
+  mask-image:linear-gradient(#000c,#000 38%,#000 73%,#000b);
+  rotate:-1.35deg
+}
+#top .ic,#demo21 .ic,.case-link .ic,.art-pager .ic{filter:url(#nib)}
+body.title-open #title-stage #game-menu button::before,
+body.title-open #title-stage #game-menu button::after {
+  background-image:var(--print-tooth);background-blend-mode:soft-light;
+}
+body.title-open:not([data-world=evacuation]) #game-menu button:is(.selected,:focus-visible)::before,
+body.title-open:not([data-world=evacuation]) #game-menu button:is(.selected,:focus-visible)::after {
+  clip-path:polygon(0 59%,9% 36%,32% 48%,68% 33%,55% 7%,72% 19%,68% 1%,100% 48%,56% 100%,68% 65%,13% 60%,23% 72%);
+}
+#prologue button,#welcome .launch, .j-actions button svg,.case-link .ic{filter:url(#nib)}
+body:is([data-page=play],[data-page=detail][data-world=milk]) #top :is(#back,#audio) {
+  isolation:isolate;background:none;color:#fff8d8;
+}
+body:is([data-page=play],[data-page=detail][data-world=milk]) #top :is(#back,#audio)::before{
+  content:"";position:absolute;inset:13% 6%;z-index:-1;pointer-events:none;
+  clip-path:var(--cut-brush);background:var(--print-tooth),#213855cc;
+  background-blend-mode:soft-light;opacity:.82;rotate:-3deg
+}
+body[data-page=play] #top #audio{position:relative}
+body:is([data-page=play],[data-page=detail][data-world=milk]) #top :is(#back,#audio):hover::before{background-color:#8d3b30}
+body:is([data-page=play],[data-page=detail][data-world=milk]) #top :is(#back,#audio) svg{color:#fff4cf}
+body[data-page=play][data-world=court] #top :is(#back,#audio)::before{background-color:#400d1b}
+body[data-page=play][data-world=vere] #top :is(#back,#audio)::before{background-color:#381e49}
+body[data-page=play] .j-game .j-dock button {touch-action:none}
+/* A trace of red silk behind the selected title, the same thread that
+   leads through the forest. It is kept away from the body of each glyph. */
+body[data-world=wonder] #title-stage #game-menu button::before,
+body[data-world=wonder] #title-stage #game-menu button::after{
+  width:1.95em;height:.72em;
+  background:#ff5a38;
+  mask:url(plates/knot.svg) center/100% 100% no-repeat;
+  clip-path:none!important;
+}
+body[data-world=wonder] #game-type :is(img,svg){filter:url(#nib)}
+.moonfolio .paper-head i {
+  padding:.35em .4em;outline:0;border:none;color:#ffd4ac;
+  background:var(--print-tooth),#b33622;
+  background-blend-mode:soft-light;box-shadow:inset 0 0 0 1px #b43c26,inset 0 0 0 2px #f38555;
+  clip-path:var(--hand-edge)
+}
+.moonfolio .case-link{position:relative;isolation:isolate}
+.moonfolio .case-link::before{
+  content:"";position:absolute;inset:auto 23% 2% 0;height:.38em;
+  background:#f0724a;mask:var(--brush-flick) center/100% 100%;
+  opacity:.69;transform-origin:0 50%;transition:transform .32s
+}
+.moonfolio .case-link:not(:hover,:focus-visible)::before{transform:scaleX(.49)}
+.moonfolio .deck{filter:drop-shadow(0 11px 15px #010a1aa0)}
+.moonfolio .folio-card,
+html[data-edition=wonder] main :is(.aligned-item,.card-slot,.ink-cards .ink-prop img){
+  clip-path:var(--hand-edge);
+  background:var(--print-tooth),linear-gradient(102deg,#abbdc6,#f1eed6 23%,#eedfc4 84%,#b3bda6);
+  background-blend-mode:soft-light;
+}
+.moonfolio .folio-card[data-order="0"]{
+  background:var(--print-tooth),linear-gradient(103deg,#d3c6ad,#fcf4dd 24%,#f0edd8 80%,#c4cbbf);
+  background-blend-mode:soft-light
+}
+.moonfolio .folio-card::after,html[data-edition=wonder] main :is(.card-slot,.aligned-item)::after {
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:url(plates/talisman.svg) center/100% 100% no-repeat,
+    linear-gradient(123deg,#b4ddee22,transparent 34%,#a0561e12);
+  mix-blend-mode:multiply;opacity:.86
+}
+.moonfolio .folio-card:focus-visible{outline-offset:-7px;outline-color:#de482f}
+.moonfolio .art-pager {font-family:var(--brush);font-weight:400;font-size:clamp(16px,1.3vw,23px);color:#e2f2ee}
+.moonfolio:lang(en) .art-pager{font-family:var(--serif);font-weight:600}
+.moonfolio .art-pager button{position:relative;display:grid;place-items:center;isolation:isolate}
+.moonfolio .art-pager button::before {
+  content:"";position:absolute;inset:18% -5%;z-index:-1;opacity:.62;
+  background:var(--print-tooth),#245078;clip-path:var(--cut-brush);rotate:-3deg;background-blend-mode:soft-light
+}
+.moonfolio .art-pager button:last-child::before{rotate:2deg;scale:-1 1}
+.moonfolio .art-pager button:is(:hover,:focus-visible)::before{background-color:#af3829;opacity:.93}
+.moonfolio .art-pager button:is(:hover,:focus-visible){color:#fff5cc}
+html[data-edition=wonder] main :is(.card-slot,.aligned-item,.char-img-wrap){position:relative;isolation:isolate}
+html[data-edition=wonder] main .ink-journal .card-slot img{mix-blend-mode:multiply}
+html[data-edition=wonder] main .ink-mood .aligned-item{clip-path:var(--cut-brush)}
+html[data-edition=wonder] main .ink-mood .aligned-item:nth-child(even){clip-path:var(--hand-edge);rotate:1.4deg}
+html[data-edition=wonder] main .ink-mood .aligned-item::after{
+  background:var(--print-tooth);mix-blend-mode:soft-light;opacity:.5
+}
+html[data-edition=wonder] main .ink-cast .character-box {background:none}
+html[data-edition=wonder] main .ink-cast .char-img-wrap::before{
+  content:"";position:absolute;z-index:-1;pointer-events:none;
+  inset:1% 0 0;background:url(plates/reflection.svg) center bottom/100% 100% no-repeat
+}
+html[data-edition=wonder] main .ink-cast .character-box:nth-child(even) .char-img-wrap::before{scale:-1 1}
+html[data-edition=wonder] main .ink-cast .char-img-wrap img{filter:drop-shadow(1px 2px 2px #00152287)}
+html[data-edition=wonder] .ink-cast .character-box .char-name{background:none!important}
+html[data-edition=wonder] main #gdd .wt-gdd-table th,
+html[data-edition=wonder] main :is(.wt-gdd-block,.section-frame) th{
+  background:var(--print-tooth),linear-gradient(93deg,#163a57,#22516b 42%,#18334e);
+  background-blend-mode:soft-light
+}
+html[data-edition=wonder] main :is(#gdd,.ink-duet,.ink-journal) summary{font-family:var(--paint-type)}
+@media(prefers-reduced-motion:reduce){ .moonfolio .case-link::before{transition:none} }
+
+/* Legible back link against bright clouds and the farm canopy at every crop. */
+html:is([data-edition=milk], [data-edition=vere]) body .case-nav:not(.reading)::before {
+  background:
+    radial-gradient(ellipse min(17rem, 55vw) 74% at 4% 25%, #101e3bd9, #111e3b80 50%, transparent),
+    linear-gradient(#fff6df3d, transparent);
+}
+html:is([data-edition=milk], [data-edition=vere]) body .case-nav:not(.reading) .case-nav__back {
+  color: #fff9e7 !important;
+  text-shadow: 0 1px 4px #101e3bb3;
+}
+
+/* Keep feedback anchored to the mail controls, even with motion disabled. */
+#welcome .postmark { position: relative }
+#welcome #address-result { top: calc(100% + 10px); left: 0; line-height: 1.3 }
+@media (orientation: portrait) {
+  #welcome .trail-foot { bottom: max(2.2svh, env(safe-area-inset-bottom)) }
+  [data-page=post] #welcome { padding-bottom: max(10svh, calc(env(safe-area-inset-bottom) + 62px)) }
+  #welcome #address-result { top: 100% }
+}
+@media (orientation: landscape) and (max-height: 610px) {
+  #welcome .trail-foot { bottom: max(1svh, env(safe-area-inset-bottom)) }
+  #welcome #address-result { font-size: 12px }
+  body.title-open[data-world=magnets] #title-stage #game-type { max-width: 64% }
+  .cv-journal { width: min(90%, calc(100% - 2 * max(env(safe-area-inset-left), env(safe-area-inset-right)) - 22px)) }
+}
+@media (orientation: landscape) and (max-height: 420px) {
+  [data-page=post] #welcome .trail-foot { left: auto; right: max(8vw, env(safe-area-inset-right)) }
+  #welcome #address-result { white-space: nowrap }
+}
+/* Leave room between the last title action and the original recording. */
+@media (aspect-ratio > 11/10) and (max-height: 390px) {
+  body.title-open #demo21 { top: max(6px, env(safe-area-inset-top)); bottom: auto }
+}
+@media (pointer: coarse) {
+  body.title-open #title-stage #game-menu button.selected { scale: 1 }
+}

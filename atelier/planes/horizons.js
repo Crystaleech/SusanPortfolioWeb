@@ -65,7 +65,72 @@
     }
     return {nib,hatch};
   }
+  // The city speaks as the inspection beam touches each compartment.
+  // Short excerpts from the game's feed. A redaction leaves only a floating eye.
+  const voices=[
+    ['这也叫现代艺术？','Modern art is garbage.'],['光是配色就值得再刷一遍','The use of color…'],['天都拧成一团了','The swirling skies'],['说好的承诺呢？','Commitment?'],
+    ['心里越乱…','Starry Night…'],['天天吵来吵去','All this arguing'],['怎么她还冲着我笑？','Her smile follows you'],['还是那么美。','Beauty exists'],
+    ['现在的人真有意思','What a joke.'],['刚入坑弗里达·卡罗！','Frida Kahlo!'],['就这水平。','My 5 year old…'],['有问题就自己解决','Back in my day…']
+  ];
+  const soft=(n,a,b)=>{const v=Math.min(1,Math.max(0,(n-a)/(b-a)));return v*v*(3-2*v)};
+  const pane=i=>[818+i*16,522.5-i*.15-(i*16-47)*.143];
+  // Window, resting position, ink, tilt, message, lifespan in window pitches.
+  // Each cluster frames the billboard instead of covering its pupil.
+  const chatter=[
+    [0,883,449,0,-.09,0,10],[1,801,380,2,.07,'?!',6],[3,823,323,1,-.14,10,8],
+    [4,932,449,3,.07,'eye',7],[6,897,393,2,-.04,1,10],[7,802,244,0,.08,'…',6],
+    [8,960,417,0,-.11,4,9],[9,871,302,3,.11,'eye',7],[10,1074,447,1,-.06,5,10],
+    [12,947,365,0,-.17,'?!',6],[13,1188,384,0,-.09,6,10],[14,1001,438,3,.08,'…',6],
+    [15,1276,299,1,.12,3,10],[16,1145,419,2,-.06,9,11],[18,1312,361,3,-.11,'eye',8],
+    [19,1332,234,0,-.13,7,9],[20,1256,408,1,.05,2,11],[21,1187,351,2,.12,'!!',8],[22,1341,332,0,-.1,8,10]
+  ];
+  function broadcast(c,head,round=0){
+    const lang=document.documentElement.lang.startsWith('zh')?0:1;
+    if(head<0||head>32)return;
+    const navy='#102639',paper='#ffedc1',red='#f75d39';
+    for(const [i,x,y,ink,angle,word,life] of chatter){
+      const age=head-i;
+      if(age<=0||age>=life)continue;
+      const [wx,wy]=pane(i), u=age/life, emerge=soft(age,0,1.85), vanish=soft(u,.74,1);
+      const scale=(.4+.6*emerge+.105*Math.sin(Math.PI*soft(age,.8,2.9)))*(1-.78*vanish);
+      const [color,fg]=[[paper,navy],[navy,paper],[red,'#fff6d2'],['#37636b',paper]][ink];
+      const phrase=typeof word==='number'?voices[(word+round*5)%voices.length][lang]:word;
+      const icon=phrase==='eye',short=typeof word==='string',size=short?29:(lang?19:22);
+      c.save();
+      c.globalAlpha*=soft(age,0,.6)*(1-vanish);
+      const tx=x+(wx-x)*.4*(1-emerge),ty=y+(wy-y)*.48*(1-emerge)-u*32;
+      c.translate(tx,ty);c.rotate(angle*(1.7-.7*emerge));c.scale(scale,scale);
+      c.font='bold '+size+'px "Microsoft YaHei","PingFang SC",Arial,sans-serif';
+      c.textAlign='center';c.textBaseline='middle';
+      const w=icon?40:Math.min(lang?115:121,c.measureText(phrase).width*.5+15);
+      const offset=Math.max(15-w,Math.min(w-15,(wx-x)*.42)),dir=x>wx?-1:1;
+      const shape=new Path2D('M'+(-w)+' -22L'+(w-6)+' -23L'+w+' -15L'+(w-1)+' 21L'+(offset+10)+' 21L'+(offset+dir*21)+' 37L'+(offset-9)+' 21L'+(6-w)+' 22L'+(-w)+' 16Z');
+      c.save();c.translate(3,4);c.fillStyle='#10263994';c.fill(shape);c.restore();
+      c.lineWidth=2;c.strokeStyle=navy;c.stroke(shape);c.fillStyle=color;c.fill(shape);
+      box(c,4-w,-20,w*.62,1.6,'#fff5c8ac');
+      if(icon){
+        path(c,'M-27 1Q-5 -23 27 -1Q4 22 -27 1Z',fg);
+        circle(c,6*Math.sin(4*u+i),0,9,navy);circle(c,2,0,3,red);
+      }else{
+        c.fillStyle=fg;c.fillText(phrase,0,1,w*2-22);
+        const cut=soft(u,.47,.68);
+        if(!short&&ink!==2&&cut>0){
+          c.rotate(.035);box(c,6-w,-10,(w*2-12)*cut,20,ink===1?red:navy);
+          box(c,8-w,12,(w*1.7-16)*cut,1.5,ink===1?paper:navy);
+        }
+      }
+      c.restore();
+    }
+  }
+  window.PocketBroadcast=broadcast;
+  function patrol(time){
+    const sec=time%7.4;
+    const head=(sec-.92)*5.65;
+    const strength=soft(sec,.24,.92)*(1-soft(head,22,25));
+    return {head,strength,round:Math.floor(time/7.4)};
+  }
   scenes.moderator=({layer,rand,live=()=>{}})=>{
+    let landing=0;
     function district(c,baseline,rise,minWidth,bright,dark,edge){
       let x=-35;
       const light=vertical(c,baseline-rise,baseline+100,...bright),shade=vertical(c,baseline-rise,baseline+100,...dark);
@@ -165,10 +230,12 @@
       nib(68,36,126,9,ink,2.6);
       hatch(-108,13,9,16,5,'#293e50',.46,2.3);
       c.restore();
-      live(1012,269,97,86,(g,t)=>{
+      live(1012,269,97,86,(g,t,phase)=>{
+        if(phase<1)landing=t;
+        const {head,strength}=patrol(t-landing);
         g.transform(1,-.08,.052,1,1061,312);
         const glance=Math.sin(t*.68)*Math.sin(t*.49);
-        g.translate(glance*9,Math.sin(.93*t)*1.3);
+        g.translate(glance*9*(1-strength)+(head-14)*strength,Math.sin(.93*t)*1.3+strength*8);
         circle(g,0,-2,30,'#ff5e34');circle(g,0,-2,19,'#192f42');
         path(g,'M-8 -11L9 -11L8 5L-8 6Z','#fff2cb');
         path(g,'M-28 -8Q-20 -31 -2 -30L-13 -27 -19 -21Z','#ffbb78');
@@ -237,6 +304,28 @@
         nib(x+1,top+18,x+12,top+5,ink);
       }
       path(c,'M284 606L1618 342M284 601L1618 337','#293f49',1.5);
+      live(562,136,1012,416,(g,t,phase)=>{
+        if(phase<1)return;
+        const {head,strength,round}=patrol(t-landing);
+        if(strength>0){
+          const [x,y]=pane(Math.max(0,Math.min(22,head))),px=1061+(head-14)*strength,py=310+strength*8;
+          const fade=g.createLinearGradient(px,py,x,y);
+          fade.addColorStop(0,'#ffedb400');fade.addColorStop(.36,'#ffb95b34');fade.addColorStop(1,'#ff7239bd');
+          g.save();g.globalAlpha=strength;
+          path(g,'M'+px+' '+py+'L'+(x-43)+' '+(y+6)+'L'+(x+43)+' '+(y-6)+'Z',fade);
+          path(g,'M'+px+' '+py+'L'+x+' '+y,'#ffe3a8b8',1.5);
+          glow(g,x,y,29,'#fff9caf2','#f6783200');
+          g.restore();
+        }
+        for(let i=0;i<23;i++){
+          if(i%6===5||head<i-.8||head>i+7)continue;
+          const [x,y]=pane(i);
+          g.save();g.globalAlpha=soft(head-i,-.8,0)*(1-soft(head-i,2,7));
+          g.translate(x,y);g.transform(1,-.143,0,1,0,0);
+          glow(g,0,0,18,'#ff612bf5','#ff612b00');box(g,-6,-4,12,8,'#fff9cc');g.restore();
+        }
+        broadcast(g,head,round);
+      });
     });
     layer(1,c=>{
       const night=vertical(c,0,900,'#0c3041','#0c3041','#0e323a','#122737');

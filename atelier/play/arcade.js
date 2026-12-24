@@ -7,7 +7,7 @@ window.Arcade=(()=>{
     const promise=new Promise((resolve,reject)=>{
       const css=file.endsWith('.css'),el=document.createElement(css?'link':'script');
       if(css)el.rel='stylesheet';
-      el[css?'href':'src']='play/'+file+'?v=34';
+      el[css?'href':'src']='play/'+file+'?v=38';
       el.onload=resolve;el.onerror=()=>{assets.delete(file);reject(new Error(file))};
       document.head.append(el);
     });
@@ -19,6 +19,8 @@ window.Arcade=(()=>{
     root.dataset.game=id;
     const files=[(['magnets','vere'].includes(id)?'jump':id)+'.css',id+'.js'];
     if(['sushi','moderator'].includes(id))files.push('scores.css','scores.js','rules.js');
+    if(id==='magnets')files.push('pole-paint.js','pole-paint.css');
+    if(id==='court')files.push('court-audio.js');
     let left=false,unmount;
     Promise.all(files.map(load)).then(()=>{
       if(!left)unmount=PocketGames[id](options);

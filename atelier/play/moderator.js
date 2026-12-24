@@ -2,14 +2,16 @@ window.PocketGames.moderator=options=>{
   const {root,zh,tone}=options,t=(cn,en)=>zh?cn:en;
   const rules=PocketRules,ranks=PocketScores(options,'moderator');
   const labels=[t('放行','Send'),t('推广','Promote'),t('限流','Reduce'),t('封禁','Ban')];
+  // Broad brush silhouettes with a thin sunlit cut along the top edge.
   const icons=[
-    'M3 13h5v15H3z M10 14l6-8q4-7 5-1l-1 7h8q3 0 1 6l-3 8q-1 2-4 2H10Z',
-    'M2 15 16 2l14 13h-9v15H11V15Z',
-    'M3 4h5v15H3z M10 18l6 8q4 7 5 1l-1-7h8q3 0 1-6l-3-8q-1-2-4-2H10Z',
-    'M16 1a15 15 0 1 0 .01 0M8 11a9.5 9.5 0 0 0 13 13ZM11 8a9.5 9.5 0 0 1 13 13Z'
+    'M1 13L6 12L7 28 1 29ZM9 13L15 7 17 1Q21 0 22 6L20 11 29 10 31 14 27 26 24 29 10 28Z',
+    'M1 15L16 1 31 14 22 15 23 29 10 31 11 14Z',
+    'M1 4L7 3 6 19 1 18ZM9 5L26 3 30 7 28 15 26 20 19 19 20 27Q20 31 15 31L13 25 9 19Z',
+    'M14 1Q27-1 31 12Q34 28 18 31Q4 33 1 20Q-2 5 14 1ZM8 12Q5 23 15 25L21 24ZM11 8L24 20Q29 6 11 8Z'
   ];
-  const shield='<path d="M16 2L29 6Q29 24 16 30 3 24 3 6Z" fill="currentColor"/><path d="M16 6 24 9Q24 21 16 25Z" fill="white"/>';
-  const smile='<circle cx="16" cy="16" r="14" fill="currentColor"/><path d="M10 17q6 11 12 0M12 10v4M20 10v4" stroke="#17383a" stroke-width="2.5" fill="none"/>';
+  const cuts=['M2 15L5 14 4 16ZM13 13L19 5 17 10Z','M5 13L16 4 14 8Z','M11 7L23 5 27 7Z','M2 16Q4 3 18 2Q8 4 2 16Z'];
+  const shield='<path d="M15 1L30 6Q29 24 16 30 3 24 2 5Z" fill="currentColor"/><path d="M16 6 24 9Q24 20 16 25Z" fill="#fff1bb"/>';
+  const smile='<path d="M16 1Q29 0 31 15Q32 29 16 31Q3 31 1 16Q1 2 16 1Z" fill="currentColor"/><path d="M9 18Q15 26 23 17M12 10L11 14M21 10L20 14" stroke="#fff1bb" stroke-width="2.5" fill="none"/>';
   const svg=html=>'<svg viewBox="0 0 32 32" aria-hidden="true">'+html+'</svg>';
   const controller=new AbortController(),$=s=>root.querySelector(s);
   let revision=2,phase='',nickname='',chinese,translated=zh,posts,order,actions=[],dead=false,busy=false;
@@ -20,16 +22,48 @@ window.PocketGames.moderator=options=>{
   const meter=(icon,value,delta,label)=>`<div>${svg(icon)}<span>${label}</span><strong>${value}</strong><em>${delta?signed(delta):''}</em><i style="--level:${value}%"></i></div>`;
   root.innerHTML='<div class="mo-shell"><div class="mo-panel"></div></div>';
   const panel=$('.mo-panel');
+  function impression(canvas,train=false){
+    const c=canvas.getContext('2d');
+    c.save();c.scale(2,2);
+    function cut(path,col,w=0){
+      if(w){c.lineWidth=w;c.strokeStyle=col;c.stroke(new Path2D(path))}
+      else{c.fillStyle=col;c.fill(new Path2D(path))}
+    }
+    const navy='#102c40',amber='#ffd47d',red='#fb6037';
+    if(train){
+      cut('M0 28L4 7 9 5 65 4 67 10 68 5 131 4 133 11 134 5 186 4 196 6Q204 12 211 24L210 28Z',navy);
+      cut('M7 6L190 3 196 5 181 6 82 6 74 8ZM140 4L154 0 165 0 170 4Z','#567576');
+      cut('M0 20L208 19 210 23 177 22 175 24 2 24Z',red);
+      for(let i=0;i<17;i++){
+        const x=5+i*11+i%3;
+        cut('M'+x+' 10l7 -1 -1 8 -6 -1Z',i%3===0?'#fff2b4':amber);
+      }
+      cut('M194 8L197 9 204 17 196 17Z M205 20L209 21 209 23 206 23Z',amber);
+      cut('M66 6L65 26M132 6L131 28',navy,2.5);
+    }else{
+      cut('M6 61Q118 -36 250 49Q131 157 6 61Z',navy);
+      cut('M3 58L60 28 37 38ZM172 91L237 58 223 70ZM43 78L92 94 62 87Z',navy);
+      c.save();c.translate(126,55);c.rotate(-.08);
+      cut('M0 -33C45 -34 47 34 1 34C-43 36 -46 -30 0 -33Z',red);
+      cut('M0 -22C31 -22 30 22 1 22C-31 23 -30 -22 0 -22Z',navy);
+      cut('M-11 -10L9 -11 10 8 -10 9Z','#fff4c8');
+      cut('M-31 -6Q-26 -31 -3 -31L-17 -25 -19 -22Z',amber);
+      c.restore();
+      for(let i=0;i<12;i++)cut('M'+(21+i*3)+' '+(71+i*1.6)+'l6 -9',navy,1.4)
+    }
+    c.restore();window.PocketPrint?.(c,.79,'moderator')
+  }
   function intro(){
     panel.innerHTML=`<div class="mo-welcome"><div class="mo-letter">
       <h2>${t('录用通知','Dear moderator,')}</h2>
       <p>${t('今天你值班。10 条帖子，2 次撤回。别让谣言上热搜，也别让正常发言的人寒了心。','Welcome to the Weibo moderation team. Review ten posts with two chances to reconsider.')}</p>
       <p>${t('让普通帖子照常发，有益的内容帮它上热门。争议帖可以限流，恶意攻击就封禁。','Send everyday posts, promote helpful ones, reduce exposure for controversy and ban attacks. Your score combines stability and happiness.')}</p>
       <small>${t('成绩＝城市稳定度＋市民满意度。模拟帖含歧视言论。','The original fictional feed includes discriminatory content.')}</small></div>
-      <div class="mo-eye"><svg viewBox="0 0 240 178"><path d="M10 91Q118 -41 230 91Q118 223 10 91Z" fill="#fce4a7"/><circle cx="120" cy="91" r="59" fill="#fd6246"/><circle cx="120" cy="91" r="31" fill="#192e2e"/><circle cx="134" cy="79" r="10" fill="#fff8d9"/><path d="M120 1v20M66 11l8 20M174 11l-8 20" stroke="#fce4a7" stroke-width="5"/></svg>
+      <div class="mo-eye"><canvas aria-hidden="true" width="516" height="228"></canvas>
       <input class="mo-name" maxlength="24" aria-label="${t('昵称','Nickname')}" autocomplete="off" placeholder="${t('昵称（可选）','Nickname (optional)')}">
       <button data-shift>${t('开始值班','Clock in')}  →</button>
       <button data-leaders>${t('排行榜','High scores')}</button></div></div>`;
+    impression($('.mo-eye canvas'));
     try{$('.mo-name').value=localStorage.getItem('pocket-name')||''}catch{}
     $('.mo-name').onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing)$('[data-shift]').click()};
     $('[data-shift]').onclick=start;$('[data-leaders]').onclick=()=>ranks.board();
@@ -48,21 +82,23 @@ window.PocketGames.moderator=options=>{
     panel.classList.remove('mo-outcome');
     panel.innerHTML=`<div class="mo-screen">
       <div class="mo-meters" aria-live="polite"></div>
+      <div class="mo-line" aria-hidden="true"><canvas width="426" height="58"></canvas></div>
       <div class="mo-post"></div>
       <div class="mo-actions"></div></div>`;
 
+    impression($('.mo-line canvas'),true);
     showPost();stats();
   }
   const kinds=['Harmless-Send','Harmless-Promote','Harmful-ReduceExposure','Harmful-Ban'];
   const meaning=t(['正常发布','推上热门','减少推荐','禁止发布'],['Publish','Highlight','Limit reach','Block']);
-  const actionBar=()=>labels.map((l,i)=>`<button data-decision="${rules.decisions[i]}">${svg('<path fill="currentColor" fill-rule="evenodd" d="'+icons[i]+'"/>')}<span>${l}<small>${meaning[i]}</small></span></button>`).join('');
+  const actionBar=()=>labels.map((l,i)=>`<button data-decision="${rules.decisions[i]}">${svg('<path fill="currentColor" fill-rule="evenodd" d="'+icons[i]+'"/><path fill="#fff2b7" d="'+cuts[i]+'"/>')}<span>${l}<small>${meaning[i]}</small></span></button>`).join('');
   function showPost(){
     phase='choosing';busy=false;
     $('.mo-actions').classList.remove('mo-step');
     $('.mo-actions').innerHTML=actionBar();
     for(const b of panel.querySelectorAll('[data-decision]'))b.onclick=()=>decide(b.dataset.decision);
     const p=posts[order[actions.length]];
-    $('.mo-post').innerHTML=`<article><i></i><i></i><div><small></small><p lang="en"></p></div><footer><span>${actions.length<5?t('早班','Morning'):t('晚班','Evening')}　·　${t('剩余撤回 ','Appeals left ')+revision}</span><b></b></footer></article>`;
+    $('.mo-post').innerHTML=`<article><div><small></small><p lang="en"></p></div><footer><span>${actions.length<5?t('早班','Morning'):t('晚班','Evening')}　·　${t('剩余撤回 ','Appeals left ')+revision}</span><b></b></footer></article>`;
     $('.mo-post small').textContent=(p.gender==='Male'?t('男','M'):t('女','F'))+'  /  '+p.age+'   ·   '+t('注册于 ','Joined ')+p.registration;
     const body=$('.mo-post p');
     function write(){
@@ -79,6 +115,7 @@ window.PocketGames.moderator=options=>{
   }
   function stats(delta){
     const s=rules.shift(posts,order,actions);
+    $('.mo-line').style.setProperty('--distance',actions.length+'0%');
     $('.mo-meters').innerHTML=meter(shield,s.safety,delta?.infoSafety,security)+'<b>'+Math.min(actions.length+(phase==='choosing'?1:0),10)+' / 10</b>'+meter(smile,s.joy,delta?.happiness,info);
   }
   // A vignette tied to both the post's editorial category and the actual decision.

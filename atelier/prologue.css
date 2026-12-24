@@ -45,3 +45,23 @@ body[data-page=title] #top>.tools:not(#back){padding:0;display:block}
 body[data-page=title] #top #audio{display:grid;place-items:center;width:44px;height:44px;color:#fff9ec;opacity:.8;filter:drop-shadow(0 1px 2px #171322) drop-shadow(0 0 5px #08092078)}
 body[data-page=title] #top #audio:is(:hover,:focus-visible){opacity:1;filter:drop-shadow(0 0 2px #111)}
 body[data-page=title] #audio .ic{width:20px;height:20px}
+
+/* Allow each language to wrap naturally. Leave space for the skip target,
+   including short landscape phones where the voice can span two lines. */
+#prologue .voice{line-break:strict;overflow-wrap:break-word;pointer-events:none}
+#prologue .voice:lang(zh){text-wrap:balance}
+@media(max-aspect-ratio:1/1){
+ #prologue .voice,#prologue .voice:lang(en),#prologue[data-id] .voice:lang(zh){
+  top:min(68dvh,calc(44dvh + 33vw));line-height:1.5;
+  padding-inline:max(6vw,env(safe-area-inset-left));
+ }
+ #prologue .voice:lang(en),#prologue[data-id] .voice:lang(en){font-size:clamp(14px,min(4.7vw,2.47dvh),25px)}
+}
+@media(min-aspect-ratio:1/1) and (max-height:560px){
+ #prologue .voice,#prologue[data-id] .voice:lang(zh),#prologue[data-id] .voice:lang(en){
+  padding:0 max(12vw,92px) 7.7dvh;line-height:1.4;
+  font-size:clamp(14px,min(2vw,4.5dvh),20px);
+  background:linear-gradient(transparent 59%,#010a1dc4 91%,#04091f8c);
+ }
+ #prologue button{right:8px;bottom:2dvh;padding:6px 9px}
+}

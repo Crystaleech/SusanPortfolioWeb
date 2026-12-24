@@ -1,0 +1,485 @@
+/* Paper scrolls, one set of native document controls and three kinds of ink. */
+html[data-edition=magnets] {
+  --sheet:#102a39;--ink:#e1eee6;--faint:#afcbd0;--accent:#ffca92;--wash:#244c5c;
+  --flow:#23505a;--thread:#518e95;--rule:#a5d6cf43;color-scheme:dark
+}
+html[data-edition=magnets] body {
+  --room:radial-gradient(ellipse 76% 12% at 17% 24%,#1d485794,transparent),
+    radial-gradient(ellipse 82% 16% at 84% 51%,#194453b5,transparent),
+    radial-gradient(ellipse 96% 18% at 39% 81%,#1e3454b3,transparent)
+}
+html[data-edition=magnets] .ed-front .ed-paint {filter:brightness(.84) saturate(.94)}
+html[data-edition=magnets] .sp-sky {filter:brightness(.62) saturate(.88)}
+html[data-edition=magnets] body .case-nav.reading {
+  background:color-mix(in srgb,var(--sheet) 90%,transparent)!important;backdrop-filter:blur(9px)
+}
+html[data-edition=magnets] .sp-roll .sp-acts .sp-arc {stroke:#9dd6da}
+html[data-edition=milk] {
+  --sheet:#102b46;--blackout:#0e2948;--ink:#e2f0eb;--accent:#ffc17e;--aqua:#8edcd8;
+  --wash:#234561;--faint:#b6d1d8;--rule:#71acbf47;color-scheme:dark
+}
+html[data-edition=sushi] {
+  --sheet:#291b2a;--ink:#f6e2c8;--accent:#ffad7c;--faint:#d9baa9;--wash:#4f2737;
+  --rule:#ffc88536;color-scheme:dark
+}
+html[data-edition=milk] body,html[data-edition=sushi] body,html[data-edition=magnets] body {
+  background-color:var(--sheet)!important;
+  --coat:color-mix(in srgb,var(--sheet) 67%,transparent);
+  background-image:var(--room),linear-gradient(var(--coat),var(--coat)),var(--paper-grain)!important;
+  background-blend-mode:normal,normal,normal,normal,soft-light
+}
+html[data-edition=milk] body .case-nav.reading::before,html[data-edition=milk] .sp-roll .quote-box::before {display:none}
+html[data-edition=milk] body .case-nav:not(.reading)::before {height:auto}
+html[data-edition=milk] body {
+  --room:radial-gradient(ellipse 84% 16% at 8% 30%,#134358e3,transparent),
+    radial-gradient(ellipse 91% 15% at 92% 75%,#115166ac,transparent),
+    radial-gradient(ellipse 93% 17% at 55% 12%,#173f62,transparent)
+}
+html[data-edition=sushi] body {
+  --room:radial-gradient(ellipse 66% 10% at 68% 20%,#6b323c77,transparent),
+    radial-gradient(ellipse 76% 15% at 8% 71%,#42305099,transparent),
+    radial-gradient(ellipse 97% 18% at 92% 82%,#7b3b3540,transparent)
+}
+html:is([data-edition=sushi],[data-edition=milk]) body .case-nav.reading {
+  background:color-mix(in srgb,var(--sheet) 88%,transparent)!important;
+  backdrop-filter:blur(9px)
+}
+html:is([data-edition=sushi],[data-edition=milk]) body .ed-front::after {
+  background:linear-gradient(transparent 2%,color-mix(in srgb,var(--sheet) 50%,transparent) 68%,var(--sheet) 100%);height:25%
+}
+html:is([data-edition=sushi],[data-edition=milk]) body .ed-front::after {z-index:-1}
+html:is([data-edition=sushi],[data-edition=milk]) body .ed-front {background:transparent;mask:none}
+html:is([data-edition=sushi],[data-edition=milk]) body .ed-front :is(.ed-paint),
+html:is([data-edition=sushi],[data-edition=milk]) body .ed-front::before,
+html:is([data-edition=sushi],[data-edition=milk]) body .ed-front::after {
+  -webkit-mask-image:linear-gradient(#000 72%,transparent);mask-image:linear-gradient(#000 72%,transparent)
+}
+html:is([data-edition=sushi],[data-edition=milk]) .ed-front .ed-page-turn {bottom:4%}
+html:is([data-edition=sushi],[data-edition=milk]) .sp-roll strong {color:var(--accent)!important}
+html[data-edition] .sp-roll>.sp-acts {min-width:0}
+
+html[data-edition] {--gap:clamp(56px,6.5vw,116px);--width:min(82vw,1180px)}
+html[data-edition] .ed-front {height:clamp(490px,min(94svh,60vw),1250px);-webkit-mask-image:linear-gradient(#000 94%,transparent 99.6%);mask-image:linear-gradient(#000 94%,transparent 99.6%)}
+html[data-edition] .ed-front::after {
+  height:24%;background:linear-gradient(transparent 2%,var(--sheet) 98%);mask:none;bottom:0
+}
+html[data-edition] .ed-front .ed-page-turn {bottom:7%;z-index:1}
+html[data-edition] .ed-lead {padding:calc(var(--gap)*.54) 0 0}
+html[data-edition] .sp-roll:is(.notebook,.grid-container,main) {
+  isolation:isolate;position:relative;display:grid;gap:var(--gap) 6%;
+  grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;
+  width:var(--width);border:0;margin:0 auto;padding:var(--gap) 0 0!important;overflow:visible
+}
+html[data-edition] .sp-roll :is(.card,.section){text-align:left;align-self:auto;scroll-margin-top:2rem}
+html[data-edition] body .sp-roll main,
+html[data-edition] body main.sp-roll section.section {width:auto;padding:0;margin:0;border:0}
+.sp-route {position:absolute;inset:0 calc(50% - 50vw);z-index:-1;pointer-events:none;mask-image:linear-gradient(transparent,black 230px,black calc(100% - 200px),transparent)}
+.sp-route svg {width:100%;height:100%;display:block}
+[data-edition=sushi] .sp-route {opacity:.62}
+.sp-acts {grid-column:1/-1;display:grid;grid-template-columns:42% minmax(0,1fr);gap:7%;align-items:start}
+[data-edition=magnets] .sp-acts {grid-template-columns:minmax(0,1fr) 42%}
+[data-edition=magnets] .sp-stage {grid-area:1/2}
+.sp-prose {min-width:0}
+.sp-prose > *+* {margin-top:var(--gap)}
+html[data-edition] .sp-roll .sp-prose > .card,
+html[data-edition] body main.sp-roll .sp-prose .section {margin:0;padding:calc(var(--gap)*.5) 0}
+html[data-edition] .sp-roll .sp-prose > :is(.card,.section):first-child{padding-top:0}
+html[data-edition] .sp-roll .sp-prose > :is(.card,.section):last-child {padding-bottom:0}
+.sp-stage {
+  position:sticky;top:calc(50svh - min(16vw,22svh) + var(--bar)/2);
+  width:100%;pointer-events:none;align-self:start;
+}
+.sp-stage::before {
+  content:'';position:absolute;inset:-10%;z-index:-1;
+  background:radial-gradient(ellipse at center,var(--sheet) 10%,transparent 68%)
+}
+.sp-stage svg {width:100%;height:auto;max-height:57svh;display:block;overflow:visible}
+.sp-stage::after {
+  content:'';position:absolute;inset:0;opacity:.18;mix-blend-mode:soft-light;
+  background:var(--paper-grain);mask-image:radial-gradient(ellipse,#000 26%,transparent 68%)
+}
+.sp-stage :is(g,path,image) {transform-box:fill-box;transform-origin:center}
+@media (prefers-reduced-motion:no-preference) {
+ .sp-stage :is(g,path,image) {transition:transform .72s cubic-bezier(.22,.7,.16,1),opacity .44s ease}
+}
+.sp-sky {
+  grid-column:1/-1;width:100vw;height:clamp(290px,39vw,700px);
+  background:var(--scene) var(--crop)/cover no-repeat;
+  margin:calc(-.83 * var(--gap)) calc(50% - 50vw) 0;
+  mask-image:linear-gradient(transparent 1%,#000 44%,#000 93%,transparent);
+}
+html[data-edition] body footer {
+  border:0!important;background:none;position:relative;
+  color:var(--ink);font:500 clamp(14px,1.05vw,19px)/1.65 var(--sans)
+}
+html[data-edition] footer a {color:inherit;text-underline-offset:.25em}
+html[data-edition] .sp-roll :is(.section,.card) p {max-width:none}
+html[data-edition] .sp-roll .card :is(h2,h3) {border:0;padding:0;width:auto;color:var(--ink);text-align:left}
+html[data-edition] .sp-roll :is(.card h3,.section h3) {font:600 clamp(19px,1.5vw,30px)/1.45 var(--sans);color:var(--accent)!important}
+html[data-edition] .sp-roll .sp-end:not(#media){grid-column:1/-1;width:min(100%,810px);margin:0 auto}
+html[data-edition] .sp-roll .sp-end h2{text-align:center}
+
+/* A mountain river. One pair of magnets is pulled apart, then one pole is launched
+   to the key, revealing the way out on the other bank. */
+.sp-red {transform:translate(71px,132px) rotate(7deg)}
+.sp-blue {transform:translate(331px,115px) rotate(-8deg)}
+.sp-key,.sp-force,.sp-arc,.sp-portal {opacity:0}
+[data-step="1"] .sp-red {transform:translate(156px,123px) rotate(-5deg)}
+[data-step="1"] .sp-blue {transform:translate(246px,121px) rotate(3deg)}
+[data-step="2"] .sp-force,[data-step="3"] :is(.sp-key,.sp-arc),[data-step="4"] .sp-portal {opacity:1}
+[data-step="3"] .sp-red {transform:translate(183px,22px) rotate(-23deg)}
+[data-step="4"] .sp-red {transform:translate(267px,142px) rotate(5deg)}
+[data-step="4"] .sp-blue {transform:translate(369px,106px) rotate(-8deg)}
+[data-step="4"] .sp-key {transform:translate(105px,80px) scale(.25)}
+html[data-edition=magnets] .sp-roll dl.project-facts {padding:0;border:none!important}
+html[data-edition=magnets] .sp-roll .narrative-quote {
+  font:500 clamp(23px,2.1vw,35px)/1.6 var(--fountain);color:var(--accent);padding:1em 0 0;text-align:left
+}
+html[data-edition=magnets] .sp-roll .gameplay p[style]{text-align:left!important}
+html[data-edition=magnets] .sp-roll .gameplay-list {display:grid;gap:.2em;margin-top:1em}
+html[data-edition=magnets] .sp-roll .gameplay-item {text-align:left;display:block;color:var(--accent);font-weight:600}
+html[data-edition=magnets] .sp-roll .gameplay-item::before {content:"→";margin-right:.65em}
+html[data-edition=magnets] .sp-roll .loop-visual {
+  background:none;border:0;padding:0;flex-wrap:wrap;gap:.24em;justify-content:center
+}
+html[data-edition=magnets] .sp-roll :is(.loop-node,.loop-arrow,.key-group){
+  color:var(--accent);background:transparent;box-shadow:none;padding:.34em;font-size:1em;border:none
+}
+html[data-edition=magnets] .sp-roll .loop h2 {text-align:center}
+html[data-edition=magnets] .sp-roll .key-group .key {font-weight:600;background:var(--wash);margin-right:.32em;height:auto;line-height:1.4}
+html[data-edition=magnets] .sp-roll :is(.media-video-wrap,.level-card,.level-card .level-title){
+  background:none;border:none;padding:0;color:var(--ink);border-radius:0;box-shadow:none
+}
+html[data-edition=magnets] .sp-roll :is(.level-card img,.media-video-embed){border-radius:0;box-shadow:0 9px 19px #0b3a5424}
+html[data-edition=magnets] .sp-roll .level-grid {gap:2em}
+html[data-edition=magnets] .sp-roll .level-title {padding-top:.75em}
+html[data-edition=magnets] .sp-roll .credits {grid-column:2}
+html[data-edition=magnets] .sp-roll .contributions {grid-column:1}
+html[data-edition=magnets] .sp-roll .card ul {padding-inline-start:1.1em}
+
+/* The counter. Cut across the salmon, lay the cut fish on rice and serve. */
+.sp-board,.sp-fillet {opacity:1}
+.sp-rice,.sp-dish,.sp-slice {opacity:0}
+.sp-knife {transform:translate(14px,-34px) rotate(-6deg)}
+[data-step="1"] .sp-knife {transform:translate(-27px,44px) rotate(-13deg)}
+[data-step="2"] .sp-knife {transform:translate(-62px,56px) rotate(-16deg);opacity:0}
+[data-step="1"] .sp-fillet {transform:translate(47px,-26px) scale(.8)}
+[data-step="1"] .sp-slice {opacity:1;transform:translate(-69px,54px) scale(.83) rotate(-14deg)}
+[data-step="2"] :is(.sp-fillet,.sp-board) {opacity:0;transform:translateY(-24px)}
+[data-step="2"] :is(.sp-slice,.sp-rice,.sp-dish){opacity:1;transition-delay:.1s}
+html[data-edition=sushi] .sp-roll #mission-brief {display:grid;grid-template-columns:40% 1fr;gap:0 6%;align-items:start}
+html[data-edition=sushi] #mission-brief .media-frame {grid-column:2;grid-row:1/4;width:100%;max-width:none!important;margin:0}
+html[data-edition=sushi] .sp-roll :is(.media-frame,.media-frame img,.media-frame video){border-radius:0}
+html[data-edition=sushi] .sp-roll :is(.media-frame img,.media-frame video){box-shadow:0 8px 24px #68202b24}
+html[data-edition=sushi] #visuals {grid-column:1/-1;display:grid!important;grid-template-columns:repeat(2,1fr);gap:0 4%}
+html[data-edition=sushi] #visuals h2 {grid-column:1/-1;text-align:center}
+html[data-edition=sushi] #visuals .media-frame {margin:0!important;width:100%!important}
+html[data-edition=sushi] .sp-roll .media-caption {font:400 .93em/1.7 var(--sans)!important;color:var(--faint)!important;padding:.8em 0;text-align:left}
+html[data-edition=sushi] .sp-roll :is(.highlight-box,.checklist li,.control-item,#future li,.key-icon) {
+  text-align:left;color:var(--ink)!important;border:0;display:block!important;line-height:1.8;
+}
+html[data-edition=sushi] .sp-roll .controls-grid {display:flex;flex-wrap:wrap;gap:1.6em;margin-top:1em}
+html[data-edition=sushi] .sp-roll .key-icon {font-weight:700;color:var(--accent)!important}
+html[data-edition=sushi] .sp-roll #workflow :is(ul,p){text-align:left!important;justify-content:flex-start!important;padding:0}
+html[data-edition=sushi] .sp-roll .gameplay-loop li {padding:.3em 0;font-weight:500}
+html[data-edition=sushi] .sp-roll :is(.checklist li,.gameplay-loop li)::before{display:none}
+html[data-edition=sushi] .sp-roll #notes>div:first-of-type {gap:1em 6%!important}
+html[data-edition=sushi] .sp-roll #log .checklist {columns:2;column-gap:2em;margin-top:1em}
+html[data-edition=sushi] .sp-roll #log li {break-inside:avoid;padding:0}
+html[data-edition=sushi] .sp-roll #scoring td {background:transparent;border-bottom:1px solid var(--rule);padding:.57em 0}
+html[data-edition=sushi] .sp-roll #scoring td+td {text-align:right}
+
+/* The contest. Unlimited shots and a shorter stun. */
+.sp-jet,.sp-stun {opacity:0}
+[data-step="1"] .sp-gun,[data-step="3"] .sp-gun {transform:translate(10px,-8px) rotate(6deg)}
+[data-step="1"] .sp-jet,[data-step="3"] :is(.sp-jet,.sp-stun){opacity:1}
+[data-step="3"] .sp-stun {transform:rotate(24deg)}
+html[data-edition=milk] body .sp-roll #ai-use {
+  grid-column:1/-1;display:flex;align-items:baseline;flex-wrap:wrap;gap:.5em 1.3em;
+  margin-top:calc(-.57 * var(--gap));color:var(--faint)
+}
+html[data-edition=milk] body .sp-roll #ai-use .section-title {font:600 1em/1.5 var(--sans);color:var(--accent);margin:0}
+html[data-edition=milk] .sp-roll .card-grid {display:grid;grid-template-columns:1fr;gap:1.25em}
+html[data-edition=milk] .sp-roll .card-grid .card h3 {margin:0 0 .3em}
+html[data-edition=milk] .sp-roll .highlight-box {border:none;padding:1.2em 0 0}
+html[data-edition=milk] .sp-roll .highlight-box p {color:var(--accent);font-weight:600}
+html[data-edition=milk] body main.sp-roll #result {grid-column:1/-1;display:grid;grid-template-columns:54% 38%;gap:0 8%}
+html[data-edition=milk] #result h2 {grid-column:1/-1}
+html[data-edition=milk] #result .quote-box {margin:auto 0}
+html[data-edition=milk] #result .quote-box p {font:500 clamp(24px,2.15vw,38px)/1.54 var(--fountain);color:var(--accent)}
+html[data-edition=milk] body main.sp-roll > .sp-end {grid-column:1/-1;width:min(810px,100%);margin:auto}
+html[data-edition=milk] .sp-sky {background-position:65% center}
+
+@media(max-width:820px),(max-height:470px){
+ html[data-edition] .sp-acts {display:block}
+ html[data-edition] .sp-stage {position:relative;top:auto;width:min(80%,385px);margin:0 auto 2em}
+ html[data-edition] .sp-stage svg {max-height:42svh}
+ html[data-edition=magnets] .sp-stage .sp-red {transition-duration:.9s}
+ html[data-edition=sushi] .sp-stage .sp-slice {transition-duration:.66s}
+}
+@media(max-width:820px){
+ html[data-edition] {--gap:48px;--width:85vw}
+ html[data-edition] .ed-front {height:clamp(420px,min(85svh,139vw),830px)}
+ html[data-edition] .ed-front .ed-page-turn {bottom:4%}
+ html[data-edition] .sp-roll:is(.grid-container,.notebook,main) {grid-template-columns:100%;gap:var(--gap)}
+ html[data-edition=magnets] .sp-roll .credits {grid-column:1}
+ html[data-edition=magnets] .sp-roll .level-grid {grid-template-columns:100%;gap:1.4em}
+ html[data-edition=magnets] .sp-roll .level-wide {grid-column:1}
+ html[data-edition=sushi] .sp-roll #mission-brief,html[data-edition=sushi] #visuals,
+ html[data-edition=sushi] .sp-roll #notes>div:first-of-type,html[data-edition=milk] body main.sp-roll #result {display:block!important}
+ html[data-edition=sushi] #mission-brief .media-frame,html[data-edition=sushi] #visuals .media-frame {margin-top:1.6em!important}
+ html[data-edition=sushi] .sp-roll #log .checklist {columns:1}
+ html[data-edition=milk] #result .quote-box {margin-top:1.2em}
+ html[data-edition] .sp-sky {height:clamp(240px,75vw,400px)}
+}
+@media print {
+ .sp-route,.sp-sky,.sp-stage{display:none}
+ html[data-edition] .sp-acts,html[data-edition] .sp-roll:is(.grid-container,.notebook,main){display:block}
+}
+
+/* Letters and lists live directly on the paper. */
+html[data-edition] body :is(main.sp-roll,.notebook.sp-roll) :is(.section,#ai-use),
+html[data-edition] body .notebook.sp-roll,html[data-edition] .ed-book .ed-lead {border:0!important}
+html[data-edition=milk] body .sp-roll .section-badge {box-shadow:none}
+html[data-edition=milk] body .sp-roll #ai-use {padding:0!important;margin-bottom:calc(-.32 * var(--gap))}
+html[data-edition=milk] .sp-roll .card-grid .card {padding:0}
+html[data-edition=sushi] .sp-roll :is(.controls-grid,.gameplay-loop li,.control-item,.checklist li) {
+  border:none;border-radius:0;box-shadow:none;background:none;padding-inline:0;transform:none
+}
+html[data-edition=sushi] .sp-roll .controls-grid {padding-block:.2em}
+html[data-edition=sushi] .sp-roll #manual hr {display:none}
+html[data-edition=sushi] .sp-roll #manual>p:last-child {margin-top:1em}
+html[data-edition=sushi] .sp-roll #workflow li {color:var(--accent);font-weight:600}
+html[data-edition=magnets] .sp-roll .gameplay-list {justify-content:start}
+html[data-edition=magnets] .sp-roll .loop p {margin-inline:auto}
+html[data-edition=magnets] .sp-roll #media a {color:var(--accent);text-underline-offset:.2em}
+html[data-edition=magnets] .sp-roll .card li::before {color:var(--accent)}
+html[data-edition=magnets] .sp-arc {stroke:#38869c}
+html[data-edition] .sp-route {mask-image:linear-gradient(transparent,black 180px,black calc(100% - clamp(290px,39vw,700px)),transparent 99%)}
+html[data-edition=milk] .sp-route {opacity:.24}
+@media(min-width:821px) {
+ html[data-edition=sushi] #mission-brief {grid-template-rows:auto auto 1fr}
+ html[data-edition=sushi] #mission-brief .media-frame {align-self:center}
+}
+@media(max-width:820px) {
+ html[data-edition] .sp-route {mask-image:linear-gradient(transparent,black 95px,black calc(100% - 255px),transparent 98%)}
+ html[data-edition] .sp-roll .card h2,html[data-edition] .sp-roll .section-title {font-size:clamp(25px,6.5vw,33px);overflow-wrap:anywhere}
+}
+
+
+/* Full-width colour shifts take place in the spaces between subjects. */
+html[data-edition] .sp-sky {
+  margin-top:calc(-.54 * var(--gap));pointer-events:none;
+  mask-image:linear-gradient(transparent,#000 48%,#000 70%,transparent)
+}
+html[data-edition=milk] .sp-sky {filter:saturate(.78) brightness(.62)}
+html[data-edition=sushi] .sp-sky {filter:saturate(.92) brightness(.82)}
+html[data-edition=milk] .sp-stage::before,
+html[data-edition=sushi] .sp-stage::before {
+  background:radial-gradient(ellipse at center,var(--lamp),transparent 67%)
+}
+html[data-edition=milk] .sp-stage {--lamp:#328baa74}
+html[data-edition=sushi] .sp-stage {--lamp:#bc653756}
+html[data-edition] .sp-stage {isolation:isolate}
+html[data-edition] .sp-acts .sp-arc {stroke:#366986}
+html[data-edition] .sp-roll .sp-acts .sp-prose > :last-child {padding-bottom:0}
+
+/* The last seat looks out over the conveyor. The plates on the water take the
+   eye from right to left and the order is tallied in shadow on the near side. */
+html[data-edition=sushi] .ed-drawing {filter:drop-shadow(0 0 .14em #f9c6936b)}
+html[data-edition=sushi] .sp-roll #manual p[style],
+html[data-edition=sushi] .sp-roll #workflow p[style] {color:var(--ink)!important;font-size:1em!important}
+html[data-edition=sushi] .sp-roll #manual p:last-child {color:var(--faint)!important}
+html[data-edition=sushi] .sp-roll .controls-grid {gap:1em 2em}
+html[data-edition=sushi] .sp-roll #workflow .gameplay-loop ul {margin:0}
+html[data-edition=sushi] .sp-roll #notes .highlight-box {
+  max-width:70ch;text-align:center;margin:2em auto 0;padding:0;color:var(--ink)!important
+}
+html[data-edition=sushi] .sp-roll #notes h2 {text-align:center}
+html[data-edition=sushi] .sp-roll #notes h3 {margin:0 0 .6em}
+html[data-edition=sushi] .sp-roll #log .checklist li {font-size:.96em;line-height:1.72;color:var(--faint)!important}
+html[data-edition=sushi] .sp-roll #log .checklist {margin-bottom:0}
+html[data-edition=sushi] .sp-roll #log .checklist>li+li {margin-top:.45em}
+html[data-edition=sushi] .sp-roll :is(#notes,#future,#log) strong {font-weight:600}
+html[data-edition=sushi] .sp-roll .sp-alcove {
+  grid-column:1/-1;position:relative;isolation:isolate;display:grid;
+  align-items:center;min-height:min(46vw,810px);padding-block:1em
+}
+.sp-alcove::before {
+  content:"";position:absolute;inset:-4vw calc(50% - 50vw);z-index:-1;
+  background:linear-gradient(90deg,#291b2a 4%,#291b2aee 25%,#291b2ace 43%,#311a2c16 64%),
+    url(paint6/sushi.webp) 67% 52%/cover;
+  mask-image:linear-gradient(transparent,#000 28%,#000 65%,transparent 98%);
+  pointer-events:none
+}
+html[data-edition=sushi] .sp-roll #scoring {width:44%;scroll-margin-top:3em}
+html[data-edition=sushi] .sp-roll #scoring table {color:var(--ink);width:100%;line-height:1.5}
+html[data-edition=sushi] .sp-roll #scoring>div[style] {text-align:left!important;margin-top:1.4em!important}
+html[data-edition=sushi] .sp-roll #scoring td:nth-child(2) {
+  font-size:1.12em;font-weight:600;font-variant-numeric:tabular-nums
+}
+html[data-edition=sushi] .sp-roll #visuals .media-frame {align-self:start}
+html[data-edition=sushi] .sp-roll #visuals .media-frame :is(img,video) {display:block;object-fit:contain}
+html[data-edition=sushi] .sp-roll :is(#log,#future) {padding:0}
+html[data-edition=sushi] .sp-roll #reflection {max-width:min(100%,820px)}
+html[data-edition=sushi] .sp-roll #reflection p {text-align:left}
+
+/* Poolside. Break away from the first throw into a low panoramic view, then
+   reverse the composition for the short stun and its active-time illustration. */
+html[data-edition=milk] .sp-roll :is(.card h3,.section h3) {color:var(--aqua)!important;font-weight:600}
+html[data-edition=milk] .sp-roll .section-title {color:#fff4db}
+html[data-edition=milk] .sp-roll .section-badge {color:var(--accent)}
+html[data-edition=milk] .ed-lead .meta-chip {color:var(--accent)}
+html[data-edition=milk] body main.sp-roll :is(#iteration-2,#iteration-3) {grid-column:1/-1}
+html[data-edition=milk] body main.sp-roll #iteration-2 {
+  position:relative;isolation:isolate;padding:min(25vw,392px) 0 0;scroll-margin-top:0
+}
+html[data-edition=milk] body main.sp-roll #iteration-2::before {
+  display:block;content:"";pointer-events:none;position:absolute;
+  inset:max(-5vw,-82px) calc(50% - 50vw) auto;height:min(43vw,775px);z-index:-1;
+  background:linear-gradient(14deg,var(--sheet) 9%,#102b46ce 29%,#17325311 61%),
+    url(paint6/milk.webp) center 49%/cover;
+  mask-image:linear-gradient(transparent,#000 29%,#000 69%,transparent);
+  filter:saturate(.78) brightness(.8)
+}
+html[data-edition=milk] body main.sp-roll #iteration-2 .card-grid {
+  grid-template-columns:repeat(2,minmax(0,1fr));gap:2em 7%
+}
+html[data-edition=milk] body main.sp-roll #iteration-3 {
+  padding:calc(.45 * var(--gap)) 0;
+  display:grid;grid-template-columns:51% 42%;gap:0 7%;align-items:start
+}
+html[data-edition=milk] body main.sp-roll #iteration-3 .card-grid {grid-area:2/1}
+.sp-wake {
+  grid-area:1/2/3;align-self:center;position:relative;min-width:0;
+  background:radial-gradient(ellipse,#3684a677,transparent 69%)
+}
+.sp-wake svg {width:100%;display:block;overflow:visible}
+.sp-wake .sp-hand {transform-origin:252px 186px;transform:rotate(36deg)}
+@media(prefers-reduced-motion:no-preference) {
+  .sp-wake .sp-daze {transform-origin:237px 236px}
+  .sp-wake:not(.sp-arrived) .sp-hand {transform:rotate(180deg)}
+}
+html[data-edition=milk] body main.sp-roll #result {align-items:start;padding:0 0 calc(.36 * var(--gap))}
+html[data-edition=milk] body main.sp-roll .section.sp-end {padding:0}
+html[data-edition=milk] body main.sp-roll .section .card-grid {margin-block:0}
+html[data-edition=milk] body main.sp-roll .section .highlight-box {margin-top:.8em;padding-top:.6em}
+html[data-edition=milk] body main.sp-roll #result .quote-box {position:relative}
+html[data-edition=milk] body main.sp-roll #result .quote-box p {text-wrap:balance}
+html[data-edition=milk] body main.sp-roll #result .content-panel p:last-child {color:var(--faint);font-size:.91em}
+html[data-edition=milk] .sp-roll .content-panel {padding:0}
+html[data-edition=milk] .sp-roll .content-panel p {margin-bottom:0}
+html[data-edition=milk] .sp-roll .content-panel>p:first-child {margin-top:0}
+html[data-edition=milk] .sp-roll .section :is(.quote-box,.card-grid) p {margin-block:0}
+
+/* Following the two magnets through an illustrated interlude opens the
+   view before the close-up of how repulsion works. */
+html[data-edition=magnets] .sp-route {
+  mask-image:linear-gradient(transparent,black 230px,black var(--cove-start),transparent var(--cove-end),
+    transparent calc(var(--stream-on) - 54px),black var(--stream-full),black calc(100% - 200px),transparent)
+}
+html[data-edition=magnets] .sp-postcard {
+  grid-column:1/-1;position:relative;isolation:isolate;
+  display:grid;place-items:end center;min-height:max(465px,49vw);
+  margin-block:calc(-.5 * var(--gap));padding:0 0 max(67px,8.5vw)
+}
+html[data-edition=magnets] .sp-dusk {
+  position:absolute;z-index:-1;inset:0 calc(50% - 50vw);pointer-events:none;
+  mask-image:linear-gradient(transparent,#000 21%,#000 68%,#000c 82%,transparent 100%)
+}
+html[data-edition=magnets] .sp-dusk canvas {
+  display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:cover
+}
+html[data-edition=magnets] .sp-roll .sp-postcard .narrative-quote {
+  text-align:center;color:#fff7d8;text-shadow:0 .05em .35em #152740af;
+  padding:0;font-size:clamp(24px,2.2vw,43px);line-height:1.42;text-wrap:balance
+}
+html[data-edition=magnets] .sp-roll .mechanic>svg {display:block;margin-inline:auto;width:min(100%,340px)!important}
+html[data-edition=magnets] .sp-roll #loop {max-width:880px;margin:0 auto}
+html[data-edition=magnets] .sp-roll .loop-visual {margin:0 auto}
+html[data-edition=magnets] .sp-roll #loop p {margin-bottom:0}
+html[data-edition=magnets] .sp-roll .credits h2 {font-size:clamp(26px,2.2vw,36px)}
+@media(max-width:820px){
+  html[data-edition=sushi] .sp-roll .sp-alcove {padding:clamp(196px,52vw,337px) 0 0}
+  html[data-edition=sushi] .sp-alcove::before {
+    inset:0 calc(50% - 50vw) auto;height:clamp(220px,63vw,430px);
+    background:linear-gradient(#291b2a16 35%,var(--sheet)),url(paint6/sushi.webp) 70% 47%/cover;
+    mask-image:linear-gradient(transparent,#000 20%,#000 62%,transparent)
+  }
+  html[data-edition=sushi] .sp-roll #scoring {width:auto;scroll-margin-top:7em}
+  html[data-edition=sushi] .sp-roll #notes .highlight-box {text-align:left}
+  html[data-edition=sushi] .sp-roll #notes h3 {margin-top:1.12em}
+  html[data-edition=sushi] .sp-roll .sp-stage {margin-bottom:1.3em}
+  html[data-edition=milk] body main.sp-roll #iteration-2 {padding-top:40vw;scroll-margin-top:1em}
+  html[data-edition=milk] body main.sp-roll #iteration-2::before {height:62vw}
+  html[data-edition=milk] body main.sp-roll #iteration-2 .card-grid {grid-template-columns:1fr;gap:1.25em}
+  html[data-edition=milk] body main.sp-roll #iteration-3 {display:flex;flex-direction:column}
+  html[data-edition=milk] .sp-wake {order:-1;width:min(78%,330px);margin:0 auto 1.45em}
+  html[data-edition=magnets] .sp-postcard {min-height:max(418px,67vw);margin-block:-.66em;padding:0 0 max(42px,9vw)}
+  html[data-edition=magnets] .sp-roll .sp-postcard .narrative-quote {
+    font-size:clamp(18px,4.5vw,32px);line-height:1.4;padding:0;max-width:24em
+  }
+}
+
+/* Borrow the glass charm from the window above the counter. The cord is attached
+   to a painted beam, with the slip pivoting at the clapper. */
+html[data-edition=sushi] .sp-roll :is(#log,#future) {
+  display:grid;grid-column:1/-1;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 7%;align-items:start
+}
+html[data-edition=sushi] .sp-roll #log {grid-template-rows:auto 1fr}
+html[data-edition=sushi] .sp-roll #log ul {grid-area:1/2/3;align-self:center;margin:0}
+html[data-edition=sushi] .sp-roll #future {align-content:center;grid-template-rows:auto auto}
+html[data-edition=sushi] .sp-roll #future h2 {align-self:end}
+html[data-edition=sushi] .sp-roll #future>ul {margin:0}
+html[data-edition=sushi] .sp-roll #future :is(h2,ul) {grid-column:2}
+.sp-charm {
+  grid-area:1/1/3;align-self:center;width:100%;pointer-events:none;
+  background:radial-gradient(ellipse at 51% 46%,#ba514147,transparent 68%)
+}
+.sp-charm svg {width:100%;height:auto;display:block;overflow:visible}
+.sp-charm .sp-glass {transform:rotate(-4deg);transform-origin:226px 41px}
+.sp-charm .sp-paper {transform:rotate(-14deg);transform-origin:226px 194px}
+@media(prefers-reduced-motion:no-preference){
+  .sp-charm .sp-glass {animation:sp-chime 6s ease-in-out infinite alternate}
+  .sp-charm .sp-paper {animation:sp-slip 3s ease-in-out -.55s infinite alternate}
+}
+@keyframes sp-chime {to{transform:rotate(4deg)}}
+@keyframes sp-slip {to{transform:rotate(4deg)}}
+@media(max-width:820px){
+ html[data-edition=sushi] .sp-roll :is(#log,#future) {display:block}
+ html[data-edition=sushi] .sp-roll #log ul {margin-top:1em}
+ .sp-charm {width:min(76%,275px);margin:0 auto 1.6em}
+}
+
+/* A small guide, drawn at the same bends as the underlying page. */
+.sp-pilot {
+  position:absolute;pointer-events:none;top:0;left:0;width:0;height:0;
+  opacity:0;z-index:-1;color:#ffb363;will-change:transform
+}
+.sp-pilot svg {position:absolute;left:-32px;top:-100px;width:64px;height:136px;overflow:visible;transform-origin:32px 100px;filter:drop-shadow(0 0 5px #ff932596)}
+html[data-edition=magnets] .sp-pilot {color:#509796}
+html[data-edition=magnets] .sp-pilot svg {filter:drop-shadow(0 2px 2px #00626254)}
+html[data-edition=milk] .sp-pilot {color:#9adeff}
+html[data-edition=milk] .sp-pilot svg {filter:drop-shadow(0 0 6px #6ce6ff91)}
+.sp-stage[role=button] {pointer-events:auto;cursor:pointer;touch-action:manipulation}
+:is(.sp-stage,.sp-wake)[role=button]:focus-visible {outline:2px dashed var(--accent);outline-offset:4px}
+html[data-edition=sushi] .sp-stage[data-step="3"] :is(.sp-knife,.sp-fillet) {opacity:0;transform:translate(10px,-66px) rotate(12deg)}
+html[data-edition=sushi] .sp-stage[data-step="3"] :is(.sp-rice,.sp-slice) {opacity:1}
+html[data-edition=sushi] #workflow .sp-cut-now {color:#fff4be;text-shadow:0 0 12px #f09b516c}
+html[data-edition=milk] .sp-wake path[stroke="#ff8541"] {stroke-dasharray:252;stroke-dashoffset:252}
+@media (prefers-reduced-motion:no-preference){
+  .sp-wake {cursor:pointer}
+  .sp-charm {pointer-events:auto}
+  html[data-edition=milk] .sp-wake:not(.sp-arrived) path[stroke="#ff8541"] {stroke-dashoffset:0}
+  html[data-edition=sushi] .sp-stage[data-step="1"] .sp-slice {transition-delay:.23s}
+  html[data-edition=sushi] .sp-stage[data-step="3"] .sp-rice {transition-delay:.12s}
+  html[data-edition=sushi] #workflow li {transition:color .25s,text-shadow .25s}
+}
+@media (max-width:820px){.sp-pilot svg {transform:scale(.56)}}
+@media print,(prefers-reduced-motion:reduce){.sp-pilot{display:none}}
+
+.sp-flight {
+  position:absolute;inset:0 calc(50% - 50vw);overflow:clip;z-index:-1;pointer-events:none
+}
+.sp-flight .sp-pilot {left:calc((100% - var(--width))/2);z-index:auto}
+html[data-edition] .sp-roll>.sp-flight {grid-column:auto}

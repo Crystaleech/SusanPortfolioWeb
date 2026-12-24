@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 840" preserveAspectRatio="none">
+ <defs>
+  <linearGradient id="rim" gradientUnits="userSpaceOnUse" x1="0" x2="58" y1="0" y2="836">
+   <stop stop-color="#39568b"/><stop offset=".26" stop-color="#28847f"/>
+   <stop offset=".41" stop-color="#44265b"/><stop offset=".57" stop-color="#443678"/>
+   <stop offset=".66" stop-color="#73dbc3"/><stop offset=".83" stop-color="#50387f"/>
+   <stop offset="1" stop-color="#39568b"/>
+  </linearGradient>
+  <filter id="splinter" y="0" height="100%"><feTurbulence baseFrequency=".06 .05" numOctaves="3" seed="31"/><feDisplacementMap in="SourceGraphic" scale="2.4"/></filter>
+ </defs>
+ <g filter="url(#splinter)">
+   <path fill="#201439" d="M128 0 103 151 130 208 120 311 173 356 171 397 132 503 135 540 106 584 107 695 146 741 129 840 136 741 74 653 86 554 109 546 105 529 148 343 114 312 116 212 92 156Z"/>
+   <path fill="url(#rim)" d="M128 -4 106 151 131 208 120 311 174 356 171 397 133 503 136 540 107 584 107 695 146 741 128 844 144 741 105 695 102 592 109 573 134 540 132 503 170 395 173 357 118 311 128 209 102 153ZM132 503 49 460 121 495 161 425ZM109 569 100 665 53 747 99 670ZM171 394 229 325 212 371ZM102 153 65 226 89 163Z"/>
+   <g stroke="url(#rim)" stroke-width=".88" fill="none">
+     <path d="M102 154 66 123 60 89 42 47M130 211l45 52-6 17 39 36M171 417l38-33 12 19 20-1 16 10M97 642l-37 36-15-6-24 34M106 683l44 35 46-30 15-5"/>
+     <path d="M209 383l-16 32 11 37-13 55M126 210l-9 43-11 17-1 41 38 28"/>
+   </g>
+ </g>
+</svg>

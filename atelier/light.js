@@ -243,12 +243,79 @@ function gallery({layer,live,rand=seed()}){
     box(c,wash(c,0,0,0,890,'#0a101c8a','#0c123000','#14102c00','#0207135c'),0,0,1600,900);
   });
 }
-// The long record uses the same drawing without a running camera.
+// The record keeps the camera locked. Cache the glass and beam as a small
+// repaint area between the gallery and the nearer velvet barrier.
 const canvas=document.getElementById('light-cover');
 if(canvas){
+  canvas.paintVessel=vessel;
   const c=canvas.getContext('2d');
-  c.scale(canvas.width/1600,canvas.height/900);
-  gallery({layer(depth,draw){c.save();draw(c);c.restore()},live(x,y,w,h,draw){c.save();draw(c,9.6);c.restore()}});
+  const sx=canvas.width/1600,sy=canvas.height/900;
+  const front=new Path2D('M865 328L1314 313L1315 646L859 632Z');
+  const side=new Path2D('M1317 313L1379 300L1388 612L1318 645Z');
+  function reflection(t){
+    // The glint breaks at the edge of the cabinet. The narrower right
+    // pane reflects the same skylight at a different angle.
+    const tilt=Math.sin((t-9.6)*.54);
+    const x=1198+108*tilt;
+    c.save();c.clip(front);
+    const light=wash(c,x-65,317,x+49,374,'#fbffff00','#fffac523','#feffd000');
+    box(c,light,858,310,460,347);
+    line(c,'#fff8d52c',2.7,'M'+(x+19)+' 307l-173 347');
+    line(c,'#d9f9ff17',12,'M'+(x+34)+' 307l-173 347');
+    c.restore();
+    c.save();c.clip(side);
+    line(c,'#fff6cb24',15,'M'+(1367-20*tilt)+' 300l-34 333');
+    c.restore();
+  }
+  let redraw,foreground;
+  c.scale(sx,sy);
+  gallery({
+    layer(depth,draw){
+      c.save();draw(c);c.restore();
+      if(foreground){foreground.save();draw(foreground);foreground.restore()}
+    },
+    live(x,y,w,h,draw){
+      const left=Math.floor(x*sx),top=Math.floor(y*sy);
+      const patch=()=>{
+        const cell=document.createElement('canvas');
+        cell.width=Math.ceil(w*sx);cell.height=Math.ceil(h*sy);
+        return cell.getContext('2d');
+      };
+      const wall=patch();
+      wall.drawImage(canvas,-left,-top);
+      foreground=patch();foreground.setTransform(sx,0,0,sy,-left,-top);
+      redraw=(time,moving)=>{
+        c.save();c.resetTransform();c.drawImage(wall.canvas,left,top);
+        c.scale(sx,sy);draw(c,time);
+        if(moving)reflection(time);
+        c.resetTransform();c.drawImage(foreground.canvas,left,top);c.restore();
+      };
+    }
+  });
+  const quiet=matchMedia('(prefers-reduced-motion:reduce)');
+  let visible=false,request=0,previous=0,time=9.6;
+  redraw(time,false);
+  function animate(now){
+    if(!previous||now-previous>=1000/30-1){
+      if(previous)time+=Math.min(.1,(now-previous)/1000);
+      previous=now;
+      redraw(time,true);
+    }
+    request=requestAnimationFrame(animate);
+  }
+  function update(){
+    cancelAnimationFrame(request);
+    previous=0;
+    if(quiet.matches)redraw(9.6,false);
+    else if(visible&&!document.hidden)request=requestAnimationFrame(animate);
+  }
+  new IntersectionObserver(entries=>{
+    visible=entries[entries.length-1].isIntersecting;update();
+  }).observe(canvas);
+  quiet.addEventListener('change',update);
+  document.addEventListener('visibilitychange',update);
+  addEventListener('pagehide',()=>cancelAnimationFrame(request));
+  addEventListener('pageshow',update);
 }
 if(window.PocketScenes)window.PocketScenes.zhuguang=gallery;
 if(!window.PocketIntros)return;

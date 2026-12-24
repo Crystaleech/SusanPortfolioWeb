@@ -90,3 +90,34 @@ body.in-game[data-page=detail][data-world=milk] #top #back .ic{display:block}
 .sq-milk #sqZone{stroke-width:2}
 .sq-milk #sqMe,.sq-milk #sqBot{pointer-events:none}
 .sq-milk .sq-meter{font-variant-numeric:tabular-nums}
+
+/* Painted enamel tags on the ice. No change to the hit areas. */
+.sq-milk :is(.sq-phase,.sq-meter,.sq-clock,.sq-spray,.sq-hint,.sq-end button){
+  clip-path:var(--cut-brush);border-radius:0;
+  background-image:var(--print-tooth);background-blend-mode:soft-light
+}
+.sq-milk .sq-hint,.sq-milk .sq-meter{background-color:#143460}
+.sq-milk .sq-phase,.sq-milk .sq-clock{background-color:#fff1bc}
+.sq-milk .sq-spray:enabled{background-color:#ff952e;color:#112e5e}
+.sq-milk :is(.sq-spray,.sq-end button):focus-visible{outline-offset:-5px;outline:2px solid #172e51}
+.sq-milk:lang(zh) :is(.sq-phase,.sq-spray){font-family:var(--brush);font-weight:400}
+.sq-milk .sq-meter i {clip-path:var(--cut-brush)}
+.sq-milk .sq-meter i b{background-image:var(--print-tooth);background-blend-mode:soft-light}
+.sq-milk .sq-rink{filter:drop-shadow(1px 5px #123b6e) drop-shadow(1px 9px 10px #04234960)}
+.sq-milk #sqZone{stroke-width:2.45}
+.sq-milk .sq-clock{font-weight:700}
+@media(max-width:420px){
+  .sq-milk .sq-meter{gap:1.1em}
+  .sq-milk .sq-hint{padding:.6em .75em}
+  .sq-milk .sq-spray{min-width:6.6em}
+}
+@media(orientation:landscape) and (max-height:490px){
+  .sq-milk .sq-rink{height:min(60svh,48vw)}
+  .sq-milk .sq-milkhelp{max-width:97vw;gap:7px}
+  .sq-milk .sq-hint{padding:.35em .79em}
+  .sq-milk .sq-meter{gap:1.5em}
+}
+@media(orientation:landscape) and (max-width:700px){
+  .sq-milk .sq-meter{gap:1em;padding-inline:.75em}
+  .sq-milk .sq-meter i{width:clamp(22px,calc(40vw - 187px),12vw)}
+}

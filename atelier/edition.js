@@ -19,6 +19,12 @@
     }
     read.prepend(cut);
   }
+  const titleLink=bar.querySelector('.case-nav__back');
+  if(titleLink){
+    const route=()=>{titleLink.href='atelier/index.html?lang='+(root.lang.startsWith('zh')?'zh':'en')+'#title-'+id};
+    route();
+    new MutationObserver(route).observe(root,{attributes:true,attributeFilter:['lang']});
+  }
   const back=bar.querySelector('svg');
   if(back){
     back.setAttribute('viewBox','0 0 44 18');
@@ -47,13 +53,15 @@
   addEventListener('scroll',update,{passive:true});addEventListener('resize',update);
   addEventListener('pageshow',update);
   const sync=()=>{
-    if(!top||still.matches){camera?.set(id,true,true);return}
+    // Wonder's moonlit version is painted by the scene itself. Even a
+    // motionless reader should see that image rather than the daylight plate.
+    if(!top||(still.matches && id!=='wonder')){camera?.set(id,true,true);return}
     if(!window.PocketScenes?.[id]||!window.createDiorama)return;
     if(!camera){
       camera=window.createDiorama(scene,air);
       camera.set(id,true,true);
     }
-    camera.set(id,false,true);
+    camera.set(id,still.matches,true);
   };
   still.addEventListener('change',sync);
   new IntersectionObserver(entries=>{

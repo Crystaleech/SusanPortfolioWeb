@@ -1,0 +1,658 @@
+/* The title painting continues beneath the opening text. The gutter is
+   measured from the book, never the viewport (desktop scroll bars included). */
+html.atlas {
+  --gap:clamp(48px,6.9vw,108px); --width:min(82vw,1230px);
+  --margin:calc((100vw - var(--width))/2);
+  --body:clamp(16px,1.22vw,20px); --leading:1.8;
+  --bar:clamp(58px,5vw,76px);
+  scroll-padding-top:calc(var(--bar) + 12px);
+}
+html.atlas:lang(zh){--leading:1.94}
+html.atlas body {background-image:linear-gradient(color-mix(in srgb,var(--sheet) 60%,transparent),color-mix(in srgb,var(--sheet) 60%,transparent)),var(--paper-grain)!important;background-blend-mode:normal,soft-light}
+html.atlas main{position:relative;isolation:isolate;overflow-x:clip!important}
+html.atlas main :is(section,section+section,#overview,.ed-lead,.leaf,.section,.ed-book,footer){border:none!important}
+html.atlas main>.atlas-spread {overflow:visible}
+html.atlas #design-focus li>.font-display {white-space:nowrap;color:var(--accent);opacity:.94}
+html.atlas #design-focus .content-panel>.grid>div {min-width:0}
+html.atlas #design-focus h4{font-size:1.06em}
+html.atlas #design-focus .content-panel>.grid>p{grid-column:1/-1;margin-top:0}
+html.atlas #design-focus .content-panel .opacity-80 {opacity:1}
+html.atlas #design-focus .grid ul li{font-size:var(--body)}
+html.atlas #system .relative.group .text-xs,html.atlas #system .flex.text-xs span{font-size:clamp(14px,1.05vw,18px);line-height:1.6}
+html.atlas #system .relative.group pre{font-size:clamp(14px,1.1vw,18px);line-height:1.72}
+html.atlas #overview .ed-lead{border:0!important}
+@media (max-width:620px){
+ html.atlas #design-focus .content-panel>.grid{grid-template-columns:1fr}
+}
+html.atlas body .case-nav.reading{
+  background:linear-gradient(var(--sheet),color-mix(in srgb,var(--sheet) 84%,transparent))!important;
+  backdrop-filter:blur(12px);box-shadow:none;border:0;
+}
+html.atlas .case-nav .case-nav__link[aria-current]{color:var(--accent)!important}
+html.atlas :focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+html.atlas main .ed-front {
+  height:clamp(490px,min(96svh,61vw),1360px);
+  background:none;overflow:visible;
+}
+html.atlas main .ed-paint,html.atlas main .ed-front::before{
+  mask-image:linear-gradient(black 70%,#000e 78%,transparent 100%);
+}
+html.atlas main .ed-front::after{display:none}
+html.atlas main .ed-front .ed-page-turn{bottom:5.5%}
+html.atlas main .ed-lead{padding:calc(var(--gap)*.43) 0 calc(var(--gap)*.67)}
+html.atlas .atlas-art{pointer-events:none;user-select:none;min-width:0;position:relative;isolation:isolate}
+.atlas-art>svg{display:block;width:100%;height:auto;overflow:visible}
+html.atlas .atlas-trail{position:absolute;z-index:-1;left:0;width:100%;overflow:clip;mask-image:linear-gradient(transparent,black 180px,black calc(100% - 260px),transparent)}
+.atlas-trail>svg{height:100%}
+.atlas-spread{display:grid;gap:8%;grid-template-columns:39% minmax(0,1fr);position:relative;align-items:start}
+html.atlas .atlas-spread>.atlas-art,html.atlas .atlas-tube{
+  position:sticky;top:calc(50svh + var(--bar)*.5 - min(29svh,19vw,280px));
+  align-self:start;
+}
+:is(.atlas-portal,.atlas-tube,.atlas-gallery)>svg{max-height:59svh;margin:auto}
+:is(.atlas-portal,.atlas-tube,.atlas-gallery)::before {
+  content:"";position:absolute;inset:-30% -40%;background:radial-gradient(ellipse closest-side,var(--aura),transparent);
+  z-index:-1;
+}
+html.atlas .atlas-text>.leaf,html.atlas .atlas-text>section:first-child{padding-top:0}
+.atlas-text,.atlas-text *{min-width:0}
+html.atlas main footer,html.atlas footer.vere-footer {background:transparent!important;border:0!important;margin:0}
+html.atlas main :is(.content-panel,.atlas-text,.leaf-body) p{max-width:70ch;font-size:var(--body);line-height:var(--leading)}
+html.atlas :is(footer,#overview) {overflow-wrap:anywhere}
+
+/* The viaduct curves back to the signal room. One display is shared by all four actions. */
+html[data-edition=moderator].atlas {
+  --sheet:#081e29; --aura:#27646388;--ink:#e9e6d7;--accent:#ff976c;
+  --focus-font:Inter,"Microsoft YaHei",sans-serif;
+}
+html[data-edition=moderator].atlas main :is(h2,h3){font-family:var(--focus-font);letter-spacing:.025em}
+html[data-edition=moderator].atlas main h2{font-size:clamp(29px,3vw,54px);line-height:1.25}
+html[data-edition=moderator].atlas #overview .delay-200{display:grid;grid-template-columns:48% 1fr;gap:5%;align-items:center;padding:calc(var(--gap)*.25) 0 0}
+html[data-edition=moderator].atlas #overview .delay-200 .content-panel{grid-area:1/1;overflow:visible}
+html[data-edition=moderator].atlas #overview .delay-200 .content-panel>p{font:500 clamp(19px,1.65vw,29px)/1.78 var(--sans);color:#ffedcc}
+html[data-edition=moderator].atlas #overview .delay-200 .content-panel>.grid{border:0;padding:0;max-width:25em}
+html[data-edition=moderator].atlas #overview .delay-200 .content-panel>.grid span{font-size:inherit}
+html.atlas .atlas-metro{
+  grid-area:1/2;width:130%;margin-right:-28%;aspect-ratio:1.16;
+  background:var(--scene) 83% 50%/cover;
+  mask-image:radial-gradient(ellipse 53% 51% at 52% 52%,#000 29%,#000b 53%,transparent);
+}
+html[data-edition=moderator].atlas #overview .bottom-8{width:var(--width);align-items:start;margin:1.4em auto .8em;letter-spacing:.1em}
+html[data-edition=moderator].atlas #overview .bottom-8 span{font-size:13px}
+html.atlas #ai-sources{padding-top:calc(var(--gap)*.59);padding-bottom:calc(var(--gap)*.65)}
+
+html.atlas #ai-sources h2{color:var(--accent);font-size:clamp(23px,2.1vw,37px)}
+html.atlas #ai-sources+section{padding-block:calc(var(--gap)*.7)}
+html.atlas #ai-sources+section .screenshot-card{box-shadow:none;border:0;background:transparent;border-radius:0}
+html.atlas #ai-sources+section .media-video video{object-fit:contain}
+html.atlas #gameplay{overflow:visible}
+html.atlas #gameplay .max-w-7xl{overflow:visible}
+html.atlas #gameplay>.absolute,html.atlas #gameplay .h-1,html.atlas #system .absolute,html.atlas #system .flex>.p-2{display:none}
+html.atlas #system .space-y-8>div:nth-child(2),html.atlas #system .grid>div:nth-child(2)>div:last-child,html.atlas #system .relative.group>div{
+  padding:0;border:0;box-shadow:none;background:none;
+}
+html.atlas #system .text-sm.border,html.atlas #system .text-sm.border-l-2{padding:0;border:0;font-size:inherit}
+html.atlas #system .relative.group>div{font-size:.9em}
+html.atlas #system :is(.text-xs,h3,#design-focus p){font-size:var(--body)}
+html.atlas #system .h-3{height:6px;border-radius:0;background:#294754}
+html.atlas #system .h-3>div{border-radius:0;background:#ff8d53}
+html.atlas #system .space-y-3:first-child .h-3>div{background:#86c4bd}
+html[data-edition=moderator].atlas main #design-focus{position:relative;isolation:isolate;padding-block:var(--gap) clamp(225px,28vw,580px)}
+html.atlas #design-focus h3{font-size:clamp(22px,2vw,34px);border:none;padding:0}
+html.atlas #design-focus :is(.text-sm,li,p){font-size:var(--body)}
+html.atlas #design-focus .atlas-last,html[data-edition=vere].atlas main>.atlas-last{
+  position:absolute;inset:auto calc(50% - 50vw) 0;z-index:-1;height:clamp(260px,38vw,790px);
+  background:var(--scene) 62% 66%/cover;mask-image:linear-gradient(transparent 9%,#0001 34%,#000a 65%,#0008 83%,transparent);
+}
+.monitor-eye,.monitor-iris,.monitor-jam{transform-origin:198px 267px}
+.monitor-jam{opacity:0}
+
+/* VERE. The gap in the title gives way to pieces of an old interface. */
+html[data-edition=vere].atlas{--sheet:#201831;--accent:#ffbbdb;--ink:#f7eafd;--aura:#965fc466}
+html[data-edition=vere].atlas #overview>.grid{column-gap:5vw}
+html[data-edition=vere].atlas #overview .hero-media-stack{margin-right:var(--margin)}
+html[data-edition=vere].atlas #overview .delay-100>:is(.content-panel,.pt-6){margin-left:var(--margin)}
+html[data-edition=vere].atlas #overview .bottom-10{margin:1.4em auto;width:var(--width);color:#cd93c8;letter-spacing:.27em;font-size:13px}
+html[data-edition=vere].atlas main .ed-lead{--swatch:clamp(115px,14vw,213px);font-size:clamp(20px,1.75vw,32px);color:#ffdbef}
+html.atlas .atlas-merge{width:var(--width);margin:var(--gap) auto 0}
+html.atlas .atlas-merge .grid{display:block}
+html.atlas .atlas-merge section{overflow:visible;padding:0;background:none;scroll-margin-top:24px}
+html.atlas .atlas-merge .max-w-7xl{padding:0}
+html.atlas .atlas-merge .content-panel+.content-panel{margin-top:clamp(2em,4vw,5em)}
+html.atlas .atlas-merge .content-panel h3{font-size:clamp(21px,1.78vw,33px)}
+html.atlas #world>.absolute,html.atlas #role>.absolute{display:none}
+html[data-edition=vere].atlas #experience{padding-top:calc(var(--gap)*.55)}
+html[data-edition=vere].atlas #experience .vere-plate img,html[data-edition=vere].atlas #role .vere-plate img{animation:none}
+html[data-edition=vere].atlas #controls>.max-w-5xl{padding:0;max-width:none}
+html[data-edition=vere].atlas #controls .group>.absolute{display:none}
+html[data-edition=vere].atlas #controls .group>.clip-sharp{clip-path:none;border:0;background:none;padding:0;color:#ffe4f2}
+html[data-edition=vere].atlas #controls .group .border-2{border:2px solid #f4c7db;background:#4e3966;box-shadow:0 4px 0 #b4729a,0 7px 0 #37233e;color:#ffe8d2;font-family:var(--sans)}
+html[data-edition=vere].atlas main #role{padding-bottom:clamp(210px,27vw,520px)}
+html[data-edition=vere].atlas main>.atlas-last{background-position:63% 40%;mask-image:linear-gradient(transparent 14%,#0001 31%,#000a 60%,#000b 82%,transparent)}
+.vere-cursor,.vere-health,.vere-fault,.vere-key{transform-origin:center;transform-box:fill-box}
+.vere-cursor{transform:translate(-22px,15px)}
+.vere-fault,.vere-key{transform:scale(.12);opacity:0}
+.vere-health{transform:translate(12px,-189px) rotate(5deg)}
+[data-pose="1"] .vere-cursor{transform:translate(201px,-92px)}
+:is([data-pose="2"],[data-pose="3"]) .vere-cursor{transform:translate(23px,57px)}
+:is([data-pose="2"],[data-pose="3"],[data-pose="6"],[data-pose="7"]) .vere-key{transform:rotate(-5deg);opacity:1}
+:is([data-pose="2"],[data-pose="3"],[data-pose="6"],[data-pose="7"]) .vere-health{transform:translate(22px,12px)}
+:is([data-pose="3"],[data-pose="5"],[data-pose="6"]) .vere-fault{transform:scale(.86);opacity:1}
+[data-pose="4"] .vere-cursor,[data-pose="5"] .vere-cursor{transform:translate(130px,-33px)}
+[data-pose="6"] .vere-cursor,[data-pose="7"] .vere-cursor{transform:translate(141px,27px)}
+[data-pose="7"] .vere-key{transform:rotate(90deg) translate(-15px,12px)}
+
+/* Chasing light. A moving pool of light and the real porcelain drawing from
+   the cartridge turn a pedestal into a place to hide. */
+html[data-edition=zhuguang].atlas{--aura:#2977976b;--sheet:#0c192e;--accent:#ffd593;--ink:#e4edf1;--celadon:#b4d4de}
+html[data-edition=zhuguang].atlas .leaf{border:none}
+html[data-edition=zhuguang].atlas .atlas-open{margin:calc(var(--gap)*.5) auto var(--gap)}
+html.atlas .atlas-open .leaf{display:block;padding:calc(var(--gap)*.37) 0}
+html.atlas .atlas-open .leaf-title{position:static;margin-bottom:1.2em}
+html.atlas .atlas-open .leaf:nth-child(2) .leaf-body p:nth-last-of-type(2):lang(zh),
+html.atlas .atlas-open .leaf:nth-child(2) .leaf-body p:nth-last-of-type(3):lang(en){color:var(--accent)}
+html.atlas .record-intro>.leaf:nth-child(2) .leaf-body p{color:var(--ink)}
+html.atlas .record-intro>.leaf:nth-child(2) .leaf-body p:last-child{color:var(--accent)}
+html.atlas .atlas-gallery{width:min(100%,48svh);margin-inline:auto}
+html.atlas .atlas-gallery canvas{position:absolute;left:18%;bottom:25%;width:64%;height:auto;transform-origin:50% 94%}
+.atlas-beam{transform-origin:390px 0}
+.atlas-shade{opacity:0;transform-origin:230px 425px;transform:scale(.28)}
+[data-pose="0"] .atlas-beam{transform:rotate(-14deg);opacity:.45}
+[data-pose="1"] .atlas-beam{transform:rotate(6deg)}
+.atlas-gallery[data-pose="2"] canvas{transform:scale(.43)}
+[data-pose="2"] .atlas-shade{opacity:.9;transform:scale(1)}
+html.atlas .leaf-body,html.atlas .leaf-title img{animation:none}
+html.atlas .leaf-title img{mask-image:radial-gradient(ellipse 64% 65% at 50% 50%,black 56%,#000c 73%,transparent)}
+html.atlas .atlas-keys::after{
+  content:"";position:absolute;left:11%;top:8%;width:20%;height:79%;border-radius:50%;opacity:.76;
+  background:radial-gradient(closest-side,#ffda8770,transparent);mix-blend-mode:screen;
+}
+html.atlas .atlas-keys[data-pose="1"]::after{transform:translateX(145%)}
+html.atlas .atlas-keys[data-pose="2"]::after{transform:translateX(290%)}
+html.atlas #plans .atlas-last canvas{width:100%;height:100%;object-fit:cover;object-position:85% center}
+@media(prefers-reduced-motion:no-preference) and (min-width:861px) and (min-height:551px){
+  .monitor-eye,.monitor-iris,.monitor-jam,.vere-cursor,.vere-health,.vere-fault,.vere-key,
+  .atlas-gallery canvas,.atlas-shade,.atlas-beam,html.atlas .atlas-keys::after{
+    transition:transform .68s cubic-bezier(.22,.67,.2,1),opacity .5s ease;
+  }
+}
+@media(max-aspect-ratio:11/10),(max-width:760px){
+  html.atlas main .ed-front{height:clamp(495px,min(90svh,157vw),950px)}
+  html.atlas main .ed-front::before{background:linear-gradient(transparent 27%,var(--blackout) 76%,transparent)}
+  html.atlas main .ed-paint{mask-image:linear-gradient(black 60%,transparent)}
+  html.atlas main .ed-front .ed-page-turn{bottom:1.6%}
+}
+@media(max-width:860px),(max-height:550px){
+  html.atlas{--gap:clamp(46px,9vw,68px);--width:84vw;--bar:56px}
+  .atlas-spread{display:block}
+  html.atlas .atlas-spread>.atlas-art,html.atlas .atlas-tube,html.atlas .leaf-title{position:relative;top:auto}
+  html.atlas .atlas-spread>.atlas-art,html.atlas .atlas-tube,html.atlas .atlas-gallery{width:min(61vw,315px);margin:0 auto 2em}
+  :is(.atlas-portal,.atlas-tube,.atlas-gallery)>svg{max-height:none}
+  html[data-edition=moderator].atlas #overview .delay-200{display:flex;flex-direction:column;gap:16px}
+  html.atlas .atlas-metro{width:min(120%,560px);aspect-ratio:1.85;margin:0 auto 0 -8%;background-position:74% 43%}
+  html[data-edition=moderator].atlas #overview .delay-200 .content-panel>p{font-size:18px}
+
+  html.atlas .atlas-merge{margin-top:2em}
+  html[data-edition=vere].atlas main .ed-lead{--swatch:90px;font-size:18px}
+  html[data-edition=vere].atlas #experience .vere-plate,html[data-edition=vere].atlas #role .vere-plate{display:block;width:min(49vw,205px);margin:2em auto 0}
+  html[data-edition=vere].atlas #role .vere-plate>div{position:relative;top:auto}
+  html[data-edition=vere].atlas #controls .group>.clip-sharp{padding:1em 0}
+  html.atlas .atlas-text .leaf{padding-block:1.35em}
+}
+@media(max-width:760px){
+  html[data-edition=vere].atlas main #overview .delay-100>:is(.content-panel,.pt-6),html[data-edition=vere].atlas main #overview .hero-media-stack{margin-inline:8vw}
+  html.atlas #overview .ed-lettering .ed-mark{max-width:86vw}
+  html.atlas #overview .ed-lettering{bottom:15%}
+  html.atlas .atlas-trail{opacity:.78}
+}
+@media print{
+  html.atlas .atlas-art{display:none!important}
+  html.atlas .atlas-spread{display:block}
+  html.atlas .atlas-keys{display:block!important}
+}
+@media screen {
+/* The control desk. Let the three steps read as a single signal chain and
+   keep every moderation action in view around the same monitor. */
+html.atlas .atlas-metro{
+  background-image:url(paint6/moderator.webp);background-position:62% 64%;
+  mask-image:radial-gradient(ellipse 61% 52% at 51% 50%,#000 23%,#000d 49%,transparent)
+}
+html[data-edition=moderator].atlas #ai-sources>.max-w-3xl{margin-inline:auto;max-width:80ch}
+html[data-edition=moderator].atlas #ai-sources h2{text-align:center}
+html[data-edition=moderator].atlas #gameplay .atlas-signals>div:first-child h2{text-align:center;margin-bottom:.4em}
+html[data-edition=moderator].atlas #gameplay .atlas-signals>p{max-width:min(42em,100%);text-wrap:balance;text-align:center;font:400 var(--body)/var(--leading) var(--sans);margin:1em auto}
+html.atlas #gameplay .atlas-signals>.relative{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4%;border:0;width:94%;
+  padding:0;margin:3em auto 0;position:relative;text-align:center
+}
+html.atlas #gameplay .atlas-signals>.relative::before{content:"";position:absolute;inset:0 14% auto;height:1px;background:linear-gradient(90deg,transparent,#517679 7%,#cd896858 48%,#517679 93%,transparent)}
+html.atlas #gameplay .atlas-signals .relative>.relative{padding-top:1.3em;margin:0}
+html.atlas #gameplay .atlas-signals .relative>.relative span.absolute{
+  top:-.23em;left:calc(50% - .25em);width:.5em;height:.5em;border:none;border-radius:0;
+  background:#dcbb8d;transform:rotate(45deg);animation:none
+}
+html.atlas #gameplay .atlas-signals .relative>.relative:nth-child(2) span.absolute{background:#fb8355;box-shadow:0 0 13px #ff8039aa}
+html.atlas #gameplay .atlas-signals h4{font:600 1.13em/1.4 var(--focus-font);color:var(--accent)}
+html.atlas #gameplay .atlas-signals .relative p{font:400 .98em/1.68 var(--sans);color:var(--ink)}
+html[data-edition=moderator].atlas #gameplay .atlas-station{
+  grid-template-columns:1fr 38% 1fr;gap:2em 3%;grid-template-rows:auto auto;
+  margin:calc(.85 * var(--gap)) auto 0;align-items:center;position:relative
+}
+html.atlas .atlas-station .atlas-tube{position:relative;top:auto;grid-column:2;grid-row:1/3;align-self:center;z-index:-1}
+html.atlas .atlas-station .atlas-frequency{display:contents}
+html.atlas #gameplay .atlas-frequency .content-panel{margin:0}
+html.atlas #gameplay .atlas-frequency .content-panel:nth-child(-n+2){grid-column:1}
+html.atlas #gameplay .atlas-frequency .content-panel:nth-child(n+3){grid-column:3}
+html.atlas #gameplay .atlas-frequency .content-panel:nth-child(odd){grid-row:1}
+html.atlas #gameplay .atlas-frequency .content-panel:nth-child(even){grid-row:2}
+html.atlas #gameplay .atlas-frequency h3{font:700 clamp(22px,2vw,33px)/1.3 var(--focus-font);color:var(--accent);margin-bottom:0}
+html.atlas #gameplay .atlas-frequency .flex{align-items:baseline;margin-bottom:.45em}
+html.atlas #gameplay .atlas-frequency .flex>span{background:none;font:600 .82em/1.2 monospace;color:#78ada8;padding:0}
+html.atlas #gameplay .atlas-frequency .content-panel p{margin:0;color:var(--ink)}
+html.atlas #gameplay .atlas-frequency .content-panel:hover h3{color:#ffe0a8}
+
+/* Widen the view to show the computer receiving those decisions. */
+html[data-edition=moderator].atlas main #system{padding-top:0}
+html.atlas #system .max-w-7xl>.grid{display:block}
+html.atlas #system .grid>.space-y-8:first-child{
+  position:relative;isolation:isolate;padding:calc(var(--gap)*1.42) 0
+}
+html.atlas #system .space-y-8:first-child>div:nth-child(2){width:49%;max-width:36em;margin-top:1.1em}
+html.atlas #system .grid>.space-y-8:first-child .atlas-afterhours{
+  position:absolute;inset:0 calc(50% - 50vw);margin:0;z-index:-1;
+  background:linear-gradient(90deg,var(--sheet) 31%,#081e29ef 41%,#081e29c2 51%,#081e2914 67%),url(covers/moderator.webp) 57% 45% /cover;
+  mask-image:linear-gradient(transparent 0,#000 26%,#000 66%,transparent 100%)
+}
+html.atlas #system #data{display:grid;grid-template-columns:45% 1fr;gap:1.5em 7%;align-items:start;margin-top:1em}
+html.atlas #system #data>.flex{grid-column:1/-1}
+html.atlas #system #data>.flex h2{margin:0}
+html.atlas #system #data>.relative{grid-column:1;grid-row:2/4}
+html.atlas #system #data>.text-sm{grid-column:2}
+html.atlas #system #data>*{min-width:0;margin:0}
+@media(max-width:900px){
+  html[data-edition=moderator].atlas #gameplay .atlas-station{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto;gap:1.8em 6%}
+  html.atlas .atlas-station .atlas-tube{grid-row:auto;grid-column:1/-1;width:min(58vw,284px);margin:auto}
+  html.atlas #gameplay .atlas-frequency .content-panel:nth-child(n){grid-area:auto}
+  html.atlas #system #data{display:block}
+  html.atlas #system #data>*+*{margin-top:1.75em}
+  html.atlas #system .grid>.space-y-8:first-child .atlas-afterhours{position:relative;inset:auto;margin:1em calc(50% - 50vw) 0;height:clamp(235px,49vw,445px);background:url(covers/moderator.webp) center/cover}
+  html.atlas #system .grid>.space-y-8:first-child{padding-block:0}
+  html.atlas #system .space-y-8:first-child>div:nth-child(2){width:100%;max-width:none}
+  html.atlas #system #data{margin-top:var(--gap)}
+}
+@media(max-width:640px){
+  html.atlas #gameplay .atlas-signals>.relative{display:block;width:100%;padding-left:1.8em;text-align:left;margin-top:2em}
+  html.atlas #gameplay .atlas-signals .relative>.relative{padding-top:0;margin-top:1.35em}
+  html.atlas #gameplay .atlas-signals>.relative::before{inset:.6em auto 1.9em 4px;height:auto;width:1px;background:#517679}
+  html.atlas #gameplay .atlas-signals .relative>.relative span.absolute{left:-1.8em;top:.45em}
+  html.atlas #gameplay .atlas-frequency .flex{flex-wrap:wrap;gap:.4em}
+  html.atlas #gameplay .atlas-frequency .flex>span{font-size:.7em}
+}
+@media(max-width:470px){
+  html[data-edition=moderator].atlas #gameplay .atlas-station{display:block}
+  html.atlas #gameplay .atlas-frequency .content-panel{margin-top:2em}
+}
+/* The save window opens into an actual level, then breaks into bands. */
+html[data-edition=vere].atlas main #world{overflow:visible;position:relative;padding-bottom:calc(var(--gap)*.72)}
+html[data-edition=vere].atlas main #world h2{text-align:center;margin:0 auto 1.45em;letter-spacing:.12em;color:#ffdecb}
+html[data-edition=vere].atlas main #world .grid{display:grid;grid-template-columns:1fr 1fr;gap:0 7%;align-items:start}
+html[data-edition=vere].atlas main #world .content-panel{grid-column:auto;margin:0;min-width:0}
+html[data-edition=vere].atlas main #world .content-panel h3{font-size:clamp(21px,1.8vw,31px);margin-bottom:1em}
+html.atlas .atlas-town{
+  grid-column:1/-1;margin:calc(.45 * var(--gap)) calc(50% - 50vw) calc(.55 * var(--gap));
+  height:clamp(300px,38vw,820px);overflow:hidden;
+  background:linear-gradient(90deg,#57295555,transparent 36%,#2f114326),url('../Vere/Screenshot%20(88).png') 50% 53% / cover;
+  mask-image:linear-gradient(transparent 0,#0004 15%,#000 32%,#000 69%,#0006 83%,transparent)
+}
+.atlas-grey,.atlas-pixels{position:absolute;inset:0}
+.atlas-grey{
+  background:linear-gradient(90deg,#31213948,#4c3c7233 65%,#4830624d),url('../Vere/Screenshot%20(87).png') 50% 60% / cover;
+  clip-path:polygon(50% 0,100% 0,100% 100%,46% 100%,46% 85%,49% 85%,49% 71%,48% 71%,48% 70%,55% 70%,55% 64%,52% 64%,52% 57%,50% 57%,50% 54%,40% 54%,40% 53%,54% 53%,54% 50%,49% 50%,49% 39%,55% 39%,55% 38%,51% 38%,51% 36%,52% 36%,52% 30%,45% 30%,45% 29%,50% 29%)
+}
+.atlas-pixels i{position:absolute;width:var(--size);height:var(--size);opacity:.75}
+.atlas-town[data-pose="0"] .atlas-grey{opacity:.45}
+.atlas-town[data-pose="2"] .atlas-pixels i{transform:translateX(calc(2.4vw * var(--jolt)))}
+html[data-edition=vere].atlas main #experience{display:block}
+html[data-edition=vere].atlas #experience .atlas-flight>.max-w-5xl{min-width:0;margin:0;padding:0}
+@media(min-width:880px){
+ html.atlas .atlas-flight{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,29%);gap:clamp(40px,5vw,84px)}
+}
+@media(min-width:861px) and (max-width:879px){
+ html[data-edition=vere].atlas #experience .vere-plate{display:block;width:205px;margin:2em auto 0}
+}
+html[data-edition=vere].atlas #experience .vere-plate{align-self:start}
+html[data-edition=vere].atlas main #experience .atlas-coda{
+  grid-column:1/-1;position:relative;isolation:isolate;color:#fff0f0;
+  padding-block:clamp(80px,11vw,210px);width:100%;margin-top:1.6em
+}
+html.atlas #experience .atlas-coda::before{
+  content:"";position:absolute;inset:0 calc(50% - 50vw);z-index:-1;
+  background:linear-gradient(90deg,#21173242,#201831d9 27%,#201831ed 49%,#201831c4 75%,#20183136),url(paint6/vere.webp) 43% 61% /cover;
+  mask-image:linear-gradient(transparent,#000 33%,#000 69%,transparent)
+}
+html[data-edition=vere].atlas #experience .atlas-coda p{
+  max-width:min(86%,35em);margin-inline:auto;color:inherit;line-height:1.85;
+  text-align:center;font-size:clamp(17px,1.48vw,26px);text-wrap:balance
+}
+html[data-edition=vere].atlas #experience .atlas-coda p+p{margin-top:.9em;color:#ffc2df}
+html[data-edition=vere].atlas main #controls{padding-top:0}
+@media(max-width:860px){
+ html[data-edition=vere].atlas main #world .grid{display:block}
+ html[data-edition=vere].atlas main #world .content-panel+.content-panel{margin-top:2em}
+ html[data-edition=vere].atlas main #world h2{text-align:left;margin-bottom:1em}
+ html.atlas .atlas-town{height:clamp(205px,52vw,430px);margin-block:1.35em}
+ html[data-edition=vere].atlas #experience .atlas-coda p{max-width:100%}
+ html[data-edition=vere].atlas #experience .atlas-coda::before{background:linear-gradient(#2018314f 0%,#201831c8 26%,#201831d6 70%,#20183150),url(paint6/vere.webp) 56% center/cover}
+}
+@media (prefers-reduced-motion:no-preference) and (min-width:861px) and (min-height:551px){
+  .atlas-grey,.atlas-pixels i{transition:opacity .8s ease,transform .9s ease}
+}
+/* A single sentence in the darkened hall. The story passes the spotlight
+   from its pedestal to the player, then the three keys run back across the page. */
+html[data-edition=zhuguang].atlas :is(.atlas-museum,.atlas-scope,.atlas-patrol,#plans .leaf){display:block}
+html[data-edition=zhuguang].atlas :is(.atlas-museum,.atlas-scope,.atlas-patrol,#plans) .leaf-title{position:static;text-align:center;margin-bottom:2em}
+html[data-edition=zhuguang].atlas :is(.atlas-museum,.atlas-scope,.atlas-patrol,#plans) .leaf-title :is(h2,h3){text-align:center;margin-inline:auto}
+html[data-edition=zhuguang].atlas .atlas-museum{padding-block:calc(.4 * var(--gap)) var(--gap)}
+html.atlas .atlas-museum .leaf-body p,html.atlas #plans .leaf-body{max-width:min(73ch,100%);margin-inline:auto}
+html.atlas .atlas-museum .leaf-body p:first-child,html.atlas .atlas-museum .leaf-body p:last-child{
+  color:var(--accent);text-wrap:balance;text-align:center;
+  font-size:clamp(18px,1.53vw,29px);line-height:1.75;margin-block:1.6em
+}
+html.atlas .atlas-museum .leaf-body p:has(~.atlas-hall){text-align:center;text-wrap:balance}
+html.atlas .atlas-museum .atlas-hall{
+  width:min(110vw,1850px);margin:0 0 0 50%;transform:translateX(-50%);height:clamp(340px,35vw,646px);
+  mask-image:radial-gradient(ellipse 60% 50% at center,black 38%,#000a 62%,transparent)
+}
+html.atlas .atlas-hall img,html.atlas .atlas-watch img{width:100%;height:100%;object-fit:cover;object-position:50% 53%;display:block}
+html.atlas .atlas-hall::after{
+  position:absolute;content:"";inset:0;background:radial-gradient(ellipse 14% 44% at 63% 50%,#ffd77846,transparent);mix-blend-mode:screen
+}
+html.atlas .atlas-scope .spec{display:grid;grid-template-columns:1fr 1.1fr 1.55fr;gap:1.6em 5%}
+html.atlas .atlas-spec h3{margin:0 0 1em}
+html.atlas .atlas-spec>ul{margin-top:0}
+html.atlas .atlas-spec:first-child ul{list-style:none;padding:0}
+html.atlas .atlas-spec:first-child li{padding:0;font:500 clamp(40px,3.9vw,68px)/1.2 var(--book);color:var(--sky)}
+html[data-edition=zhuguang].atlas .atlas-scope{padding-top:0}
+html[data-edition=zhuguang].atlas #design>.leaf:first-child{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);align-items:center}
+html[data-edition=zhuguang].atlas #design>.leaf:first-child>.leaf-title{grid-column:1/-1;position:static;text-align:center}
+html[data-edition=zhuguang].atlas #design>.leaf:first-child{row-gap:2em}
+html[data-edition=zhuguang].atlas #design>.leaf:first-child h2{text-align:center;margin-bottom:.6em}
+html[data-edition=zhuguang].atlas #design>.leaf:first-child .leaf-title p{margin-inline:auto;text-wrap:balance}
+html.atlas #design .atlas-keys{grid-column:2;grid-row:2}
+html.atlas #design .atlas-keys img{width:100%;height:auto;display:block;mask-image:radial-gradient(ellipse 60% 64%,#000 58%,transparent)}
+html[data-edition=zhuguang].atlas #design>.leaf:first-child>.leaf-body{grid-column:1;grid-row:2}
+html.atlas .atlas-patrol .leaf-title p{margin:0 auto;max-width:58ch;text-wrap:balance}
+html.atlas .atlas-patrol .loop{
+  display:grid;grid-template-columns:repeat(6,minmax(0,1fr));margin:2.8em 0 1.6em;
+  position:relative;isolation:isolate;padding:0
+}
+html.atlas .atlas-patrol .loop::before{content:"";position:absolute;inset:0 8.33% auto;height:1px;background:#c6a4709c}
+html.atlas .atlas-patrol .loop li{padding:.95em .5em 0;text-align:center;line-height:1.57;font-size:var(--body);text-wrap:balance}
+html.atlas .atlas-patrol .loop li::before{
+  content:"";position:absolute;width:.47em;height:.47em;left:calc(50% - .235em);top:-.21em;
+  background:#f8cc87;transform:rotate(45deg);box-shadow:0 0 .72em #ffc375aa
+}
+html.atlas .atlas-patrol .loop li::after{display:none}
+html.atlas .atlas-patrol .leaf-body{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2em 7%;margin-top:calc(.85 * var(--gap))}
+html.atlas .atlas-patrol .item{margin:0}
+html.atlas .atlas-patrol .item h3{color:#a5dadd}
+html.atlas .atlas-watch{
+  grid-column:1/-1;margin:0 calc(50% - 50vw);height:clamp(320px,32vw,680px);overflow:hidden;
+  mask-image:linear-gradient(transparent 0,#000 26%,#000 75%,transparent)
+}
+html.atlas .atlas-watch::before,html.atlas .atlas-watch::after{content:"";position:absolute;inset:0}
+html.atlas .atlas-watch::before{background:linear-gradient(90deg,var(--sheet),transparent 20%,transparent 80%,var(--sheet))}
+html.atlas .atlas-watch::after{
+  background:radial-gradient(ellipse 19% 70% at 50% 48%,#ffdd964f,transparent);
+  mix-blend-mode:screen
+}
+html.atlas .atlas-watch[data-pose="0"]::after{transform:translateX(-23%)}
+html.atlas .atlas-watch[data-pose="2"]::after{transform:translateX(18%)}
+@media (prefers-reduced-motion:no-preference) and (min-width:861px) and (min-height:551px){
+  html.atlas .atlas-watch::after{transition:transform 1.3s ease}
+}
+html[data-edition=zhuguang].atlas #story .leaf-title{
+  min-height:clamp(190px,25vw,385px);display:grid;align-content:center;position:relative;top:auto;
+  background:radial-gradient(ellipse 49% 40% at 47% 58%,#31616a88,transparent)
+}
+html[data-edition=zhuguang].atlas #story .leaf{align-items:center}
+html[data-edition=zhuguang].atlas #story .leaf-title h2{line-height:1.5;position:relative;z-index:1}
+html.atlas .atlas-projection{width:min(100%,360px);aspect-ratio:1.23;margin:1.2em auto 0}
+html.atlas .atlas-projection canvas{width:64%;position:absolute;left:18%;bottom:12%;filter:drop-shadow(0 10px 6px #08101e)}
+html.atlas .atlas-projection::before{
+  content:"";position:absolute;inset:0;background:linear-gradient(transparent 2%,#ffc68079 85%,#c3a16605);
+  clip-path:polygon(57% 0,77% 0,87% 84%,12% 84%)
+}
+html.atlas .atlas-projection::after{
+  content:"";position:absolute;left:8%;width:82%;bottom:8%;height:13%;opacity:.98;
+  background:radial-gradient(ellipse closest-side,#ffd89470,#e9903217 64%,transparent);
+  border-radius:50%;box-shadow:inset 0 0 0 1px #ffd47540
+}
+html[data-edition=zhuguang].atlas #plans .leaf{padding-bottom:0}
+html.atlas #plans .leaf-body h3{margin-block:2.3em .6em}
+html.atlas #plans .leaf-body .pause{margin-top:2.3em}
+html.atlas #plans .leaf-body>p:last-child{color:var(--sky)}
+html.atlas #plans .atlas-last{
+  width:100vw;margin:0 calc(50% - 50vw);height:clamp(280px,38vw,715px);
+  mask-image:linear-gradient(transparent,#000 33%,#000 69%,transparent)
+}
+html.atlas #plans .atlas-last canvas{object-position:81% 72%}
+@media(max-width:860px){
+ html[data-edition=zhuguang].atlas #design>.leaf:first-child{display:block}
+ html.atlas .atlas-museum .atlas-hall{height:clamp(210px,52vw,360px)}
+ html.atlas .atlas-museum .leaf-body p:has(~.atlas-hall){text-align:left}
+ html.atlas .atlas-scope .spec{grid-template-columns:1fr 1.25fr;gap:1.6em 6%}
+ html.atlas .atlas-spec:last-child{grid-column:1/-1}
+ html.atlas .atlas-patrol .loop{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:1.2em}
+ html.atlas .atlas-patrol .loop::before{display:none}
+ html.atlas .atlas-patrol .loop li{font-size:15px;padding-inline:.3em}
+ html.atlas .atlas-patrol .leaf-body{display:block}
+ html.atlas .atlas-patrol .item+.item{margin-top:2em}
+ html.atlas .atlas-watch{height:min(61vw,390px);margin-block:1.5em}
+ html[data-edition=zhuguang].atlas #story .leaf-title{min-height:0;margin-bottom:.85em;background:none}
+ html.atlas .atlas-projection{display:none}
+ html.atlas #design .atlas-keys{max-width:450px;margin:2em auto 0}
+}
+@media(max-width:500px){
+ html.atlas .atlas-scope .spec{display:block}
+ html.atlas .atlas-spec+.atlas-spec{margin-top:2em}
+}
+
+}
+/* A single luminous object carries attention from one reading stop to
+   the next. The rest positions come directly from the paragraph geometry. */
+html.atlas .atlas-relay,html.atlas .atlas-silver,html.atlas .atlas-pulse,html.atlas .channel-mask,
+html.atlas .scan-wire,html.atlas .atlas-runner,html.atlas .atlas-refraction{display:none}
+@media screen and (prefers-reduced-motion:no-preference) {
+ html.atlas .atlas-relay:not([hidden]){display:block;position:absolute;z-index:2;inset:0 auto auto 0;width:0;height:0;pointer-events:none}
+ .atlas-relay i,.atlas-relay b{display:block;position:absolute;top:0;left:0;width:var(--relay-width);height:var(--relay-width);translate:-50% -50%;transition:scale .45s cubic-bezier(.2,.7,.15,1),opacity .36s}
+ .atlas-relay i{border-radius:50%;scale:1.5;background:radial-gradient(closest-side,#ffcc74af,transparent);opacity:.68}
+ .atlas-relay b{scale:.74;background:#fffad1;clip-path:polygon(50% 0,54% 37%,61% 46%,87% 50%,60% 55%,54% 63%,50% 100%,45% 61%,39% 55%,13% 50%,40% 45%,45% 38%)}
+ .atlas-relay.landed i{scale:2.15;opacity:1}
+ .atlas-relay.landed b{scale:1.1}
+ [data-edition=moderator] .atlas-relay b{background:#fff2b9;clip-path:polygon(46% 8%,50% 40%,60% 43%,60% 56%,51% 59%,49% 92%,44% 59%,38% 56%,38% 43%,46% 41%)}
+ [data-edition=moderator] .atlas-relay i{background:radial-gradient(closest-side,#ff904bdd,transparent)}
+ [data-edition=vere] .atlas-relay b{translate:-50% -100%;clip-path:polygon(21% 23%,30% 23%,30% 15%,45% 15%,45% 23%,55% 23%,55% 15%,70% 15%,70% 23%,79% 23%,79% 49%,68% 49%,68% 61%,57% 61%,57% 72%,43% 72%,43% 61%,32% 61%,32% 49%,21% 49%);background:#ffe0cb}
+ [data-edition=vere] .atlas-relay i{background:radial-gradient(closest-side,#fe73afbb,transparent);translate:-50% -78%}
+ html.atlas .atlas-silver,html.atlas .atlas-refraction{position:absolute;inset:0;display:block;width:100%;height:100%}
+ .atlas-keys .atlas-silver>path{stroke-dashoffset:1;transition:stroke-dashoffset .65s ease}
+ .atlas-keys[data-step="1"] .atlas-silver>path{stroke-dashoffset:.5}
+ .atlas-keys[data-step="2"] .atlas-silver>path{stroke-dashoffset:0}
+ .light-jewel{transform:scale(0);transition:transform .56s cubic-bezier(.26,.78,.15,1.3);filter:drop-shadow(0 0 9px #ffc356)}
+ .atlas-keys[data-step="0"] .atlas-silver>g:nth-of-type(1) g,
+ .atlas-keys[data-step="1"] .atlas-silver>g:nth-of-type(2) g,
+ .atlas-keys[data-step="2"] .atlas-silver>g:nth-of-type(3) g,
+ .atlas-watch[data-found=true] .light-jewel{transform:scale(1.25)}
+ html.atlas .atlas-keys[data-step]::after{transform:translateX(0%);transition:transform .66s cubic-bezier(.24,.73,.17,1)}
+ html.atlas .atlas-keys[data-step="1"]::after{transform:translateX(145%)}
+ html.atlas .atlas-keys[data-step="2"]::after{transform:translateX(290%)}
+ .atlas-watch .watch-west{transform-origin:227px 106px;transform:rotate(var(--pan,0deg))}
+ .atlas-watch .watch-east{transform-origin:839px 132px;transform:rotate(calc(-1 * var(--pan,0deg)))}
+ .atlas-watch .watch-track{stroke-dashoffset:var(--seek,1)}
+ html.atlas .atlas-watch::after{display:none}
+ .atlas-refraction i{position:absolute;left:64%;top:55%;width:5%;aspect-ratio:1;background:radial-gradient(closest-side,#ffeaac8e,transparent);border-radius:50%;opacity:0}
+ .atlas-refraction i:nth-child(2){top:44%;left:50%;width:3%;animation-delay:.09s!important}
+ .atlas-refraction i:nth-child(3){top:49%;left:32%;width:6%;animation-delay:.2s!important}
+ .atlas-hall[data-lit=true] .atlas-refraction i{animation:atlas-lens 1.42s forwards}
+ @keyframes atlas-lens{0%{opacity:0;transform:translateY(28%) scale(.25)}47%{opacity:1}100%{opacity:.25;transform:translateY(-27%) scale(1.35)}}
+ .atlas-patrol .loop li{transition:color .48s}
+ .atlas-patrol .loop li::before{transition:scale .48s}
+ html.atlas .loop[data-step="0"] li:nth-child(1),
+ html.atlas .loop[data-step="1"] li:nth-child(2),
+ html.atlas .loop[data-step="2"] li:nth-child(3),
+ html.atlas .loop[data-step="3"] li:nth-child(4),
+ html.atlas .loop[data-step="4"] li:nth-child(5),
+ html.atlas .loop[data-step="5"] li:nth-child(6){color:#ffe0a7;--gem:1.85}
+ html.atlas .atlas-patrol .loop li::before{scale:var(--gem,1)}
+ html.atlas #gameplay .atlas-pulse{position:absolute;display:block;inset:0 16.66% auto;height:1px;margin:0!important;transform-origin:left;transform:scaleX(var(--wire,0));background:linear-gradient(90deg,#fa7f49,#fed69a);box-shadow:0 0 8px #fe955a}
+ @media(max-width:640px){html.atlas #gameplay .atlas-pulse{inset:.6em auto 1.9em 4px;height:auto;width:1px;transform-origin:top;transform:scaleY(var(--wire,0))}}
+ html.atlas .scan-wire{display:block}
+ .scan-wire{opacity:0}
+ .atlas-station:is([data-step="0"],[data-step="2"]) .scan-wire{animation:atlas-forward .48s}
+ .atlas-station:is([data-step="1"],[data-step="3"]) .scan-wire{animation:atlas-reverse .48s}
+ @keyframes atlas-forward{0%{transform:translateY(-73px)}50%{opacity:.75}100%{transform:translateY(77px)}}
+ @keyframes atlas-reverse{0%{transform:translateY(77px)}50%{opacity:.75}100%{transform:translateY(-73px)}}
+ .atlas-station .monitor-eye,.atlas-station .monitor-iris,.atlas-station .monitor-jam{transition:transform .42s,opacity .25s}
+ html.atlas .atlas-station[data-step="0"] .monitor-iris{transform:translate(-28px,-7px)}
+ html.atlas .atlas-station[data-step="1"] .monitor-iris{transform:translate(-28px,7px)}
+ html.atlas .atlas-station[data-step="2"] .monitor-iris{transform:translateX(24px)}
+ html.atlas .atlas-station[data-step="2"] .monitor-eye{transform:scaleY(.45)}
+ html.atlas .atlas-station[data-step="3"] .monitor-eye{transform:scaleY(.04)}
+ html.atlas .atlas-station[data-step="3"] .monitor-jam{opacity:1}
+ html.atlas #gameplay .atlas-station[data-step="0"] .atlas-frequency .content-panel:nth-child(1) h3,
+ html.atlas #gameplay .atlas-station[data-step="1"] .atlas-frequency .content-panel:nth-child(2) h3,
+ html.atlas #gameplay .atlas-station[data-step="2"] .atlas-frequency .content-panel:nth-child(3) h3,
+ html.atlas #gameplay .atlas-station[data-step="3"] .atlas-frequency .content-panel:nth-child(4) h3{color:#ffdaa8;text-shadow:0 0 22px #fc933e77}
+ html.atlas #system [data-live] .h-3>div{transform-origin:left;transition:transform .84s cubic-bezier(.22,.67,.2,1)}
+ html.atlas #system [data-live=false] .h-3>div{transform:scaleX(0)}
+ html.atlas .atlas-runner{display:block;position:absolute;width:clamp(39px,5.15vw,94px);translate:-50% 0;filter:drop-shadow(2px 2px 0 #2c2447aa);transition:rotate .3s,left .19s ease-out,bottom .19s ease-out}
+ .atlas-grey[style]{clip-path:var(--tear);transition:clip-path .19s ease-out}
+ .atlas-pixels{transform:translateX(var(--shift,0%));transition:transform .19s ease-out}
+ .atlas-watch :is(.watch-west,.watch-east){transition:transform .19s ease-out}
+ .atlas-watch .watch-track{transition:stroke-dashoffset .19s ease-out}
+ html.atlas .atlas-runner[data-jump=true]{rotate:9deg}
+ .atlas-runner::after{content:'';position:absolute;inset:97% -50% 0;height:6%;background:linear-gradient(90deg,transparent,#ffbacb 19%,#fff8dc 82%,transparent);box-shadow:0 1px 8px #ffc7b955;transition:opacity .25s}
+ .atlas-runner[data-jump=true]::after{opacity:0}
+ html.atlas .atlas-escaped{bottom:6%;left:50%;clip-path:inset(100% 0 0);transition:clip-path .7s steps(8)}
+ html.atlas .atlas-coda[data-escape=true] .atlas-escaped{clip-path:inset(0)}
+ html.atlas #controls .group .border-2{transition:box-shadow .26s,background-color .25s}
+ html.atlas #controls[data-step="0"] .group .border-2:nth-child(2),
+ html.atlas #controls[data-step="1"] .group .border-2:nth-child(4),
+ html.atlas #controls[data-step="2"] .group .border-2:nth-child(5),
+ html.atlas #controls[data-step="3"] .group .border-2:nth-child(6),
+ html.atlas #controls[data-step="4"] .group>.clip-sharp>.border-2{background:#a25e8c;box-shadow:0 2px 0 #fe95b9,inset 0 0 12px #fccfad45}
+ @media(max-width:860px){html.atlas .atlas-escaped{bottom:0;width:42px}}
+}
+/* Night shift. Voices stay entirely on the painted areas. The ink behind
+   a fragment doubles as a redaction bar when its signal is withdrawn. */
+html[data-edition=moderator].atlas #overview .delay-200{border-top:0}
+html[data-edition=moderator].atlas #overview .bottom-8{position:absolute;clip-path:inset(100%);width:1px;height:1px;overflow:hidden}
+html[data-edition=moderator].atlas #overview .delay-200 .content-panel{z-index:1}
+html.atlas .atlas-metro{aspect-ratio:700/470;width:124%;margin:0 -22% 0 0;background:none;mask-image:none}
+html.atlas .atlas-metro .dispatch{
+  height:100%;width:100%;overflow:hidden;
+  mask-image:radial-gradient(ellipse 63% 51% at 56% 51%,black 45%,#0008 76%,transparent)
+}
+html[data-edition=moderator].atlas .atlas-trail{opacity:.55}
+html[data-edition=moderator].atlas .atlas-relay i{scale:1}
+html[data-edition=moderator].atlas .atlas-relay.landed i{scale:1.45}
+html[data-edition=moderator].atlas .atlas-voice{
+  --fill:#ffedc1;--word:#102639;
+  display:block;position:absolute;z-index:1;pointer-events:none;
+  width:max-content;max-width:80%;color:var(--word);opacity:.94;
+  font:550 clamp(14px,1.18vw,20px)/1.38 var(--sans);
+  padding:.54em 1.12em .83em;letter-spacing:.016em;text-wrap:balance;isolation:isolate;
+  transform-origin:23% 80%;filter:drop-shadow(1px 4px 1px #02162138)
+}
+.atlas-voice::before{content:attr(data-en);position:relative;z-index:1}
+.atlas-voice:lang(zh)::before{content:attr(data-cn)}
+.atlas-voice::after{
+  content:'';position:absolute;inset:0;z-index:-1;
+  clip-path:polygon(1% 16%,4% 2%,99.5% 0,100% 69%,97% 81%,23% 83%,15% 100%,16% 83%,0 82%);
+  background:linear-gradient(104deg,#fff2cf23,transparent 52%,#05141b14),var(--paper-grain),var(--fill);
+  background-blend-mode:normal,soft-light,normal
+}
+.atlas-voice i{position:absolute;z-index:2;inset:22% 7% 36% 6%;background:#071d29;transform-origin:left;scale:0 1}
+html[data-edition=moderator].atlas .atlas-voice.sceptic{--fill:#f75d39;left:17%;top:18%;rotate:-5deg}
+html[data-edition=moderator].atlas .atlas-voice.delight{left:41%;top:41%;max-width:52%;rotate:2deg}
+html[data-edition=moderator].atlas .atlas-voice.afterthought{left:25%;top:62%;rotate:-3deg;opacity:0;--fill:#37636b;--word:#ffedc1}
+html[data-edition=moderator].atlas .atlas-station .atlas-tube{aspect-ratio:504/464;width:100%;margin-inline:auto;max-width:clamp(256px,56svh,485px)}
+html[data-edition=moderator].atlas .atlas-station .atlas-tube>svg{height:100%;max-height:none}
+html.atlas .atlas-station .atlas-tube::before{inset:0 -8%;background:radial-gradient(closest-side,#f3482060,#f7672821 65%,transparent)}
+html[data-edition=moderator].atlas .atlas-tube .atlas-voice{
+  right:9%;top:-1%;max-width:86%;font-size:clamp(12px,1.05vw,17px);
+  --fill:#ffedc1;rotate:-3deg;opacity:0;translate:0 12px;scale:.85
+}
+html[data-edition=moderator].atlas .atlas-tube .station-out .atlas-voice{
+  top:85%;left:6%;right:auto;--fill:#95bcac;rotate:2.7deg;translate:0 -12px
+}
+html[data-edition=moderator].atlas .atlas-station:is(:not([data-step]),[data-step="0"]) .station-in .atlas-voice:first-child,
+html[data-edition=moderator].atlas .atlas-station[data-step="1"] .station-in .atlas-voice:nth-child(2),
+html[data-edition=moderator].atlas .atlas-station[data-step="2"] .station-in .atlas-voice:nth-child(3),
+html[data-edition=moderator].atlas .atlas-station[data-step="3"] .station-in .atlas-voice:nth-child(4){
+  opacity:1;translate:0;scale:1
+}
+html[data-edition=moderator].atlas .atlas-station[data-step="0"] .station-out .atlas-voice:first-child,
+html[data-edition=moderator].atlas .atlas-station[data-step="1"] .station-out .atlas-voice:nth-child(2),
+html[data-edition=moderator].atlas .atlas-station[data-step="2"] .station-out .atlas-voice:nth-child(3),
+html[data-edition=moderator].atlas .atlas-station[data-step="3"] .station-out .atlas-voice:nth-child(4){
+  opacity:.94;translate:0;scale:1;transition-delay:.32s
+}
+html[data-edition=moderator].atlas .atlas-station[data-step="0"] .station-out .atlas-voice:first-child{--fill:#ffb574;scale:1.11;filter:drop-shadow(-4px 4px #725240) drop-shadow(-5px 5px #425858)}
+html[data-edition=moderator].atlas .atlas-station[data-step="2"] .station-out .atlas-voice:nth-child(3){scale:.82;opacity:.69}
+html[data-edition=moderator].atlas .atlas-station .atlas-voice:nth-child(4){width:51%;text-align:center;--fill:#fc7b56}
+html[data-edition=moderator].atlas .atlas-station .station-out .atlas-voice:nth-child(4){opacity:0}
+html[data-edition=moderator].atlas .atlas-station[data-step="3"] .station-in .atlas-voice:nth-child(4) i{scale:1}
+html[data-edition=moderator].atlas #system .grid>.space-y-8:first-child .atlas-afterhours{
+  background:linear-gradient(90deg,var(--sheet) 37%,#081e29b0 52%,#051b2833 70%),linear-gradient(#19364855,#122a4091),url(covers/moderator.webp) 57% 45%/cover;
+  background-blend-mode:normal,color,normal
+}
+html[data-edition=moderator].atlas .atlas-voice.suspicious{--fill:#ff9b63;top:62%;left:59%;rotate:3deg;font-family:monospace}
+html[data-edition=moderator].atlas .atlas-voice.last-post{left:25%;top:49%;rotate:-4deg}
+html[data-edition=moderator].atlas #design-focus .atlas-last{background:none;mask-image:none}
+html[data-edition=moderator].atlas #design-focus .atlas-last::before{
+  content:"";position:absolute;inset:0;z-index:-1;background:var(--scene) 62% 66% /cover;
+  mask-image:linear-gradient(transparent 9%,#0001 34%,#000a 65%,#0008 83%,transparent)
+}
+@media(max-width:900px){
+ html[data-edition=moderator].atlas .atlas-station .atlas-tube{width:min(68vw,302px);margin-block:1.5em}
+ html[data-edition=moderator].atlas #system .grid>.space-y-8:first-child .atlas-afterhours{background-position:50% 50%;background-size:cover;background-image:linear-gradient(#19364855,#122a4091),url(covers/moderator.webp);background-blend-mode:color}
+ html[data-edition=moderator].atlas .atlas-voice.suspicious{left:24%;top:59%}
+}
+@media(max-width:860px),(max-height:550px){
+ html.atlas .atlas-metro{width:min(108%,515px);margin:auto;aspect-ratio:700/470}
+ html[data-edition=moderator].atlas .atlas-voice{font-size:clamp(12px,3.1vw,16px)}
+ html[data-edition=moderator].atlas .atlas-voice.sceptic{left:12%;top:12%}
+ html[data-edition=moderator].atlas .atlas-voice.delight{left:35%;top:34%;max-width:62%}
+ html[data-edition=moderator].atlas .atlas-voice.afterthought{left:11%;top:67%}
+ html[data-edition=moderator].atlas .atlas-voice.last-post{top:61%;left:15%}
+ html[data-edition=moderator].atlas .atlas-voice.last-post:lang(en){top:57%;left:9%;max-width:64%}
+}
+@media (prefers-reduced-motion:no-preference){
+ html[data-edition=moderator].atlas .atlas-voice{transition:translate .52s cubic-bezier(.21,.74,.18,1),scale .52s cubic-bezier(.21,.74,.18,1),opacity .33s}
+ .atlas-voice i{transition:scale .37s .16s cubic-bezier(.21,.65,.25,1)}
+ .atlas-station[data-step="0"] .station-out .atlas-voice:first-child{animation:atlas-copies .67s .29s both}
+ @keyframes atlas-copies{
+   from{filter:drop-shadow(0 0 #725240) drop-shadow(0 0 #425858)}
+   to{filter:drop-shadow(-4px 4px #725240) drop-shadow(-5px 5px #425858)}
+ }
+ html[data-edition=moderator].atlas .atlas-metro[data-traffic="0"] .atlas-voice,
+ html[data-edition=moderator].atlas .atlas-metro[data-traffic="1"] .delight,
+ html[data-edition=moderator].atlas .atlas-afterhours[data-traffic="0"] .suspicious,
+ html[data-edition=moderator].atlas .atlas-last[data-traffic="0"] .last-post{
+  scale:.8;translate:-5px 16px;opacity:0
+ }
+ html[data-edition=moderator].atlas .atlas-metro[data-traffic="3"] .sceptic{scale:.86;translate:0 -9px;opacity:.35}
+ .atlas-metro[data-traffic="3"] .sceptic i,.atlas-metro[data-traffic="4"] .sceptic i,.atlas-afterhours[data-traffic="2"] .suspicious i{scale:1}
+ html[data-edition=moderator].atlas .atlas-metro[data-traffic="3"] .afterthought{opacity:1}
+ html[data-edition=moderator].atlas .atlas-metro[data-traffic="4"] .atlas-voice{opacity:0;translate:0 -24px}
+}
+
+
+/* Legacy Tailwind delay utilities held the opening columns at their old
+   widths for 300ms on resize. A returning reader must land on the same line. */
+html[data-edition=vere] #overview .animate-fade-in {
+  transition:none!important;
+  animation:none!important;
+  opacity:1;
+}

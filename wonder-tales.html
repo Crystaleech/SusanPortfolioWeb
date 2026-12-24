@@ -976,14 +976,20 @@
     <script defer src="atelier/planes/cinnabar.js?v=27"></script>
     <script defer src="atelier/planes/solstice.js?v=27"></script>
     <script defer src="atelier/planes/print.js?v=27"></script>
-    <script defer src="atelier/planes/camera.js?v=27"></script>
+    <script defer src="atelier/planes/camera.js?v=33"></script>
     <script defer src="atelier/sketches.js?v=27"></script>
-    <script defer src="atelier/edition.js?v=27"></script>
+    <script defer src="atelier/wonder-night.js?v=2"></script>
+    <script defer src="atelier/edition.js?v=29"></script>
+<script defer src="atelier/print-cues.js?v=1"></script>
+    <link rel="stylesheet" href="atelier/scroll-ink.css?v=4">
+    <script defer src="atelier/scroll-ink.js?v=5"></script>
     <style>
         #wt-overview .wt-opening p + p { margin-top: .82em }
         #gdd .wt-overview-link { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .24em }
         #gdd .wt-overview-link::after { content: " ↑"; font-size: .8em }
     </style>
+    <link rel="stylesheet" href="atelier/wonder-night.css?v=2">
+    <link rel="stylesheet" href="atelier/handprint.css?v=3">
 </head>
 <body class="antialiased font-body">
     <nav class="case-nav" style="--case-nav:#140c12;--case-ink:#f4ece1">
@@ -1446,7 +1452,7 @@
                 </div>
 
                 <div class="section-frame p-8">
-                    <details id="gdd" class="wt-gdd-details">
+                    <details id="gdd" class="wt-gdd-details" open>
                     <summary class="section-head text-4xl text-parchment mb-6"><span class="sigil lt"></span><span class="sigil rt"></span><span class="sigil lb"></span><span class="sigil rb"></span><span class="title-text"><span class="lang-en">Full Design Documentation</span><span class="lang-zh">完整设计文档</span></span></summary>
                     <p class="text-fog text-lg leading-relaxed mb-6"><span class="lang-en">The following document sets out the design goals for a future digital version. PC play, automatic journal entries, and real-time stat updates are planned features. The current paper prototype has none of these features, and the chapter lengths listed here are targets for the digital version.</span><span class="lang-zh">以下文档描述的是数字版的设计目标。PC 端游玩、自动记录日志和实时更新角色属性都属于规划中的功能，当前纸面原型尚不具备。文中所列的章节时长也是数字版的设计目标。</span></p>
                     <div class="wt-gdd-wrap">

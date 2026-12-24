@@ -1,0 +1,518 @@
+/* The two scrolls share natural, unpaginated chapter spacing. The sky,
+   pigments, letterforms and closing plates belong to the games themselves. */
+@media screen {
+  html[data-edition] {
+    --width:min(82vw,1160px);
+    --gap:clamp(44px,5vw,84px);
+    --gutter:calc((100% - var(--width))/2);
+  }
+  html[data-edition=wonder] {
+    --sheet:#061720;--ink:#d1e2df;--accent:#f39a7a;--sky:#b9d8d6;--blackout:#061720;
+    --wash:#20414a85;--rule:#83acab42;--faint:#a9c6c5; color-scheme:dark;
+  }
+  html[data-edition] main {isolation:isolate;position:relative}
+  html[data-edition=wonder] #pillars .pillars-grid article {margin-block:0;align-self:start}
+  html[data-edition=wonder] #pillars .pillars-grid article h3 {margin-top:0}
+  @media (min-width:768px) {
+    html[data-edition=wonder] #pillars .pillars-grid {grid-template-columns:repeat(2,minmax(0,1fr));gap:2.4em 6%}
+  }
+  html[data-edition] .ed-front::after {height:21%;background:linear-gradient(transparent,var(--blackout));mask:none;z-index:-1}
+  html[data-edition] .ed-book {background:linear-gradient(var(--blackout),var(--sheet))}
+  html[data-edition] .ed-front {height:clamp(520px,min(95svh,60vw),1290px)}
+  html[data-edition] .ed-lead {padding-block:calc(.63 * var(--gap)) var(--gap)}
+  html[data-edition] .ed-lead .ed-drawing svg {filter:drop-shadow(1px 1px #fff4ce88)}
+  html[data-edition] main>section:not(#overview),
+  html[data-edition] main>.ed-pair {border:none!important;padding-block:calc(.7 * var(--gap))}
+  html[data-edition] .ink-art {pointer-events:none;user-select:none;position:relative;isolation:isolate}
+  html[data-edition] main .ink-binding {
+    position:absolute;left:0;z-index:1;overflow:hidden;
+    mask-image:linear-gradient(transparent,#000 200px,#000 calc(100% - 200px),transparent)
+  }
+  html[data-edition] main .ink-binding svg {display:block}
+  html[data-edition] .ink-theatre {display:grid;grid-template-columns:39% minmax(0,1fr);gap:7%;align-items:start}
+  html[data-edition] .ink-reverse {grid-template-columns:minmax(0,1fr) 39%}
+  .ink-reverse .ink-copy {order:-1}
+  html[data-edition] .ink-prop {
+    width:100%;aspect-ratio:1/1;position:sticky;
+    top:max(calc(var(--bar) + 24px),calc(50svh - min(16vw,225px) + var(--bar)/2));
+  }
+  html[data-edition] .ink-copy>*+* {margin-top:calc(.9 * var(--gap))}
+  html[data-edition] .ink-copy .grid {grid-template-columns:1fr;gap:2.2em}
+  html[data-edition] .ink-copy .grid>* {max-width:none}
+  html[data-edition] main .ink-pass,html[data-edition=five] #overview>.ink-pass {
+    margin:0 calc(50% - 50vw);width:100vw;height:clamp(162px,23vw,470px);
+    mask-image:linear-gradient(transparent,#000 25%,#000 65%,transparent);
+  }
+  .ink-valley {display:block;width:100%;height:100%;object-fit:cover}
+  .ink-horizon {width:100%;height:clamp(216px,38vw,680px);background:var(--scene) var(--crop)/cover;mask-image:linear-gradient(transparent,#000 40%)}
+  .ink-prop>svg {display:block;width:100%;height:100%;overflow:visible}
+  .ink-prop::after {content:'';position:absolute;inset:0;background:var(--paper-grain);mix-blend-mode:soft-light;opacity:.65;mask-image:radial-gradient(#000 50%,transparent 70%)}
+
+  /* A dark shore. Reeds and a red thread at the outer edge, with a second
+     boat hidden in the moon gate until the investigator's role takes shape. */
+  html[data-edition=wonder] .character-box {
+    border:0;background:radial-gradient(ellipse at center,#47636799,transparent 72%);box-shadow:none
+  }
+  html[data-edition=wonder] .character-box .char-name {border:none;font-family:var(--song);color:var(--ink);background:none}
+  html[data-edition=wonder] .ink-cards img {filter:sepia(.28)}
+  html[data-edition=wonder] main .ed-pair .hero-portrait-wrap {background:#e6ddbb}
+  html[data-edition=wonder] #gdd summary.section-head {font-size:clamp(28px,2.7vw,48px);border:0}
+  html[data-edition=wonder] main #gdd .wt-gdd-block {max-width:78ch!important;margin-inline:auto}
+  html[data-edition=wonder] #gdd .wt-gdd-window>:is(.wt-gdd-doc-title,.wt-gdd-subtitle) {max-width:89ch;margin-inline:auto;text-align:center}
+  html[data-edition=wonder] .ed-lead {--swatch:clamp(102px,13vw,172px)}
+  html[data-edition=wonder] .ed-lead>.ed-drawing {grid-row:1/span 4}
+  html[data-edition=wonder] .ed-pair .hero-portrait-wrap {padding:5px}
+  html[data-edition=wonder] :is(.ed-pair,.section-frame) :is(h2,.section-head) {color:#f0ecdc}
+  html[data-edition=wonder] main :is(#paper,#research,#setting,#gdd) {scroll-margin-top:1em}
+  html[data-edition=wonder] main .section-frame+.section-frame {margin-top:var(--gap);padding-top:0;border-top:0}
+  html[data-edition=wonder] main :is(.rhythm-divider,.divider-ornate){display:none}
+  html[data-edition=wonder] #summary>div>div {margin-top:0}
+  html[data-edition=wonder] main .lead-copy {color:var(--sky)}
+  html[data-edition=wonder] #paper li::marker {color:#d35c41}
+  html[data-edition=wonder] .loop-diagram {justify-content:flex-start;gap:.3em .55em}
+  html[data-edition=wonder] .loop-diagram span {padding:0;border:0;background:none;box-shadow:none;color:var(--sky)}
+  html[data-edition=wonder] #paper .status-table {margin-block:2em}
+  html[data-edition=wonder] #gdd {margin:0;border:0}
+  html[data-edition=wonder] #gdd .wt-gdd-block {margin-top:calc(.85 * var(--gap));padding-top:0;border-top:0}
+  html[data-edition=wonder] #gdd .wt-gdd-window {max-height:none;overflow:visible}
+  html[data-edition=wonder] #gdd :is(.wt-gdd-doc-title,.wt-gdd-subtitle,.wt-gdd-mini-title,.wt-gdd-node,.wt-gdd-chip) {color:var(--sky);text-shadow:none}
+  html[data-edition=wonder] #gdd .wt-gdd-block > h3 {font-size:1.32em;color:#ffab86}
+  html[data-edition=wonder] .wt-footer {background:#05131b!important;color:var(--sky);border:none}
+  html[data-edition=wonder] .ink-horizon {filter:contrast(1.12) brightness(.72) saturate(1.18);mask-image:linear-gradient(transparent,#000 39%,#000 81%,transparent)}
+  .ink-cards .ink-prop {perspective:800px}
+  .ink-cards .ink-prop::before {content:"";position:absolute;inset:-19%;background:radial-gradient(ellipse,#70514060,#1e465c55 34%,transparent 70%)}
+  html[data-edition=wonder] .ink-cards .ink-prop img {
+    position:absolute;inset:11% 0 0 23%;width:54%;height:75%;object-fit:cover;
+    background:#dfd1af;box-shadow:0 0 0 4px #c7b99a,0 17px 35px #010e1caa;
+    transform:translate(var(--x,0),var(--y,0)) rotate(var(--a,0deg));transition:transform .85s cubic-bezier(.22,.7,.28,1)
+  }
+  .ink-cards img:first-child {--a:-7deg}
+  .ink-cards img:nth-child(2) {--a:8deg}
+  .ink-cards img:nth-child(3) {--a:-2deg}
+  .ink-cards [data-beat]:not([data-beat="0"]) img:first-child {--x:-35%;--a:-16deg;--y:4%}
+  .ink-cards :is([data-beat="2"],[data-beat="3"],[data-beat="4"]) img:nth-child(2) {--x:34%;--a:19deg;--y:6%}
+  .ink-cards :is([data-beat="3"],[data-beat="4"]) img:nth-child(3) {--y:-7%;--a:3deg}
+  .ink-cards [data-beat="4"] img:nth-child(2) {--x:27%;--a:13deg}
+  .ink-crossing .ink-prop {border-radius:50%;box-shadow:0 0 0 1px #d3725544,0 0 0 8px var(--sheet),0 0 0 9px #9b585044;overflow:hidden;background:#234456}
+  .ink-moon,.ink-water,.ink-crossing canvas {position:absolute}
+  .ink-moon {inset:-10%;background:url(plates/wonder.webp) 34% 15% / auto 155%;filter:brightness(.88) saturate(.68);transition:transform 1.3s ease}
+  .ink-water {inset:49% 0 0;background:linear-gradient(transparent 0%,#7093a3 24%,#142d44 98%)}
+  .ink-crossing canvas {top:33%;width:81%;left:6%;height:auto;transform:translateX(41%);transition:transform 1.35s cubic-bezier(.31,.08,.26,1)}
+  .ink-crossing [data-beat="1"] canvas {transform:translateX(24%)}
+  .ink-crossing [data-beat="2"] canvas {transform:translateX(6%)}
+  .ink-crossing [data-beat="3"] canvas {transform:translateX(-5%)}
+  .ink-crossing [data-beat="4"] canvas {transform:translateX(-28%)}
+  .ink-crossing :is([data-beat="3"],[data-beat="4"]) .ink-moon {transform:translateX(6%)}
+  /* Celadon stone, vermilion sun. The staggered map gives way to the
+     generation cycle and then the five counter paths of the printed rules. */
+  html[data-edition=five] .ed-book {background:var(--blackout)}
+  html[data-edition=five] .ed-lead {--ink:#f3f1d9;--accent:#ffb881;padding-bottom:1em}
+  html[data-edition=five] #overview>.ink-pass {margin-top:-2px;mask-image:linear-gradient(black 32%,#000b 53%,transparent)}
+  html[data-edition=five] #overview>.ink-pass::after {content:'';position:absolute;inset:0;background:linear-gradient(var(--blackout),transparent 22%)}
+  html[data-edition=five] #systems .ink-pass {transform:scaleX(-1);margin-top:var(--gap)}
+  html[data-edition=five] .ink-wheel .ink-prop::before {content:"";position:absolute;inset:4%;z-index:-1;background:var(--scene) 55% 12%/160% auto no-repeat;opacity:.33;mask-image:radial-gradient(#000,transparent 68%)}
+  html[data-edition=five] .ink-board .ink-prop::before {content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse,#78b0a43b,transparent 67%)}
+  html[data-edition=five] #setup .components-grid {align-items:start}
+  html[data-edition=five] #setup .comp-terrain .grid {align-items:center}
+  html[data-edition=five] #setup .comp-boss th:first-child {width:26%}
+  html[data-edition=five] #setup :is(.comp-fate,.comp-item) th:first-child:not([colspan]) {width:38%}
+  html[data-edition=five] #systems table th:last-child {width:49%}
+  html[data-edition=five] #systems table th:first-child {width:20%}
+  html[data-edition=five] #overview>.ink-theatre {margin-block:var(--gap)}
+  html[data-edition=five] #overview>.ink-board {margin-top:0}
+  .ink-board svg {mask-image:linear-gradient(black 60%,transparent 91%)}
+  .ink-board .ink-prop,.ink-wheel .ink-prop {background:var(--sheet);mask-image:radial-gradient(#000 62%,transparent 73%)}
+  .ink-board .ink-prop::after,.ink-wheel .ink-prop::after {opacity:.15;mix-blend-mode:overlay}
+  .ink-player {transition:transform .67s cubic-bezier(.23,.67,.2,1)}
+  [data-beat="1"] .ink-player {transform:translate(44px,-46px)}
+  [data-beat="2"] .ink-player {transform:translate(88px,0)}
+  [data-beat="3"] .ink-player {transform:translate(132px,-46px)}
+  [data-beat="4"] .ink-player {transform:translate(176px,0)}
+  .ink-wheel text {font-family:var(--display)}
+  .ink-grow,.ink-counter {stroke-dasharray:1550;transition:stroke-dashoffset .95s ease,opacity .8s ease}
+  .ink-counter {stroke-dashoffset:1550}
+  .ink-wheel [data-beat="4"] .ink-counter {stroke-dashoffset:0}
+  .ink-wheel [data-beat="4"] .ink-grow {opacity:.18}
+  html[data-edition=five] #setup .components-grid>div {background:none;border:none;border-radius:0;box-shadow:none;padding:0;min-width:0}
+  html[data-edition=five] #setup .components-grid {gap:3em 2.5em}
+  html[data-edition=five] main .table-wrap {border:0;border-radius:0;background:none}
+  html[data-edition=five] #setup img {border-radius:0;border:none;mix-blend-mode:multiply}
+  html[data-edition=five] #setup .comp-map img {max-width:360px;width:82%}
+  html[data-edition=five] #setup .comp-terrain .grid {gap:4%}
+  html[data-edition=five] main table :is(td,th) {padding:.76em .55em;border-bottom:1px solid #17334133;overflow-wrap:anywhere}
+  html[data-edition=five] main table th {background:#98b6a72b;color:#183b48}
+  html[data-edition=five] #setup>.panel+.panel,html[data-edition=five] #systems>.ink-theatre {margin-top:calc(1.35 * var(--gap))}
+  html[data-edition=five] #rules>.panel+.panel,html[data-edition=five] #design-reflection>.panel {margin-top:calc(.85 * var(--gap))}
+  html[data-edition=five] #design-reflection {padding:0;margin-top:var(--gap)}
+  html[data-edition=five] main #design-reflection>h2 {text-align:center}
+  html[data-edition=five] #design-reflection>.panel {margin-inline:auto;max-width:87ch}
+  html[data-edition=five] .ink-horizon {mask-image:linear-gradient(transparent,#000 48%)}
+}
+
+@media screen and (max-width:960px) {
+  html[data-edition] {--width:86vw}
+  html[data-edition=five] #setup .components-grid {grid-template-columns:minmax(0,1fr)}
+  html[data-edition=five] #setup .components-grid>div {grid-column:1/-1!important}
+  html[data-edition=five] #setup .comp-terrain .grid {grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media screen and (max-width:860px), screen and (max-height:559px) {
+  html[data-edition] .ink-theatre {display:block}
+  html[data-edition] .ink-prop {position:relative;top:auto;margin:0 auto 2.2em;width:min(66vw,300px)}
+  html[data-edition] .ink-board .ink-prop {margin-bottom:0}
+  html[data-edition] main .ink-pass {height:clamp(130px,31vw,250px)}
+  html[data-edition=five] #setup .comp-map img {width:100%}
+  html[data-edition] main .ink-copy h2 {overflow-wrap:anywhere}
+}
+@media screen and (max-aspect-ratio:11/10), screen and (max-width:760px) {
+  html[data-edition] .ed-front {height:clamp(452px,min(82svh,147vw),900px)}
+  html[data-edition=five] #overview>.ink-pass {height:38vw;min-height:150px}
+  html[data-edition] .ink-horizon {height:60vw}
+  html[data-edition=wonder] #gdd .wt-gdd-table {scrollbar-width:thin}
+  html[data-edition=five] main table :is(td,th) {font-size:14px;padding:.6em .36em}
+  html[data-edition=five] #systems table th:last-child {width:40%}
+  html[data-edition=five] #systems table th:first-child {width:23%}
+  html[data-edition=wonder]:lang(en) #gdd summary.section-head {
+    font:600 clamp(23px,6vw,32px)/1.18 var(--book);text-transform:none;letter-spacing:.015em
+  }
+  html[data-edition=wonder] #gdd summary .title-text {text-transform:none;letter-spacing:inherit}
+  html[data-edition] .case-nav.reading {background:var(--sheet)!important}
+}
+@media screen and (max-width:635px) {
+  html[data-edition] main .ink-labelled {display:block;max-width:100%;border:0}
+  html[data-edition] main .ink-labelled thead {position:absolute;clip-path:inset(50%);height:1px;width:1px;overflow:hidden}
+  html[data-edition] main .ink-labelled tbody {display:block}
+  html[data-edition] main .ink-labelled tr {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:.7em 1em;padding-block:1.1em;border-top:1px solid var(--rule)}
+  html[data-edition] main .ink-labelled tr td {
+    display:block;border:none;padding:0!important;background:none;text-align:left;
+    font-size:15px;line-height:1.7;word-break:normal;overflow-wrap:normal
+  }
+  html[data-edition] main .ink-labelled tr td::before {content:attr(data-heading);display:block;color:var(--faint);font-size:.91em}
+  html[data-edition=five] #systems .ink-labelled tr td:is(:first-child,:last-child){grid-column:1/-1}
+  html[data-edition=five] #systems .ink-labelled tr td:first-child {font-weight:600;font-size:17px;color:var(--accent)}
+  html[data-edition=five] #systems .ink-labelled tr td:first-child::before {display:none}
+  html[data-edition=wonder] main .ink-labelled tr {grid-template-columns:minmax(0,1fr);gap:1.7em;border:0}
+  html[data-edition=wonder] main .ink-labelled tr td::before {font-size:1.03em;margin-bottom:.45em;font-weight:600;color:var(--accent)}
+}
+@media screen and (max-width:860px), screen and (max-height:559px), screen and (prefers-reduced-motion:reduce) {
+  .ink-wheel .ink-counter {stroke-dashoffset:0;opacity:.62}
+}
+@media print {
+  .ink-art {display:none!important}
+}
+
+/* Light reaches the two pages through the landscape. The inner columns
+   control line length; a wash can run past them, with no section borders. */
+@media screen {
+  html[data-edition] main {overflow-x:clip!important}
+  html[data-edition] main .ink-view {position:relative;isolation:isolate}
+  html[data-edition] main .ink-view::before,
+  html[data-edition] main .ink-view::after {
+    content:"";display:block!important;position:absolute;z-index:-1;inset:auto;
+    left:50%;top:50%;width:100vw;height:100%;max-width:none;margin:0;
+    transform:translate(-50%,-50%);pointer-events:none;border:none;border-radius:0;box-shadow:none;
+    background:var(--painting) var(--focus,center)/cover no-repeat;
+    mask-image:linear-gradient(transparent,#000 28%,#000 72%,transparent);
+    opacity:var(--strength,1);filter:var(--grade,none)
+  }
+  html[data-edition] main .ink-view::after {
+    background:var(--shade,none);opacity:1;filter:none;
+  }
+  html[data-edition] main .ink-duet {
+    display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;
+    gap:2.6em min(6vw,106px);margin-block:var(--gap);
+  }
+  html[data-edition] .ink-view>p {max-width:74ch}
+  html[data-edition] .ed-front {mask-image:linear-gradient(black 92%,transparent 99.8%)}
+  html[data-edition=wonder] {
+    --ghost:url(paint6/wonder.webp);--eclipse:url(covers/wonder.webp)
+  }
+  html[data-edition=wonder] body {
+    background-color:var(--sheet)!important;
+    background-image:none!important;
+    background-blend-mode:normal,soft-light
+  }
+  html[data-edition=wonder] body .case-nav.reading {
+    background:linear-gradient(#071822fa,#071822dd)!important;
+    backdrop-filter:blur(9px); border:none
+  }
+  html[data-edition=wonder] .ed-book {
+    background:linear-gradient(var(--sheet) 64%,transparent);
+    position:relative;isolation:isolate
+  }
+  html[data-edition=wonder] .ed-book::after {
+    content:"";position:absolute;bottom:-10%;inset-inline:0;height:64%;z-index:-1;
+    background:linear-gradient(0deg,#06172033,#061720b8),var(--scene) center bottom/cover;
+    mask-image:linear-gradient(transparent,#000 60%,transparent);opacity:.33
+  }
+  html[data-edition=wonder] .ed-lead {padding-block:var(--gap)}
+  html[data-edition=wonder] main .ink-binding {opacity:.74}
+  html[data-edition=wonder] :is(h2 .title-text,.section-head .title-text){color:#e0e8de}
+  html[data-edition=wonder] :is(.section-frame,.section-frame p,.wt-gdd-block) {letter-spacing:.018em}
+  html[data-edition=wonder]:lang(zh) :is(.section-frame,.section-frame p,.wt-gdd-block) {letter-spacing:.034em}
+  html[data-edition=wonder] main #summary {
+    --painting:var(--ghost);--focus:54% 47%;--grade:saturate(.74) brightness(.9);
+    --shade:linear-gradient(90deg,#071722fb 1%,#081b27e9 32%,#071520cc 46%,#08243315 70%,#08243352);
+    --strength:.84;
+    padding-block:clamp(150px,15vw,310px)!important;text-align:left
+  }
+  html[data-edition=wonder] main #summary>div>div {width:min(45%,48ch)}
+  html[data-edition=wonder] main #summary :is(h3,p) {text-align:left;margin-inline:0;max-width:none}
+  html[data-edition=wonder] main #summary h3 {color:#fff1d4}
+  html[data-edition=wonder] #summary>div>div p {color:#f2f1e6}
+  html[data-edition=wonder] main .ink-arch::after {
+    mask-image:linear-gradient(transparent,#000 22%,#000 78%,transparent)
+  }
+  html[data-edition=wonder] main #design {
+    --painting:var(--scene);--focus:36% 0%;--strength:.58;--grade:saturate(.64);
+    --shade:radial-gradient(ellipse at 50% 48%,#061720de 2%,#091e2a96 55%,transparent 88%);
+    padding-block:calc(1.8 * var(--gap))!important;
+  }
+  html[data-edition=wonder] main #design::before {background-size:150% auto;mask-image:linear-gradient(transparent,#000 32%,transparent 93%)}
+  html[data-edition=wonder] #design .section-frame {
+    margin-inline:auto;width:min(100%,75ch)
+  }
+  html[data-edition=wonder] #design .section-head,
+  html[data-edition=wonder] #pillars :is(.section-head,.lead-copy) {text-align:center;margin-inline:auto}
+  html[data-edition=wonder] #pillars .pillars-grid {margin-top:2.5em}
+  html[data-edition=wonder] #pillars+section .ink-bank {
+    text-align:center;padding:calc(1.6 * var(--gap)) 0 var(--gap)
+  }
+  html[data-edition=wonder] main #pillars+section .ink-bank :is(.section-head,p) {text-align:center;margin-inline:auto;max-width:70ch}
+  html[data-edition=wonder] main .ink-estuary {
+    height:clamp(180px,24vw,480px);margin-block:calc(-.45 * var(--gap)) 0;
+    opacity:.85;mask-image:linear-gradient(transparent 2%,#000 40%,#000 65%,transparent 98%)
+  }
+  html[data-edition=wonder] main .ink-estuary canvas {object-position:37% 50%}
+  html[data-edition=wonder] main .ink-estuary::after {
+    content:"";position:absolute;inset:0 -12%;
+    background:radial-gradient(ellipse 45% 18% at 32% 56%,#cbfaff45,transparent),
+      radial-gradient(ellipse 29% 16% at 68% 53%,#bbdfeb65,transparent)
+  }
+  html[data-edition=wonder] main #research .section-frame+.section-frame,
+  html[data-edition=wonder] main #setting .section-frame+.section-frame {margin-top:calc(1.45 * var(--gap))}
+  html[data-edition=wonder] .ink-mood .aligned-gallery {margin-top:2em;gap:1.4%}
+  html[data-edition=wonder] .ink-mood .aligned-item {border:none;box-shadow:none;border-radius:0}
+  html[data-edition=wonder] #research .ink-ghost {position:relative;isolation:isolate}
+  html[data-edition=wonder] #research .ink-ghost>* {width:min(46%,48ch);margin-left:auto;color:#f2f0e5}
+  html[data-edition=wonder] #research .ink-test {max-width:78ch;margin-inline:auto}
+  html[data-edition=wonder] #research .ink-test .mini-panel {padding-left:1.4em;box-shadow:inset 1px 0 #c66148!important}
+  html[data-edition=wonder] main .ink-crossing {margin-block:var(--gap)}
+  html[data-edition=wonder] main .ink-crossing .ink-prop {
+    box-shadow:0 0 0 1px #d0d8bf59,0 0 52px #aacfd421,0 0 178px 14px #80dace23
+  }
+  html[data-edition=wonder] .ink-cast p {margin-inline:auto}
+  html[data-edition=wonder] .ink-cast {
+    --painting:radial-gradient(ellipse 55% 41% at 49% 70%,#416673ad,#1735456e 68%,transparent);
+    padding-block:calc(1.45 * var(--gap))!important
+  }
+  html[data-edition=wonder] main #setting .ink-cast .section-head {text-align:center}
+  html[data-edition=wonder] .ink-cast .character-box {background:radial-gradient(ellipse at 48% 72%,#6b90955e,transparent 67%)}
+  html[data-edition=wonder] .ink-cast .character-box .char-name {font-family:var(--paint-type);letter-spacing:.14em}
+  html[data-edition=wonder] .ink-threshold {
+    --painting:var(--scene);--focus:20% 30%;--strength:.54;
+    --shade:linear-gradient(90deg,transparent,#06172078 32%,#061720f0 52%);
+    padding-block:calc(2 * var(--gap))
+  }
+  html[data-edition=wonder] .ink-threshold>* {width:50%;margin-left:auto}
+  html[data-edition=wonder] .ink-journal {padding-block:var(--gap)}
+  html[data-edition=wonder] .ink-journal .letter-paper {
+    padding:.2em 0 .1em!important;background:none!important;
+    font-family:var(--book);letter-spacing:.045em;
+    font-size:1.1em;line-height:2
+  }
+  html[data-edition=wonder] .ink-journal .journal-date {margin-top:1.7em;color:#f4af8a;font-weight:500}
+  html[data-edition=wonder] .ink-journal .journal-body {color:#cee0d9}
+  html[data-edition=wonder] .ink-journal .card-slot {filter:sepia(.16);opacity:.93}
+  html[data-edition=wonder] main #gdd .wt-gdd-block>h3 {font-family:var(--book);font-weight:600;color:#eac4a2;letter-spacing:.055em}
+  html[data-edition=wonder] main #gdd .wt-gdd-block :is(h4,.wt-gdd-mini-title) {color:#c6dcd6;font-size:1.02em}
+  html[data-edition=wonder] main #gdd .wt-gdd-block .wt-gdd-table {margin-top:1.1em}
+  html[data-edition=wonder] main #gdd .wt-gdd-table :is(td,th) {border-inline:0;padding:.9em .7em}
+  html[data-edition=wonder] main #gdd .wt-gdd-table th {background:var(--wash)}
+  html[data-edition=wonder] main #gdd .wt-gdd-table td:first-child {color:#e1d4be}
+  html[data-edition=wonder] main #gdd .wt-gdd-box {border:0;padding:.4em 0}
+  html[data-edition=wonder] main #gdd .wt-gdd-node {border:0;padding:.4em 0}
+  html[data-edition=wonder] main #gdd .wt-gdd-arrow {color:#d76e54}
+  html[data-edition=wonder] main #gdd .wt-gdd-step {border-color:#a8c7c849;border-width:0 0 1px}
+  html[data-edition=wonder] main #gdd .ink-duet {margin-block:calc(1.35 * var(--gap))}
+  html[data-edition=wonder] main #gdd .ink-duet .wt-gdd-block {margin:0}
+  html[data-edition=wonder] main #gdd .ink-leaf-2 :is(h3,p,.wt-gdd-mini-title,.wt-gdd-subnote) {text-align:center;margin-inline:auto}
+  html[data-edition=wonder] main #gdd .ink-leaf-2 .wt-gdd-flow {justify-content:center}
+  html[data-edition=wonder] main #gdd .ink-leaf-12 {max-width:100%!important}
+  html[data-edition=wonder] main #gdd .ink-leaf-12>.wt-gdd-two-col {gap:2em}
+  html[data-edition=wonder] main #gdd .ink-leaf-12 :is(.ink-day,.ink-night)::before {
+    display:block;content:'';height:clamp(120px,16vw,288px);margin:1em 0;
+    background:var(--painting) 65% center/cover;mask-image:linear-gradient(transparent,#000 11%,#000 88%,transparent)
+  }
+  html[data-edition=wonder] .ink-day {--painting:var(--ghost);filter:saturate(.65)}
+  html[data-edition=wonder] .ink-night {--painting:var(--eclipse)}
+  html[data-edition=wonder] main #gdd .ink-epilogue {margin-bottom:0}
+  html[data-edition=wonder] .ink-horizon {height:clamp(300px,52vw,940px)}
+}
+
+@media screen {
+  html[data-edition=five] {--sheet:#e6e6d1;--ink:#163743}
+  html[data-edition=five] main #overview>.ink-summit {
+    --painting:url(paint6/five.webp);--focus:50% 55%;--strength:.91;
+    --shade:linear-gradient(0deg,#102837f6 20%,#153649d9 42%,transparent 69%);
+    --ink:#f9f2db;--accent:#ffc089;
+    padding:clamp(310px,28vw,640px) 0 clamp(150px,12vw,265px);color:var(--ink)
+  }
+  html[data-edition=five] main .ink-summit .grid {
+    grid-template-columns:repeat(3,minmax(0,1fr));align-items:start;line-height:1.8
+  }
+  html[data-edition=five] main .ink-summit :is(h2,p,h3) {text-shadow:0 2px 6px #0e2e36ab}
+  html[data-edition=five] main .ink-summit :is(h2,p) {color:var(--ink)}
+  html[data-edition=five] main .ink-duet .panel {margin:0}
+  html[data-edition=five] main .ink-compendium>h2 {text-align:center;margin:0 0 1.5em}
+  html[data-edition=five] main .ink-compendium :is(.comp-map,.comp-terrain) img {mix-blend-mode:multiply}
+  html[data-edition=five] main .ink-compendium img {border-radius:2px;filter:saturate(.82)}
+  html[data-edition=five] main .ink-trial {
+    --painting:url(covers/five.webp);--focus:42% 50%;--strength:.82;
+    --shade:linear-gradient(90deg,#e6e6d1f5 8%,#e6e6d1e7 33%,#e6e6d1b3 55%,transparent 73%);
+    padding-block:calc(1.7 * var(--gap))!important
+  }
+  html[data-edition=five] main .ink-trial>.panel {width:min(57%,65ch)}
+  html[data-edition=five] main .ink-balance:first-of-type .grid {grid-template-columns:1fr;row-gap:1.3em}
+  html[data-edition=five] #design-reflection>.ink-tests {
+    --painting:url(paint/five.webp);--focus:44% 30%;--strength:.79;
+    --shade:linear-gradient(90deg,transparent,#e6e6d177 27%,#e6e6d1fa 48%,#e6e6d1fa 79%);
+    max-width:100%;padding-block:calc(1.5 * var(--gap))
+  }
+  html[data-edition=five] #design-reflection>.ink-tests>* {width:53%;margin-left:auto}
+  @media(min-width:961px){
+    html[data-edition=five] #design-reflection>.ink-tests::before {transform:translate(-50%,-50%) scaleX(-1)}
+  }
+  html[data-edition=five] main #design-reflection .ink-duet {margin-block:var(--gap) 0}
+  html[data-edition=five] main #design-reflection .ink-duet+.panel {margin-top:.4em}
+}
+@media screen and (max-width:960px) {
+  html[data-edition] main .ink-duet {grid-template-columns:1fr}
+  html[data-edition=wonder] main #summary,
+  html[data-edition=wonder] main #research .ink-ghost,
+  html[data-edition=wonder] main .ink-threshold {
+    padding-block:0!important;
+    --strength:.85;--shade:none;
+  }
+  html[data-edition=wonder] main #summary>div>div,
+  html[data-edition=wonder] main #research .ink-ghost>*,
+  html[data-edition=wonder] main .ink-threshold>* {
+    width:100%;max-width:100%!important
+  }
+  html[data-edition] main :is(.ink-arch,.ink-threshold,.ink-tests,.ink-trial)::before {
+    position:relative;display:block!important;top:auto;left:50%;transform:translateX(-50%);height:clamp(260px,64vw,510px);
+    background-position:var(--mobile-focus,66%) center;margin:0 0 .5em;
+  }
+  html[data-edition=wonder] main .ink-threshold {--mobile-focus:22%}
+  html[data-edition=wonder] main .ink-cast {--strength:.1}
+  html[data-edition=five] main #overview>.ink-summit {
+    padding-block:clamp(230px,41vw,480px) 115px;
+    --focus:61% 32%;--shade:linear-gradient(0deg,#102837fb 20%,#153649ed calc(100% - clamp(215px,38vw,460px)),transparent 87%)
+  }
+  html[data-edition=five] main .ink-summit .grid {grid-template-columns:1fr;row-gap:1.2em}
+  html[data-edition=five] main .ink-summit:is(.ink-view)::after,html[data-edition=five] main .ink-summit:is(.ink-view)::before {mask-image:linear-gradient(transparent 0%,#000 18%,#000 calc(100% - 105px),transparent)}
+  html[data-edition=five] main .ink-trial,
+  html[data-edition=five] main #design-reflection>.ink-tests {padding-block:0!important;--shade:none}
+  html[data-edition=five] main #rules.ink-trial>.panel,
+  html[data-edition=five] main #design-reflection>.ink-tests>* {width:100%;max-width:none}
+}
+@media screen and (prefers-reduced-motion:no-preference){
+  @keyframes waterMist {from{transform:translateX(-6%);opacity:.38}to{transform:translateX(6%);opacity:.9}}
+  html[data-edition=wonder] .ink-estuary::after {animation:waterMist 17s ease-in-out infinite alternate}
+}
+
+/* A reading light on the original binding. No panels move with the wheel. */
+@media screen {
+  html[data-edition] main .ink-rider {
+    position:absolute;left:0;z-index:2;will-change:transform;
+    aspect-ratio:4/5;overflow:visible
+  }
+  .ink-rider svg {display:block;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 3px 4px #051a2740)}
+  .ink-rider[hidden] {display:none!important}
+  html[data-edition=wonder] .ink-rider::before {
+    position:absolute;content:'';inset:-60%;background:radial-gradient(#ffb24a88,#ef43274a 22%,transparent 64%)
+  }
+  .ink-bones {position:absolute;inset:0}
+  .ink-bones svg {position:absolute;width:19%;left:53%;bottom:0;filter:drop-shadow(-3px 5px 7px #0009);transform:rotate(-14deg)}
+  .ink-bones svg+svg {width:18%;left:72%;bottom:8%;transform:rotate(23deg)}
+  html[data-edition=wonder] main .ink-art.ink-rings {
+    position:absolute;left:59%;top:73%;width:37%!important;max-width:none!important;
+    color:#d1dfca;opacity:.66;transform:rotate(-1.4deg)
+  }
+  html[data-edition=wonder] main .ink-estuary .ink-rings {left:31%;top:55%;width:22%!important}
+  html[data-edition=wonder] main .ink-crossing .ink-rings {left:14%;top:54%;width:71%!important}
+  .ink-rings svg {display:block;overflow:visible;width:100%}
+  .ink-rings .ink-wakelet,.ink-wakelet::before {
+    position:absolute;display:block;width:35%;aspect-ratio:6/1;border-radius:50%;
+    border:1px solid currentColor;border-left-color:transparent;
+  }
+  .ink-rings .ink-wakelet {translate:-50% -50%;opacity:0}
+  .ink-wakelet::before {content:"";inset:11% 10%;width:auto;aspect-ratio:auto;border-left-color:currentColor;border-right-color:transparent;opacity:.6}
+  .ink-labelled tr.ink-traversed {background:linear-gradient(90deg,#48747420,#c0845114 65%,transparent)}
+  .ink-labelled tr.ink-traversed td:first-child {color:#9d391c}
+  .ink-rings path {transform-origin:center;transform-box:fill-box;opacity:0}
+  .ink-rings path:first-child {opacity:.51}
+  .ink-route {stroke-dasharray:4;stroke-dashoffset:calc(4 - var(--move,0))}
+  .ink-track {opacity:clamp(.08,calc(var(--move,0) - var(--step) + 1),.85)}
+  .ink-landing {opacity:0}
+  .ink-link {fill:none;stroke-width:6;stroke-linecap:round;stroke-dasharray:100;stroke-dashoffset:100;opacity:0}
+  .ink-link.ink-lit {stroke-dashoffset:0;opacity:1}
+  .ink-wheel g.ink-lit {filter:drop-shadow(0 3px 6px #9b321e70)}
+  .ink-wheel g.ink-lit circle {stroke:#f9d28c;stroke-width:5px}
+  .ink-wheel ul li.ink-lit {color:#953c21;background:linear-gradient(90deg,#efbe724d,transparent)}
+  .ink-wheel [data-beat] svg.ink-opposes .ink-counter {opacity:.5;stroke-dashoffset:0}
+  .ink-wheel [data-beat] svg:not(.ink-opposes) .ink-grow {opacity:.71}
+}
+@media screen and (max-width:960px) {
+  html[data-edition=wonder] main .ink-arch .ink-art.ink-rings {
+    top:clamp(180px,43vw,350px);width:60%!important;left:32%
+  }
+  html[data-edition=wonder] main .ink-estuary .ink-rings {width:46%!important;left:20%}
+}
+@media screen and (prefers-reduced-motion:no-preference) {
+  @keyframes inkDrip {0%{opacity:0;transform:scale(.18,.24)}33%{opacity:1}100%{opacity:0;transform:scale(1.26,1.06)}}
+  @keyframes inkFog {from{opacity:.9;transform:scaleX(.86)}to{opacity:0;transform:scaleX(1.08)}}
+  @keyframes inkPlay {from{opacity:0;transform:translate(23%,-48%) rotate(55deg)}78%{opacity:1;transform:translateY(4%) rotate(-21deg)}}
+  @keyframes inkGrace {from{opacity:0;transform:translate(-31%,-22%) rotate(-46deg)}76%{opacity:1;transform:translateY(4%) rotate(26deg)}}
+  @keyframes inkFlame {from{transform:rotate(-4deg)}to{transform:rotate(5deg)}}
+  @keyframes inkLight {from{color:#fba47c;text-shadow:0 0 12px #f6682eaa}to{text-shadow:0 0 0 transparent}}
+  @keyframes inkRise {from{opacity:.24;translate:0 30px}to{opacity:1;translate:0 0}}
+  @keyframes inkPin {from{transform:scale(.5);opacity:.95}to{transform:scale(1.5);opacity:0}}
+  @keyframes inkRoute {from{stroke-dashoffset:4}}
+  @keyframes inkFive {from{stroke-dasharray:980;stroke-dashoffset:980}to{stroke-dasharray:980;stroke-dashoffset:0}}
+  @keyframes inkLand {from{opacity:.25;transform:translateY(14px) rotate(-2deg)}}
+  .ink-lantern {transform-origin:0 -40px;animation:inkFlame 3.8s ease-in-out infinite alternate}
+  .ink-seen>.ink-rings path {animation:inkDrip 2.5s var(--wait) cubic-bezier(.22,.56,.4,1) both}
+  .ink-seen>.ink-rings::before {
+    position:absolute;content:"";inset:-230% -28% -60%;pointer-events:none;
+    background:radial-gradient(ellipse,#a8cfcb9c 2%,#7599ad49 36%,transparent 71%);
+    animation:inkFog 1.87s ease both;
+  }
+  .ink-arch.ink-seen::before {
+    transition:opacity 1.6s ease;
+  }
+  html[data-edition=wonder] main .ink-arch:not(.ink-seen)::before {opacity:.52}
+  .ink-cards :not([data-beat="4"])>.ink-bones {opacity:0}
+  .ink-cards .ink-seen[data-beat="4"] .ink-bones svg {animation:inkPlay .75s .12s both}
+  .ink-cards .ink-seen[data-beat="4"] .ink-bones svg+svg {animation:inkGrace .81s .22s both}
+  html[data-edition=wonder] main :is(.wt-gdd-flow,.loop-diagram).ink-seen>span {
+    animation:inkLight 1.3s var(--wait) ease-out
+  }
+  .ink-cast.ink-seen .character-box {animation:inkLand 1s both}
+  .ink-cast.ink-seen .character-box:nth-child(2) {animation-delay:.16s}
+  .ink-cast.ink-seen .character-box:nth-child(3) {animation-delay:.32s}
+  .ink-board .ink-seen .ink-tile {animation:inkRise .75s var(--wait) cubic-bezier(.19,.56,.24,1) both}
+  .ink-route {transition:stroke-dashoffset .66s ease}
+  .ink-track {transition:opacity .8s}
+  .ink-board .ink-seen .ink-route {animation:inkRoute 1.08s both}
+  .ink-seen .ink-landing {animation:inkPin 1.08s .42s both;transform-box:fill-box;transform-origin:center}
+  .ink-seen .ink-grow {animation:inkFive 1.28s ease both}
+  .ink-wheel li {transition:color .42s}
+  .ink-link.ink-lit {transition:stroke-dashoffset .55s ease-out}
+  .ink-wheel g circle {transition:stroke-width .4s}
+  .comp-terrain.ink-seen img {animation:inkLand .82s both}
+  .comp-terrain.ink-seen img:nth-child(2) {animation-delay:.14s}
+  .comp-terrain.ink-seen img:nth-child(3) {animation-delay:.28s}
+}
+@media screen and (prefers-reduced-motion:reduce) {
+  html[data-edition] main .ink-art *,html[data-edition] main .ink-art::after {transition:none!important;animation:none!important}
+}

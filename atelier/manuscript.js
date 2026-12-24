@@ -37,7 +37,7 @@
     rail.append(other);
   }
   for(const a of $all('[data-route]')){
-    a.href='atelier/index.html?lang='+lang+'#'+id+(a.dataset.route==='demo'?'':'-design');
+    a.href='atelier/index.html?lang='+lang+'#'+(a.dataset.route==='demo'?'':'title-')+id;
   }
   if(bitter){
     $('h1').innerHTML=window.remedyMark(cn);

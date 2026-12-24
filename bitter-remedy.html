@@ -7,13 +7,15 @@
 <script>if(new URLSearchParams(location.search).get("lang")==="en")document.documentElement.lang="en"</script>
 <link rel="stylesheet" href="atelier/binding.css?v=34">
 <link rel="stylesheet" href="atelier/manuscript.css?v=34">
+<link rel="stylesheet" href="atelier/scroll-gdd.css?v=3">
+    <link rel="stylesheet" href="atelier/handprint.css?v=3">
 </head>
 <body id="cover">
 <svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs><filter id="rough" x="-10%" y="-12%" width="120%" height="130%">
     <feTurbulence type="fractalNoise" baseFrequency=".45" numOctaves="3" result="noise" seed="9"/>
     <feDisplacementMap in="SourceGraphic" in2="noise" scale="2.4" />
   </filter></defs></svg>
-<header class="case-nav"><a class="case-nav__back" data-route="design" href="atelier/index.html#bitter-design"><svg aria-hidden="true" fill="none" stroke="currentColor"></svg><span data-en="Back">返回</span></a>
+<header class="case-nav"><a class="case-nav__back" data-route="title" href="atelier/index.html#title-bitter"><svg aria-hidden="true" fill="none" stroke="currentColor"></svg><span data-en="Back to title">返回标题</span></a>
 <button type="button" id="chapters" aria-controls="ms-contents" aria-expanded="false" data-en="Contents">目录</button>
 <a data-route="demo" href="atelier/index.html#bitter" data-en="Gameplay">实机演示</a>
 <a class="lang-switch" href="?lang=en" lang="en">EN</a></header>
@@ -3061,13 +3063,16 @@
 </ul>
 </article>
 </div></main>
-<footer class="ms-end"><a data-route="design" href="atelier/index.html#bitter-design" data-en="← Design journey">← 设计心路历程</a><a href="#cover" data-en="Back to top ↑">回到页首 ↑</a></footer>
+<footer class="ms-end"><a href="#cover" data-en="Back to top ↑">回到页首 ↑</a></footer>
 <dialog id="plate"><button type="button" aria-label="关闭">×</button><div><img alt=""></div></dialog>
-<script src="atelier/folio.js?v=27"></script>
-<script src="atelier/planes/bitter.js?v=27"></script>
+<script src="atelier/folio.js?v=33"></script>
+<script src="atelier/planes/bitter.js?v=28"></script>
 <script src="atelier/planes/print.js?v=27"></script>
-<script src="atelier/planes/camera.js?v=27"></script>
-<script src="atelier/manuscript.js?v=29"></script>
-<script src="atelier/edition.js?v=27"></script>
+<script src="atelier/planes/camera.js?v=33"></script>
+<script src="atelier/manuscript.js?v=30"></script>
+<script src="atelier/edition.js?v=28"></script>
+<script defer src="atelier/print-cues.js?v=1"></script>
+<script src="atelier/scroll-gdd.js?v=3"></script>
+<script src="atelier/manuscript-motion.js?v=3"></script>
 </body>
 </html>

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 552" preserveAspectRatio="none">
+ <defs>
+   <linearGradient id="ref"><stop stop-color="#56458e"/><stop offset=".44" stop-color="#7184c4"/><stop offset=".6" stop-color="#40c3ca"/><stop offset="1" stop-color="#4a487c"/></linearGradient>
+   <filter id="etch"><feTurbulence baseFrequency=".056 .096" numOctaves="3" seed="2"/><feDisplacementMap in="SourceGraphic" scale="4"/></filter>
+ </defs>
+ <g filter="url(#etch)">
+   <path fill="#251949" opacity=".5" d="M702 30 702 112 691 178 514 238 562 224 421 255 367 287 362 304 379 319 192 492 324 255 520 212 657 169Z"/>
+   <path fill="url(#ref)" opacity=".67" d="M710 10 700 100 689 177 533 232 571 215 401 262 367 290 362 304 378 320 227 508 367 321 360 306 365 287 396 261 554 217 530 229 667 180 662 186 687 176 695 104Z"/>
+   <path fill="url(#ref)" opacity=".54" d="M366 285 230 248 192 258 131 223 87 214 132 225 195 262 230 252ZM570 214 560 182 519 162 516 119 499 103 513 119 518 163 558 183ZM376 320 421 355 416 379 472 406 418 378 421 353Z"/>
+   <path fill="#7af0df" d="M315 273 365 287 330 280ZM373 318 338 365 354 348ZM505 237 561 217 528 227Z"/>
+   <path stroke="url(#ref)" fill="none" opacity=".6" d="M695 176l-53 21-31 9-49 8-35 17M490 236l-28 13-10 24M515 109l-52 58-39 8-10-11M361 298l-35 16-15 22h-14l-44 76M365 288l-39-38h-27l-28-17"/>
+ </g>
+</svg>

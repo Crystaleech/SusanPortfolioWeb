@@ -140,7 +140,104 @@
     }
   }
   const opening='M-261 42C-201 -66 -117 -146 -7 -143C87 -151 184 -75 249 -40C199 50 114 138 15 142C-116 153 -163 80 -261 42Z';
-  function eye(c,r,x,y,z,a,opacity=1,detail=false){
+  const aperture=new Path2D(opening);
+  const ease=(t,a,b)=>tau(sat((t-a)/(b-a)));
+  // Every shard has its own scan direction, delay, and blink cycle.
+  // The large eye shuts first, then contracts as the blue light reaches it.
+  const glances=[
+    [4.67,1.48,1.18, 2.3],[5.28,3.17,1.63,4.5],[3.88,.72,1.6,.47],
+    [6.8,2.14,1.9,2.85],[4.59,3.52,1.29,5.7],[6.22,1.94,1.44,1.37]
+  ];
+  function film(w,h,ratio){
+    const board=document.createElement('canvas');
+    board.width=Math.ceil(w*ratio);board.height=Math.ceil(h*ratio);
+    const brush=board.getContext('2d');
+    brush.translate(board.width/2,board.height/2);brush.scale(board.width/w,board.height/h);
+    return brush;
+  }
+  function watch(live,i,x,y,z,a,opacity,base,optic,shard){
+    const [period,blinkAt,pace,angle]=glances[i],big=i===3;
+    const w=Math.ceil(z*268),h=Math.ceil(z*(big?177:244));
+    live(x-w,y-h,2*w,2*h,(p,t,phase)=>{
+      const playing=ease(phase,.74,.99);
+      if(!playing)return;
+      const local=(t+period-blinkAt)%period;
+      const blink=(ease(local,0,.105)-ease(local,.142,.376))*playing;
+      const light=(t+6.8-2.29)%6.8;
+      const contract=ease(light,.05,.34)*(1-ease(light,.53,1.64));
+      const time=t/pace+angle,beat=Math.floor(time);
+      const theta=angle+beat*2.4+2.4*ease(time-beat,.70,1)+.09*sin(t*1.7+angle);
+      const dx=playing*(big?54:74)*cos(theta),dy=playing*(big?27:40)*sin(theta);
+      const size=1-playing*(.085+.066*sin(t*1.73+angle)+(big ? .265:.185)*contract);
+      if(shard)p.clip(path(shard));
+      start(p,x,y,z,a);
+      p.clip(aperture);
+      // Both lids meet on the sloping seam between the original canthi.
+      const U=-146+186*blink,V=144-104*blink;
+      const cut=new Path2D();
+      cut.moveTo(-261,42);
+      cut.bezierCurveTo(-201,-66+109*blink,-117,U,-7,U+3);
+      cut.bezierCurveTo(87,U-5,184,-75+78*blink,249,-40);
+      cut.bezierCurveTo(184,50-47*blink,87,V-5,-7,V+3);
+      cut.bezierCurveTo(-117,V,-201,89-46*blink,-261,42);
+      p.fillStyle=fade(p,-12,-151,25,142,'#05091e','#0e2439','#11324a','#080a1f','#030518');
+      p.fillRect(-275,-165,550,330);
+      if(blink>0){
+        p.save();p.globalCompositeOperation='screen';p.globalAlpha=.65;
+        p.drawImage(marbling(),478,191,505,303,-275,-165,550,330);
+        p.restore();
+      }
+      p.save();
+      if(blink>0)p.clip(cut);
+      p.drawImage(base,-275,-165,550,330);
+      p.save();p.translate(dx,dy);p.rotate(.18*sin(theta)+.12*cos(t*1.2+angle));p.scale(size,size);
+      p.drawImage(optic,-120,-120,240,240);
+      p.globalAlpha=.52+.22*sin(t*.73+angle);
+      glow(p,-66,-70,56,30,'#4bfff392',-.58);
+      glow(p,92,61,68,48,'#aba1ff94',-.63);
+      twinkle(p,-16-dx*.18,-21-dy*.25,big ? .52:.95,.34);
+      p.restore();
+      if(!big){
+        p.fillStyle='rgba(5,10,37,'+(1-opacity*.86)+')';p.fillRect(-275,-165,550,330);
+      }
+      p.restore();
+      if(blink>0){
+        trace(p,'#04071eef',8,cut);trace(p,'#77caff9a',1.45,cut);
+        for(let j=0;j<8;j++){
+          const q=new Path2D();q.moveTo(-201,19-j*3);
+          q.quadraticCurveTo(-91,U+19-j*7,168,-24-j*8);
+          trace(p,j%3?'#15223899':'#699cd945',j%3?2:.84,q);
+        }
+      }
+      p.restore();
+    });
+  }
+  function cracklight(live,lines){
+    // Reuse the uneven paths actually cut in the mirror. A radial wave
+    // exposes each segment in order, never a second set of straight rays.
+    live(576,0,1024,900,(p,t,phase)=>{
+      const dt=(t+6.8-2.29)%6.8;
+      if(dt>1.84||phase<.73)return;
+      const front=10+710*(1-(1-dt/1.84)**2);
+      p.globalAlpha=ease(phase,.73,1)*ease(dt,0,.16)*(1-ease(dt,.94,1.84));
+      p.globalCompositeOperation='lighter';p.lineJoin='bevel';
+      const wave=(k,col)=>{
+        const g=p.createRadialGradient(944,515,Math.max(0,front-k),944,515,front+k*.12);
+        g.addColorStop(0,'#1238ff00');g.addColorStop(.60,'#244fff3e');
+        g.addColorStop(.87,col);g.addColorStop(1,'#5dcaff00');return g;
+      };
+      const rim=wave(182,'#307dff75'),ice=wave(102,'#a0fbffff'),blue=wave(224,'#0d4ff837');
+      for(const line of lines){
+        trace(p,blue,13,line);trace(p,rim,5,line);trace(p,ice,1.9,line);
+      }
+      paint(p,blue,'M944 515L884 331L912 453ZM944 515L1212 482L1316 404L1166 514ZM944 515L839 623L915 597ZM944 515L1050 579L1170 685Z');
+      p.globalAlpha*=1-ease(dt,.26,.86);
+      glow(p,944,515,210,155,'#1953fcac',-.37);
+      glow(p,944,515,107,19,'#8dd9ffba',-.37);
+      twinkle(p,944,515,2.1,-.38);
+    });
+  }
+  function eye(c,r,x,y,z,a,opacity,detail,live,i,shard){
     start(c,x,y,z,a);c.globalAlpha=opacity;
     const curve=new Path2D(opening);
     glow(c,-12,0,354,228,'#3b64b08c',-.15);
@@ -184,8 +281,15 @@
       mote(c,r,199,-55,58,34,80,'#03172494');
       mote(c,r,7,126,79,19,69,'#0738579c');
     }
-    if(!detail)c.translate(x>1100?-22:16,y<400?9:-9);
-    iris(c,r,detail);
+    // Retain the printed artwork for the still cover and page reflections.
+    const density=detail?1.4:.78;
+    const base=film(550,330,density),optic=film(240,240,density);
+    const inverse=c.getTransform().inverse();
+    base.transform(inverse.a,inverse.b,inverse.c,inverse.d,inverse.e,inverse.f);
+    base.drawImage(c.canvas,0,0);
+    iris(optic,r,detail);
+    c.drawImage(optic.canvas,-120,-120,240,240);
+    watch(live,i,x,y,z,a,opacity,base.canvas,optic.canvas,shard);
     c.restore();
     // Long knife strokes along the lid, sharpening to ragged flicks at each canthus.
     for(let j=0;j<(detail?33:13);j++){
@@ -244,6 +348,7 @@
     c.translate(weight*.6,weight);
     trace(c,weight>1?'#6967b4a3':'#0a1227af',weight*.78,p);c.restore();
     trace(c,k,weight,p);
+    return p;
   }
   function splinter(c,r,x,y,len,h,ang,k,alpha){
     start(c,x,y,1,ang);c.globalAlpha=alpha;
@@ -288,7 +393,7 @@
     }
   }
 
-  scenes.bitter=({layer,rand:r,live})=>{
+  scenes.bitter=({layer,rand:r,live=()=>{}})=>{
     const cx=1116,cy=365,tilt=-.269;
     layer(0,c=>{
       c.drawImage(marbling(),0,0,1600,900);
@@ -321,9 +426,9 @@
     });
     layer(.25,c=>{
       // Peripheral impressions are faint and partly occluded.
-      eye(c,r,936,166,.24,.28,.74);
-      eye(c,r,1481,319,.31,-.83,.28);
-      eye(c,r,766,354,.172,.7,.68);
+      eye(c,r,936,166,.24,.28,.74,false,live,0);
+      eye(c,r,1481,319,.31,-.83,.28,false,live,1);
+      eye(c,r,766,354,.172,.7,.68,false,live,2);
       mote(c,r,924,155,88,74,186,'#70cff890');
       flash(c,r,868,206,912,242,1.9,'#937aff');
       glow(c,1430,386,174,125,'#240d4f6f',-.33);
@@ -340,17 +445,7 @@
       sweep(c,r,886,426,-.38,581,65,-211,'#29739730');
       sweep(c,r,881,428,-.46,421,46,-198,'#5ecbc520');
       sweep(c,r,1010,549,-.52,463,74,104,'#7574e922');
-      eye(c,r,cx,cy,1,tilt,1,true);
-      // The gaze is still. Just the moisture on the surface catches light.
-      live(949,208,333,319,(p,t)=>{
-        start(p,cx,cy,1,tilt);
-        p.globalAlpha=.52+.27*sin(t*.73);
-        glow(p,-66,-70,56,30,'#4bfff392',-.58);
-        glow(p,92,61,68,48,'#aba1ff94',-.63);
-        arc(p,'#a8fcffad',-4,-4,66,3.82+.23*sin(t*.45),4.62+.2*sin(t*.56),1.5,.72);
-        twinkle(p,-16+1.6*sin(.71*t),-21+.83*cos(.63*t),.54,.34);
-        p.restore();
-      });
+      eye(c,r,cx,cy,1,tilt,1,true,live,3);
     });
     layer(.57,c=>{
       // Two reflections in the bottom shards, cut away at the silvered edges.
@@ -358,14 +453,14 @@
       c.save();c.clip(path(below));
       paint(c,fade(c,1140,509,1394,797,'#24898978','#20134499','#160c3700'),below);
       sweep(c,r,1160,557,.44,354,89,-64,'#1649692c');
-      eye(c,r,1287,594,.364,.62,.91);
+      eye(c,r,1287,594,.364,.62,.91,false,live,4,below);
       paint(c,fade(c,1149,613,1366,618,'#0e19349c','#164a5022','#10082472'),below);
       sweep(c,r,1108,536,.43,251,55,21,'#75ffe815');
       c.restore();
       const left='M576 685L787 506L891 535L882 576L836 682L742 753L554 795Z';
       c.save();c.clip(path(left));
       paint(c,fade(c,695,625,842,661,'#14103924','#1e315872','#37176369'),left);
-      eye(c,r,777,625,.356,-.78,.88);
+      eye(c,r,777,625,.356,-.78,.88,false,live,5,left);
       sweep(c,r,705,729,-.92,234,40,38,'#9e56ec2a');c.restore();
       // Thin wedges on both sides of the mirror catch a shifted image.
       paint(c,fade(c,793,424,918,487,'#0d192e47','#0924468e','#93fffe81'),
@@ -387,6 +482,7 @@
       split(c,r,[594,577,738,554,811,515,888,532,919,554,988,564,1155,702,1272,765,1293,923],'#634cbead',1.6);
     });
     layer(.76,c=>{
+      const fractures=[];
       // Impact below the inner canthus. Most of the missing silver is here.
       const pale=fade(c,855,500,1452,411,'#c3fff4','#88eadb','#a8f8ffbf','#b4c3ffc2','#34557733');
       const upper=fade(c,865,210,934,510,'#5164bc28','#655cceaa','#81fdef','#cefcff');
@@ -396,16 +492,17 @@
         'M890 426L929 465L1012 499L957 516L943 554L929 522Z');
       paint(c,'#020917','M919 464L946 486L981 498L943 513L922 510L935 501Z');
       paint(c,'#83f6e383','M956 516L938 555L996 524L1008 515L979 538L942 550Z');
-      split(c,r,[827,22,875,117,866,185,896,278,884,331,912,453,931,506,944,557,933,610,947,673,906,926],upper,2.6);
-      split(c,r,[754,202,819,292,841,352,872,389,881,424,933,501],'#76f4e6cd',1.53);
-      split(c,r,[621,252,759,323,788,372,818,405,834,415,913,477,946,514,1060,505,1122,512,1212,482,1316,404,1410,385,1607,271],pale,2.31);
-      split(c,r,[907,446,932,382,951,367,996,267,1031,240,1108,147,1334,-2],upper,1.58);
-      split(c,r,[1138,522,1255,571,1314,550,1513,643,1585,723],pale,1.63);
-      split(c,r,[969,531,988,559,1050,579,1170,685,1262,845],'#b299ffb9',1.5);
-      split(c,r,[655,792,839,623,915,597,944,555,979,538,1016,501,1061,508,1166,514,1285,494,1480,395],pale,1.69);
-      split(c,r,[869,529,923,518,941,486,974,497,947,509,927,563,893,552,879,583], '#bbfff7cc',1.15);
-      split(c,r,[947,514,966,524,986,513,979,537,958,531,919,572,893,597],white,1.22);
-      split(c,r,[974,513,999,529,1004,514,1049,518,1056,543,1037,558,1005,519],'#b4fdf8d9',1.32);
+      fractures.push(split(c,r,[827,22,875,117,866,185,896,278,884,331,912,453,931,506,944,557,933,610,947,673,906,926],upper,2.6));
+      fractures.push(split(c,r,[754,202,819,292,841,352,872,389,881,424,933,501],'#76f4e6cd',1.53));
+      fractures.push(split(c,r,[621,252,759,323,788,372,818,405,834,415,913,477,946,514,1060,505,1122,512,1212,482,1316,404,1410,385,1607,271],pale,2.31));
+      fractures.push(split(c,r,[907,446,932,382,951,367,996,267,1031,240,1108,147,1334,-2],upper,1.58));
+      fractures.push(split(c,r,[1138,522,1255,571,1314,550,1513,643,1585,723],pale,1.63));
+      fractures.push(split(c,r,[969,531,988,559,1050,579,1170,685,1262,845],'#b299ffb9',1.5));
+      fractures.push(split(c,r,[655,792,839,623,915,597,944,555,979,538,1016,501,1061,508,1166,514,1285,494,1480,395],pale,1.69));
+      fractures.push(split(c,r,[869,529,923,518,941,486,974,497,947,509,927,563,893,552,879,583], '#bbfff7cc',1.15));
+      fractures.push(split(c,r,[947,514,966,524,986,513,979,537,958,531,919,572,893,597],white,1.22));
+      fractures.push(split(c,r,[974,513,999,529,1004,514,1049,518,1056,543,1037,558,1005,519],'#b4fdf8d9',1.32));
+      cracklight(live,fractures);
       for(let i=0;i<158;i++){
         const a=circle*r(),d=r()**2*127;
         const x=943+cos(a)*d*1.18,y=525+sin(a)*d;

@@ -1,0 +1,183 @@
+/* The cool light is painted into the sheets. Apply the same final grade
+   to the cartridge and the printed record, including the end of the brush film. */
+body[data-world=wonder] .scenery,html[data-edition=wonder] .ed-scene{
+  filter:contrast(1.065) saturate(1.03)
+}
+body[data-world=wonder].title-open,html[data-edition=wonder]{
+  --night-edge:radial-gradient(ellipse 45% 66% at 9% 66%,#020918be,transparent),radial-gradient(ellipse 68% 86% at 66% 39%,transparent 20%,#020b2266 76%,#010816e0),linear-gradient(0deg,#030c1b97,transparent 47%,#08173325);
+  --veil:var(--night-edge);--wash:var(--night-edge)
+}
+body[data-world=wonder].title-open #game-menu{color:#d4e6ed}
+html[data-edition=wonder]{
+  --sheet:#061323;--blackout:#061323;--sky:#bfd8e8;--ink:#d5e2ed;--wash:#26476a80;
+  --rule:#85b8d539;--faint:#a1bad6
+}
+html[data-edition=wonder] body .case-nav.reading {
+  background:linear-gradient(#051223fa,#051223d4)!important
+}
+html[data-edition=wonder] .ed-paint{background-blend-mode:multiply;background-color:#6784a0}
+html[data-edition=wonder] .ed-book::after {display:none}
+html[data-edition=wonder] .ed-mark,
+body[data-world=wonder] #game-type {isolation:isolate}
+@media(max-aspect-ratio:11/10){
+  body.title-open[data-world=wonder] .shade{background:linear-gradient(#03142566,transparent 46%,#030d1bf0 77%)}
+  html[data-edition=wonder] .ed-front::before{background:linear-gradient(#0e233133,transparent 40%,var(--blackout) 83%)}
+}
+
+/* Transparent layers continue into the water below the page. */
+@media screen {
+  html[data-edition=wonder] main .night-shore{
+    position:absolute;inset:0;isolation:isolate;pointer-events:none;overflow:hidden;
+    max-width:none!important;width:100%!important;margin:0!important;
+  }
+  html[data-edition=wonder] main .night-shore canvas{
+    position:absolute;inset:0;display:block;width:100%;height:100%;max-width:none;
+    object-fit:cover;object-position:var(--bank,65% 52%);transform:none;transition:none
+  }
+  .night-mist,.night-ember {position:absolute;display:block;pointer-events:none}
+  .night-mist {
+    left:-12%;width:124%;height:24%;top:var(--mist-line,42%);
+    background:radial-gradient(ellipse 39% 20% at 40% 58%,#a4eaff48,transparent),
+      radial-gradient(ellipse 25% 12% at 63% 65%,#d3f3ff50,transparent),
+      radial-gradient(ellipse 31% 29% at 35% 60%,#649ace4d,transparent)
+  }
+  .night-ember{
+    width:4px;height:6px;border-radius:88% 0 75% 49%;background:#b8f2ff;
+    transform:rotate(-22deg);opacity:.75;left:44%;top:53%;
+    box-shadow:0 0 6px 1px #a5ecff,0 0 19px 5px #66c8efaa
+  }
+  .night-ember:nth-of-type(3){left:56%;top:51%;animation-delay:-3.6s!important}
+  .night-ember:nth-of-type(4){left:77%;top:57%;animation-delay:-5.4s!important}
+  html[data-edition=wonder] main .ink-estuary{
+    height:clamp(240px,34vw,640px);opacity:1;--bank:63% 56%;
+    mask-image:linear-gradient(transparent,#000 29%,#000 78%,transparent)
+  }
+  html[data-edition=wonder] .ink-estuary>.ink-valley,
+  html[data-edition=wonder] .ink-estuary::after,
+  html[data-edition=wonder] .ink-crossing .ink-water {display:none}
+  html[data-edition=wonder] .ink-estuary .night-shore {transform:scaleX(-1)}
+  html[data-edition=wonder] main .ink-estuary .ink-art.ink-rings {left:21%;top:62%}
+  html[data-edition=wonder] main #summary {
+    --grade:grayscale(.05) saturate(.86) brightness(.77);
+    --shade:linear-gradient(90deg,#061323 2%,#061322f0 31%,#061323dd 45%,#0c316332 72%,#05142b80),
+      linear-gradient(#224f8444,#0a37703b)
+  }
+  html[data-edition=wonder] main #design {--painting:none;--shade:none}
+  html[data-edition=wonder] main .ink-crossing .ink-prop{
+    box-shadow:0 0 0 1px #80c4ec50,0 0 130px #5891c439;
+    background:#081629
+  }
+  html[data-edition=wonder] .ink-crossing .ink-moon{
+    --bank:66% 44%;inset:0 -8%;background:#0d2140;filter:none
+  }
+  html[data-edition=wonder] .ink-crossing .ink-moon .night-shore {overflow:visible}
+  html[data-edition=wonder] main .ink-threshold {
+    --painting:none;--shade:none;
+  }
+  html[data-edition=wonder] main .ink-threshold .night-shore {
+    inset:0 auto 0 50%;width:100vw!important;z-index:-1;
+    mask-image:linear-gradient(transparent,#000 27%,#000 73%,transparent)
+  }
+  html[data-edition=wonder] main .ink-threshold .night-shore{
+    transform:translateX(-50%) scaleX(-1);
+    --bank:57% 73%;
+    mask-image:linear-gradient(transparent,#000 26%,#000 70%,transparent),
+      linear-gradient(90deg,transparent 36%,#000 65%);
+    mask-composite:intersect
+  }
+  html[data-edition=wonder] main .ink-horizon {
+    background:none;filter:none;--bank:66% 46%;height:clamp(385px,54vw,980px);
+    mask-image:linear-gradient(transparent,#000 34%,#000 82%,transparent 100%)
+  }
+  html[data-edition=wonder] .night-source{opacity:0}
+  html[data-edition=wonder] .ink-cards .ink-prop img{
+    filter:sepia(.07) brightness(.82) saturate(.8);box-shadow:0 0 0 2px #897876,0 11px 27px #010715b0
+  }
+  html[data-edition=wonder] .ink-journal .card-slot{filter:saturate(.8) brightness(.83)}
+  html[data-edition=wonder] .ink-journal .journal-body {color:#c9dbe9}
+
+  html[data-edition=wonder] main .ink-rider svg {filter:drop-shadow(0 3px 6px #06102288) saturate(.81)}
+  html[data-edition=wonder] main .ink-rider::before {opacity:.63}
+}
+@media screen and (max-width:960px) {
+  html[data-edition=wonder] main .ink-threshold .night-shore{
+    height:clamp(260px,64vw,510px);mask-image:linear-gradient(transparent,#000 20%,#000 72%,transparent);
+    --bank:68% 52%
+  }
+  html[data-edition=wonder] main #summary {--shade:none}
+  html[data-edition=wonder] main .ink-estuary .ink-art.ink-rings {left:8%;top:61%}
+  html[data-edition=wonder] main .ink-horizon{height:clamp(320px,91vw,630px)}
+}
+@media screen and (prefers-reduced-motion:no-preference){
+  @keyframes nightSlip{from{opacity:.37;transform:translateX(-6%)}to{opacity:.9;transform:translateX(5%)}}
+  @keyframes nightFloat{
+    0%,100%{translate:0 0;opacity:.2}
+    36%{translate:5px -9px;opacity:.89}
+    78%{translate:-6px -4px;opacity:.56}
+  }
+  @keyframes nightPart{
+    0%,19%{opacity:1;filter:none}
+    61%{opacity:.4;filter:blur(2px)}
+    100%{opacity:0;filter:blur(4px)}
+  }
+  .night-visible .night-mist {animation:nightSlip 13s ease-in-out infinite alternate}
+  .night-visible .night-ember {animation:nightFloat 8.7s ease-in-out infinite}
+  html[data-edition=wonder] main .ink-horizon:not(.night-finished) .night-source {opacity:1}
+  .night-finished .night-source {animation:nightPart 3.8s ease-in-out both}
+}
+
+/* The text sits on cool, open stretches of water. The tonal changes are
+   continuous across section boundaries, without a printed page texture. */
+@media screen {
+  html[data-edition=wonder] body {
+    background-color:#061323!important;
+    background-image:
+      radial-gradient(ellipse 72% 32% at 4% 30%,#22517e41,transparent),
+      radial-gradient(ellipse 62% 24% at 92% 69%,#1749735e,transparent),
+      radial-gradient(ellipse 70% 16% at 40% 78%,#2676a315,transparent),
+      linear-gradient(#061323,#07192c 50%,#061323)!important;
+    background-blend-mode:normal!important;
+    background-size:100% clamp(1600px,275vh,3500px)!important
+  }
+  html[data-edition=wonder] main .ink-binding {opacity:.39}
+  html[data-edition=wonder] main .ink-binding svg > g {display:none}
+  html[data-edition=wonder] main .ink-binding svg > path:first-child {opacity:.24}
+  html[data-edition=wonder] main #research .ink-ghost {
+    padding-block:clamp(134px,13.3vw,288px);
+    min-height:min(54vw,1300px);
+  }
+  html[data-edition=wonder] main #research .ink-ghost .night-theatre {
+    margin:0;position:absolute;top:50%;left:50%;translate:-72% -50%;
+    width:min(75vw,1860px)!important;aspect-ratio:4/3;height:auto;
+    max-width:none!important;isolation:isolate;pointer-events:none;
+    mask-image:linear-gradient(transparent 1%,#000 22%,#000 76%,transparent 97%),
+      linear-gradient(90deg,transparent 1%,#000 13%,#000 61%,transparent 75%);
+    mask-composite:intersect;z-index:-1;
+  }
+  .night-theatre canvas {
+    position:absolute;inset:0;width:100%;height:100%;max-width:none;
+    display:block;pointer-events:none
+  }
+  .night-theatre .night-screen {inset:37.58333% auto auto 33.625%;width:27.25%;height:18.75%}
+  .night-theatre .night-current {inset:65% auto auto 19.125%;width:56.25%;height:26.8333%;opacity:.89}
+  .night-crossmist {
+    position:absolute;left:0;top:41%;width:100%;height:24%;
+    background:radial-gradient(ellipse 38% 30% at 33% 51%,#bfe8ff5c,transparent),
+      radial-gradient(ellipse 32% 12% at 71% 62%,#bef6ff80,transparent),
+      radial-gradient(ellipse 20% 9% at 16% 68%,#9ed2ff73,transparent)
+  }
+}
+@media screen and (max-width:960px) {
+  html[data-edition=wonder] main #research .ink-ghost .night-theatre {
+    position:relative;top:auto;left:50%;translate:-48% 0;
+    width:min(114vw,948px)!important;margin:0 0 1.35em;
+    mask-image:linear-gradient(transparent,#000 18%,#000 79%,transparent),
+      linear-gradient(90deg,transparent,#000 15%,#000 84%,transparent);
+  }
+}
+@media screen and (max-height:540px) and (max-width:960px) and (orientation:landscape) {
+  html[data-edition=wonder] main #research .ink-ghost .night-theatre {width:min(100vw,155svh)!important}
+}
+@media screen and (prefers-reduced-motion:no-preference){
+  .night-visible .night-crossmist {animation:nightSlip 11.2s ease-in-out infinite alternate}
+}

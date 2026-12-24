@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 552" preserveAspectRatio="none">
+ <defs>
+  <linearGradient id="lit" x1="0" x2="1" y1=".4" y2=".4"><stop stop-color="#243e40"/><stop offset=".4" stop-color="#82a399"/><stop offset=".5" stop-color="#a3b9ab"/><stop offset=".62" stop-color="#476d68"/><stop offset="1" stop-color="#171e26"/></linearGradient>
+  <filter id="wet" x="-15%" y="-30%" width="130%" height="160%"><feTurbulence baseFrequency=".018 .16" numOctaves="3" seed="4"/><feDisplacementMap in="SourceGraphic" scale="10"/></filter>
+ </defs>
+ <g filter="url(#wet)" opacity=".49">
+  <path fill="url(#lit)" opacity=".34" d="M868 42 739 156 796 165 749 280 781 268 880 181 844 162 963 81Zm18 174-92 62 96 12-37 44-1-31 67-37 88-63Z"/>
+  <path fill="url(#lit)" d="M708 256 Q848 310 1008 260Q863 316 708 256M603 247Q580 351 1002 311Q622 355 603 247M717 285Q810 324 1055 280Q921 324 717 285M758 247Q798 259 884 253Q798 263 758 247M903 214Q1022 226 1049 251Q1023 223 903 214M560 342Q899 384 1180 318Q878 394 560 342M799 136 745 216 766 210 740 255 804 203 779 195 835 149Z"/>
+  <path fill="#b4d7d3" opacity=".5" d="M766 267Q865 285 898 262Q859 290 766 267M853 365Q1048 340 1060 351Q998 348 853 365M970 273Q1002 264 1012 252Q1002 266 970 273M768 210Q785 198 786 155L819 164Z"/>
+  <path fill="#a5413f" opacity=".4" d="M663 144 607 199 657 214 641 228 706 195 638 185Z"/>
+ </g>
+</svg>

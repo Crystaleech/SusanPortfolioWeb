@@ -3,22 +3,96 @@ window.PocketIntros=Object.create(null);
 window.PocketOpening=(()=>{
   'use strict';
   let playing=null;
-  // Each opening has two short beats. Keep the full concept in the design notes.
+  // Screen time is in seconds. Each pair of marks brackets one complete
+  // thought. The last line clears before the title menu becomes interactive.
+  // Optional shots map wall time onto the original painting's progress.
+  const stories={
+    vere:{
+      shots:[[0,0],[1,.109],[3.2,.222],[4.32,.273],[6.35,.391],[7.15,.406],
+        [10.05,.431],[11.2,.464],[12,.496],[14.3,.595],[15.4,.633],
+        [18.6,.716],[19.78,.766],[22.1,1]],
+      contacts:[.112,.273,.391,.496,.595,.716],
+      lines:[
+        [ .96,3.54,'存放游戏的软盘正在损坏，','The floppy disk that holds the game is failing.'],
+        [3.54,7.13,'UI 界面七零八落地坠入游戏主角维尔的世界里。','The interface falls apart, crashing into the world of Vere, the game’s heroine.'],
+        [7.13,11.56,'早已达成幸福结局的维尔一家在这场意外中失散。','Vere and her family had already found their happy ending. Now they’ve been torn apart.'],
+        [11.56,15.4,'为了找回家人，维尔踏上了新的冒险。','Vere sets out on a new adventure to find her family.'],
+        [15.4,19.65,'经过千难万险，她来到了一个意想不到的地方。','After countless trials, she arrives somewhere she never expected.']
+      ]
+    },
+    moderator:{lines:[
+      [.91,2.96,'一条帖子，几秒钟。','One post. Seconds to decide.'],
+      [2.96,5.06,'该让多少人看见？','Who gets to see it?'],
+      [5.06,7.62,'是混乱还是稳定，全都由你做决定。','Chaos or stability? It’s your call.']
+    ]},
+    sushi:{lines:[
+      [.94,4.46,'今天是你作为厨师在寿司店上班的第一天。','It’s your first day as a chef at a sushi restaurant.'],
+      [4.46,6.65,'你能胜任这份工作吗？','Are you up to the job?']
+    ]},
+    milk:{lines:[
+      [.9,2.99,'一把奶枪，一双溜冰鞋，','A milk blaster and a pair of skates.'],
+      [2.99,4.89,'尽情在农场里玩耍吧，','Go wild on the farm.'],
+      [4.89,6.73,'这是属于派对游戏的狂欢。','Let the party games begin!']
+    ]},
+    magnets:{
+      shots:[[0,0],[.94,.107],[2.76,.196],[4.52,.257],[5.61,.32],[7.4,.45],[8.95,.578],[9.58,.635],[11.46,.799],[13.23,1]],
+      contacts:[.12,.257,.32,.45,.578,.635,.799],
+      lines:[
+        [.92,3.06,'两块磁铁想要拥抱对方，','Two magnets long to hug each other.'],
+        [3.06,5.85,'于是踏上旅程，寻找克服磁极相斥的办法。','They set out to find a way to overcome the force keeping them apart.'],
+        [5.85,8.99,'依靠互斥的特性帮助对方跨越重重障碍。','Along the way, they use that very force to push each other past every obstacle.'],
+        [8.99,11.04,'他们最终能得偿所愿吗？','Will they ever get that hug?']
+      ]
+    },
+    bitter:{
+      shots:[[0,0],[6.05,.63],[8.39,.7525],[9.5,.807],[11.36,1]],
+      contacts:[.11,.7525],
+      lines:[
+        [.96,3.1,'不知为何出现的电话亭，','A phone booth that appeared out of nowhere.'],
+        [3.1,5.03,'心里放不下的病人，','Patients you can’t stop thinking about.'],
+        [5.03,6.99,'不得不面对的怪物，','Monsters you have to face.'],
+        [6.99,9.59,'你能在重重危机下完成对自我的救赎吗？','Can you survive it all and find redemption?']
+      ]
+    },
+    zhuguang:{
+      shots:[[0,0],[1.6,.167],[4.68,.326],[6.95,.455],[8.9,.569],[10.9,.649],[12.54,.761],[14.73,1]],
+      contacts:[.14,.326,.455,.569,.649],
+      lines:[
+        [.97,4.87,'杂物间里有一把生出了灵性却被遗忘的茶壶，','In a storeroom, a forgotten teapot has come to life.'],
+        [4.87,7.59,'为了重回聚光灯下获得人类的喜爱，','It longs for the spotlight and the affection of its human admirers.'],
+        [7.59,9.94,'它与同类进行了一场交易。','So it strikes a deal with another of its kind.'],
+        [9.94,12.81,'它能在有限的时间去往正确的地方吗？','Can it reach the right place before time runs out?']
+      ]
+    }
+  };
   const quotes={
-    zhuguang:[["A forgotten teapot waits in the storeroom.","杂物间里，有一把被遗忘的茶壶。"],["Four hours before the projection fades. Can you reach the light?","投影只能维持四个小时。你能及时回到灯光下吗？"]],
     wonder:[["Follow a legend into a canal town.","循着怪谈，夜入水乡。"],["How much of your journal can you trust?","手中的笔记，有几分可信？"]],
     court:[["Secrets give you power.","手握秘密，便有了筹码。"],["Who will be exposed first?","谁会先露出破绽？"]],
-    moderator:[["One post. Seconds to decide.","一条帖子，几秒钟。"],["Who gets to see it?","该让多少人看见？"]],
-    magnets:[["Two magnets long for a hug.","两块磁铁，一心想要拥抱。"],["They have to push each other forward.","一路上，却只能推着对方向前。"]],
-    vere:[["The disk is failing.","软盘正在损坏。"],["The interface falls into Vere’s world.","界面碎片坠入了维尔的世界。"]],
-    milk:[["One cow. A slippery race.","地上打滑，奶牛在跑。"],["Chase the cow or stop a rival?","继续抢奶，还是回头拦人？"]],
     five:[["The terrain shifts with the elements.","五行生克，地势随之而变。"],["Save your strength for the fight.","走哪条路，才能为决战留力？"]],
-    sushi:[["Your first shift as a sushi apprentice.","寿司学徒上班第一天。"],["Make every cut count.","切得快，还得切得准。"]],
-    bitter:[["A phone rings in the dungeon.","地牢里，电话响了。"],["Deliver the medicine or keep it to survive?","手里的药，交给病人，还是留给自己？"]],
     evacuation:[["The lab is in lockdown.","研究所已封锁。"],["What can you leave behind and still afford passage?","还得凑够船票钱，能舍下什么？"]]
   };
-  function speech(game,zh){
-    return quotes[game.id]?.map(pair=>pair[+zh])||[game.line[+zh]];
+  function cutFor(id,zh){
+    const source=window.PocketScore[id].duration,story=stories[id];
+    const shots=story?.shots||[[0,0],[source,1]];
+    const lines=story?.lines||quotes[id].map(([en,cn],n)=>[source*(n ? .394 : .102),source*(n ? .74 : .388),cn,en]);
+    const progress=seconds=>{
+      for(let i=1;i<shots.length;i++){
+        const [end,to]=shots[i];
+        if(seconds<=end){
+          const [start,from]=shots[i-1];
+          return from+(to-from)*(seconds-start)/(end-start);
+        }
+      }
+      return 1;
+    };
+    // Keep the original recording at its natural pitch. Open small gaps
+    // between impacts when a shot gains time, leaving the music continuous.
+    const cuts=(story?.contacts||[]).map((p,i)=>{
+      const [at]=shots.find(([,v])=>v===p)||[0];
+      const seek=i?p*source-.23:0;
+      return {seek,at:i?at-.23:0};
+    });
+    return {progress,cuts,lines:lines.map(row=>[row[0],row[1],zh?row[2]:row[3]])};
   }
   const files={bitter:['bitter-extra-storm-booth','bitter-extra-bedroom'],evacuation:['evacuation-extra-painted-wet-floor']};
   const cache={};
@@ -187,8 +261,7 @@ window.PocketOpening=(()=>{
       d.data[i]=d.data[i+1]=d.data[i+2]=rand()*255;d.data[i+3]=244;
     }
     b.putImageData(d,0,0);grain.style.backgroundImage='url('+pigment.toDataURL()+')';
-    const lines=speech(game,zh),kit=window.Silhouette(rand);
-    const duration=Math.round(window.PocketScore[id].duration*1000);
+    const {progress,cuts,lines}=cutFor(id,zh),kit=window.Silhouette(rand);
     const controller=new AbortController(),event={signal:controller.signal};
     let raf=0,draw,clock=0,prev=0,ambientTime=-100,lastLine=-1,start,target;
     stage.classList.add('landed');stage.inert=true;
@@ -211,7 +284,7 @@ window.PocketOpening=(()=>{
           const r=img.getBoundingClientRect();
           return {x:r.x+r.width/2,y:r.y+r.height/2,w:r.width};
         });
-        roll.sample(clock/duration);
+        roll.sample(progress(clock/1000));
       }
     }
     function pole(i,t){
@@ -249,8 +322,8 @@ window.PocketOpening=(()=>{
       if(prev)clock+=Math.min(120,now-prev);
       prev=now;
       try{
-        clock=mix.frame(clock);
-        const t=Math.min(1,clock/duration);
+        clock=mix.frame(clock,cuts);
+        const seconds=clock/1000,t=progress(seconds);
         flight(t);
         diorama.projectTime(clock/1000,t===1,t);
         c.setTransform(film.width/1600,0,0,film.width/1600,0,0);
@@ -270,11 +343,16 @@ window.PocketOpening=(()=>{
         blur.style.opacity=1-ease(t,.837,.976);
         grain.style.opacity=.19*(1-fit);
         button.style.opacity=ease(t,.10,.146)*(1-ease(t,.794,.899));
-        const i=lines.length>1&&t>.39?1:0;
-        if(lastLine!==i){caption.textContent=lines[i];lastLine=i;}
-        const a=i ? .394 : .102,z=(lines.length>1&&!i) ? .388 : .74;
-        caption.style.opacity=ease(t,a,a+.047)*(1-ease(t,z-.051,z));
-        caption.style.translate='0 '+(9*(1-ease(t,a,a+.074)))+'px';
+        const i=lines.findIndex(([a,z])=>seconds>=a&&seconds<z);
+        if(lastLine!==i){
+          caption.textContent=i<0?'':lines[i][2];
+          lastLine=i;
+        }
+        if(i>=0){
+          const [a,z]=lines[i],fade=ease(seconds,a,a+.21);
+          caption.style.opacity=fade*(1-ease(seconds,z-.21,z));
+          caption.style.translate='0 '+(5*(1-fade))+'px';
+        }
         roll.sample(t);
         if(t===1)dismiss();else raf=requestAnimationFrame(rollFrame);
       }catch(error){console.error(error);dismiss()}

@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="f" gradientUnits="userSpaceOnUse" x1="27" y1="61" x2="365" y2="430">
+      <stop stop-color="#8effed"/><stop offset=".21" stop-color="#087486"/>
+      <stop offset=".42" stop-color="#b4b0ff"/><stop offset=".58" stop-color="#344f8a"/>
+      <stop offset=".8" stop-color="#60dbd9"/><stop offset=".97" stop-color="#8032ba"/>
+    </linearGradient>
+    <filter id="ink" x="-.2" y="-.2" width="1.4" height="1.4">
+      <feTurbulence baseFrequency=".022 .09" numOctaves="3" seed="5"/>
+      <feDisplacementMap in="SourceGraphic" scale="3"/>
+    </filter>
+  </defs>
+  <g filter="url(#ink)" fill="url(#f)">
+    <path d="M49 105 292 36 273 44 187 65 196 61 59 101 76 100 51 104 55 263 49 218ZM292 39 350 246 348 253 342 230 345 235 297 66ZM348 243 295 385 265 447 288 381 311 330 301 360Z"/>
+    <path d="M265 446 197 416 52 360 149 400 152 403ZM53 359 54 297 51 325ZM190 21 14 75 37 99 106 62 71 76 47 83 15 75Z"/>
+    <path d="M291 19 380 59 359 225 380 112 386 56ZM346 269 302 408 292 489 324 429 392 188 309 454 321 400 308 410ZM52 369 185 421 267 477 172 413Z"/>
+    <path d="M44 133 7 92 15 188 48 261 18 195ZM27 296 9 351 32 332ZM34 399 114 466 62 416ZM327 5 356 26 331 21ZM374 295 399 272 378 286Z"/>
+  </g>
+  <g stroke="url(#f)" stroke-width=".9" fill="none">
+    <path d="m22 43 23 20m-7 54 8 97m1-123 114-48m146 22 30 119m-8 129-23 44M41 276 29 304m42-94 13 8-1 19 15 13 4 14M84 218l28-9 22-24M24 411l71 69m18-55 45 24M361 69l-6 91"/>
+    <path d="m265 446-17-64-16-10-3-20 19-33M233 372l-24-7-9-12-19-10M52 358l-1-19 13-12-1-23"/>
+  </g>
+  <path d="M50 104 151 75 79 97ZM292 39 321 151 296 67ZM333 271 306 343 319 305ZM114 384 56 361 76 372ZM380 59 376 92 382 68Z" fill="#c1fff9"/>
+</svg>

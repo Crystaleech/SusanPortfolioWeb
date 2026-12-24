@@ -84,7 +84,7 @@ function nav(){
   iconButton('full',t('Toggle fullscreen','切换全屏'));
 
   $('home').setAttribute('aria-label',t('Celine · Home','Celine · 首页'));
-  const gamePage=!page||['detail','design','credits','play'].includes(page);
+  const gamePage=!page||['detail','credits','play'].includes(page);
   document.body.classList.toggle('in-game',gamePage);
   $('back').lastChild.textContent=gamePage?'':t('Back','返回');
   iconButton('back',t('Back','返回'));
@@ -94,12 +94,13 @@ function nav(){
   desk.setAttribute('aria-label',t('Cartridge selection','卡带选关'));
   $('game-menu').setAttribute('aria-label',t('Main menu','主菜单'));
   const game=games[current], recordOnly=game.id==='five'||game.id==='zhuguang';
-  $('explore-title').textContent=recordOnly?t('Design notes','完整设计记录'):
+  $('explore-title').textContent=recordOnly?t('Design record','完整设计记录'):
     game.id==='wonder'?t('Concept & cards','玩法与卡面'):
     game.caseStudy?(game.id==='bitter'?t('Beta demo','Beta 实机演示'):t('Watch demo','观看实机演示')):t('Start Game','开始游戏');
   $('credits-title').hidden=game.id==='five';
-  $('notes-title').textContent=t('Design journey','设计心路历程');
-  $('demo21').hidden=!!page||game.caseStudy||!Arcade.has(game.id);
+  $('notes-title').hidden=recordOnly;
+  $('notes-title').textContent=t('Design record','完整设计记录');
+  $('demo21').hidden=!!page||game.id==='magnets'||game.caseStudy||!Arcade.has(game.id);
   $('credits-title').textContent=t('Credits','制作人员');
   $('eject').textContent=t('Eject','返回卡带');
   const currentNav=page==='home'?'selection':page==='post'?'contact':page==='bio'||page==='goals'?'bio':'library';
@@ -108,10 +109,9 @@ function nav(){
     if(n===currentNav)$(n).setAttribute('aria-current','page');else $(n).removeAttribute('aria-current');
   }
   const heading=page==='goals'?t('Design goals','设计方向'):gamePage?local(games[current].name):$(currentNav).textContent;
-  if(page!=='home')document.title=heading+(page==='design'?' · '+$('notes-title').textContent:page==='credits'?t(' · Credits',' · 制作人员'):'')+' · Celine';
+  if(page!=='home')document.title=heading+(page==='credits'?t(' · Credits',' · 制作人员'):'')+' · Celine';
   document.body.classList.toggle('still',paused);
-  const lookingAtNotes=page==='design' && view.querySelector('.portfolio-talk') && !view.querySelector('.on-cover');
-  diorama.set(outdoors()?page==='home'?'arrival':'post':games[current].id,paused||!!lookingAtNotes,!main.hidden);
+  diorama.set(outdoors()?page==='home'?'arrival':'post':games[current].id,paused,!main.hidden);
 }
 // Reserve the artwork before the first network response. The intro also
 // measures these boxes to find its landing positions.
@@ -167,75 +167,50 @@ function cycle(step){
   titleFrame(index);nav();if(options.includes(document.activeElement))selectOption(0,true);
 }
 const pages={home:'home',desk:'projects',bio:'resume',post:'contact',goals:'goals'};
-const hashFor=(name,i)=>pages[name]||(name==='play'?'play-'+games[i].id:null)||(name==='credits'?games[i].id+'-credits':name==='design'?games[i].id+'-design':name==='detail'?games[i].id:'title-'+games[i].id);
+const hashFor=(name,i)=>pages[name]||(name==='play'?'play-'+games[i].id:null)||(name==='credits'?games[i].id+'-credits':name==='detail'?games[i].id:'title-'+games[i].id);
 const outdoors=()=>page==='home'||page==='post';
-let book,bookPos=0,bookLang,resumeFilm=false;
-// Both the title and the end-of-level notes use the same destination.
-const directBooks = {wonder:'wonder-tales',vere:'vere'};
+// Every title, demo, game ending and legacy bookmark opens the same full record.
+const records = {
+  wonder:'wonder-tales', vere:'vere', court:['tyrants-court','tyrants-court-zh'],
+  magnets:'one-inches-away', moderator:'moderator', bitter:'bitter-remedy', evacuation:'evacuation'
+};
 function openRecord(id,replace=false){
-  const source=directBooks[id]||games.find(p=>p.id===id).files[+zh];
+  const record=records[id] || games.find(g=>g.id===id).files;
+  const source=Array.isArray(record)?record[+zh]:record;
   const url='../'+source+'.html?lang='+t('en','zh');
   if(replace)location.replace(url);else location.assign(url);
 }
 function navigate(to,i=current,replace=false){
   const id=games[i].id;
-  if((to==='design' && directBooks[id]) ||
+  if(id==='magnets'&&to==='detail')to='play';
+  if(to==='design' ||
     (id==='five' && ['play','detail','credits'].includes(to)) ||
     (id==='zhuguang' && ['play','detail'].includes(to)))return openRecord(id,replace);
   if(page===to&&i===current)return;
   const url=new URL(location.href);
   url.hash=hashFor(to,i);
-  const via=replace&&page==='design'&&to==='detail'?history.state?.via:page;
+  const via=page;
   history[replace?'replaceState':'pushState']({internal:true,via},'',url);
   render(to,i);
 }
-function showChapter(){
-  const game=games[current], design=page==='design',key=design?'design':'play';
-  const leaving=book.querySelector(':scope > [data-part]:not([hidden])');
-  if(leaving){
-    if(leaving.dataset.part==='play')bookPos=overlay.scrollTop;
-    for(const v of leaving.querySelectorAll('video'))v.pause();
-    leaving.hidden=true;
-  }
-  let part=book.querySelector(':scope > [data-part="'+key+'"]');
-  if(!part){
-    part=document.createElement('section');part.dataset.part=key;
-    book.append(part);
-    part.closeChapter=window['mount'+game.detail](part,zh,game,key,first=>{
-      if(page==='design' && games[current]===game)diorama.set(game.id,paused||!first,true);
-    },design?artTitle(game):'');
-  }
-  part.hidden=false;
-  if(design)diorama.set(game.id,paused||!part.classList.contains('on-cover'),true);
-  if(!design&&resumeFilm){
-    resumeFilm=false;
-    part.querySelector('video')?.play().catch(()=>{});
-  }
-  overlay.scrollTop=design?0:bookPos;
-}
 function render(to,i=current){
-  const sameBook=book&&bookLang===zh&&i===current&&(to==='detail'||to==='design');
-  if(!sameBook){
-    cleanup?.();cleanup=null;book=null;bookPos=0;
-    view.replaceChildren();overlay.scrollTop=0;
-  }
+  cleanup?.();cleanup=null;
+  view.replaceChildren();overlay.scrollTop=0;
   if(to!=='home'&&to!=='post')$('welcome').replaceChildren();
   page=to;current=i;
   const game=games[i];
   const leaf=page==='credits';
-  const reading=page==='design';
-  document.body.classList.toggle('reading-scene',reading);
-  main.hidden=!!page&&page!=='play'&&!outdoors()&&!leaf&&!reading;
+  main.hidden=!!page&&page!=='play'&&!outdoors()&&!leaf;
   $('title-stage').hidden=!!page&&!leaf;
   $('opening').hidden=!!page;
   $('folio').hidden=!leaf;
   $('folio').replaceChildren();
   $('welcome').hidden=!outdoors();
   desk.hidden=page!=='desk';
-  overlay.hidden=(!main.hidden&&!reading)||!desk.hidden;
+  overlay.hidden=(!main.hidden)||!desk.hidden;
   document.body.classList.toggle('project-open',!overlay.hidden);
   document.body.classList.toggle('desk-open',page==='desk');
-  document.body.classList.toggle('title-open',!page||leaf||reading);
+  document.body.classList.toggle('title-open',!page||leaf);
   document.body.classList.toggle('outdoors',outdoors());
   document.body.dataset.world=outdoors()?page:game.id;
   document.body.dataset.page=page||'title';
@@ -246,7 +221,7 @@ function render(to,i=current){
   else mix.leave();
   nav();
   if(page==='play'){
-    cleanup=Arcade.mount(game.id,{root:$('arcade'),zh,tone:note,exit:back,detail:()=>navigate(game.id==='vere'?'design':'detail')});
+    cleanup=Arcade.mount(game.id,{root:$('arcade'),zh,tone:note,mix,exit:back,detail:()=>navigate('design')});
   }else if(leaf)cleanup=window.mountFolio($('folio'),game,zh,page);
   else if(page==='desk'){
     cleanup=window.mountPocket(desk,games,zh,
@@ -258,21 +233,12 @@ function render(to,i=current){
       index=>mix.arm(games[index].id,!paused));
   }else if(outdoors())window.showValley($('welcome'),zh,page);
   else if(page==='bio'||page==='goals')cleanup=window.showRecord(view,zh,page);
-  else if(page==='detail'||page==='design'){
+  else if(page==='detail'){
     if(game.caseStudy){
-      if(!sameBook){
-        book=document.createElement('div');book.className='case-book';view.append(book);bookLang=zh;
-        cleanup=()=>{for(const part of book.children)part.closeChapter?.()};
-      }
-      showChapter();
-    }else if(page==='design'){
-      const journal=document.createElement('section');
-      view.append(journal);
-      // Keep the title shot running under the first spread. Freeze it when
-      // looking at original artwork and notes on the following pages.
-      cleanup=window.mountJournal(journal,zh,game,'design',first=>{
-        diorama.set(game.id,paused||!first,true);
-      });
+      const screen=document.createElement('section');
+      screen.className='case-book';
+      view.append(screen);
+      cleanup=window.mountFilm(screen,zh,game);
     }else cleanup=game.files?window.mountSideQuest(view,zh,game):window['mount'+game.detail](view,zh,game);
   }
   if(page!=='desk'&&history.state?.internal&&!$('back').hidden)$('back').focus({preventScroll:true});
@@ -280,7 +246,7 @@ function render(to,i=current){
 }
 function back(){
   if(page==='home')return;
-  const to=page==='design'?(history.state?.via==='detail'?'detail':''):page==='detail'||page==='play'||page==='credits'?'':!page?'desk':page==='goals'?'bio':'home';
+  const to=page==='detail'||page==='play'||page==='credits'?'':!page?'desk':page==='goals'?'bio':'home';
   if(history.state?.internal&&history.state.via===to)history.back();
   else navigate(to,current,true);
 }
@@ -295,9 +261,8 @@ function route(){
   const hash=location.hash.slice(1);
   if(/^(?:play-)?five(?:-credits)?$/.test(hash))return openRecord('five',true);
   if(/^(?:play-)?zhuguang$/.test(hash))return openRecord('zhuguang',true);
-  const direct=hash.match(/^(wonder|vere)-design$/);
-  if(direct)return openRecord(direct[1],true);
-  const id=hash.replace(/^play-(evacuation|bitter|wonder)$/, '$1').replace(/^wonder-(check|playtest)$/, 'wonder');
+  const id=hash.replace(/^magnets$/,'play-magnets')
+    .replace(/^play-(evacuation|bitter|wonder)$/, '$1').replace(/^wonder-(check|playtest)$/, 'wonder');
   if(id!==hash)history.replaceState(history.state,'','#'+id);
   const index=games.findIndex(p=>'title-'+p.id===id);
   const i=games.findIndex(p=>p.id===id);
@@ -309,7 +274,7 @@ function route(){
   else if(id==='website-development'){render('bio');$('site-note').scrollIntoView({block:'end'})}
   else if(index>=0)render('',index);
   else if(i>=0)render('detail',i);
-  else if(j>=0)render('design',j);
+  else if(j>=0)return openRecord(games[j].id,true);
   else if(id&&!['library','desk','projects','resume','bio','goals','contact','home'].includes(id)){
     history.replaceState({},'','#projects');render('desk');
   }
@@ -342,10 +307,6 @@ document.addEventListener('click',e=>{
   if(!a)return;
   if(a.dataset.screen==='back')back();else if(a.dataset.screen)navigate(a.dataset.screen);
   else if(a.dataset.title){const index=games.findIndex(p=>p.id===a.dataset.title);if(index>=0)navigate('',index)}
-  else if(a.dataset.case==='play'){
-    resumeFilm=true;
-    if(history.state?.via==='detail')back();else navigate('detail',current,true);
-  }
   else if(a.dataset.case==='design')navigate('design');
 });
 $('credits-title').onclick=()=>navigate('credits');

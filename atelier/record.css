@@ -35,7 +35,8 @@ body:is([data-page=bio],[data-page=goals]) #overlay{background:var(--grain),radi
 .cv-row{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;column-gap:1em}
 .cv-row time{white-space:nowrap;font-variant-numeric:tabular-nums}
 .cv-edu a{text-decoration:underline;text-underline-offset:.2em}
-.cv-edu .honors:before{content:' · '}
+.cv-edu p+h4{margin-top:1.15em}
+.cv-edu strong{font-weight:700;color:#153950}
 .cv-edu :is(h4,p),.cv-job li{text-wrap:pretty}
 @media(min-width:871px){
   .cv-job:lang(zh) li{text-wrap:balance}
@@ -68,7 +69,7 @@ body:is([data-page=bio],[data-page=goals]) #overlay{background:var(--grain),radi
   .cv-who h1{font-size:29px}.cv-who h1 small{font-size:.56em}
   .cv-who p{clear:both}.profile-links{gap:.45em 1.15em}
   .cv-row{display:block;margin-bottom:.2em}.cv-row h4{margin-bottom:.08em}
-  .cv-edu h4 span{display:block}.cv-edu .honors{display:block}.cv-edu .honors::before{content:none}
+  .cv-edu h4 span{display:block}
   .cv-heading span{white-space:nowrap}
   .cv-heading{gap:1.2em}
   .record-paper:before{left:1%;background-size:7px 32px}

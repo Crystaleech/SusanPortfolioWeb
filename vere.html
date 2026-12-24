@@ -291,11 +291,15 @@
     <link rel="stylesheet" href="atelier/binding.css?v=34">
     <link rel="stylesheet" href="atelier/vere-margins.css?v=1">
     <link rel="preload" href="atelier/paint6/vere-logo.svg" as="image">
-    <script defer src="atelier/planes/horizons.js?v=27"></script>
+    <script defer src="atelier/planes/horizons.js?v=28"></script>
     <script defer src="atelier/planes/print.js?v=27"></script>
-    <script defer src="atelier/planes/camera.js?v=27"></script>
+    <script defer src="atelier/planes/camera.js?v=33"></script>
     <script defer src="atelier/sketches.js?v=27"></script>
-    <script defer src="atelier/edition.js?v=27"></script>
+    <script defer src="atelier/edition.js?v=28"></script>
+<script defer src="atelier/print-cues.js?v=1"></script>
+    <link rel="stylesheet" href="atelier/scroll-atlas.css?v=4">
+    <script defer src="atelier/scroll-atlas.js?v=4"></script>
+    <link rel="stylesheet" href="atelier/handprint.css?v=3">
 </head>
 <body class="antialiased font-sans min-h-screen flex flex-col">
 
@@ -389,7 +393,7 @@
                     <!-- Video Trailer -->
                     <div class="media-shell clip-sharp relative">
                         <div class="w-full aspect-video bg-black border border-purple/30 clip-sharp shadow-[0_0_30px_rgba(126,34,206,0.3)] group relative overflow-hidden">
-                            <video controls loop muted playsinline preload="metadata" class="w-full h-full object-cover opacity-90 group-hover:opacity-100 transition-opacity">
+                            <video poster="Vere/Screenshot%20(87).png" controls loop muted playsinline preload="metadata" class="w-full h-full object-cover opacity-90 group-hover:opacity-100 transition-opacity">
                                 <source src="images/vere-trailer.mp4" type="video/mp4">
                                 Your browser does not support the video tag.
                             </video>

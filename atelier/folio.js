@@ -11,8 +11,8 @@ const chinese=`<svg class="bit-sigil" aria-hidden="true" viewBox="0 0 430 218">
  M36 125L60 137 66 179 56 208 51 183 46 190Z
  M16 40L130 24 57 30Z M43 89L152 74 112 77Z M30 101L1 108 18 101Z"/>
  <path d="M65 161Q103 115 147 146 111 186 65 161Z" fill="#101020"/>
- <path d="M67 160Q110 125 145 147Q102 178 67 160Z" fill="#a6ffed"/>
- <circle cx="107" cy="151" r="12" fill="#100825"/><circle cx="111" cy="147" r="3.5" fill="#fff"/>
+ <g class="bit-lid" style="transform-origin:106px 152px"><path d="M67 160Q110 125 145 147Q102 178 67 160Z" fill="#a6ffed"/>
+ <g class="bit-pupil" style="transform-origin:107px 151px"><circle cx="107" cy="151" r="12" fill="#100825"/><circle cx="111" cy="147" r="3.5" fill="#fff"/></g></g>
  <path d="M208 41L225 29 316 23 415 16 398 25 426 24 400 33 319 37 230 47 215 51Z
  M250 9L276 16 283 61 273 58 272 71 260 40Z M345 1L368 8 342 54 328 63 333 35Z
  M260 61L281 67 242 106 277 98 264 116 225 128 216 114 235 97Z

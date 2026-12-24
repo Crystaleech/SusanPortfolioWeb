@@ -80,8 +80,9 @@ window.createPocketSound=()=>{
     if(muted||!ctx||document.hidden||bank?.id!==a.id||!a.ready)return;
     const cue=cues[a.id];
     const s=a.t;
-    if(a.reel&&bank.foley?.buffer&&!a.fx&&s<cue.duration-.08){
-      a.fx=voice(bank.foley,s,cue.fx,.024,false)
+    const seek=s-(a.shift||0);
+    if(a.reel&&bank.foley?.buffer&&!a.fx&&seek<a.until-.04&&seek<cue.duration-.08){
+      a.fx=voice(bank.foley,seek,cue.fx,.024,false);
     }
     if(!a.bed&&bank.theme?.buffer&&(!a.reel||s>=cue.enter)){
       const pos=a.reel?s-cue.enter:0;
@@ -92,15 +93,25 @@ window.createPocketSound=()=>{
     leave();active={id,t:0,reel,ready:!reel};
     prepare(id,reel);sync(active)
   }
-  function frame(ms){
+  function frame(ms,cuts=[]){
     const a=active;
     if(!a?.reel)return ms;
     const prev=a.t;
     a.t=ms/1000;a.ready=true;
+    // Re-cue the existing foley only at the next physical contact. The
+    // theme and the projection run on elapsed time, including the rests.
+    let segment=0;
+    while(cuts[segment+1]&&a.t>=cuts[segment+1].at)segment++;
+    a.shift=cuts[segment]?cuts[segment].at-cuts[segment].seek:0;
+    a.until=cuts[segment+1]?.seek??Infinity;
+    if(a.fx&&(a.segment!==segment||a.t-a.shift>=a.until-.04)){
+      quiet(a.fx,.038);a.fx=null;
+    }
+    a.segment=segment;
     // The compositor can hand back a stale timestamp on an expensive frame.
     // Let continuous audio lead in this case, rather than playing a contact twice.
     if(a.fx&&ctx.state==='running'&&!document.hidden){
-      const heard=ctx.currentTime-a.fx.started;
+      const heard=ctx.currentTime-a.fx.started+a.shift;
       if(Math.abs(heard-a.t)<.255)a.t=Math.max(prev,heard);
       else{
         // The projection was frozen for a long stretch. Re-cue at the new pose.

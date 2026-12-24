@@ -1,0 +1,33 @@
+.j-magnets {--paper:#fff4d1;--ink:#17384c;background:linear-gradient(#87cce7,#e5e5bd 28%,#3e797f 63%,#0d243e)}
+.j-magnets::before{content:"";position:absolute;inset:0;background:var(--grain);opacity:.53;mix-blend-mode:soft-light;pointer-events:none}
+.j-magnets .j-actions button,.j-magnets .j-dock button,.j-magnets .j-caption,.j-magnets .j-end button:first-child{
+  background-image:var(--grain)!important;background-blend-mode:multiply;
+  box-shadow:inset 1px 2px #fff7d68c,1px 3px #0f2943a1;
+}
+.j-magnets .j-actions button,.j-magnets .j-dock button{border-radius:46% 51% 43% 52% / 50% 43% 52% 47%;outline:1px solid #fff9db46;outline-offset:1px}
+.j-magnets .j-actions button:focus-visible,.j-magnets .j-dock button:focus-visible{outline:3px solid #f7a85f;outline-offset:3px}
+.j-magnets .j-caption{font:clamp(16px,4.6vw,23px)/1.45 var(--brush);border:0;clip-path:polygon(2% 4%,71% 1%,70% 3%,99% 1%,97% 39%,100% 94%,48% 97%,49% 100%,0 97%,3% 52%,1% 41%);box-shadow:none}
+.j-magnets:lang(en) .j-caption{font:600 clamp(13px,3.3vw,18px)/1.5 var(--serif)}
+.j-magnets .j-end:lang(zh) h2{font-family:var(--brush)}
+.j-magnets .j-end button:first-child{clip-path:polygon(1% 9%,99% 0,96% 86%,98% 95%,0 100%,3% 58%);background-image:var(--grain)!important}
+@media(max-aspect-ratio:5/6){
+ .j-magnets .j-actions{top:max(10px,env(safe-area-inset-top));right:64px}
+ .j-magnets .j-caption{bottom:calc(50% + 32vw);padding:.8em 1.1em;max-width:93%;line-height:1.3}
+ .j-magnets .j-dock{bottom:max(env(safe-area-inset-bottom),calc(25% - 14vw - 22px))}
+ .j-magnets .j-dock>div{gap:3px}
+}
+.j-magnets .pole-bleed{position:absolute;width:103%;height:103%;inset:-1.5%;filter:blur(clamp(6px,1.3vw,18px));pointer-events:none}
+.j-magnets::before{z-index:1;opacity:.45}
+.j-magnets .j-canvas{box-shadow:none;mask-image:linear-gradient(transparent,#000 2.2%,#000 97%,transparent)}
+@media(min-aspect-ratio:16/9){
+ .j-magnets .j-canvas{mask-image:linear-gradient(90deg,transparent,#000 1.7%,#000 98.3%,transparent)}
+}
+@media(max-aspect-ratio:5/6){
+ .j-magnets .pole-bleed{filter:blur(20px);transform:scaleY(1.08)}
+ .j-magnets .j-canvas{mask-image:linear-gradient(transparent,#000 10%,#000 94%,transparent)}
+ .j-magnets .j-dock button{opacity:.98}
+}
+@media (max-width:365px) and (orientation:portrait){
+ .j-magnets .j-dock{padding-inline:1.5%}
+ .j-magnets .j-dock button{min-width:0;width:12vw}
+}

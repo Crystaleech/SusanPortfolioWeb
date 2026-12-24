@@ -64,12 +64,23 @@
     ].join('');
     const hexed='<a href="https://papercdisc.itch.io/hexing-hunk" target="_blank" rel="noopener">Hexed Hunk</a>';
     const resume=`<header class="cv-heading"><h2>${t('Résumé','个人简历')}</h2><span>CV　/　2026</span></header>
-        <section class="cv-edu"><h3>${t('Education & honors','教育与荣誉')}</h3>
+        <section class="cv-edu"><h3>${t('Education','教育背景')}</h3>
           <div class="cv-row"><h4>${zh?'艺术中心设计学院 ':''}<span>ArtCenter College of Design</span></h4>
-            <time>2023.09 – 2027.04 ${t('(expected)','（预计）')}</time></div>
+            <time>2023.09 – 2027.04 ${t('(expected)','（预计毕业）')}</time></div>
           <p>${t('B.S. in Entertainment Design, Game Design Track','娱乐设计理学学士（游戏设计方向）')}</p>
-          <p>GPA 3.625 / 4.0<span class="honors">${t('Provost’s List, three semesters','3 次入选教务长荣誉榜（Provost’s List）')}</span></p>
-          <p>${t('ArtCenter Game Jam Most On-Theme Award, Spring and Fall 2025 ('+hexed+' and One Inch Away)','2025 年春、秋两届 ArtCenter Game Jam 最佳主题契合奖（'+hexed+'、一寸之遥）')}</p>
+          <p><strong>${t('Cumulative GPA','累计 GPA')} 3.65 / 4.00</strong></p>
+          <p>${t('Focus areas include multiplayer systems, level design, player onboarding, interactive storytelling and gameplay prototyping in Unity.','擅长多人对战机制设计、关卡与新手引导、互动叙事及 Unity 玩法原型开发。')}</p>
+          <h4>${t('Conditional offers for graduate study','硕士有条件录取')}</h4>
+          <p><strong>${t('The Hong Kong University of Science and Technology','香港科技大学')}</strong><br>${t('MA in Arts and Machine Creativity','文学硕士（艺术与机器创造力）')}</p>
+          <b>${t('Planning to enroll in September 2027','拟于 2027 年 9 月入学')}</b>
+          <p><strong>${t('The Hong Kong Polytechnic University','香港理工大学')}</strong><br>${t('MSc in Generative AI and the Humanities (Arts and Culture)','生成式人工智能与人文科学理学硕士（艺术与文化）')}</p>
+          <p>${t('Both offers are conditional only on receiving my bachelor’s degree from ArtCenter.','两校的录取条件均为取得 ArtCenter 本科毕业证书。')}</p>
+        </section>
+        <section class="cv-edu"><h3>${t('Honors and awards','荣誉与获奖')}</h3>
+          <p><strong>${t('Four semesters with a GPA above 3.80','4 个学期 GPA 高于 3.80')}</strong><br>${t('Fall 2024 · 3.900, Summer 2025 · 3.875, Spring 2026 · 3.917, Fall 2026 · 3.833','2024 秋 3.900、2025 夏 3.875、2026 春 3.917、2026 秋 3.833')}</p>
+          <p><strong>${t('Provost’s List, three semesters','3 次入选教务长荣誉榜（Provost’s List）')}</strong><br>${t('Fall 2024, Summer 2025 and Spring 2026','2024 年秋季、2025 年夏季、2026 年春季')}</p>
+          <p>${t('Eligibility requires at least 12 credits, a term GPA of 3.80 or higher on a 4.00 scale, and no incomplete grades.','入选者须在当学期注册至少 12 学分，学期 GPA 不低于 3.80 / 4.00，且无 I（未完成）成绩。')}</p>
+          <p><strong>${t('ArtCenter Game Jam Most On-Theme Award, twice','2 次获 ArtCenter Game Jam 最佳主题契合奖')}</strong><br>${t('Spring 2025 · '+hexed+' / Fall 2025 · One Inch Away','2025 春《'+hexed+'》、2025 秋《一寸之遥》')}</p>
         </section>
         <section><h3>${t('Experience','实习经历')}</h3>${experience}</section>
         <section><h3>${t('Selected projects','项目经历')}</h3>${projects}</section>
@@ -91,7 +102,7 @@
           <p>${isCV?t("I am a game design student at ArtCenter College of Design, working across systems, narrative design, and playable prototyping. My projects explore how mechanics shape player decisions and emotional experiences, with playtesting guiding each iteration.","我是艺术中心设计学院的游戏设计学生，工作横跨系统、叙事设计与可玩原型。我的项目关注机制如何影响玩家决策和情绪体验，并用试玩来指导每一轮修改。"):t('I design games about the choices people make together. I use cards, code and playtests to explore how a rule can create trust, tension or a moment of connection.','我喜欢把人与人之间的关系写进游戏规则里。借助卡牌、代码和试玩，我探索一条规则如何让人彼此猜疑、相互信任，或在意想不到的瞬间靠近。')}</p><div class="print-details">susa525795546@gmail.com　·　+86 136 0114 6319</div>
         </div>
         <div class="profile-links">
-          <a class="journey-action" href="${zh?'Celine-CV-zh.pdf?v=36':'Celine-CV-en.pdf'}" download>${t('Download CV','下载简历')} <span>PDF</span> ↓</a>
+          <a class="journey-action" href="${zh?'Celine-CV-zh.pdf?v=37':'Celine-CV-en.pdf'}" download>${t('Download CV','下载简历')} <span>PDF</span> ↓</a>
           ${isCV?'<button class="cv-turn" data-screen="goals">'+go+arrow+'</button>':''}
         </div>
       </aside>

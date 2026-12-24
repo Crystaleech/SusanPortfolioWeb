@@ -207,11 +207,15 @@
     <link rel="stylesheet" href="atelier/edition.css?v=27">
     <link rel="stylesheet" href="atelier/binding.css?v=34">
     <link rel="preload" href="atelier/paint6/moderator-logo.svg" as="image">
-    <script defer src="atelier/planes/horizons.js?v=27"></script>
+    <script defer src="atelier/planes/horizons.js?v=28"></script>
     <script defer src="atelier/planes/print.js?v=27"></script>
-    <script defer src="atelier/planes/camera.js?v=27"></script>
+    <script defer src="atelier/planes/camera.js?v=33"></script>
     <script defer src="atelier/sketches.js?v=27"></script>
-    <script defer src="atelier/edition.js?v=27"></script>
+    <script defer src="atelier/edition.js?v=28"></script>
+<script defer src="atelier/print-cues.js?v=1"></script>
+    <link rel="stylesheet" href="atelier/scroll-atlas.css?v=4">
+    <script defer src="atelier/scroll-atlas.js?v=4"></script>
+    <link rel="stylesheet" href="atelier/handprint.css?v=3">
 </head>
 <body class="antialiased font-sans min-h-screen text-base selection:bg-accent/30 selection:text-white">
     <script>
@@ -225,7 +229,7 @@
 
     <!-- Nav: Lighter, floating feel -->
     <nav class="case-nav" style="--case-nav:#0f172a">
-        <a class="case-nav__back" href="projects.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg><span class="case-nav__long"><span class="lang-en">Back to Projects</span><span class="lang-zh">返回项目</span></span><span class="case-nav__short"><span class="lang-en">Projects</span><span class="lang-zh">项目</span></span></a>
+        <a class="case-nav__back" href="atelier/index.html?lang=en#title-moderator"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg><span class="case-nav__long"><span class="lang-en">Back to title</span><span class="lang-zh">返回标题</span></span><span class="case-nav__short"><span class="lang-en">Back</span><span class="lang-zh">返回</span></span></a>
         <div class="case-nav__items">
             <div class="case-nav__links">
                 <a class="case-nav__link" href="#overview"><span class="lang-en">Overview</span><span class="lang-zh">概览</span></a>
@@ -362,7 +366,7 @@
                 <div class="grid lg:grid-cols-2 gap-6 items-stretch">
                     <!-- Left: Video (scales to match right column height) -->
                     <div class="screenshot-card relative group media-video-card">
-                        <video controls muted playsinline preload="metadata" class="w-full block opacity-90 group-hover:opacity-100 transition-opacity">
+                        <video poster="Moderator/moderator-gameplay1.png" controls muted playsinline preload="metadata" class="w-full block opacity-90 group-hover:opacity-100 transition-opacity">
                             <source src="Moderator/moderator-demo.mp4" type="video/mp4">
                             Your browser does not support the video tag.
                         </video>
@@ -665,7 +669,7 @@
         <!-- Footer -->
         <footer class="py-12 border-t border-white/5 bg-[#0b0f19] text-center relative z-10">
             <p class="text-slate-200 text-sm leading-6 mb-4">
-                <a class="underline" href="contact.html#website-development"><span class="lang-en">This portfolio website was developed with AI-assisted coding.</span><span class="lang-zh">本作品集网站由 AI 代码辅助完成。</span></a>
+                <span class="lang-en">This portfolio website was developed with AI-assisted coding.</span><span class="lang-zh">本作品集网站由 AI 代码辅助完成。</span>
             </p>
             <div class="text-slate-500 text-xs font-mono uppercase tracking-[0.2em]">
                 <span class="lang-en">End of Line</span><span class="lang-zh">终端会话结束</span>

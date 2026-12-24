@@ -1,0 +1,128 @@
+/* One mountain painting, cut from the title planes. Off-white mist over
+   deep cyan; the red seal is reserved for rules and the starting stone. */
+@media screen {
+  html.wx-reading[data-edition=five] {
+    --sheet:#f3f2e6;--ink:#163644;--accent:#a13720;--rule:#25455332;
+    --width:min(81vw,1140px);--gap:clamp(55px,6.5vw,120px)
+  }
+  html.wx-reading[data-edition=five] body {
+    background-color:var(--sheet)!important;
+    background-image:linear-gradient(#f4f5e966,#eeefe455),var(--paper-grain)!important;
+    background-blend-mode:normal,soft-light
+  }
+  html.wx-reading[data-edition=five] .ed-book{position:relative;z-index:1}
+  html.wx-reading[data-edition=five] .ed-lead {
+    display:block;max-width:905px;padding:var(--gap) 0 2em;
+    text-align:center;text-wrap:pretty;line-height:1.72
+  }
+  html.wx-reading[data-edition=five] .ed-lead>p {margin:0 auto .65em;text-wrap:balance}
+  html.wx-reading[data-edition=five] .ed-lead>.grid {justify-content:center;flex-wrap:wrap;line-height:1.65}
+  html.wx-reading[data-edition=five] :is(.ed-drawing,.ink-binding,.ink-rider,.ink-valley,#systems>.ink-pass) {display:none!important}
+  html.wx-reading[data-edition=five] #overview>.ink-pass {height:clamp(120px,17vw,359px);mask-image:linear-gradient(#000 5%,transparent 98%)}
+  html.wx-reading[data-edition=five] #overview>.ink-pass::after {background:linear-gradient(var(--blackout),transparent 73%)}
+  .wx-mist,.wx-ending {width:100%;height:100%;display:block;object-fit:cover}
+  html.wx-reading[data-edition=five] main #overview>.ink-board {grid-template-columns:48% 46%;gap:6%;margin-top:1em}
+  html.wx-reading[data-edition=five] .ink-board .ink-prop {
+    width:139%;aspect-ratio:904/566;top:max(100px,calc(50svh - min(16vw,200px)));
+    mask:none;background:none;pointer-events:auto
+  }
+  html.wx-reading[data-edition=five] main .ink-prop::before,
+  html.wx-reading[data-edition=five] main .ink-prop::after,
+  html.wx-reading[data-edition=five] main .ink-view::before,
+  html.wx-reading[data-edition=five] main .ink-view::after {display:none!important}
+  .wx-board {
+    appearance:none;cursor:pointer;position:absolute;inset:0;display:block;
+    width:100%;height:100%;padding:0;border:0;background:none;touch-action:manipulation
+  }
+  .wx-board {outline:0;box-shadow:none;color:transparent;mask-image:radial-gradient(ellipse 73% 65%,#000 59%,transparent 95%)}
+  .wx-board canvas {position:absolute;inset:0;display:block;width:100%;height:100%}
+  .wx-plate {
+    mask-image:linear-gradient(90deg,transparent,#000 21%,#000 93%,transparent),
+      linear-gradient(transparent,#000 30%,#000 69%,transparent 99%);
+    mask-composite:intersect
+  }
+  html.wx-reading .wx-board:focus-visible {mask-image:none}
+  html.wx-reading .wx-board:focus-visible,html.wx-reading .wx-rule:focus-visible {outline:1px solid #b0492d;outline-offset:5px}
+  html.wx-reading[data-edition=five] main #overview>.ink-summit {
+    padding:0;--ink:#163644;--accent:#9e3d28;
+    margin-block:var(--gap);color:var(--ink)
+  }
+  html.wx-reading[data-edition=five] main .ink-summit :is(h2,h3,p){text-shadow:none}
+  html.wx-reading[data-edition=five] .ink-summit>h2 {text-align:center;margin-bottom:1.1em}
+  html.wx-reading[data-edition=five] main #setup table th {
+    background:none;border-bottom:1px solid #42696670;color:#214d52;font-weight:600
+  }
+  html.wx-reading[data-edition=five] main #setup .components-grid {column-gap:7%;row-gap:calc(var(--gap)*.74)}
+  html.wx-reading[data-edition=five] main table td {border-color:#23475521}
+  html.wx-reading[data-edition=five] main #systems table th {background:none;border-color:#42696670}
+  html.wx-reading[data-edition=five] main .table-wrap {padding:0}
+  html.wx-reading[data-edition=five] main #rules.ink-trial {padding-block:var(--gap)!important}
+  html.wx-reading[data-edition=five] main #rules.ink-trial>.panel {width:64%;max-width:70ch}
+  .wx-pine,.wx-falls {position:absolute;pointer-events:none;z-index:-1;display:block}
+  .wx-pine {
+    right:calc(50% - 50vw);top:1em;width:min(47vw,840px);
+    transform:scaleX(-1);mask-image:linear-gradient(transparent,#000 25%,#000 69%,transparent 98%),linear-gradient(90deg,#000 60%,transparent 98%);mask-repeat:no-repeat;mask-composite:intersect
+  }
+  html.wx-reading[data-edition=five] main .ink-wheel .ink-prop {background:none;mask:none}
+  html.wx-reading .ink-wheel svg {width:100%;overflow:visible}
+  html.wx-reading .ink-wheel svg g[transform] :is(circle,path){display:none}
+  html.wx-reading .ink-wheel g[transform] text {
+    fill:#23404a;font-size:44px;stroke:none
+  }
+  html.wx-reading .ink-wheel:lang(en) g[transform] text {font-family:Georgia,serif;font-size:26px;stroke-width:19}
+  html.wx-reading .ink-wheel .ink-prop g.ink-lit {filter:none}
+  html.wx-reading .ink-wheel g.ink-lit text {fill:var(--accent)}
+  html.wx-reading .ink-wheel svg :is(.ink-grow,.ink-counter){stroke-width:1.35;opacity:.45}
+  html.wx-reading .ink-wheel .ink-link {stroke-width:4}
+  html.wx-reading .ink-wheel ul li.ink-lit {background:none;color:var(--accent)}
+  .wx-rule {cursor:pointer;border:none;background:none;padding:0;font:inherit;color:inherit;letter-spacing:inherit;text-align:inherit}
+  html.wx-reading[data-edition=five] #design-reflection>.ink-tests {
+    position:relative;margin-block:var(--gap);padding-block:2.5em
+  }
+  .wx-falls {
+    left:calc(50% - 50vw);top:50%;transform:translateY(-50%);
+    width:min(52vw,1020px);mask-image:linear-gradient(90deg,#000 60%,transparent 99%),
+      linear-gradient(transparent,#000 32%,#000 68%,transparent);
+    mask-composite:intersect
+  }
+  html.wx-reading[data-edition=five] .ink-horizon {background:none;height:clamp(252px,36vw,700px);margin-top:var(--gap)}
+  html.wx-reading[data-edition=five] .wx-ending {object-position:65% center}
+  html.wx-reading[data-edition=five] main .ink-copy p {text-wrap:pretty}
+  html.wx-reading[data-edition=five] main>.wx-river {
+    position:fixed;pointer-events:none;inset:0;display:block;z-index:4;
+    width:100%;height:100%;max-width:none;margin:0!important;
+  }
+  html.wx-reading[data-edition=five] main :is(#setup,#systems) {
+    margin-top:clamp(80px,12vw,226px)
+  }
+  html.wx-reading[data-edition=five] main #design-reflection {margin-top:var(--gap)}
+  html.wx-reading[data-edition=five] .ink-horizon {mask-image:linear-gradient(transparent,#000 25%)}
+}
+@media screen and (prefers-reduced-motion:no-preference){
+  @keyframes wx-brush {from{filter:opacity(.32);mask-size:100% 100%,12% 100%}to{filter:opacity(1);mask-size:100% 100%,105% 100%}}
+  @keyframes wx-fog {from{opacity:.25;filter:blur(6px)}to{opacity:1;filter:none}}
+  .wx-pine.wx-in {animation:wx-brush 1.45s cubic-bezier(.25,.72,.23,1) both}
+  .wx-falls.wx-in,.wx-ending.wx-in {animation:wx-fog 1.6s ease both}
+}
+@media screen and (max-width:960px), screen and (max-height:559px){
+  html.wx-reading[data-edition=five] .ink-board .ink-prop {
+    position:relative;top:auto;width:min(110%,540px);margin:0 auto 2em;left:0
+  }
+  html.wx-reading[data-edition=five] #overview .ink-board.ink-theatre {display:block}
+  html.wx-reading[data-edition=five] main #rules.ink-trial>.panel {width:auto;margin-inline:auto}
+  html.wx-reading[data-edition=five] main #rules.ink-trial {padding-block:0!important}
+  html.wx-reading[data-edition=five] .wx-pine {
+    position:relative;width:min(93vw,590px);margin:0 calc(50% - 50vw) 1.25em auto;right:auto;top:auto
+  }
+  html.wx-reading[data-edition=five] .wx-falls {position:relative;top:auto;transform:none;width:min(100vw,650px);margin:0 auto .5em}
+}
+@media screen and (max-width:760px){
+  html.wx-reading[data-edition=five] {--width:86vw}
+  html.wx-reading[data-edition=five] .ed-lead {text-align:left}
+  html.wx-reading[data-edition=five] .ed-lead>.grid {display:block;margin-top:.9em}
+  html.wx-reading[data-edition=five] .ed-lead>p {text-wrap:pretty}
+  html.wx-reading[data-edition=five] .ink-board .ink-prop {width:112%;margin-inline:-6%}
+}
+@media print {
+  .wx-pine,.wx-falls,.wx-mist,.wx-ending,.wx-river{display:none}
+}

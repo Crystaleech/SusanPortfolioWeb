@@ -223,6 +223,10 @@
           c.save();c.globalAlpha=a;c.translate(...win(i));c.scale(z,z);c.transform(1,-.143,0,1,0,0);
           aura(c,0,0,18,14,'#ff692fce');box(c,-5,-3,10,6,'#ff6839');arrow(c,0,0,.22,light);c.restore();
         }
+        if(t>.59 && t<.84){
+          c.save();c.translate(...project(.68,0,0));c.scale(z,z);
+          window.PocketBroadcast?.(c,head+10*ease(t,.748,.84));c.restore();
+        }
         if(t>.688){
           // The train's signal races back along the catenary and out into
           // the two districts. Each lit pane is registered to its own plane.
@@ -378,6 +382,78 @@
       }
       c.restore();
     }
+    // An old save surfaces inside the health bar. The three hearts share
+    // one little house until its two outer panes detach. The middle heart
+    // is still the disk pixel that lands on the pause key a moment later.
+    const home=plate(696,396,g=>{
+      g.translate(348,198);
+      ink(g,'M-318 -166H315V148L303 164H-330V-154Z','#432e619c');
+      ink(g,'M-318 -166H315V148H-318Z','#fbdacb',6);
+      ink(g,'M-311 -161H311V144H-311Z',vert(g,-170,157,'#5c4082','#c37ea5','#f3aeab'));
+      ink(g,'M-314 -163H312V-119H-314Z','#71508a');
+      ink(g,'M-311 -161L305 -160L-305 -156L-309 127Z','#fff8d5');
+      for(let k=0;k<3;k++){
+        const x=190+39*k;
+        box(g,x,-156,33,32,k===2?'#f47498':'#ffdacc');
+        ink(g,['M197 -132H215','M237 -148H253V-132H237Z','M277 -148L292 -132M277 -132L292 -148'][k],k===2?ivory:plum,3);
+      }
+      // A tiny disk in the window title, with both label and shutter.
+      ink(g,'M-297 -156H-274L-266 -148V-126H-297Z',ivory);
+      box(g,-292,-156,17,11,plum);box(g,-290,-138,18,11,plum);
+      box(g,-290,-136,18,5,rose);
+      for(const [u,v,j] of [[-265,-76,6],[-207,-30,3],[237,-59,5],[65,-82,3],[182,12,3],[-64,-80,3]])star(g,u,v,j,ivory);
+      ink(g,'M-310 68L-247 46L-237 52L-207 31L-156 85L61 78L245 30L307 68V140H-310Z','#775994');
+      ink(g,'M-310 115L-246 68L-171 113L109 98L223 66L309 97V141H-310Z',plum);
+      ink(g,'M-151 93V-3L0 -84L155 -4V91Z','#442f6c');
+      ink(g,'M-152 89V1L0 -79L153 1V90Z','#76497a');
+      ink(g,'M-113 -16V-71H-86V-23M-183 11L-175 -4H-156V-15H-136V-26H-116V-37H-96V-48H-76V-59H-56V-70H-36V-81H-16V-92H16V-81H36V-70H56V-59H76V-48H96V-37H116V-26H136V-15H156V-4H175V11L0 -74Z','#ffcb95');
+      ink(g,'M-171 12L1 -74L175 12L149 3L0 -61L-149 8Z',plum);
+      for(const x of [-92,0,92]){
+        box(g,x-33,-5,66,91,'#452f62');
+        box(g,x-29,0,58,82,'#c0788a');
+        box(g,x-24,3,49,75,'#f7ad8f');
+        aura(g,x,44,60,67,'#ffe29aae');
+      }
+      box(g,-169,85,338,6,ivory);box(g,-181,92,365,10,'#593965');
+      box(g,-310,133,618,7,'#775184');
+      hatch(g,216,117,20,18,4,'#2a1d5236');
+      nib(g,-314,-119,310,-120,'#553570',3);dust(g,-313,-153,619,295,'#48285461',490,1.3);
+    });
+    function memory(c,cx,cy,t){
+      const show=ease(t,.391,.403),rip=ease(t,.419,.448);
+      if(!show||rip===1)return;
+      c.save();
+      c.translate(cx,cy-42*show);
+      const open=.14+.86*show;
+      c.scale(open,open);
+      const tear=Math.sin(Math.PI*ease(t,.416,.439));
+      for(const j of [-1,1,0]){
+        c.save();
+        const drop=j===0?ease(t,.425,.442):rip;
+        c.globalAlpha=show*(1-ease(drop,.56,1));
+        c.translate(j*drop*365,drop*drop*(j===1?-260:300));
+        c.rotate(j*drop*.52);
+        // Separate panes fracture on the same pixel grid as the health bar.
+        const x0=j<0?-348:j>0?46:-46,w=j?302:92;
+        const shear=j*tear*16;
+        c.drawImage(home,x0+348,0,w,396,x0+shear,-198,w,396);
+        if(j){
+          const d=j*92+shear;
+          aura(c,d,40,49,48,'#fffbdd83');
+          heart(c,d,40+Math.sin(300*t+j)*2,3.2);
+        }
+        c.restore();
+      }
+      if(tear>.01)for(let j=0;j<15;j++){
+        const side=j%2?1:-1;
+        const u=side*(46+tear*13+368*rip*((j%3)+1)/3);
+        const y=(j*47)%290-136;
+        c.globalAlpha=tear*.87;
+        box(c,u,y,side*(12+j%6*13),j%4+2,j%3?ivory:'#922266');
+        box(c,u+side*33,y+14,6,6,'#fff9d6');
+      }
+      c.restore();
+    }
     // The pixel printed on the label is the player. Follow it in one
     // coordinate system all the way from the shutter to the actual moon.
     const jumps=[[.273,568,126],[.391,687,222],[.496,830,163],[.595,957,150],[.716,1163,314]];
@@ -439,6 +515,16 @@
           });
         }
         c.drawImage(shutter,-91-19*click,-214,248.5,190);
+        // The damaged label sheds strips of its own ink before the dive.
+        const fault=Math.sin(Math.PI*ease(t,.117,.251));
+        if(fault>0){
+          for(let j=0;j<11;j++){
+            const b=(j*71)%197,dx=(j%2?1:-1)*fault*(13+9*Math.cos(t*172+j));
+            const x=(j*73)%226-137;
+            box(c,x,b,96,2+j%4,j%3?'#883665':'#fffcdd');
+            c.drawImage(disk,(x+249)*2,(b+249)*2,192,(j%4+2)*2,x+dx,b,96,j%4+2);
+          }
+        }
 
         c.restore();
       }
@@ -458,7 +544,9 @@
         const pos=v=>project(.46,X+(U-X)*v,Y+(V-Y)*v-4*v*(1-v)*[55,61,55,65][i]);
         const [cx,cy]=pos(u),fade=1-ease(t,.716,.762);
         if(fade){
+          memory(c,cx,cy,t);
           for(let k=1;k<=5;k++){
+            if(t>.391&&t<.448)continue;
             const v=u-k*.036;
             if(v<0)continue;
             const [a,b]=pos(v);
@@ -478,5 +566,3 @@
   }
   Object.assign(window.PocketIntros,{moderator,vere});
 })();
-
-
