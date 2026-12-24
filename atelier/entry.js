@@ -9,7 +9,8 @@
   target.hash=route==='website-development'?route:page==='home'?(route||'home'):page;
   if(!target.searchParams.has('lang')){
     try{
-      const lang=localStorage.getItem('siteLang');
+      // Keep the old homepage link in English even after a visit in Chinese.
+      const lang=page==='home'?'en':localStorage.getItem('siteLang');
       if(lang==='en'||lang==='zh')target.searchParams.set('lang',lang);
     }catch{}
   }
