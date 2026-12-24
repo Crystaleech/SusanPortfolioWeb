@@ -102,7 +102,7 @@
           <p>${isCV?t("I am a game design student at ArtCenter College of Design, working across systems, narrative design, and playable prototyping. My projects explore how mechanics shape player decisions and emotional experiences, with playtesting guiding each iteration.","我是艺术中心设计学院的游戏设计学生，工作横跨系统、叙事设计与可玩原型。我的项目关注机制如何影响玩家决策和情绪体验，并用试玩来指导每一轮修改。"):t('I design games about the choices people make together. I use cards, code and playtests to explore how a rule can create trust, tension or a moment of connection.','我喜欢把人与人之间的关系写进游戏规则里。借助卡牌、代码和试玩，我探索一条规则如何让人彼此猜疑、相互信任，或在意想不到的瞬间靠近。')}</p><div class="print-details">susa525795546@gmail.com　·　+86 136 0114 6319</div>
         </div>
         <div class="profile-links">
-          <a class="journey-action" href="${zh?'Celine-CV-zh.pdf?v=37':'Celine-CV-en.pdf'}" download>${t('Download CV','下载简历')} <span>PDF</span> ↓</a>
+          <a class="journey-action" href="${zh?'Celine-CV-zh.pdf?v=38':'Celine-CV-en.pdf'}" download>${t('Download CV','下载简历')} <span>PDF</span> ↓</a>
           ${isCV?'<button class="cv-turn" data-screen="goals">'+go+arrow+'</button>':''}
         </div>
       </aside>
