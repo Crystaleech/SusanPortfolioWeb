@@ -25,6 +25,7 @@ html[data-edition=court] body .case-nav.reading{
   position:absolute;inset:0;pointer-events:none;width:100%;height:100%;z-index:-1;
   background:radial-gradient(ellipse 64% 77% at 22% 51%,#861b2e42,#64072200);
 }
+.court-water{position:absolute;left:0;width:100%;z-index:-1;pointer-events:none;max-width:none}
 .page,footer{position:relative;z-index:1}
 /* The full-bleed ending can extend under the scrollbar. Clip the painting at
    the page edge without creating a scroll container for the sticky cards. */
@@ -52,8 +53,19 @@ html[data-edition=court]:lang(zh) main.page :is(h3,.label){
 html[data-edition=court] main.page p {margin:.94em 0 0;max-width:none}
 html[data-edition=court] main.page h3+p{margin:0}
 html[data-edition=court] main.page .ed-front {
-  height:max(540px,100svh);
-  mask-image:linear-gradient(black 76%,transparent 100%);
+  height:max(540px,100svh,38vw);background:transparent;
+}
+/* The loss of contrast belongs to the last steps, not the lettering or the arrow. */
+html[data-edition=court] main.page .ed-front .ed-paint{
+  mask-image:linear-gradient(black var(--first-step,74%),#0009 var(--last-step,83%),transparent var(--waterline,96%));
+}
+html[data-edition=court] main.page .ed-front::before{
+  mask-image:linear-gradient(black 72%,transparent 100%);
+}
+/* Anchor the carpet and the two cut-card edges to the paper. Keep the skyline,
+   drapes, drifting dust and light moving above them. */
+.ed-scene :is([data-depth="0.43"],[data-depth="0.43"]+.moving-ink,[data-depth="0.8"],[data-depth="1"]){
+  transform:none!important;
 }
 html[data-edition=court] main.page .ed-front::after{content:none}
 @media(min-aspect-ratio:11/10) and (min-width:761px){
@@ -178,8 +190,12 @@ html[data-edition=court] footer.minimal-footer{margin:0;border:none;position:rel
 
 @media(max-aspect-ratio:11/10),(max-width:760px){
   html[data-edition=court] main.page .ed-front{height:clamp(540px,93svh,1000px)}
+  html[data-edition=court] main.page .ed-front::before{
+    background:linear-gradient(transparent 33%,#190b1896 57%,#180b18b8 73%,#180b1838 90%);
+    mask-image:linear-gradient(black 78%,transparent 100%);
+  }
   html[data-edition=court] main.page .ed-front .ed-mark{width:min(48vw,27svh)}
-  html[data-edition=court] main.page .ed-front .ed-page-turn{bottom:6%}
+  html[data-edition=court] main.page .ed-front .ed-page-turn{bottom:clamp(10px,calc(13svh - 60px),6%)}
 }
 @media(max-width:960px){
   html[data-edition=court]{--width:86vw}
@@ -218,7 +234,7 @@ html[data-edition=court] footer.minimal-footer{margin:0;border:none;position:rel
   html[data-edition=court] main.page #current figure{position:relative;top:0}
 }
 @media print{
-  .case-nav,.ed-page-turn,.court-deal,.court-end,.court-silk{display:none}
+  .case-nav,.ed-page-turn,.court-deal,.court-end,.court-silk,.court-water{display:none}
   .court-acts{display:block}
   html[data-edition=court] main.page #reflection :is(p,.insight-block){max-width:none}
 }
