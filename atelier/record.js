@@ -86,8 +86,8 @@
         <section><h3>${t('Selected projects','项目经历')}</h3>${projects}</section>
         <section class="cv-skills"><h3>${t('Skills','专业技能')}</h3><dl>
           <dt>${t('Design','策划')}</dt><dd>${t('Systems, gameplay and level design, requirements analysis, design documentation, prototyping and playtest analysis','系统与玩法设计、关卡设计、需求拆解、策划案撰写、原型制作与试玩分析')}</dd>
-          <dt>${t('Development','开发')}</dt><dd>${['Unity','Unreal Engine','Git'].join(t(', ','、'))}</dd>
-          <dt>${t('Tools','工具')}</dt><dd>${['Excel','Confluence','Photoshop','Procreate','InDesign'].join(t(', ','、'))}</dd>
+          <dt>${t('Development','开发')}</dt><dd>${['Unity','Unreal Engine','Git','Perforce'].join(t(', ','、'))}</dd>
+          <dt>${t('Tools','工具')}</dt><dd>${['Excel','Figma','Photoshop','Procreate'].join(t(', ','、'))}</dd>
           <dt>${t('Languages','语言')}</dt><dd>${t('Mandarin Chinese (native) and English (fluent), including writing design documents and participating in project reviews in English','中文（母语）、英语（流利），可用英语撰写设计文档并参与项目评审')}</dd>
         </dl></section>`;
     const aims=isCV?'':`<header class="cv-heading"><h2>${go}</h2><span>NOTES　/　2026</span></header>`+
@@ -102,7 +102,7 @@
           <p>${isCV?t("I am a game design student at ArtCenter College of Design, working across systems, narrative design, and playable prototyping. My projects explore how mechanics shape player decisions and emotional experiences, with playtesting guiding each iteration.","我是艺术中心设计学院的游戏设计学生，工作横跨系统、叙事设计与可玩原型。我的项目关注机制如何影响玩家决策和情绪体验，并用试玩来指导每一轮修改。"):t('I design games about the choices people make together. I use cards, code and playtests to explore how a rule can create trust, tension or a moment of connection.','我喜欢把人与人之间的关系写进游戏规则里。借助卡牌、代码和试玩，我探索一条规则如何让人彼此猜疑、相互信任，或在意想不到的瞬间靠近。')}</p><div class="print-details">susa525795546@gmail.com　·　+86 136 0114 6319</div>
         </div>
         <div class="profile-links">
-          <a class="journey-action" href="${zh?'Celine-CV-zh.pdf':'Celine-CV-en.pdf'}?v=39" download>${t('Download CV','下载简历')} <span>PDF</span> ↓</a>
+          <a class="journey-action" href="${zh?'Celine-CV-zh.pdf':'Celine-CV-en.pdf'}?v=40" download>${t('Download CV','下载简历')} <span>PDF</span> ↓</a>
           ${isCV?'<button class="cv-turn" data-screen="goals">'+go+arrow+'</button>':''}
         </div>
       </aside>
