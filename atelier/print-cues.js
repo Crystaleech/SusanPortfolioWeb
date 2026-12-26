@@ -27,7 +27,7 @@
   const profiles={
     wonder:[180,1720,12],court:[112,1300,5],five:[-76,1410,8],
     evacuation:[179,1000,2],bitter:[61,1170,4],vere:[90,780,2],
-    sushi:[114,1080,6],moderator:[90,930,3],magnets:[-105,1220,6],
+    sushi:[114,1080,6],magnets:[-105,1220,6],
     milk:[74,870,6],zhuguang:[120,1520,9]
   };
   function print(node,id,delay=0,heading=false){

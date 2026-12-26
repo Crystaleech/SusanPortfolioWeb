@@ -1,5 +1,5 @@
 'use strict';
-// Stereo props for the two city stories and two thrillers. Cues are fractions
+// Stereo props for the city story and two thrillers. Cues are fractions
 // of the camera move, as in arrival-city.js / arrival-night.js. Decay constants,
 // propagation delays and contact noises are in seconds.
 const {PI,exp,sin,sqrt,min,max,abs}=Math, TAU=2*PI;
@@ -211,58 +211,6 @@ function evacuation(opts){
   done(.249,2.01);
 }
 
-function moderator(opts){
-  const {d,rand,sample,emit,hiss,ring,snap,gust,rub,done}=space(opts);
-  // Squeak on the cable, two unevenly spaced pairs of carrier rings.
-  rub(.42,1.12,.52,-.17,.039,1780);
-  for(const [t,p,a] of [[.679,.16,.48],[.725,.12,.39],[1.272,-.15,.66],[1.37,-.2,.95],[1.42,-.19,.55]]){
-    snap(t,p,.082*a,1351,.02);
-    ring(t,p,.048*a,[[420,.64,.014],[2011,.52,.031],[4319,.52,.036]]);
-  }
-  // Selector changes colour at 60% travel; stamp lands at maximum press.
-  const press=.244*d;
-  snap(.206*d,.081,.09,1920,.014);
-  snap(press-.026,-.068,.071,2450);
-  snap(press,-.086,.174,930,.029);
-  ring(press+.006,-.073,.107,[[144,1,.036],[317,.62,.012],[1128,.61,.013]],.12);
-  gust(press-.007,.079,-.17,.066,131,551,.2);
-  snap(press+.076,-.069,.069,1660);
-  rub(.237*d,.296,-.17,.24,.031,1921);
-  for(let j=0;j<11;j++)snap(press+.024*j,-.15+j*.031,.019*sample(.6,1.4),sample(640,950),.011);
-  // Reeling the sheets away reveals the two remaining halves of the clip.
-  const lift=.357*d;
-  snap(lift+.034,.19,.091,847);
-  rub(lift+.013,.79,.14,.01,.054,1646);
-  rub(lift+.154,.577,-.04,-.77,.037,728);
-  for(let k=0;k<8;k++){
-    const u=k/8;
-    snap(lift+.069+.522*u,.23+u*.36,.03*sample(.6,1.4),sample(1180,1383),.016);
-  }
-  const latch=.466*d;
-  ring(latch,-.01,.064,[[1162,.61,.034],[2350,.58,.029],[4921,.61,.046],[5567,.32,.036]]);
-  snap(latch,-.05,.14,1280,.029);
-  gust(latch-.36,.724,-.24,.028,97,487,.5,.11);
-  // The lit windows follow smoothstep. Solve for its inverse so each
-  // bogie pair passes the frame as a whole instead of clicking per window.
-  const wheels=hiss(65,218),vent=hiss(282,1123);
-  emit(.526*d,.336*d,-.65,(t,u)=>{
-    const s=TAU*(142*t-5*t*t);
-    return swell(u,.423)*(.055*wheels()+.026*vent()+.021*sin(s)+.011*sin(s*2.007+.08*sin(97*t)));
-  },.62);
-  for(const ix of [0,6,12,18,22]){
-    const u=.5-Math.sin(Math.asin(1-2*ix/22)/3);
-    const pass=(.59+.158*u)*d,p=-.45+ix/22*.95;
-    for(let k=0;k<2;k++){
-      const at=pass+.083*k;
-      ring(at,p,.077*(k?.53:.86),[[sample(68,90),.84,.067],[259,.43,.038],[673,.34,.021],[1260,.22,.028]],.076);
-      gust(at-.012,.062,p,.034,234,1821,.22);
-      gust(at-.019,.116,p,.053,68,264,.28);
-    }
-  }
-  gust(.693*d,1.303,.81,.026,407,2287,.43,-.66);
-  done(.15,1.37);
-}
-
 function vere(opts){
   const {d,rand,sample,emit,hiss,ring,gust,rub,snap,done}=space(opts);
   // Plastic track, shutter stop, head seek. The first two movements
@@ -305,4 +253,4 @@ function vere(opts){
   snap(.747*d,.337,.039,1665,.014);
   done(.168,1.14);
 }
-module.exports={bitter,evacuation,moderator,vere};
+module.exports={bitter,evacuation,vere};

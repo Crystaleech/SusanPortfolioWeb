@@ -112,33 +112,6 @@
        path('M647 280C755 362 738 531 580 549 Q765 544 744 327 Q738 360 720 369 Q723 314 647 280M684 441 Q689 488 760 481 L731 470L766 456Q710 475 684 441','#d64128')+
        star(697,202,.7,shine)+star(236,575,.46,shine)+star(519,88,.36,shine);
   }
-  function moderator(){
-    const green='#99ebbb', coal='#101c22', mid='#357b6e', coral='#f6684f';
-    const brackets=repeat(4,i=>g('translate('+(i%2?642:150)+' '+(i>1?507:143)+') scale('+(i%2?-1:1)+' '+(i>1?-1:1)+')',path('M0 0H45V6H6V45H0Z',green)));
-    const eye=path('M182 326 C266 222 341 200 400 206 C482 200 537 229 611 312 Q536 259 455 237 Q557 281 606 342 Q516 432 400 434 Q271 433 182 326Z',green)+
-      path('M183 304 Q271 161 419 186Q283 182 183 304 M239 409 Q318 485 463 454Q323 475 239 409 M603 345Q551 445 467 444Z',green)+
-      '<g class="dial">'+circle(393,316,109,coal)+ring(393,316,94,mid,8,'stroke-dasharray="3 7"')+ring(393,316,79,green,2)+
-      circle(393,316,54,coral)+circle(392,316,30,coal)+circle(363,292,14,rice)+circle(410,336,6,rice)+'</g>';
-    const back=quad(116,136,562,422,60,'#294e47','stroke="#11191c" stroke-width="7"')+
-      quad(129,110,555,416,55,'#768f76','stroke="#11191c" stroke-width="7"')+
-      quad(104,119,567,421,51,'#bbc7a2','stroke="#11191c" stroke-width="6"')+
-      quad(117,136,540,383,41,coal)+quad(131,148,510,352,32,'#183631')+
-      line('M135 305V195Q138 151 186 152H441','#477f70',4)+
-      line('M648 404V466Q636 515 592 511H291','#487063',3)+
-      repeat(4,i=>circle(133+i%2*510,145+(i>1?367:0),5,coal));
-    return path('M0 366 L785 152 L724 268 L800 253 L200 480 L42 502 L146 441Z','#1c483f')+
-      line('M10 387L682 184M403 440 L743 339',mid,2)+
-      g('rotate(-7 395 324)',back+g('translate(33 35) scale(.89)',brackets+eye)+
-      repeat(38,i=>line('M145 '+(171+i*8.3)+'H629',coal,2.2,'opacity=".28"'))+
-      line('M151 309H621',green,2.2,'class="sweep" opacity=".78"')+
-      quad(300,521,170,12,5,coal)+quad(306,525,105,4,2,green)+
-      circle(612,179,9,coral)+
-      path('M149 177 L201 162 H352 Q178 175 149 214Z','#d9f9de','opacity=".31"'))+
-      place(155,152,-13,1,path('M-65 -32 H78 L67 23 L-72 29Z',coral)+repeat(5,i=>path('M'+(-51+i*24)+' 14l21 -32 h10l-21 32Z',coal)))+
-      place(596,473,-7,1.3,path('M-38 -66L-38 46L-12 24L7 67L30 55L11 14L49 13Z',rice,'stroke="#0c1b20" stroke-width="6"')+
-      path('M-28 -45 V21L-12 8 L22 5Z',coral),'class="type-arrow"')+
-      path('M574 90L540 58L522 68Z M569 70L556 24L577 28Z M583 80L599 45L617 57Z',coral);
-  }
   function magnets(){
     const sun='#ffcf76', rose='#ee695b', mint='#81cee1', deep='#1b3151';
     const magnet=(base,low,bright,mirror=1)=>path('M-113 -106V28 C-113 182 115 183 115 28L115 -106H44V24 Q0 104 -45 24V-106Z',low,'stroke="'+deep+'" stroke-width="7"')+
@@ -195,8 +168,6 @@
     court:place(51,53,-13,.29,path('M-143 -82H143V82H-143Z',gold)+
       path('M-134 -77H134L0 33Z',rice)+line('M-140 -72L0 38L140 -72M-140 77L-31 17M140 77L31 17','#763529',8)+circle(0,15,37,red)+
       path('M-28 15Q0 -10 28 15Q0 39 -28 15Z',rice)+circle(0,15,10,'#5e251e'))+star(69,18,.44,rice),
-    moderator:quad(8,20,84,62,10,'#1d4140','stroke="#88c6a7" stroke-width="4"')+
-      path('M15 51 Q51 9 85 51 Q52 90 15 51Z','#b6e7c5')+circle(50,51,16,ink)+circle(50,51,8,'#fa6852')+circle(86,24,5,'#fd7961'),
     magnets:g('rotate(29 50 50)',path('M14 36H36V56A14 14 0 0 0 64 56V36H86V56A36 36 0 0 1 14 56Z','#f47165')+
       path('M50 70A14 14 0 0 0 64 56V36H86V56A36 36 0 0 1 50 92Z','#82c8de')+path('M14 15H36V34H14ZM64 15H86V34H64Z',rice)),
     vere:g('rotate(-12 50 50)',path('M14 12H72L86 26V86H14Z','#b298e8')+path('M28 12H69V39H28ZM24 49H75V82H24Z',ink)+path('M39 12H67V36H39Z','#89d7cb')+path('M37 63 Q37 52 49 60 Q62 52 62 63L50 76Z','#f28eb6')),
@@ -215,7 +186,7 @@
       line('M-39 -20Q-50 -9 -40 3M34 -30Q48 -20 40 -4',rice,3)),
     sushi:place(50,50,-17,1,quad(-36,-17,76,45,21,rice)+path('M-45 2Q-38 -37 2 -29 Q41 -31 46 -4 Q3 -8 -45 2Z','#f77b65')+line('M-32 -1L-17 -22 M32 -8L21 -25','#f6bf93',3)+path('M-9 -30L9 -29 L13 28H-7Z','#253e39'))
   };
-  const plates = {wonder,court,moderator,magnets,vere};
+  const plates = {wonder,court,magnets,vere};
   window.projectArt = {
     plate: id=>'<svg viewBox="0 0 800 660" fill="none" class="plate" aria-hidden="true">'+plates[id]()+'</svg>',
     mark: id=>'<svg viewBox="0 0 100 100" fill="none" class="insignia" aria-hidden="true">'+icons[id]+'</svg>'

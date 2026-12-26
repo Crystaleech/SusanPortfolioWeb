@@ -4,7 +4,7 @@ const fs=require('fs'),path=require('path'),cp=require('child_process');
 const ff=process.env.FFMPEG||'ffmpeg';
 const sr=44100,dir=path.join(__dirname,'../sound');
 const map=require('../sound/score.js');
-const fxSet={zhuguang:'porcelain',wonder:'hands',court:'table',five:'table',moderator:'night',vere:'night',evacuation:'night',bitter:'night',milk:'summer',sushi:'summer',magnets:'summer'};
+const fxSet={zhuguang:'porcelain',wonder:'hands',court:'table',five:'table',vere:'night',evacuation:'night',bitter:'night',milk:'summer',sushi:'summer',magnets:'summer'};
 const isScore=process.argv[2]==='music';
 let list=process.argv.slice(3);if(!list.length)list=Object.keys(map);
 const gain=x=>10**(x/20),db=x=>20*Math.log10(x||1e-10);

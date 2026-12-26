@@ -31,7 +31,7 @@ window.createDiorama = (scenery, air) => {
   let width = 0, height = 0, artHeight = 0, x = 0, y = 0, targetX = 0, targetY = 0;
   let start, touching = false, particles = [], lastAir = 0;
   const clamp = u => Math.max(-1,Math.min(1,u));
-  const colors = {zhuguang:'#fff3bc',wonder:'#162b37',court:'#ffe391',moderator:'#fff3ce',milk:'#ffffeb',
+  const colors = {zhuguang:'#fff3bc',wonder:'#162b37',court:'#ffe391',milk:'#ffffeb',
     five:'#fffef9',magnets:'#fffdda',sushi:'#ffce80',vere:'#fff1f4',bitter:'#c5dcff',evacuation:'#a3ffde',arrival:'#fffdd4',post:'#ffecae'};
   function seeded(name) {
     let n = [...name].reduce((v,s) => (Math.imul(31,v) + s.charCodeAt(0))>>>0, 113);
@@ -85,7 +85,7 @@ window.createDiorama = (scenery, air) => {
       const retired=pool.pop(); retired.remove(); retired.width=retired.height=1;
     }
     fitPatches();animatePatches(0);
-    particles=Array.from({length:id==='wonder'?11:('moderator'===id||id==='bitter'?5:10)},()=>({
+    particles=Array.from({length:id==='wonder'?11:(id==='bitter'?5:10)},()=>({
       a:rand(), b:rand(), radius:rand(), drift:rand(), phase:rand()*Math.PI*2
     }));
     scenery.dataset.scene=id;

@@ -35,19 +35,6 @@
     ink('M104 32Q115 29 125 36L110 37Z M127 21L137 9 141 12Z M132 27 L152 21 L151 25Z')+
     stroke(1.5,'M80 64Q66 74 47 71 M122 74L139 77 M145 39L148 61');
 
-  const green = '#4dbb84';
-  const tv =
-    ink('M37 15L113 7Q122 6 126 13L137 22L137 61 Q136 65 126 66 L112 69 L109 74L98 74L96 70L54 73L48 77L42 76L41 73 L27 69Q22 64 23 24Z')+
-    slab(paper,'M35 16L111 11 Q119 10 121 16 L126 60Q126 64 117 64 L40 68L29 65L27 25Z')+
-    ink('M41 21 Q64 15 95 17 Q101 17 102 25 L104 53 Q103 61 96 61 L42 63 Q34 64 34 57 L31 29 Q31 24 41 21')+
-    slab(green,'M37 27 Q55 18 96 22 L99 55 Q92 59 41 58Z')+
-    ink('M39 42 Q65 14 95 37 Q73 69 39 42Z M42 35Q60 16 83 28Q58 21 42 35')+
-    slab(paper,'M45 42 Q63 24 90 38 Q69 59 45 42')+dot(68,39,11)+dot(64,35,3,paper)+
-    dot(112,26,6)+dot(113,40,5)+stroke(1.6,'M109 26 L114 23 M110 41L115 38 M129 30L130 51M38 38L38 27 57 24',paper)+
-    stroke(2.7,'M109 51L118 50M110 56L118 55M37 73L28 75M64 11L58 5M67 10L85 2')+
-    ink('M5 31L19 34L4 36Z M9 20L13 15L21 27 M139 41L155 36L154 41ZM139 46L149 48L149 52Z')+
-    slab(green,'M15 53L19 44L20 56 L9 64 M127 13L136 1L139 7Z');
-
   function magnet(c, s) {
     return ink('M18 -31 L-10 -32 C-54 -29 -50 32 -11 32 L21 32 L21 9 L-10 10 Q-25 2 -13 -8 L22 -9L20 -32Z')+
       slab(c,'M13 -26L-6 -28 C-44 -27 -44 28 -10 28L15 26 L14 15L-10 15 C-32 9 -29 -14 -12 -13L16 -14Z')+
@@ -161,7 +148,7 @@
     ink('M57 26Q68 14 81 15L104 21L106 25Q82 31 57 26Z')+dot(81,14,6)+dot(82,12,2,'#fff6e1')+
     stroke(2,'M62 52Q67 58 78 59M68 23L82 20',paper))+
     spark(47,15,.85,'#de7732')+spark(29,58,.55)+spark(122,12,1.1,'#d87531');
-  const drawings = {zhuguang,wonder:umbrella, court:raven, moderator:tv, magnets, vere:disk, milk:blaster, five:swirl, sushi, bitter, evacuation};
+  const drawings = {zhuguang,wonder:umbrella, court:raven, magnets, vere:disk, milk:blaster, five:swirl, sushi, bitter, evacuation};
   window.labelInk = id => '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 80" aria-hidden="true" fill="none" stroke-linecap="round" stroke-linejoin="round">'+
     (drawings[id] || '') + '</svg>';
 })();

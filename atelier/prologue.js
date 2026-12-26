@@ -20,11 +20,6 @@ window.PocketOpening=(()=>{
         [15.4,19.65,'经过千难万险，她来到了一个意想不到的地方。','After countless trials, she arrives somewhere she never expected.']
       ]
     },
-    moderator:{lines:[
-      [.91,2.96,'一条帖子，几秒钟。','One post. Seconds to decide.'],
-      [2.96,5.06,'该让多少人看见？','Who gets to see it?'],
-      [5.06,7.62,'是混乱还是稳定，全都由你做决定。','Chaos or stability? It’s your call.']
-    ]},
     sushi:{lines:[
       [.94,4.46,'今天是你作为厨师在寿司店上班的第一天。','It’s your first day as a chef at a sushi restaurant.'],
       [4.46,6.65,'你能胜任这份工作吗？','Are you up to the job?']
@@ -160,9 +155,6 @@ window.PocketOpening=(()=>{
       case 'evacuation':
         cue(logo,.737,.94,[fade('scale(1.13)',0),fade('scale(1.055)',.47),fade('scale(1.041)',.26),end],line);
         cue(logo.querySelector('.ev-type span'),.803,.924,[{opacity:0},{opacity:1},{opacity:.12},{opacity:1}]);break;
-      case 'moderator':
-        cue(logo,.75,.896,stroke('inset(50% -6% 50% -6%)'),line);
-        cue(logo.querySelector('svg'),.768,.902,[fade('translateX(-5%)'),fade('translateX(1.5%)',.92),end],'steps(8)');break;
       case 'vere':cue(logo,.755,.89,stroke('inset(0 100% 0 0)'),'steps(14)');break;
     }
     cue(logo.querySelector('small'),.828,.925,[fade('translateY(6px)'),end]);

@@ -8,7 +8,6 @@
 html,body{margin:0;overscroll-behavior:none;background:#090e10;color:var(--paper);font-family:Inter,'Microsoft YaHei','PingFang SC',sans-serif}
 body{--accent:#cd3529;--shine:#f5d7a0;--color:#f6f1e4}
 body[data-world=court]{--accent:#993109;--shine:#ffcb68}
-body[data-world=moderator]{--accent:#13625e;--shine:#92fddb;--color:#acf6df}
 body[data-world=magnets]{--accent:#bd4059;--shine:#ffe5a3}
 body[data-world=vere]{--accent:#7740a2;--shine:#ecc1ff}
 button,a{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-decoration:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
@@ -45,7 +44,6 @@ button:disabled{cursor:initial}
 /* Full-bleed inks and a single object, with no painting under the copy. */
 body{--stock:#112528;--edge:#091518}
 body[data-world=court]{--stock:#431b1f;--edge:#221319}
-body[data-world=moderator]{--stock:#11332e;--edge:#091c1c}
 body[data-world=magnets]{--stock:#243e5b;--edge:#172540}
 body[data-world=vere]{--stock:#32254f;--edge:#1c152f}
 .gallery{background:var(--stock);transition:background-color .55s}
@@ -149,10 +147,6 @@ kbd{font:400 11px Inter;display:inline-grid;place-items:center;min-width:22px;pa
 @keyframes breathe{from{opacity:.58}to{opacity:1}}
 /* Each menu keeps its own lettering and action feedback. */
 .lockup h1 svg{display:block}
-[data-world=moderator] .lockup h1{width:min(36vw,71svh,695px);padding:6px 0;color:#c7f7e7}
-[data-world=moderator] #explore{border:1px solid #8bfcdf;background:repeating-linear-gradient(0deg,#0e453fdd 0 2px,#10423deb 2px 4px);box-shadow:inset 0 0 12px #9effda19,0 0 20px #38ffae18;font-family:Inter,'Microsoft YaHei',sans-serif;text-transform:uppercase}
-[data-world=moderator] #explore:before,[data-world=moderator] #explore:after{clip-path:none;background:transparent;filter:none;opacity:1;transform:none;inset:6px auto 6px -1px;width:4px;background:#c3f6e4}
-[data-world=moderator] #explore:after{left:auto;right:-1px}
 [data-world=magnets] .lockup h1{width:min(40vw,75svh,760px)}
 [data-world=magnets] #explore{font-family:Inter,'Microsoft YaHei',sans-serif;text-transform:uppercase;color:#273258;text-shadow:none;background:#ffe49d;box-shadow:inset 0 4px #fff2cc,0 5px #d07a50,0 8px #1a1b43;outline:3px solid #172341}
 [data-world=magnets] #explore:active{translate:0 4px}
@@ -167,7 +161,6 @@ kbd{font:400 11px Inter;display:inline-grid;place-items:center;min-width:22px;pa
 [data-world=court]:lang(en) .lockup h1{font-size:min(5.2vw,10.6svh,95px);letter-spacing:-.065em}
 @media(max-width:720px),(max-aspect-ratio:9/10){
   [data-world=magnets] .lockup h1{width:min(75vw,450px)}
-  [data-world=moderator] .lockup h1{width:min(67vw,415px)}
   [data-world=vere] .lockup h1{font-size:min(18vw,98px)}
   [data-world=court]:lang(en) .lockup h1{font-size:min(10.05vw,70px)}
   :lang(en) .chapter{letter-spacing:.13em;gap:10px}
@@ -224,7 +217,7 @@ kbd{font:400 11px Inter;display:inline-grid;place-items:center;min-width:22px;pa
   .copy{padding:0 0 10px}#explore{font-size:13px;min-height:36px;min-width:150px}
   #chapters{max-width:142svh}.tab-name,:lang(en) .tab-name{font:500 clamp(9px,1.57vw,12px)/1.1 Inter,sans-serif;letter-spacing:0;white-space:normal}
   #intro{min-height:0;align-items:center}.copy{padding:0 0 14px}
-  [data-world=moderator] .lockup h1,[data-world=magnets] .lockup h1{width:min(41vw,65svh)}
+  [data-world=magnets] .lockup h1{width:min(41vw,65svh)}
   [data-world=vere] .lockup h1{font-size:14svh}
   [data-world=court]:lang(en) .lockup h1{font-size:min(5.2vw,10svh)}
   [data-world=wonder] .lockup h1,[data-world=court]:lang(zh-Hans) .lockup h1{font-size:min(8.5vw,14svh)}

@@ -1,9 +1,8 @@
 'use strict';
 const { DatabaseSync } = require('node:sqlite');
-const { randomUUID, randomInt, createHash } = require('node:crypto');
+const { randomUUID, createHash } = require('node:crypto');
 const { join, dirname } = require('node:path');
 const rules=require('./atelier/play/rules.js');
-const posts=require('./atelier/play/MessageData.json');
 const file=process.env.POCKET_DB||join(process.env.LOCALAPPDATA||require('node:os').homedir(),'CelinePocket','scores.sqlite');
 require('node:fs').mkdirSync(dirname(file),{recursive:true});
 const db=new DatabaseSync(file);
@@ -19,15 +18,10 @@ const personal=db.prepare('SELECT score,bonus,rank FROM ('+ranks+') WHERE player
 const total=db.prepare('SELECT COUNT(*) AS n FROM records WHERE game=?');
 const sessions=new Map();
 function start(game){
-  const order=[];
-  if(game==='moderator'){
-    const pool=posts.map((_,i)=>i);
-    while(order.length<10)order.push(...pool.splice(randomInt(pool.length),1));
-  }
   if(sessions.size>=6000)sessions.delete(sessions.keys().next().value);
   const id=randomUUID();
-  sessions.set(id,{game,order,started:Date.now()});
-  return {id,order};
+  sessions.set(id,{game,started:Date.now()});
+  return {id};
 }
 setInterval(()=>{for(const [key,item] of sessions)if(Date.now()-item.started>3600000)sessions.delete(key)},60000).unref();
 module.exports=async (req,res,url)=>{
@@ -35,7 +29,7 @@ module.exports=async (req,res,url)=>{
   res.setHeader('Content-Type','application/json; charset=utf-8');
   const send=(code,data)=>{res.writeHead(code);res.end(JSON.stringify(data))};
   const bad=()=>send(400,{error:'invalid round'});
-  const match=url.pathname.match(/^\/api\/(play|scores)\/(sushi|moderator)$/);
+  const match=url.pathname.match(/^\/api\/(play|scores)\/(sushi)$/);
   if(!match)return send(404,{});
   const [,op,game]=match;
   const localPreview=req.headers.origin==='http://127.0.0.1:8771'&&req.headers.host==='127.0.0.1:8772';
@@ -64,16 +58,9 @@ module.exports=async (req,res,url)=>{
   const nick=name.trim().normalize('NFC');
   const player=createHash('sha256').update(visitor+'|'+nick.toLowerCase()).digest('hex');
   if(s.saved)return player===s.saved?send(200,personal.get(game,player)):bad();
+  if(Date.now()-s.started<59980)return bad();
   let result;
-  try{
-    if(game==='moderator'){
-      if(actions.length!==10)return bad();
-      result=rules.shift(posts,s.order,actions);
-    }else{
-      if(Date.now()-s.started<59980)return bad();
-      result=rules.replay(actions);
-    }
-  }catch{return bad()}
+  try{result=rules.replay(actions)}catch{return bad()}
   save.run(game,player,nick,result.score,result.bonus,Date.now());
   s.saved=player;
   send(200,personal.get(game,player));

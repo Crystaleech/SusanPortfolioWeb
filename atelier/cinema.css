@@ -4,7 +4,6 @@
 .scenery .moving-ink{position:absolute;pointer-events:none;will-change:transform}
 [data-world=wonder].title-open{--foil:#f1e6cc;--black:#181918;--canopy:radial-gradient(ellipse 76% 18% at 97% -3%,#0b2137d6 12%,transparent 91%);--well:#111416c7;--crop:43% 52%;--mobile:75%}
 [data-world=court].title-open{--foil:#ffde9c;--black:#1c0b0e;--well:#150809dd;--ceiling:#1c0706bf;--crop:57% 45%;--mobile:72%;--logo:min(20.5vw,36.2svh)}
-[data-world=moderator].title-open{--foil:#ffedd5;--flash:#fff6de;--well:#031c26bc;--ceiling:#022e3db3;--halo:#07242f81;--crop:61% 42%;--mobile:74%;--black:#04191d;--logo:min(40vw,64svh)}
 [data-world=magnets].title-open{--foil:#fff0cc;--well:#0d2d52bd;--black:#112548;--ceiling:#08467b91;--crop:57% 30%;--mobile:61%}
 [data-world=vere].title-open{--foil:#ffe4ff;--black:#231c43;--well:#1c183fdd;--ceiling:#393c69a8;--crop:65% 48%;--mobile:74%;--logo:min(28vw,53svh)}
 [data-world=milk].title-open{--foil:#fff4d3;--black:#091a30;--halo:#12408655;--crop:60% 50%;--mobile:74%;--well:#071964e3;--ceiling:#06447dba;--logo:min(34vw,56svh)}
@@ -41,11 +40,7 @@ body.title-open .gallery{min-height:0;height:100dvh;background:var(--black);isol
 @keyframes reveal-type{from{opacity:0;translate:0 .43em;filter:blur(4px)}}
 @keyframes open-menu{from{opacity:0;translate:0 .35em}}
 [data-world=court].title-open{--y:56%;--x:7%;--logo:min(22vw,36svh);--wash:linear-gradient(90deg,#13041573,transparent 50%)}
-[data-world=moderator].title-open{--x:6.5%;--y:63%;--logo:min(37vw,63svh);--cursor:#ff4a23;--wash:radial-gradient(ellipse 50% 68% at 18% 76%,#000e1ded 0%,transparent)}
-[data-world=moderator] #game-type{filter:drop-shadow(3px 2px #c93226)}
-[data-world=moderator] #game-type small{font-family:Inter,'Microsoft Yahei',sans-serif;font-weight:700;font-size:clamp(15px,1.3vw,25px)}
-[data-world=moderator] #game-menu button,[data-world=milk] #game-menu button{font-family:Inter,'Microsoft Yahei',sans-serif;font-weight:600;font-size:clamp(15px,min(1.35vw,2.3svh),32px)}
-[data-world=moderator] #game-menu button:before,[data-world=moderator] #game-menu button:after{clip-path:none;width:.4em;height:.4em}
+[data-world=milk] #game-menu button{font-family:Inter,'Microsoft Yahei',sans-serif;font-weight:600;font-size:clamp(15px,min(1.35vw,2.3svh),32px)}
 [data-world=magnets].title-open{--wash:linear-gradient(0deg,#071c3fcf,transparent 23%);--foil:#fff390}
 [data-world=magnets] #opening{inset:0;transform:none;width:100%;max-width:none}
 [data-world=magnets] #game-type{position:absolute;left:56%;top:25%;translate:-50% -50%;width:min(64vw,115svh);rotate:-4deg;display:grid;grid-template-columns:1fr 5.7fr 1fr;align-items:center;filter:drop-shadow(0 .25vw #00366526)}
@@ -157,14 +152,12 @@ body[data-page=credits] #folio{background:radial-gradient(ellipse 59% 83% at 50%
 
 /* Keep production links and authorship off the playing surface. */
 .in-game :is(.ct-kicker,.ct-meta,.ct-table>.ct-rubric,.ct-credit,.ct-links>a,.ct-film>p,
-.mdr-credit,.mdr-id,.mdr-copy>p,.mdr-links,.mg-kicker,.mg-credits){display:none}
+.mg-kicker,.mg-credits){display:none}
 .in-game .mg-world .mg-intro{padding-top:clamp(45px,8svh,120px)}
 .in-game .mg-world .mg-sky{flex:1 0 70svh}
 .in-game .mg-world .mg-bottom{min-height:21svh;display:grid;place-items:center}
 .in-game .mg-world .mg-controls{border:none}
 .in-game[data-world=magnets][data-page=detail] #back{color:#174358;filter:none}
-.in-game .mdr-status>span{display:none}
-.in-game .mdr-copy h2{margin-top:1.5em}
 .in-game .ct-intro .ct-summary{margin-top:2em}
 .in-game .memory p,.in-game .br-plate p{text-wrap:pretty}
 .title-open[data-world=wonder] .shade{background:radial-gradient(ellipse 28% 44% at 10% 69%,#03091191,transparent),var(--wash)}

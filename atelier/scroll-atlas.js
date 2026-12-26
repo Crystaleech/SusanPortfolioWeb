@@ -1,4 +1,4 @@
-/* The three illustrated records all use the document scroll position.
+/* The illustrated records all use the document scroll position.
    Only the artwork changes pose, and only once a passage reaches the reading line. */
 (() => {
   'use strict';
@@ -63,24 +63,11 @@
     const inset=(width-$('.ed-lead').offsetWidth)/2;
     const m=Math.max(8,Math.min(inset*.47,100)), w=width;
     const narrow=width<=860;
-    const chapters=all('main h2:not(.ed-lettering h2), #design-focus h3:first-child, .leaf-title>h3')
+    const chapters=all('main h2:not(.ed-lettering h2), .leaf-title>h3')
       .filter(h=>h.offsetHeight>0).map(h=>point(h)+h.offsetHeight*.48);
     const end=height-20;
     let out='';
-    if(id==='moderator'){
-      // Sagging power lines lead to the relay, crossing the gutter at each pole.
-      const track=[start-100,...chapters.filter((y,i,a)=>!i||y-a[i-1]>90),end].sort((a,b)=>a-b);
-      for(const [i,y] of track.entries()){
-        const x=m*(i%2?1.1:.73);
-        if(i){
-          const y0=track[i-1],x0=m*(i%2?.73:1.1);
-          for(const [offset,ink,f] of [[0,'#76b4ac',.2],[4,'#699990',.9],[-3,'#fc8758',-.8]]){
-            out+='<path fill="none" stroke="'+ink+'" stroke-opacity=".36" stroke-width="'+(narrow?.7:1.25)+'" d="M'+(x0+offset)+' '+y0+' Q'+(m*(.9+f))+' '+((y+y0)*.5)+' '+(x+offset)+' '+y+'"/>';
-          }
-        }
-        out+='<g transform="translate('+x+' '+y+') scale('+(narrow?.5:1)+')"><path stroke="#40646a" stroke-width="3" d="M-15 1L12-3M-9-6V5M8-8V4"/><rect width="7" height="7" x="-4" y="-4" fill="#f77950"/></g>';
-      }
-    }else if(id==='zhuguang'){
+    if(id==='zhuguang'){
       // The brass inlay links each exhibit. Leave a gap for the light at each junction.
       const x=m*.94;
       out='<path d="M'+x+' '+(start-95)+'V'+end+'" stroke="#b38957" opacity=".4"/>';
@@ -98,82 +85,6 @@
   const repeat=(n,painter)=>Array.from({length:n},(_,i)=>painter(i)).join('');
   const grain='<defs><filter id="atlas-tooth" x="-10%" y="-8%" width="120%" height="116%"><feTurbulence baseFrequency=".13 .07" type="fractalNoise" seed="19" numOctaves="2"/><feDisplacementMap in="SourceGraphic" scale="2.2" xChannelSelector="R" yChannelSelector="G"/></filter></defs>';
 
-  if(id==='moderator'){
-    // Keep the production notes after both groups of features.
-    const tech=$('#design-focus .content-panel:last-child>.grid');
-    const plan=tech && $('p',tech);
-    if(plan)tech.append(plan);
-    // A few overlapping voices begin on the tenement roofs. These are short
-    // extracts from the playable local feed, not extra lines in the manuscript.
-    // MessageZh / MessageData use the same order in both languages.
-    const voices={
-      5:['这也叫现代艺术？','Modern art is garbage.'],
-      8:['光是配色就值得再刷一遍。','absolutely breathtaking'],
-      11:['天都拧成一团了，还是那么美。','beauty exists in turbulence too'],
-      30:['最近报了个陶艺班。','Trying my hand at pottery classes'],
-      32:['街坊们一起画的壁画完工啦！','Organized a community mural project'],
-      37:['这么下去谁还敢开口？','Cancel culture is destroying free speech.'],
-      blocked:['•••','•••'],
-      pending:['Suspicious link detected...','Suspicious link detected...']
-    };
-    const voice=(i,cls='')=>'<span class="atlas-voice '+cls+'" data-cn="'+voices[i][0]+'" data-en="'+voices[i][1]+'"><i></i></span>';
-    const panel=$('#overview .delay-200');
-    const skyline=picture('atlas-metro',
-      '<svg class="dispatch" viewBox="0 0 700 470" aria-hidden="true">'+grain+
-      '<defs><radialGradient id="last-light" cx=".61" cy=".55" r=".57">'+
-      '<stop stop-color="#ffce8b"/><stop offset=".33" stop-color="#ad9b78"/><stop offset=".62" stop-color="#47797b"/><stop offset="1" stop-color="#0c2b38" stop-opacity="0"/></radialGradient>'+
-      '<linearGradient id="blue-roof" x2=".1" y2="1"><stop stop-color="#245062"/><stop offset="1" stop-color="#081e29"/></linearGradient></defs>'+
-      '<path fill="url(#last-light)" d="M0 0H700V470H0Z"/>'+
-      '<circle cx="392" cy="237" r="63" fill="#ffe8af"/>'+
-      '<g filter="url(#atlas-tooth)"><path fill="#b09677" d="M88 386V261H141V213H159V236H235V261H284V206H337V287H390V265H412V280H447V195H497V163H520V255H593V416Z"/>'+
-      '<path fill="#50686a" d="M0 416V260L148 221V288H192V245L238 232V269H255V225L292 218V325H335V304L364 294V342H461V258L507 244V303H576V344H620V450Z"/>'+
-      '<path fill="url(#blue-roof)" d="M143 440V284L195 276V340L233 329V364L293 350V294L330 285V371L438 351V318L541 302V127L594 102V174L663 138V87H700V460Z"/>'+
-      '<path d="M539 302L538 126 592 103 548 130 548 295M437 352V317L542 301 445 320V349" fill="#ffd6a6"/>'+
-      '<path fill="#0a2532" d="M0 467V343L116 291 306 386 487 347 637 252 701 264V471Z"/>'+
-      '<path fill="#071f2d" d="M173 339L168 120H180L191 339ZM131 145L220 146V155L128 152ZM133 177L223 176V184H133Z"/>'+
-      '<path d="M176 118L187 338" stroke="#eab786" stroke-width="2"/>'+
-      '<path d="M-10 119Q85 149 141 145Q361 240 748 38M-20 119Q84 166 205 146Q410 244 733 64M-10 134Q64 173 198 178Q399 263 720 102" stroke="#112934" stroke-width="3" fill="none"/>'+
-      '<path d="M331 285V370M594 105V243M665 140L688 144" stroke="#82a196" stroke-width="1.6"/>'+
-      repeat(4,i=>'<path transform="translate(565 '+(157+i*27)+')" d="M0 0L17-6V3L0 9ZM26-8L42-14V-6L26 0Z" fill="#ffdda2" opacity="'+(i%2?.78:.26)+'"/>')+
-      '<path d="M-9 420L307 378 704 214V254L369 403L363 487H343V412L0 460Z" fill="#071923"/>'+
-      '<path d="M300 380L700 214" fill="none" stroke="#d59965" stroke-width="2.5"/></g></svg>'+
-      voice(5,'sceptic')+voice(8,'delight')+voice(11,'afterthought'));
-    panel.prepend(skyline);
-    const grid=$('#gameplay .grid'),choices=grid.lastElementChild;
-    // The same eye as the screen above the tracks. The pupils and the extent
-    // of the broadcast belong to a single state, whichever way we enter it.
-    const tube=picture('atlas-tube',
-      '<svg viewBox="0 0 504 464">'+
-      '<defs><linearGradient id="atlas-emission" x1=".3" x2=".65" y2="1">'+
-      '<stop stop-color="#f13820"/><stop offset="1" stop-color="#fc8045"/></linearGradient>'+
-      '<pattern id="atlas-raster" patternUnits="userSpaceOnUse" width="6" height="5"><path stroke="#231923" stroke-width="1" opacity=".2" d="M0 0H6"/></pattern></defs>'+
-      '<g fill="none" stroke="#537379" stroke-width="2"><path d="M42 99Q50 176 134 203M58 78Q42 184 135 206M365 264Q438 302 479 235M375 261Q473 311 475 199"/></g>'+
-      '<g transform="translate(57 -34) rotate(-5 198 267)" filter="url(#atlas-tooth)">'+
-      '<path d="M20 374L17 161 43 145 375 152 382 371 359 388 18 391Z" fill="#04151d"/>'+
-      '<path d="M17 153L359 157 358 378 19 384Z" fill="#264452" stroke="#0a2533" stroke-width="6"/>'+
-      '<path d="M28 161L351 166 350 366 26 375Z" fill="url(#atlas-emission)"/>'+
-      '<path d="M31 163L347 167 35 169 31 263Z" fill="#ffd89f"/>'+
-      '<g class="monitor-eye"><path fill="#112936" d="M63 269Q189 166 319 267Q202 360 63 269Z"/>'+
-      '<g class="monitor-iris"><circle cx="198" cy="267" r="43" fill="#fb6335"/><circle cx="198" cy="267" r="30" fill="#142939"/><path fill="#fff6cf" d="M186 255H210V279H186Z"/></g></g>'+
-      '<g class="monitor-jam" fill="#112636"><path d="M74 238H300V252H74ZM112 253H315V280H112ZM88 281H271V292H88Z"/></g>'+
-      '<path d="M28 161L351 166 350 366 26 375Z" fill="url(#atlas-raster)"/>'+
-      '<path class="scan-wire" d="M34 267H346" stroke="#ffe0b2" stroke-width="3"/></g></svg>'+
-      '<div class="station-in">'+voice(32)+voice(30)+voice(5)+voice('blocked')+'</div>'+
-      '<div class="station-out">'+voice(32)+voice(30)+voice(5)+voice('blocked')+'</div>');
-    // Split the four choices around the monitor. The eye responds to each
-    // caption, so reading either side never requires scrolling past the others.
-    const brief=grid.firstElementChild;
-    brief.classList.add('atlas-signals');
-    grid.before(brief);
-    choices.classList.add('atlas-frequency');
-    grid.prepend(tube);
-    grid.classList.add('atlas-station');
-    const scope=$('#system .grid');
-    const city=picture('atlas-afterhours',voice('pending','suspicious'));
-    scope.firstElementChild.append(city);
-    endScene.innerHTML=voice(37,'last-post');
-    $('#design-focus').append(endScene);
-  }
   if(id==='vere'){
     // The title's window opens onto a second landscape. The status bar falls into
     // the frame; the pause key turns on its side to form the next landing.
@@ -305,8 +216,7 @@
   const spark=picture('atlas-relay','<i></i><b></b>');
   main.append(spark);
   function relay(start,end,chapters,m,narrow){
-    const path=[start-100,...chapters.filter((y,i,a)=>!i||y-a[i-1]>90),end].sort((a,b)=>a-b);
-    const stops=id==='moderator'?path:[start-100,...chapters,end].sort((a,b)=>a-b);
+    const stops=[start-100,...chapters,end].sort((a,b)=>a-b);
     if(id==='vere'){
       const svg=$('svg',trail);
       for(const [i,y] of stops.entries()){
@@ -328,7 +238,6 @@
       const y=at+(b-at)*(1-q)**2-(at-a)*(1-p)**2;
       const u=(y-a)/d;
       let x=m*.94;
-      if(id==='moderator') x=m*((k%2?1.1:.73)*(1-u)**2+2*1.1*u*(1-u)+(k%2?.73:1.1)*u*u);
       if(id==='vere') x=m*(.92+.2*(k%2?-1:1)*Math.cos(Math.PI*u));
       spark.style.transform='translate3d('+x+'px,'+y+'px,0)';
       spark.style.opacity=Math.min(1,(at-stops[0])/120,(end-at)/190);
@@ -377,36 +286,6 @@
     const halo=picture('atlas-refraction','<i></i><i></i><i></i>');
     hall.append(halo);
     beats.push([hall,t=>stage(hall,'lit',t>.3)]);
-  }
-  if(id==='moderator'){
-    const station=$('.atlas-station');
-    // Give deliberate pointing priority over a scroll settling underneath it.
-    // Releasing the row hands the sign back at the next reading threshold.
-    let resting=-1,aim=-1;
-    all('.atlas-frequency .content-panel').forEach((panel,i)=>{
-      panel.addEventListener('pointermove',e=>{
-        if(e.pointerType!=='mouse'||reduced.matches)return;
-        aim=i;stage(station,'step',i);
-      });
-      panel.addEventListener('pointerleave',()=>{aim=-1});
-      panel.addEventListener('pointerdown',()=>{if(!reduced.matches)stage(station,'step',i)},{passive:true});
-    });
-    beats.push([station,t=>{
-      const n=Math.min(3,Math.max(0,Math.floor((t-.17)*5.6)));
-      if(n!==resting && aim<0)stage(station,'step',n);
-      resting=n;
-    }]);
-    const skyline=$('.atlas-metro'),city=$('.atlas-afterhours');
-    // Pause on a pair of opposing voices. Later the demonstration of
-    // post_042 queues up over the terminal, then the city gets the last word.
-    beats.push([skyline,t=>stage(skyline,'traffic',t<.08?0:t<.33?1:t<.71?2:t<.91?3:4)]);
-    beats.push([city,t=>stage(city,'traffic',t<.22?0:t<.83?1:2)]);
-    beats.push([endScene,t=>stage(endScene,'traffic',t<.18?0:1)]);
-    const signals=$('.atlas-signals>.relative');
-    signals.append(picture('atlas-pulse'));
-    beats.push([signals,t=>signals.style.setProperty('--wire',Math.max(0,Math.min(1,(t-.14)*1.48)).toFixed(2))]);
-    const bars=$('#system .grid>.space-y-8');
-    beats.push([bars,t=>stage(bars,'live',t>.17)]);
   }
   if(id==='vere'){
     // Build the tear from staggered bands. The game views never move, but

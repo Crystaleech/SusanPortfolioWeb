@@ -34,7 +34,6 @@ window.mountFolio=(view,game,zh,page)=>{
     zhuguang:[t('游戏设计与文档','Game design and documentation')],
     wonder:[t('独立设计、规则与纸面原型','Solo design, rules & paper prototype')],
     court:[t('独立游戏设计与 Unity 原型','Solo design & Unity prototype')],
-    moderator:[t('独立设计与开发','Solo design & development')],
     magnets:[t('副导演、玩法程序','Associate director & gameplay programming')],
     vere:[t('核心概念、叙事方向与部分交互','Concept, narrative direction & selected interactions')],
     milk:[t('独立玩法设计与试玩迭代','Solo game design and playtesting')],

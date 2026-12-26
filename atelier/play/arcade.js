@@ -1,13 +1,13 @@
 window.PocketGames=Object.create(null);
 window.Arcade=(()=>{
-  const ids=['moderator','sushi','magnets','vere','court'];
+  const ids=['sushi','magnets','vere','court'];
   const assets=new Map();
   function load(file){
     if(assets.has(file))return assets.get(file);
     const promise=new Promise((resolve,reject)=>{
       const css=file.endsWith('.css'),el=document.createElement(css?'link':'script');
       if(css)el.rel='stylesheet';
-      el[css?'href':'src']='play/'+file+'?v=38';
+      el[css?'href':'src']='play/'+file+'?v=39';
       el.onload=resolve;el.onerror=()=>{assets.delete(file);reject(new Error(file))};
       document.head.append(el);
     });
@@ -18,7 +18,7 @@ window.Arcade=(()=>{
     const {root,zh}=options;
     root.dataset.game=id;
     const files=[(['magnets','vere'].includes(id)?'jump':id)+'.css',id+'.js'];
-    if(['sushi','moderator'].includes(id))files.push('scores.css','scores.js','rules.js');
+    if(id==='sushi')files.push('scores.css','scores.js','rules.js');
     if(id==='magnets')files.push('pole-paint.js','pole-paint.css');
     if(id==='court')files.push('court-audio.js');
     let left=false,unmount;

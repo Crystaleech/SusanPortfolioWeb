@@ -87,7 +87,7 @@
   .tiles {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    grid-template-rows: 1fr 1fr;
+    grid-template-rows: minmax(0, 1fr) minmax(0, 1.06fr);
     gap: 4mm;
     min-height: 0;
     height: 100%;
@@ -100,6 +100,7 @@
     background: #111B2B;
     padding: 2.5mm;
   }
+  .tile:last-child { grid-column: 1 / -1; }
   .tile .frame {
     min-height: 0;
     display: flex;
@@ -227,7 +228,7 @@
     color: #83CED0;
     font-size: 11.5pt;
   }
-  .url { margin: 1.5mm 0 0; color: #AFBAC9; font-size: 9.5pt; }
+  .url { margin: 1.5mm 0 0; color: #AFBAC9; font-size: 9pt; }
   .url a { color: #83CED0; }
   .page-foot {
     display: grid;
@@ -270,10 +271,6 @@
         <figure class="tile">
           <div class="frame"><img src="pdf-assets/oneinch-title.jpg" alt="One Inch Away title screen"></div>
           <figcaption>03 · One Inch Away</figcaption>
-        </figure>
-        <figure class="tile">
-          <div class="frame"><img src="pdf-assets/mod-queue.jpg" alt="Moderator queue screen"></div>
-          <figcaption>04 · Moderator</figcaption>
         </figure>
       </div>
     </div>
@@ -413,48 +410,6 @@
       <p>Team build. The screenshots show the co-op levels.</p>
       <p>Celine</p>
       <p>04</p>
-    </footer>
-  </section>
-
-  <section class="pdf-page">
-    <header class="page-head">
-      <p class="eyebrow"><span>04 · Individual</span><span>Playable prototype</span></p>
-      <h1 class="project">Moderator</h1>
-      <div class="rule"></div>
-      <p class="meta">Solo Developer · Unity · 2026</p>
-    </header>
-    <div class="project-layout">
-      <div class="media two">
-        <figure class="shot">
-          <div class="frame"><img src="pdf-assets/mod-queue.jpg" alt="Moderator queue with four actions"></div>
-          <figcaption class="cap">A post in the queue, with four action buttons. The case study names the actions Promote, Send, Limit, and Ban.</figcaption>
-        </figure>
-        <figure class="shot">
-          <div class="frame"><img src="pdf-assets/mod-metrics.jpg" alt="Moderator screen showing Security and Happiness"></div>
-          <figcaption class="cap">The same kind of screen after an action. It labels the two metrics Security 57 and Happiness 66.</figcaption>
-        </figure>
-      </div>
-      <div class="copy">
-        <div>
-          <h2>Concept</h2>
-          <p>A moderation prototype. Each post offers four actions, and the choice moves community happiness and information safety in different directions.</p>
-        </div>
-        <div>
-          <h2>My Contribution</h2>
-          <p>I designed and built the actions, the two metrics, and the selection of which material appears. The post text is not all my original writing.</p>
-        </div>
-        <div>
-          <h2>Design Focus</h2>
-          <p>For the example “Suspicious link detected...”, Promote changes happiness by 10 and safety by −20. Limit changes happiness by −5 and safety by 15. Send and Ban are in the prototype; this example does not assign numbers to them. No playtest revision is recorded.</p>
-        </div>
-        <a class="case-link" href="https://crystaleech.github.io/SusanPortfolioWeb/moderator.html?lang=en">View full case study</a>
-        <p class="url"><a href="https://crystaleech.github.io/SusanPortfolioWeb/moderator.html?lang=en">crystaleech.github.io/SusanPortfolioWeb/moderator.html?lang=en</a></p>
-      </div>
-    </div>
-    <footer class="page-foot">
-      <p>Content sources: AI-generated text and selected comments from YouTube, Douyin, and X, obtained using open-source repository resources and filtered to exclude personal identifiers.</p>
-      <p>Celine</p>
-      <p>05</p>
     </footer>
   </section>
 </body>

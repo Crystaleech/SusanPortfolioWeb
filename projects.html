@@ -318,38 +318,6 @@
             transform: scale(1.05);
         }
 
-        /* Moderator card: red accent, no overexposure */
-        .project-card[href*="moderator"] {
-            filter: none;
-        }
-        .project-card[href*="moderator"]:hover {
-            filter: none;
-        }
-        .project-card[href*="moderator"] .card-image {
-            filter: none;
-        }
-        .project-card[href*="moderator"]:hover .card-image {
-            filter: none;
-            transform: scale(1.05);
-        }
-        .project-card[href*="moderator"] .tech-frame {
-            color: #dc2626;
-        }
-        .project-card[href*="moderator"]:hover .tech-frame {
-            color: #f87171;
-        }
-        .project-card[href*="moderator"] .game-name,
-        .project-card[href*="moderator"]:hover .game-name {
-            color: #fff !important;
-            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5), 0 0 12px rgba(0, 0, 0, 0.4) !important;
-        }
-        .project-card[href*="moderator"] .tech-frame::after {
-            box-shadow: 0 0 18px rgba(220, 38, 38, 0.7), inset 0 0 12px rgba(220, 38, 38, 0.5) !important;
-        }
-        .project-card[href*="moderator"]:hover .tech-frame::after {
-            box-shadow: 0 0 26px rgba(248, 113, 113, 0.8), inset 0 0 16px rgba(248, 113, 113, 0.6) !important;
-        }
-
         /* One Inch Away card style */
         .project-card[href*="one-inches-away"] {
             filter: none;
@@ -674,7 +642,6 @@
         /* Responsive Design */
         @media (max-width: 1024px) {
             .projects-container { height: auto; margin-top: 0; }
-            .additional-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
             .projects-slider {
                 grid-template-columns: repeat(2, minmax(0, 1fr));
                 padding: 0 0.5rem 0.5rem;
@@ -698,6 +665,8 @@
         }
 
         @media (max-width: 480px) {
+            .project-group { padding-inline: 0; }
+
             .projects-slider {
                 padding: 0.7rem;
                 gap: 0.7rem;
@@ -731,7 +700,6 @@
             }
 
             .projects-container { height: auto; margin-top: 0; }
-            .selected-grid, .additional-grid { grid-template-columns: 1fr; }
         }
 
         .page-kicker {
@@ -742,8 +710,10 @@
             line-height: 1.6;
         }
         .additional-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-        @media (max-width: 1100px) {
-            .additional-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        @media (min-width: 681px) and (max-width: 1100px) {
+            .additional-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+            .additional-grid > .project-unit { grid-column: span 2; }
+            .additional-grid > .project-unit:last-child:nth-child(odd) { grid-column: 2 / span 2; }
         }
         @media (max-width: 680px) {
             .selected-grid, .additional-grid { grid-template-columns: 1fr; }
@@ -880,21 +850,6 @@
         <section id="additional" class="project-group">
             <h2 class="group-title"><span class="lang-en">Additional Projects</span><span class="lang-zh">其他项目</span></h2>
             <div class="projects-slider additional-grid">
-                <article class="project-unit">
-                    <a href="moderator.html?lang=en" class="case-card project-card" data-en="moderator.html" data-zh="moderator.html">
-                        <figure class="case-cover">
-                            <img src="Moderator/Screenshot (90).png" alt="Moderator screenshot">
-                            <span class="case-flag">SOLO</span>
-                        </figure>
-                        <div class="case-body">
-                            <h3><span class="lang-en">MODERATOR</span><span class="lang-zh">审核员模拟器</span></h3>
-                            <p class="case-blurb"><span class="lang-en">A data-driven simulation about balancing community happiness and information safety.</span><span class="lang-zh">一个数据驱动的模拟，权衡社区满意度与信息安全。</span></p>
-                            <p class="case-role"><span class="lang-en">Solo Developer</span><span class="lang-zh">独立开发</span></p>
-                            <p class="case-meta"><span><span class="lang-en">Playable Prototype</span><span class="lang-zh">可玩原型</span></span><span class="case-go"><span class="lang-en">View case study</span><span class="lang-zh">查看案例</span></span></p>
-                        </div>
-                    </a>
-                </article>
-
                 <article class="project-unit">
                     <a href="MilkManCrushing.html?lang=en" class="case-card project-card" data-en="MilkManCrushing.html" data-zh="MilkManCrushing-zh.html">
                         <figure class="case-cover">

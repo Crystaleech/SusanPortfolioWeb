@@ -1,18 +1,6 @@
 // Shared game rules. The server replays the moves using the same geometry.
 (function(global){
 'use strict';
-const decisions=['send','promote','limit','ban'];
-function shift(posts,order,actions){
-  if(actions.length>10)throw Error('shift');
-  let safety=60,joy=60;
-  for(const [i,key] of actions.entries()){
-    if(!decisions.includes(key))throw Error('action');
-    const d=posts[order[i]][key];
-    safety=Math.min(100,Math.max(0,safety+d.infoSafety));
-    joy=Math.min(100,Math.max(0,joy+d.happiness));
-  }
-  return {safety,joy,score:safety+joy,bonus:0};
-}
 function area(poly){
   let sum=0;
   poly.forEach(([x,y],i)=>{const q=poly[(i+1)%poly.length];sum+=x*q[1]-y*q[0]});
@@ -83,6 +71,6 @@ function replay(actions){
   }
   return k;
 }
-const rules={shift,decisions,kitchen,move,canPlate,area,replay};
+const rules={kitchen,move,canPlate,area,replay};
 if(typeof module!=='undefined')module.exports=rules;else global.PocketRules=rules;
 })(globalThis);

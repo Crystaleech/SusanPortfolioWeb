@@ -1,4 +1,4 @@
-/* Use the same geometry as the tower in horizons.js and the iris in bitter.js.
+/* Use the same geometry as the iris in bitter.js.
    The destination of one camera move becomes the origin of the next. */
 (()=>{
   const smooth=t=>t<=0?0:t>=1?1:t*t*(3-2*t);
@@ -15,80 +15,6 @@
   function shade(g,weight){
     const v=g.createRadialGradient(800,423,220,800,423,907);
     v.addColorStop(0,'#01031600');v.addColorStop(1,weight);rect(g,0,0,1600,900,v);
-  }
-  function moderator({art,pick,dot,ink,vert,aura,zh}){
-    const dark='#0d242e',paper='#ffe3ae',light='#bafadf',signal='#fa542e';
-    const cards=sheet(2400,1320),c=cards.getContext('2d');
-    rect(c,0,0,2400,1320,vert(c,0,1320,'#07111d','#0e2e36','#0a1b23'));
-    for(let i=0;i<50;i++){
-      const x=pick(0,2400);
-      rect(c,x,0,pick(.45,2),1320,'#92e6d210');
-    }
-    // The repeating window turns into one post in the review queue.
-    for(let i=0;i<5;i++)for(let j=0;j<4;j++){
-      const x=i*520-68,y=j*301+53,focus=i===2&&j===2;
-      c.save();c.translate(x,y);c.rotate(focus?-.054:pick(-.05,.05));
-      if(!focus)c.globalAlpha=.24;
-      rect(c,-7,12,416,242,'#010c16a1');
-      rect(c,0,0,417,243,focus?vert(c,0,245,'#ff815e','#eb4e3b'):'#598b85');
-      ink(c,'M385 243V211H417Z','#ab3b30');
-      ink(c,'M385 243H417V211Z',dark);
-      for(const a of [28,48,368,388]){
-        dot(c,a,12,6,dark);
-        ink(c,'M'+a+' 11 q-6 -41 9 -39 q10 0 9 15',dark,6);
-        ink(c,'M'+a+' 10 q-6 -40 9 -38 q9 0 9 14',paper,2);
-      }
-      dot(c,60,78,26,paper);dot(c,60,74,9,dark);dot(c,60,93,16,dark,7);
-      c.fillStyle='#142c34';c.font='bold 25px Consolas,monospace';
-      c.fillText(focus?'POST_042':'POST_0'+(30+j*5+i),108,89);
-      for(let k=0;k<3;k++)rect(c,34,132+k*23,pick(188,333),7,'#61272770');
-      if(focus){
-        c.lineWidth=7;c.strokeStyle=paper;c.lineCap='round';
-        for(let k=0;k<2;k++){
-          c.beginPath();c.ellipse(315+18*k,77-14*k,18,10,-.67,0,6.283);c.stroke();
-        }
-      }
-      c.restore();
-    }
-    return (g,t)=>{
-      const follow=ease(t,0,.18),up=ease(t,.108,.351),zoom=ease(t,.195,.495);
-      if(t<.51){
-        const s=1+1.19*follow+2.57*up+11*zoom**3;
-        lens(g,art,800+224*follow+37*up,450+47*follow-187*up,s);
-        // Wire supports in the near plane move faster than the train.
-        for(let i=0;i<3;i++){
-          const x=1670+i*740-3080*ease(t,.01,.234);
-          const w=i===1?95:44;
-          ink(g,'M'+x+' -20h'+w+'l-113 970h-'+w+'Z','#081b27');
-          ink(g,'M'+(x+w)+' -20l-113 970','#825444',4);
-        }
-      }
-      if(t<.376)return;
-      const open=ease(t,.376,.55),scan=ease(t,.466,.843);
-      g.save();
-      const w=92+756*open,h=85+391*open;
-      g.beginPath();g.rect(800-w,450-h,2*w,2*h);g.clip();
-      g.fillStyle=paper;g.fillRect(0,0,1600,900);
-      g.globalAlpha=ease(t,.402,.495);
-      const s=1+.51*ease(t,.598,.933);
-      g.translate(800,450);g.scale(s,s);
-      g.translate(-818-371*scan,-458-303*scan);
-      g.drawImage(cards,0,0);
-      const y=550+451*ease(t,.488,.897);
-      rect(g,0,y-82,2400,82,vert(g,y-82,y,'#c1ffdb00','#90ffcc4a'));
-      rect(g,0,y,2400,2,light);
-      g.restore();
-      if(t>.55){
-        g.save();g.globalAlpha=ease(t,.70,.9);g.translate(800,450);
-        g.rotate(-.054);
-        for(const ax of [-1,1])for(const ay of [-1,1]){
-          g.save();g.scale(ax,ay);ink(g,'M289 211H349V151',light,3);g.restore();
-        }
-        g.restore();
-      }
-      for(let y=0;y<900;y+=5)rect(g,0,y,1600,1,'#08152320');
-      shade(g,'#02101894');
-    };
   }
   function vere({art,pick,ink,dot,vert,aura,star}){
     const rose='#ffbace',navy='#2c2048',cream='#fff5ec';
@@ -283,6 +209,6 @@
       shade(g,'#000913e8');
     };
   }
-  Object.assign(window.PocketIntros,{moderator,vere,bitter,evacuation});
+  Object.assign(window.PocketIntros,{vere,bitter,evacuation});
 })();
 

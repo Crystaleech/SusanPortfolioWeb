@@ -1,6 +1,6 @@
 window.PocketScores=({root,zh,tone},game)=>{
   const t=(cn,en)=>zh?cn:en;
-  const sushi=game==='sushi',key='pocket21-'+game;
+  const key='pocket21-'+game;
   const read=k=>{try{return localStorage.getItem(k)}catch{return null}};
   const save=(k,v)=>{try{localStorage.setItem(k,v)}catch{}};
   const visitor=read('pocket-player')||Array.from(crypto.getRandomValues(new Uint8Array(16)),n=>n.toString(16).padStart(2,'0')).join('');
@@ -22,25 +22,22 @@ window.PocketScores=({root,zh,tone},game)=>{
   const local=()=>{try{return JSON.parse(read(key)||'[]')}catch{return []}};
   async function start(){
     try{session=await fetchData('play/'+game,{})}catch{
-      const pool=Array.from({length:120},(_,i)=>i),order=[];
-      while(order.length<10)order.push(...pool.splice(Math.floor(Math.random()*pool.length),1));
-      session={order};
+      session={};
     }
     return session;
   }
-  function board({result,actions,summary,restart,review,nickname}={}){
+  function board({result,actions,summary,restart}={}){
     if(cancelled||root.querySelector('.ps-curtain'))return;
     const screen=document.createElement('section');
     screen.className='ps-curtain';root.append(screen);
     const label=t('最高纪录','High scores');
     screen.innerHTML=`<div class="ps-card">
       <div class="ps-record">
-      <h2>${result?(sushi?t('收档','Time’s up'):t('下班','Shift complete')):label}</h2>
-      ${result?`<strong>${result.score}<small>${sushi?t(' 贯',' pcs'):t(' 分',' pts')}</small></strong><p>${summary}</p>
+      <h2>${result?t('收档','Time’s up'):label}</h2>
+      ${result?`<strong>${result.score}<small>${t(' 贯',' pcs')}</small></strong><p>${summary}</p>
       <form><input aria-label="${t('昵称','Nickname')}" placeholder="${t('填写昵称','Nickname')}" maxlength="24" required autocomplete="off"><button>${session.id?t('上榜','Post'):t('存本机','Save')}</button></form>
       <div role="status">${session.id?t('提交后昵称和最佳成绩在榜单公开。','Post your nickname and personal best publicly.'):t('离线局，仅保存在这台设备。','Offline round. Saved on this device only.')}</div>`:''}
-      <div class="ps-links"><button data-next>${result?t('再来一局','Play again'):t('返回','Back')}</button>
-      ${review?'<button data-review>'+t('复盘','Review')+'</button>':''}</div>
+      <div class="ps-links"><button data-next>${result?t('再来一局','Play again'):t('返回','Back')}</button></div>
       </div>
       <div class="ps-table"><h3></h3><ol></ol><nav><button data-prev aria-label="Previous">←</button><span></span><button data-more aria-label="Next">→</button></nav></div>
     </div>`;
@@ -65,7 +62,7 @@ window.PocketScores=({root,zh,tone},game)=>{
         li.innerHTML='<b>'+String(n).padStart(2,'0')+'</b><span dir="auto"></span><small></small><strong></strong>';
         li.querySelector('span').textContent=row.name;
         li.querySelector('strong').textContent=row.score;
-        if(sushi)li.querySelector('small').textContent='$'+row.bonus;
+        li.querySelector('small').textContent='$'+row.bonus;
         if(rank===n)li.className='ps-this';
         list.append(li);
       }
@@ -77,10 +74,9 @@ window.PocketScores=({root,zh,tone},game)=>{
     $('[data-prev]').onclick=()=>{offset=Math.max(0,offset-10);show()};
     $('[data-more]').onclick=()=>{offset+=10;show()};
     $('[data-next]').onclick=()=>{screen.remove();if(result)restart()};
-    if(review)$('[data-review]').onclick=()=>review(screen);
     if(result){
       const input=$('input'),form=$('form'),status=$('[role=status]');
-      input.value=nickname??read('pocket-name')??'';
+      input.value=read('pocket-name')??'';
       form.onsubmit=async e=>{
         e.preventDefault();
         const name=input.value.trim();

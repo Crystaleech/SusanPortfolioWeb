@@ -6,8 +6,6 @@ const featured = [
     line:["You and your companions investigate a local legend in a Jiangnan canal town. Combine cards and roll the dice to uncover clues. Your journal records mistakes alongside genuine leads. At the end of the chapter, decide which entries you can trust and piece together what happened.","你和同伴来到江南水乡，调查一则民间怪谈。你们要搭配手牌、掷骰寻找线索。笔记里既有发现，也有误判。到了章末，哪些记录可以采信？你们得据此还原真相。"]},
   {id:'court', name:["Tyrant’s Court",'朝堂之上'], genre:['Strategy · Multiplayer cards','权谋博弈 · 多人策略'], role:['Solo designer · Unity 6','独立设计 · Unity 6'], detail: 'Court',
     line:["At court, each piece of evidence gives you leverage over a rival. The more you hold, the harsher the Lord’s punishment if your own secrets come out. Decide when to expose a rival and when to protect yourself.","在朝堂上，你手里的证据越多，牵制对手的筹码就越多。可一旦自己的秘密暴露，君主降下的惩罚也会更重。你得判断何时揭发对手，何时先保全自己。"]},
-  {id:'moderator', name:['Moderator','审核员模拟器'], genre:['Simulation · Social systems','模拟经营 · 社会议题'], role:['Solo developer · Unity','独立开发 · Unity'],detail:'Moderator',
-    line:["As a community moderator, you have seconds to decide what to do with each post. Promote it, let it through, limit its reach or ban it. Enforce the rules too strictly and users leave. Be too lenient and harmful content spreads.","你是社区内容审核员。每条帖子只有几秒钟的处理时间，你得在推广、放行、限流和封禁之间做出选择。管得太严，用户会离开。放得太宽，有害信息就会扩散。"]},
   {id:'magnets',name:['One Inch Away','一寸之遥'],genre:['Co-op · Physics platformer','双人合作 · 物理平台跳跃'],role:['Gameplay developer · Game jam','玩法开发 · Game Jam'],detail:'Magnets',
     line:["You and your partner play two magnets longing for a hug. The closer you get, the harder you push each other away. Coordinate where you stand and when you jump to launch each other onto high platforms, collect the key and reach the exit together.","你和搭档是两块想要拥抱的磁铁，偏偏靠得越近，彼此的斥力就越强。商量好站位和起跳时机，借这股力把对方送上高台，拿到钥匙，一起抵达出口。"]},
   {id:'vere',name:['Vere','维尔'],genre:['Experimental · Platformer','实验交互 · 平台冒险'],role:['Concept & gameplay · Game jam','概念与玩法 · Game Jam'],detail:'Vere',
@@ -31,7 +29,7 @@ const games=featured.concat(extra.map(([id,en,cn,genre,genreZh,...files])=>({
    line:["You’re a forgotten teapot in a museum storeroom. The projection in the display case will last just four hours. Switch between teapot and human form to slip past the guards, find two keys and a keycard, and return to the spotlight.", "你是一把被遗忘在杂物间的茶壶。闭馆后，展柜里的替身投影只能维持四个小时。你得在茶壶和人形之间切换，避开保安，找齐钥匙和门禁卡，回到展厅的灯光下。"]}
 ]);
 // One sequence for cartridge labels, hardware controls and title-to-title navigation.
-const projectOrder=['magnets','vere','evacuation','sushi','court','moderator','bitter','zhuguang','milk','wonder','five'];
+const projectOrder=['magnets','vere','evacuation','sushi','court','bitter','zhuguang','milk','wonder','five'];
 const rank=new Map(projectOrder.map((id,i)=>[id,i]));
 games.sort((a,b)=>(rank.get(a.id)??rank.size)-(rank.get(b.id)??rank.size));
 const desk=$('desk');
@@ -132,7 +130,6 @@ function artTitle(p){
   if(p.id==='bitter')return window.remedyMark(zh);
   if(p.id==='evacuation')return '<span class="ev-type">EVACU<span>A</span>TION</span>';
   if(p.id==='magnets')return mark('pole-left')+window.mountMagnets.wordmark+mark('pole-right');
-  if(p.id==='moderator')return window.mountModerator.wordmark;
   return mark(p.id+'-logo');
 }
 function titleFrame(index){
@@ -172,7 +169,7 @@ const outdoors=()=>page==='home'||page==='post';
 // Every title, demo, game ending and legacy bookmark opens the same full record.
 const records = {
   wonder:'wonder-tales', vere:'vere', court:['tyrants-court','tyrants-court-zh'],
-  magnets:'one-inches-away', moderator:'moderator', bitter:'bitter-remedy', evacuation:'evacuation'
+  magnets:'one-inches-away', bitter:'bitter-remedy', evacuation:'evacuation'
 };
 function openRecord(id,replace=false){
   const record=records[id] || games.find(g=>g.id===id).files;
@@ -362,14 +359,14 @@ document.addEventListener('keydown',e=>{
   if(e.key==='Enter'||e.key===' '){e.preventDefault();if(!e.repeat)options[choice].click()}
 });
 // The existing feedback belongs to the scene, independent of its position on the desk.
-const feedback={wonder:587.33,court:196,moderator:329.63,magnets:659.25,vere:466.16,
+const feedback={wonder:587.33,court:196,magnets:659.25,vere:466.16,
   milk:369.99,five:311.13,sushi:440,zhuguang:523.25};
 view.addEventListener('click',e=>{
   if(games[current].caseStudy||!mix.enabled()||!e.target.closest('button'))return;
   const id=games[current].id, n=feedback[id];
   if(!n)return;
   note(n,.42,.05);
-  setTimeout(()=>note(n*(id==='moderator'?.75:1.5),.32,.035),60);
+  setTimeout(()=>note(n*1.5,.32,.035),60);
 });
 let start;
 main.addEventListener('touchstart',e=>{start=e.touches.length===1?e.touches[0]:null},{passive:true});

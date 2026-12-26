@@ -15,7 +15,7 @@
  --head:var(--book);
  scroll-padding-top:var(--bar);color-scheme:light;scrollbar-color:var(--rule) var(--sheet);
 }
-html:is([data-edition=court],[data-edition=vere],[data-edition=moderator]){color-scheme:dark}
+html:is([data-edition=court],[data-edition=vere]){color-scheme:dark}
 html[data-edition] *,html[data-edition] *::before,html[data-edition] *::after{box-sizing:border-box}
 html[data-edition] body{margin:0;padding:0;max-width:none;overflow-x:clip;background:var(--sheet)!important;color:var(--ink)!important;font:400 var(--body)/var(--leading) var(--sans);letter-spacing:.008em;text-align:left}
 html[data-edition]:lang(zh){--leading:1.9}
@@ -114,17 +114,13 @@ html[data-edition=milk] .card-grid{grid-template-columns:repeat(2,minmax(0,1fr))
 html[data-edition=milk] :is(.section,.highlight-box) :is(p,li){color:var(--ink)}
 
 /* The arcade projects */
-html:is([data-edition=vere],[data-edition=moderator],[data-edition=five]) #overview{display:block;background:none;min-height:0;max-width:none;padding:0;overflow:visible;margin:0 auto;width:100%}
-html:is([data-edition=vere],[data-edition=moderator]) #overview>.grid{display:block;max-width:none;padding:0}
-html:is([data-edition=vere],[data-edition=moderator]) #overview :is(.animate-fade-in,.glitch, .glitch-wrapper){animation:none;opacity:1;transform:none}
-html:is([data-edition=vere],[data-edition=moderator]) #overview>.absolute:empty{display:none}
-html:is([data-edition=vere],[data-edition=moderator]) #overview a.group{background:none;color:var(--accent);border-bottom:1px solid;padding:0 0 .35em;box-shadow:none;clip-path:none;letter-spacing:.04em;font:500 1em/1.4 var(--sans);text-transform:none}
-html:is([data-edition=vere],[data-edition=moderator]) #overview a.group:hover{color:white}
-html:is([data-edition=vere],[data-edition=moderator]) :is(.text-slate-500,.text-slate-400,.text-slate-300){color:var(--faint)}
-html[data-edition=moderator] #overview .delay-200{margin:0 auto;padding:var(--gap) 0;width:var(--width)}
-html[data-edition=moderator] #overview .bottom-8{position:static;animation:none;margin:-2em auto 1em;transform:none}
-html[data-edition=moderator] .content-panel>div.absolute:empty{display:none}
-html[data-edition=moderator] #ai-sources>.max-w-3xl{margin:0;padding:0;max-width:80ch}
+html:is([data-edition=vere],[data-edition=five]) #overview{display:block;background:none;min-height:0;max-width:none;padding:0;overflow:visible;margin:0 auto;width:100%}
+html[data-edition=vere] #overview>.grid{display:block;max-width:none;padding:0}
+html[data-edition=vere] #overview :is(.animate-fade-in,.glitch, .glitch-wrapper){animation:none;opacity:1;transform:none}
+html[data-edition=vere] #overview>.absolute:empty{display:none}
+html[data-edition=vere] #overview a.group{background:none;color:var(--accent);border-bottom:1px solid;padding:0 0 .35em;box-shadow:none;clip-path:none;letter-spacing:.04em;font:500 1em/1.4 var(--sans);text-transform:none}
+html[data-edition=vere] #overview a.group:hover{color:white}
+html[data-edition=vere] :is(.text-slate-500,.text-slate-400,.text-slate-300){color:var(--faint)}
 html[data-edition=vere] #overview>.grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);align-items:center;gap:2em 5vw;padding-bottom:var(--gap)}
 html[data-edition=vere] #overview .delay-100{display:contents}
 html[data-edition=vere] #overview .delay-100>:is(.content-panel,.pt-6){margin:0 0 0 var(--margin);padding:0;grid-column:1}
@@ -169,8 +165,6 @@ html[data-edition=court] .ed-pair #snapshot{background:none;border:none;box-shad
 html[data-edition=vere] #overview>.grid{grid-template-rows:auto 1fr auto}
 html[data-edition=vere] #overview .content-panel{align-self:end}
 html[data-edition=vere] #overview .pt-6{align-self:start}
-html[data-edition=moderator] .group>.absolute.opacity-0{opacity:1;align-items:flex-end;background:linear-gradient(transparent 72%,#03080ddd);pointer-events:none;font-size:14px;padding:12px}
-html[data-edition=moderator] .group>video+.absolute.opacity-0{align-items:flex-start;background:linear-gradient(#03080dc9,transparent 22%)}
 html[data-edition] :is(.section,.ed-pair,.grid-container,.panel) :is(p,li){font-size:var(--body)}
 
 /* Keep embedded manuscripts and tables in the same reading flow. */
@@ -193,7 +187,6 @@ html[data-edition=wonder] table{table-layout:fixed}
 html[data-edition=wonder] :is(.wt-gdd-node,.wt-gdd-chip){overflow-wrap:anywhere}
 html[data-edition=sushi] :is(.score-points,#scoring>div[style]){color:var(--accent)!important}
 html[data-edition] .media-caption,html[data-edition=magnets] #loop p[style]{color:var(--faint)!important}
-html[data-edition=moderator] pre{white-space:pre-wrap;overflow-wrap:anywhere}
 html[data-edition] :is(.grid-container>.card, .notebook>.card, main>section, #gdd){scroll-margin-top:1.6rem}
 html[data-edition=milk] .hero-label:before,html[data-edition=milk] .highlight-box:after{display:none}
 html[data-edition=court] .table-scroll{overflow-x:auto;max-width:100%}

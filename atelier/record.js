@@ -13,7 +13,7 @@
     ["I am especially interested in narrative-driven systems and player experience design, particularly in projects with strong emotional or worldbuilding elements.","我尤其关注叙事驱动的系统设计与玩家体验设计，特别是情感表达强烈或世界观构建突出的项目。"],
     ["6–12 Month Goal","6–12 个月目标"],
     ["The near-term design task is to turn one Wonder Tales chapter from the paper prototype into a digital slice, then test whether a new player can follow the investigator role without a facilitator.","近期的设计任务，是把 Wonder Tales 的一个章节从纸面原型做成数字切片，再测试新玩家能否在没有主持人的情况下理解调查者身份。"],
-    ["I will keep building technical prototypes in Unity when the question needs a playable response, as in Moderator and the Tyrant's Court demos.","当问题需要可玩的回应时，我会继续用 Unity 做技术原型，就像审核员模拟器和《朝堂之上》的 Demo。"],
+    ["When a design question calls for playtesting, I’ll build a Unity prototype, as I did for Tyrant’s Court.","如果设计上的问题需要通过试玩来验证，我会像做《朝堂之上》时那样，用 Unity 搭建原型。"],
     ["I still want production experience beside other designers, and I will keep using game jams to practice fast collaboration. Zhuguang remains a separate project I intend to continue.","我仍然希望在真实制作里和其他设计师一起工作，也会继续用 Game Jam 练习快速协作。《逐光》是我打算继续做的另一个项目。"],
   ];
   const arrow='<svg class="ic" aria-hidden="true"><use href="#arrow"/></svg>';
@@ -107,7 +107,7 @@
         </div>
       </aside>
       <div class="record-paper">${isCV?resume:aims}
-        <footer><a href="../CelinePortfolio.pdf" download>${t('Download the short portfolio PDF','下载精简作品集 PDF')} ↓</a><p id="site-note">${t('This portfolio website was developed with AI-assisted coding.','本作品集网站由 AI 代码辅助完成。')}</p></footer>
+        <footer><a href="../CelinePortfolio.pdf?v=2" download>${t('Download the short portfolio PDF','下载精简作品集 PDF')} ↓</a><p id="site-note">${t('This portfolio website was developed with AI-assisted coding.','本作品集网站由 AI 代码辅助完成。')}</p></footer>
       </div></article>`;
     photo(view.querySelector('.profile-print canvas'));
   };

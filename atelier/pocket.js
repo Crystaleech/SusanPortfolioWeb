@@ -5,7 +5,6 @@
     zhuguang:["Slip past the guards and return to the gallery before the projection fades.","趁替身投影还在，避开巡逻的保安，回到展厅的灯光下。"],
     wonder:["Investigate a folk tale with cards and dice. Even your notes can be wrong.","用卡牌和骰子调查民间怪谈，辨出笔记里的误判。"],
     court:["Expose a rival’s secrets before your own reach the throne.","趁自己的秘密还没传到君王耳中，先揭开政敌的把柄。"],
-    moderator:["Decide which posts get seen while keeping your community safe.","限时审核帖子，在社区满意度和信息安全之间取舍。"],
     magnets:["Two magnets who dream of a hug must push each other across the valley.","两块想要拥抱的磁铁，只能靠推开彼此越过峡谷。"],
     vere:["The interface is falling apart. Use the pieces as platforms.","界面坠入游戏世界，踩着碎片为维尔找出路。"],
     milk:["Race to collect milk on a slippery field while fending off your rivals.","在湿滑的场地里追着奶牛抢奶，还得提防对手开枪。"],
@@ -16,29 +15,36 @@
   };
   // Center X, Y and physical size in landscape / portrait, then resting angle.
   const layout=[
-    // The four lead slots read left to right above the console on both layouts.
-    [22.2,22.2,15,13,21,22,-11],
-    [47.8,13.6,13.2,38,18.2,22,-7],
-    [72.3,22.1,13.7,62.6,18.8,22,10],
-    [89.3,22,13.6,87,21.4,22,-7],
-    [10.2,46,13.4,13.1,40,21,8],
-    [26.1,50.1,12.2,86.9,40,21,-9],
-    [74,47.9,12.4,13,59,21,8],
-    [90.1,49.6,12.8,87,59,21,-11],
-    [10,73,12.6,13,79,21,-9],
-    [25.6,77.9,13.3,50,81,22,7],
-    [80.4,76.2,13.1,87,79,21,6]
+    // Read across each row. Keep the insertion path clear above the screen.
+    [10.2,24.6,13.8, 17.5,20.2,26.4,-10],
+    [26.9,18.1,13.6, 50,17.5,27,6],
+    [73.3,21.7,13.6, 82.5,20.2,26.3,-7],
+    [90,24.8,13.2, 13.3,40.2,21.6,9],
+    [18.2,49,14.7, 86.7,40.1,21.6,7],
+    [81.6,50.1,14.4, 13.3,60.1,21.6,-8],
+    [9.6,73.4,13.1, 86.7,60,21.6,-7],
+    [25.6,77.4,13.2, 17.5,79.9,26.1,8],
+    [74.1,77,13.4, 50,82.1,27,-9],
+    [90,74.1,13.1, 82.5,79.7,26.4,7]
   ];
   const drawings=`<svg class="desk-ink" viewBox="0 0 1600 920" preserveAspectRatio="none" aria-hidden="true" fill="none" stroke="#fcf5dd" stroke-linecap="round">
-    <path d="M566 232 Q532 161 600 158 C642 156 624 207 604 174 Q592 153 654 122" stroke-width="2.8" stroke-dasharray="10 12"/>
-    <path d="M637 122L659 118 646 139 M976 166 Q1030 219 938 253 L951 234 M936 254L965 256" stroke-width="4"/>
-    <path d="M316 563l-10 12m25 -3l-7 34m-27 -23l-8 3 M1302 339l34 -15m-23 28l25 -1m-37 -28l15 -17" stroke-width="4.4"/>
-    <path d="M443 837 Q388 897 364 863 Q348 839 377 840 Q400 839 436 850" stroke-width="2.6"/>
-    <path d="M124 171q18 -67 69 -38q29 14 1 29q-14 7 -9 -13q9 -25 34 -18" stroke-width="2.4" stroke-dasharray="16 9"/>
-    <g stroke-width="3"><path d="M1470 745l11 -21 13 19 23 1 -17 17 6 24 -22 -13 -21 12 7 -22 -18 -14 27 -3 M1481 724l-21 58"/>
-    <path d="M478 317Q491 354 507 359Q484 361 477 388Q474 363 444 357Q470 354 478 333L476 343 M1410 562L1418 580L1434 587L1417 591L1411 611L1404 592L1381 586L1402 581Z"/></g>
-    <path d="M82 270L97 280 119 277 109 294 113 312 94 304 74 310 82 289 72 275Z M1073 770L1081 789L1100 794L1080 799L1072 817L1067 800L1050 794L1068 788Z" fill="#ffdb87" stroke-width="1"/>
-    <path d="M272 389l-23 -2 M266 371l-15 -11 M1204 483l9 2 M146 274l7 -11 M520 668l22 7 M533 685l-5 13" stroke-width="4"/>
+    <path d="M566 146C649 218 759 158 734 106C717 72 674 110 719 138S866 91 824 196" stroke-width="3.6" stroke-dasharray="10 13"/>
+    <path d="M808 182L820 208L847 191" stroke-width="5"/>
+    <g stroke-width="4">
+      <path d="M433 541l19 4m-22 11l18 12m-37 6l6 16 M1145 351l31 -16m-27 33l25 -3m-40 -30l11 -19"/>
+      <path d="M486 354Q490 385 513 390Q485 395 483 423Q479 395 452 391Q477 385 483 362L481 369 M985 108L993 128L1011 134L992 142L986 166L978 142L954 135L976 128Z"/>
+      <path d="M101 456l10 -22 14 20 24 1 -18 17 6 24 -21 -13 -22 13 8 -24 -18 -15 25 -2 M111 434l-17 57"/>
+      <path d="M1471 554l-12 15m30 -11l6 27m8 -37l13 6 M272 333l8 13m8 -30l21 15"/>
+    </g>
+    <path d="M583 66L598 76 619 72 610 90 615 111 596 103 578 111 584 88 572 73Z M1125 551L1134 569L1154 575L1132 581L1124 599L1120 581L1100 575L1118 569Z" fill="#ffdb87" stroke-width="1"/>
+    <path d="M446 840 Q395 907 369 869 Q351 842 379 844 Q407 846 436 859 M1184 855q22 20 48 -1q18 -15 0 -23q-21 -5 -10 18q11 22 47 13" stroke-width="2.8"/>
+  </svg>
+  <svg class="pocket-ink" viewBox="0 0 390 690" preserveAspectRatio="none" aria-hidden="true" fill="none" stroke="#fcf5dd" stroke-linecap="round">
+    <g class="guide">
+    <path d="M122 203C162 219 195 194 175 187C152 180 165 215 206 194Q242 181 224 225" stroke-dasharray="5 6" stroke-width="1.8"/>
+    <path d="M216 217L222 231L234 224" stroke-width="2"/>
+    </g>
+    <path d="M99 465L104 476L114 479L103 483L99 495L94 483L82 479L94 476Z M292 476L301 471M296 483L307 484" stroke-width="2"/>
   </svg>`;
   window.mountPocket=(root,games,zh,open,play,arm)=>{
     const t=(en,cn)=>zh?cn:en, local=pair=>pair[+zh];

@@ -1,19 +1,19 @@
 /* Title-only palettes. The playable scenes are cached separately in cover-type.js. */
-body.title-open:is([data-world=moderator],[data-world=milk],[data-world=five]){
+body.title-open:is([data-world=milk],[data-world=five]){
  --cursor:currentColor;--sel:#fff;--crop:50% 50%;--mobile:50%;--black:#090a0e;--flash:#faf9f6;
 }
-.title-open:is([data-world=moderator],[data-world=milk],[data-world=five]) .shade{background:none}
-.title-open:is([data-world=moderator],[data-world=milk],[data-world=five]) .shade:after{opacity:.35;mix-blend-mode:soft-light}
-.title-open:is([data-world=moderator],[data-world=milk],[data-world=five]) #title-stage #opening{position:absolute;inset:0;display:block;transform:none;width:100%;max-width:none}
-.title-open:is([data-world=moderator],[data-world=milk],[data-world=five]) #game-type{position:absolute;width:max-content;pointer-events:none;text-align:center;filter:none}
+.title-open:is([data-world=milk],[data-world=five]) .shade{background:none}
+.title-open:is([data-world=milk],[data-world=five]) .shade:after{opacity:.35;mix-blend-mode:soft-light}
+.title-open:is([data-world=milk],[data-world=five]) #title-stage #opening{position:absolute;inset:0;display:block;transform:none;width:100%;max-width:none}
+.title-open:is([data-world=milk],[data-world=five]) #game-type{position:absolute;width:max-content;pointer-events:none;text-align:center;filter:none}
 .cover-name,.cover-caption{display:block;white-space:nowrap}
 .cover-caption{font:500 min(1.2vw,2.1dvh)/1.15 var(--caps);letter-spacing:.25em;text-indent:.25em;margin-top:.7em}
-.title-open:is([data-world=moderator],[data-world=milk],[data-world=five]) #game-menu{margin:0;position:absolute;color:#f6f7f8}
-.title-open:is([data-world=moderator],[data-world=milk],[data-world=five]) #game-menu button{font:500 clamp(17px,min(1.5vw,2.65dvh),41px)/1.18 var(--serif);letter-spacing:.14em;padding:0 .6em 0 .74em;min-height:6.3dvh;opacity:.78;text-shadow:none;transition:opacity .28s,scale .24s}
-.title-open:is([data-world=moderator],[data-world=milk],[data-world=five]) #game-menu button:lang(en){font-size:clamp(18px,min(1.84vw,3.17dvh),44px);letter-spacing:.04em}
-.title-open:is([data-world=moderator],[data-world=milk],[data-world=five]) #game-menu button.selected{opacity:1;scale:1.065}
-.title-open:is([data-world=moderator],[data-world=milk],[data-world=five]) #game-menu button:before{width:.34em;height:.34em;clip-path:none;background:currentColor;transform:rotate(45deg) translateY(-62%);transform-origin:center;top:48%}
-.title-open:is([data-world=moderator],[data-world=milk],[data-world=five]) #game-menu button:after{content:none}
+.title-open:is([data-world=milk],[data-world=five]) #game-menu{margin:0;position:absolute;color:#f6f7f8}
+.title-open:is([data-world=milk],[data-world=five]) #game-menu button{font:500 clamp(17px,min(1.5vw,2.65dvh),41px)/1.18 var(--serif);letter-spacing:.14em;padding:0 .6em 0 .74em;min-height:6.3dvh;opacity:.78;text-shadow:none;transition:opacity .28s,scale .24s}
+.title-open:is([data-world=milk],[data-world=five]) #game-menu button:lang(en){font-size:clamp(18px,min(1.84vw,3.17dvh),44px);letter-spacing:.04em}
+.title-open:is([data-world=milk],[data-world=five]) #game-menu button.selected{opacity:1;scale:1.065}
+.title-open:is([data-world=milk],[data-world=five]) #game-menu button:before{width:.34em;height:.34em;clip-path:none;background:currentColor;transform:rotate(45deg) translateY(-62%);transform-origin:center;top:48%}
+.title-open:is([data-world=milk],[data-world=five]) #game-menu button:after{content:none}
 
 body.title-open[data-world=five]{--black:#f2eedb;--crop:47% 49%;--cursor:#b73921;--sel:#ae3115}
 body.title-open[data-world=five] #game-type{top:27%;left:22%;translate:-50% -50%;color:#103a37}
@@ -24,14 +24,6 @@ body.title-open[data-world=five] #game-type{top:27%;left:22%;translate:-50% -50%
 [data-world=five] .cover-name i:nth-child(4){translate:-7% 9%;scale:1.09}
 [data-world=five] .cover-caption{font-size:min(1.14vw,2.1dvh);margin-top:1.05em;letter-spacing:.23em}
 body.title-open[data-world=five] #game-menu{left:22%;translate:-50%;top:49%;color:#103a37}
-body.title-open[data-world=moderator]{--crop:51% 48%;--black:#091918;--sel:#9cf1cc}
-body.title-open[data-world=moderator] #game-type{left:77%;top:34%;translate:-50% -50%;text-align:left}
-[data-world=moderator] .cover-name{font:800 min(5.75vw,10dvh)/1.04 'Microsoft YaHei',Inter,sans-serif;letter-spacing:.04em;transform:skew(-6deg);color:#effae8}
-[data-world=moderator] .cover-caption{font:600 min(1.21vw,2dvh)/1.3 Consolas,monospace;letter-spacing:.5em;text-transform:uppercase;margin:1.35em 0 0 -.48em;color:#a2dbc9}
-[data-world=moderator] .cover-name:lang(en){font:600 min(3.95vw,7dvh)/1 Inter,sans-serif;letter-spacing:-.04em}
-body.title-open[data-world=moderator] #game-menu{left:77%;top:54%;translate:-50% 0;align-items:flex-start}
-body.title-open[data-world=moderator] #game-menu button{font-family:Inter,'Microsoft YaHei',sans-serif;font-size:clamp(16px,min(1.4vw,2.55dvh),40px);font-weight:400;letter-spacing:.17em}
-body.title-open[data-world=moderator] #game-menu button:before{clip-path:polygon(0 0,100% 50%,0 100%);width:.5em;height:.59em;transform:translate(0,-50%)}
 body.title-open[data-world=milk]{--black:#ebac43;--crop:56% 50%;--sel:#9f2519;--cursor:#9f2519}
 body.title-open[data-world=milk] #game-type{left:77%;top:33%;translate:-50% -50%;rotate:-7deg;color:#142c39}
 [data-world=milk] .cover-name{font:400 min(6.55vw,11.5dvh)/1 var(--inkhand);letter-spacing:-.02em}
@@ -42,8 +34,6 @@ body.title-open[data-world=milk] #game-menu{left:75%;translate:-50%;bottom:27%;f
 body.title-open[data-world=milk] #game-menu button{font:500 clamp(17px,min(1.8vw,3dvh),43px)/1.4 var(--inkhand);letter-spacing:.04em;padding-inline:.5em;opacity:1}
 
 @media (min-aspect-ratio:11/10) and (max-aspect-ratio:8/5){
- body.title-open[data-world=moderator]{--crop:24% 50%}
- body.title-open[data-world=moderator] #game-type,body.title-open[data-world=moderator] #game-menu{left:81%}
  body.title-open[data-world=five]{--crop:66% 50%}
  body.title-open[data-world=five] #game-type,body.title-open[data-world=five] #game-menu{left:18%}
  [data-world=five] .cover-name{font-size:6.77vw}
@@ -53,37 +43,30 @@ body.title-open[data-world=milk] #game-menu button{font:500 clamp(17px,min(1.8vw
  body.title-open[data-world=milk] #game-menu{flex-direction:column;left:79%;top:48%;bottom:auto;gap:0}
 }
 @media (min-aspect-ratio:11/10) and (max-aspect-ratio:3/2) {
- body.title-open:is([data-world=moderator],[data-world=five],[data-world=milk]) .scenery{height:66.66vw;top:calc(50% - 33.33vw);mask-image:linear-gradient(transparent,black 9%,black 92%,transparent)}
+ body.title-open:is([data-world=five],[data-world=milk]) .scenery{height:66.66vw;top:calc(50% - 33.33vw);mask-image:linear-gradient(transparent,black 9%,black 92%,transparent)}
  body.title-open[data-world=milk] .gallery{background:radial-gradient(ellipse 68vw 56vw at 14% calc(50% - 15vw),#ec5723 15%,#fba141 80%,#ffca67 119%)}
- body.title-open[data-world=moderator] .gallery{background:radial-gradient(ellipse 46vw 50vw at 35% 29%,#2d6656,#031113 92%)}
 }
 @media(min-aspect-ratio:19/10){
- body.title-open:is([data-world=moderator],[data-world=five],[data-world=milk]) .scenery{width:min(90vw,183dvh);left:50%;translate:-50% 0;scale:1.11112 1;mask-image:linear-gradient(90deg,transparent,black 7%,black 93%,transparent)}
+ body.title-open:is([data-world=five],[data-world=milk]) .scenery{width:min(90vw,183dvh);left:50%;translate:-50% 0;scale:1.11112 1;mask-image:linear-gradient(90deg,transparent,black 7%,black 93%,transparent)}
  body.title-open[data-world=five] #game-type,body.title-open[data-world=five] #game-menu{left:calc(50% - 55dvh)}
- body.title-open[data-world=moderator] #game-type,body.title-open[data-world=moderator] #game-menu{left:calc(50% + 53dvh)}
  body.title-open[data-world=milk] #game-type,body.title-open[data-world=milk] #game-menu{left:calc(50% + 51dvh);gap:2.1dvh}
  body.title-open[data-world=milk] .gallery{background:radial-gradient(ellipse 162dvh 96dvh at calc(50% - 66dvh) 29%,#ec5723 15%,#fc9334 68%,#ffd472 118%)}
- body.title-open[data-world=moderator] .gallery{background:radial-gradient(ellipse 77dvh 85dvh at calc(50% - 48dvh) 35%,#2c6658,#031113 98%)}
 }
 @media(max-height:540px) and (min-aspect-ratio:11/10) {
- body.title-open:is([data-world=moderator],[data-world=five],[data-world=milk]) #title-stage #game-menu button{font-size:clamp(13px,min(2.1vw,3.72dvh),20px);min-height:8dvh}
+ body.title-open:is([data-world=five],[data-world=milk]) #title-stage #game-menu button{font-size:clamp(13px,min(2.1vw,3.72dvh),20px);min-height:8dvh}
 }
 @media(max-aspect-ratio:11/10){
- body.title-open:is([data-world=moderator],[data-world=five],[data-world=milk]) #title-stage #game-menu{
+ body.title-open:is([data-world=five],[data-world=milk]) #title-stage #game-menu{
    position:absolute;left:50%;top:auto;bottom:5dvh;margin:0;translate:-50%;flex-direction:column;gap:.2dvh;align-items:center
  }
- body.title-open:is([data-world=moderator],[data-world=five],[data-world=milk]) #title-stage #game-menu button{
+ body.title-open:is([data-world=five],[data-world=milk]) #title-stage #game-menu button{
    font-size:clamp(16px,min(5vw,2.45dvh),31px);min-height:6.5dvh;letter-spacing:.15em;opacity:.87
  }
- body.title-open:is([data-world=moderator],[data-world=five],[data-world=milk]) #title-stage #game-menu button.selected{opacity:1}
- body.title-open:is([data-world=moderator],[data-world=five],[data-world=milk]) #title-stage #game-menu button:lang(en){font-size:clamp(17px,min(5.6vw,3.1dvh),33px);letter-spacing:.04em}
- body.title-open:is([data-world=moderator],[data-world=five],[data-world=milk]) #title-stage #game-type{
+ body.title-open:is([data-world=five],[data-world=milk]) #title-stage #game-menu button.selected{opacity:1}
+ body.title-open:is([data-world=five],[data-world=milk]) #title-stage #game-menu button:lang(en){font-size:clamp(17px,min(5.6vw,3.1dvh),33px);letter-spacing:.04em}
+ body.title-open:is([data-world=five],[data-world=milk]) #title-stage #game-type{
    width:max-content;max-width:none;left:50%;top:58%;translate:-50% -50%;text-align:center
  }
- body.title-open[data-world=moderator]{--mobile:10%;--black:#061213}
- [data-world=moderator] .cover-name br{display:none}
- [data-world=moderator] .cover-name,[data-world=moderator] .cover-name:lang(en){font-size:min(8.65vw,5dvh)}
- [data-world=moderator] .cover-caption{font-size:min(3.7vw,1.8dvh);margin:1.3dvh 0 0}
  body.title-open[data-world=five]{--mobile:90%;--black:#f2eedb}
  [data-world=five] .cover-name{font-size:min(13.6vw,7.5dvh);line-height:1;filter:none}
  [data-world=five] .cover-caption{font-size:min(3.2vw,1.6dvh);margin-top:1.3dvh}
@@ -95,7 +78,7 @@ body.title-open[data-world=milk] #game-menu button{font:500 clamp(17px,min(1.8vw
  [data-world=milk] .cover-name:lang(en) br{display:none}
  [data-world=milk] .cover-caption:lang(en){font-size:2.3dvh}
  body.title-open[data-world=milk] #title-stage #game-menu button{font-size:min(5.83vw,2.84dvh);opacity:1}
- body.title-open:is([data-world=moderator],[data-world=five],[data-world=milk]) .scenery{
+ body.title-open:is([data-world=five],[data-world=milk]) .scenery{
    --art-height:min(51dvh,91vw);
    height:var(--art-height);top:calc(25.5dvh - var(--art-height) / 2);
    width:calc(var(--art-height) * 16 / 9);left:50%;translate:-65.6% 0;
@@ -104,7 +87,6 @@ body.title-open[data-world=milk] #game-menu button{font:500 clamp(17px,min(1.8vw
  }
  body.title-open[data-world=milk] .scenery{translate:-31.5% 0;mask-image:linear-gradient(transparent,black 15%,black 84%,transparent),linear-gradient(90deg,transparent,black 11%,black 84%,transparent)}
  body.title-open[data-world=milk] .gallery{background:radial-gradient(ellipse 98vw 36dvh at 24% 19%,#f67827 12%,#ffa741 69%,#ffca67 96%)}
- body.title-open[data-world=moderator] .scenery{--art-height:min(51dvh,106vw);translate:-32.2% 0;mask-image:linear-gradient(transparent,black 9%,black 89%,transparent),linear-gradient(90deg,transparent,black 10%,black 77%,transparent)}
 }
 
 

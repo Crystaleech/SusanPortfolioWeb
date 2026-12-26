@@ -109,7 +109,6 @@
   const shells={
     wonder:    ['#ece6d9','#a3a3ae','#fff7df','#cf5042',-1],
     court:     ['#6a6a7a','#363b56','#9b9bab','#bf583c',1],
-    moderator: ['#b2c9bf','#728b90','#dee9cc','#288773',.5],
     magnets:   ['#d2c8bc','#8b8493','#fff3d1','#dc7460',-2],
     vere:      ['#aaa3c6','#635c82','#ddd3e5','#935c93',2],
     milk:      ['#d1d8de','#718399','#f6f5f1','#5386b2',-1.2],

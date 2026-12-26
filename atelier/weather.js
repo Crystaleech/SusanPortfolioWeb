@@ -53,14 +53,6 @@ window.createWeather=(canvas,scenery)=>{
         }
         shine(354,31,1,.85);
         break;
-      case 'moderator':{
-        ctx.beginPath();ctx.moveTo(319,133);ctx.lineTo(587,24);ctx.lineTo(596,182);ctx.lineTo(309,249);ctx.closePath();ctx.clip();
-        const u=(t*.17+.26)%1;
-        ctx.globalAlpha=.23*fade;ctx.fillStyle='#ffe2bb';
-        ctx.transform(1,-.404+.17*u,0,1,311,131+121*u);
-        ctx.fillRect(0,0,297,.8);ctx.fillRect(0,2,297,.35);
-        break;
-      }
       case 'magnets':
         // A handful of seeds cross the gap below the wordmark.
         for(let j=0;j<6;j++){

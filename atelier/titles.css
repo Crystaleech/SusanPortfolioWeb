@@ -73,7 +73,7 @@
 [data-world=court] .title-actions button{font-family:var(--serif);font-size:clamp(19px,1.58vw,32px);letter-spacing:.18em}
 @media(aspect-ratio>11/10){
   [data-world=court].title-open .shade:after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 38% 50% at 8% 77%,#170503a6,transparent)}
-  .title-open:is([data-world=moderator],[data-world=milk],[data-world=five],[data-world=sushi],[data-world=vere]) .shade:after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 39% 31% at 23% 68%,var(--halo,#06132b50) 9%,transparent)}
+  .title-open:is([data-world=milk],[data-world=five],[data-world=sushi],[data-world=vere]) .shade:after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 39% 31% at 23% 68%,var(--halo,#06132b50) 9%,transparent)}
 }
 [data-world=court] .title-genre{color:#f2d7a6;letter-spacing:.27em}
 [data-world=court] .title-genre:before{background:transparent;border:1px solid var(--foil);box-shadow:inset 0 0 0 2px #420b10,inset 0 0 0 6px #db3a21}
@@ -82,14 +82,6 @@
 [data-world=court] .title-actions button:before{border:1px solid #f7d491;outline:1px solid #a6733f;outline-offset:4px;filter:none;transform:none;background:#230807d4;box-shadow:none}
 [data-world=court] .title-actions{gap:max(1.9svh,14px)}
 [data-world=court] .title-actions button:hover:before{background:var(--foil)}
-/* Moderator */
-[data-world=moderator].title-open{--foil:#ffedd5;--flash:#fff6de;--well:#031c26bc;--ceiling:#022e3db3;--halo:#07242f81;--crop:61% 42%;--mobile:74%;--black:#04191d;--logo:min(40vw,64svh)}
-[data-world=moderator] .title-lock h1{filter:drop-shadow(3px 2px #c93226)}
-[data-world=moderator] .title-genre:before{background:#ff4a32;transform:none}
-[data-world=moderator] .title-sub{font:700 clamp(18px,1.8vw,36px)/1.25 'Microsoft YaHei',sans-serif;letter-spacing:.24em}
-[data-world=moderator] .title-actions button:before{filter:none;border-color:#fbeed6;transform:none;box-shadow:none}
-[data-world=moderator] .title-actions button{font-family:Inter,"Microsoft YaHei",sans-serif;font-weight:700;font-size:clamp(19px,1.56vw,32px)}
-[data-world=moderator] #explore-title:before{box-shadow:-5px 0 #ff4227}
 /* The lettering bridges the valley. Both poles move with the letters. */
 [data-world=magnets].title-open{--foil:#fff0cc;--well:#0d2d52bd;--black:#112548;--ceiling:#08467b91;--crop:57% 30%;--mobile:61%}
 [data-world=magnets] .title-lock{position:absolute;left:60%;top:28%;translate:-50% -45%;width:min(58vw,112svh);rotate:-4deg}
@@ -124,7 +116,6 @@
 @media(aspect-ratio>11/10) and (max-aspect-ratio:3/2){
   [data-world=court].title-open{--crop:53% 42%;--logo:23vw}
   [data-world=court].title-open .shade:after{background:radial-gradient(ellipse 32% 44% at 17% 76%,#1b0703f0 8%,transparent 96%)}
-  [data-world=moderator].title-open{--crop:62% 34%;--logo:36vw}
   [data-world=milk].title-open{--crop:70% 50%}
   [data-world=five].title-open{--crop:65% 38%}
   [data-world=sushi].title-open{--crop:51% 43%;--logo:34vw}
@@ -156,7 +147,6 @@
   [data-world=court].title-open{--logo:min(46vw,28svh)}
   [data-world=court] #title-stage{padding-left:7vw}
   [data-world=court] .title-sub{letter-spacing:.42em;padding-left:.42em}
-  [data-world=moderator].title-open{--logo:min(72vw,59svh)}
   [data-world=magnets] .title-lock{width:94vw;left:50%;top:23%}
   [data-world=magnets] .title-sub{margin-top:0;font-size:clamp(21px,6.6vw,39px)}
   [data-world=vere].title-open{--logo:min(55vw,34svh)}

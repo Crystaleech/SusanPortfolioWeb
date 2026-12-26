@@ -13,7 +13,7 @@
  background:linear-gradient(transparent 71%,#030814a6 93%,#04081388);
  font:500 clamp(16px,min(1.83vw,3.22dvh),50px)/1.48 var(--serif);text-shadow:0 2px 9px #030910,0 0 24px #040918cc;text-align:center;letter-spacing:.12em;text-wrap:balance}
 #prologue .voice:lang(en){letter-spacing:.025em;font-size:clamp(16px,min(2.04vw,3.3dvh),51px)}
-#prologue:is([data-id=moderator],[data-id=evacuation],[data-id=vere]) .voice{font-family:Inter,'Microsoft YaHei',sans-serif;letter-spacing:.065em;font-size:clamp(15px,min(1.67vw,2.75dvh),45px)}
+#prologue:is([data-id=evacuation],[data-id=vere]) .voice{font-family:Inter,'Microsoft YaHei',sans-serif;letter-spacing:.065em;font-size:clamp(15px,min(1.67vw,2.75dvh),45px)}
 #prologue:is([data-id=sushi],[data-id=milk],[data-id=magnets]) .voice:lang(zh){font-family:var(--inkhand);font-size:clamp(18px,min(2.45vw,3.85dvh),52px);letter-spacing:.05em}
 #prologue button{position:absolute;display:flex;align-items:center;right:max(2.6vw,env(safe-area-inset-right));bottom:max(3dvh,env(safe-area-inset-bottom));letter-spacing:.11em;gap:.48em;
  background:transparent;color:#fffdf2;border:0;padding:10px 12px;min-height:44px;font:500 clamp(14px,1.14vw,24px) var(--serif);text-shadow:0 1px 4px #000,0 0 18px #000;cursor:pointer}
